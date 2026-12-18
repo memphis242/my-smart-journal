@@ -18,6 +18,8 @@ DEFAULT_STARTUP_TIMEOUT_S = 1800.0
 HEALTH_POLL_INTERVAL_S = 1.0
 HEALTH_REQUEST_TIMEOUT_S = 5.0
 MODEL_ENV_VARS = ("LLAMA_ARG_HF_REPO", "LLAMA_ARG_MODEL", "LLAMA_ARG_MODEL_URL")
+# Credential-carrying flags are refused: secrets would show in the process list and in the config.
+FORBIDDEN_FLAGS = frozenset({"-hft", "--hf-token", "--api-key", "--api-key-file"})
 MODEL_FLAGS = frozenset({"-hf", "--hf-repo", "-m", "--model", "-mu", "--model-url"})
 
 
@@ -68,6 +70,13 @@ def build_command(env: Mapping[str, str]) -> list[str]:
         raise ConfigError(
             "No model configured: set LLAMA_ARG_HF_REPO (optionally with LLAMA_HF_QUANT), "
             "LLAMA_ARG_MODEL, or pass -hf/-m in LLAMA_SERVER_CMD_ARGS."
+        )
+    used = sorted({arg.split("=", 1)[0] for arg in extra} & FORBIDDEN_FLAGS)
+    if used:
+        raise ConfigError(
+            f"LLAMA_SERVER_CMD_ARGS must not contain {', '.join(used)}: credentials do not belong in "
+            "command-line flags; pass them through a RunPod secret in an environment variable "
+            "(for example HF_TOKEN)."
         )
     for flag in ("--port", "--host"):
         if any(arg.split("=", 1)[0] == flag for arg in extra):

@@ -78,8 +78,14 @@ def _normalize(job_input: Mapping[str, Any]) -> tuple[str, Mapping[str, Any]] | 
     return route, openai_input if isinstance(openai_input, Mapping) else {}
 
 
-async def handle(client: httpx.AsyncClient, job_input: Mapping[str, Any]) -> AsyncIterator[Any]:
-    """Yield the job result(s) for one job input; never raises for request-level failures."""
+async def handle(
+    client: httpx.AsyncClient, job_input: Mapping[str, Any], *, image_tag: str | None = None
+) -> AsyncIterator[Any]:
+    """Yield the job result(s) for one job input; never raises for request-level failures.
+
+    ``image_tag`` is the deployed image's tag; the ``/v1/models`` result carries it as the extra
+    top-level field ``msj_image_tag`` so a deploy can confirm which worker version answered.
+    """
     try:
         if "openai_route" not in job_input and ("messages" in job_input or "prompt" in job_input):
             model = await _first_model_id(client)
@@ -104,7 +110,10 @@ async def handle(client: httpx.AsyncClient, job_input: Mapping[str, Any]) -> Asy
             if not response.is_success:
                 yield _upstream_error(response)
                 return
-            yield {"object": "list", "data": response.json().get("data", [])}
+            result: dict[str, Any] = {"object": "list", "data": response.json().get("data", [])}
+            if image_tag:
+                result["msj_image_tag"] = image_tag
+            yield result
             return
         body = request_body(openai_input)
         if not body.get("stream"):
@@ -127,9 +136,12 @@ async def handle(client: httpx.AsyncClient, job_input: Mapping[str, Any]) -> Asy
                     break
                 yield "data: " + json.dumps(json.loads(payload), separators=(",", ":")) + "\n\n"
         yield "data: [DONE]"
-    except httpx.TimeoutException:
-        yield _error("llama-server did not answer in time; the request exceeded the worker's timeout")
+    except httpx.HTTPStatusError as exc:
+        yield _upstream_error(exc.response)
+    except httpx.TimeoutException as exc:
+        yield _error(_bounded(f"llama-server did not answer in time ({type(exc).__name__}: {exc}); "
+                              "the request exceeded the worker's timeout"))
     except httpx.HTTPError as exc:
-        yield _error(f"cannot reach llama-server: {type(exc).__name__}")
+        yield _error(_bounded(f"cannot reach llama-server: {type(exc).__name__}: {exc}"))
     except (ValueError, KeyError, IndexError, TypeError) as exc:
         yield _error(f"unexpected llama-server response: {type(exc).__name__}: {_bounded(str(exc))}")
