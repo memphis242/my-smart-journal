@@ -5,7 +5,7 @@
 | Name | Endpoint ID | Worker (Hub release) | GPU pools | Model |
 |---|---|---|---|---|
 | msj-bench-whisper | b92qs7e2v6wi3n | runpod-workers/worker-faster_whisper 1.0.10 | AMPERE_16, AMPERE_24, ADA_24; min CUDA 12.3, no upper cap | Whisper large-v3-turbo (`"model": "turbo"`; the worker reports `"turbo"`) |
-| msj-bench-llm | rcybvy10rvnu2q | eniewold/llama-cpp-runpod b11723 (console-managed; replaced by our own worker, see CD below) | AMPERE_24, ADA_24, ADA_32_PRO; min CUDA 12.8 | unsloth/gemma-4-26B-A4B-it-GGUF UD-Q4_K_XL, ctx 16384 |
+| msj-bench-llm | rcybvy10rvnu2q | eniewold/llama-cpp-runpod b11723 (console-managed; being replaced by our own worker, see CD below) | AMPERE_24, ADA_24, ADA_32_PRO; min CUDA 12.8 | unsloth/gemma-4-26B-A4B-it-GGUF UD-Q4_K_XL, ctx 16384 |
 
 Serverless prices (list-gpu-types, 2026-11-10): AMPERE_16 $0.58/hr, AMPERE_24 $0.75/hr, ADA_24 $1.34/hr, ADA_32_PRO $1.79/hr.
 
@@ -51,26 +51,32 @@ production endpoint after a reviewer approves. Details: [deploy/runpod-llm/READM
 
 ### One-time setup
 
-1. **GHCR visibility.** The first pipeline run creates the package `ghcr.io/<owner>/msj-runpod-llm` as private.
-   Either make it public (GitHub profile or org, Packages, `msj-runpod-llm`, Package settings, Change visibility;
-   the image holds no secrets) or keep it private and create a RunPod container registry credential for GHCR (a
-   token with `read:packages`), then set `registry = "<credential id>"` under `[image]` in `endpoint.toml`.
-2. **RunPod API key.** Create a RunPod API key (RunPod console, Settings, API Keys) with the `serverless:write`
-   scope, restricted to the endpoints if the console allows it. Store it as the repository secret
-   `RUNPOD_API_KEY` (Settings, Secrets and variables, Actions). It is only read by the deploy jobs.
+Create the environments before adding secrets and variables to them.
+
+1. **Environments.** Settings, Environments: create `runpod-staging` (no reviewers) and `runpod-production` with
+   Required reviewers set to yourself. The production job waits for approval there.
+2. **RunPod API key.** Create a RunPod API key (console, Settings, API Keys) with the `serverless:write` scope,
+   restricted to the endpoints if the console allows it. Add it as the environment secret `RUNPOD_API_KEY` on both
+   `runpod-staging` and `runpod-production` (use separate keys if you want the staging key limited to staging).
+   No repository-level secret is used, so only an approved production run can read the production secret.
 3. **Staging endpoint.** In the RunPod console create a second queue endpoint (for example `msj-bench-llm-staging`)
    by cloning `msj-bench-llm`: same network volume `0z2iu0cso1`, region EU-RO-1, GPU pools, min CUDA 12.8, workers
-   min 0. Any image works for creation; the first pipeline run replaces it. Its max workers must be at least 1.
-   Add the repository variables `RUNPOD_STAGING_ENDPOINT_ID` (the new id) and `RUNPOD_PROD_ENDPOINT_ID`
-   (`rcybvy10rvnu2q`) under Settings, Secrets and variables, Actions, Variables.
-4. **Production approval.** Settings, Environments, New environment `runpod-production`; tick Required reviewers
-   and add yourself. The production job waits there until approved.
-5. **Reconcile `endpoint.toml` with the live endpoint** before the first run: the first `--apply` sets every field
-   present in the file. Compare `[workers]` (the live production endpoint is currently paused at max 0; the file
-   says max 1), and uncomment and fill `flashboot`, `idle_timeout_s`, `execution_timeout_ms` and `[scaling]` if the
-   endpoint's current values must be kept explicit.
-6. **First run.** Trigger it with Actions, RunPod LLM CD, Run workflow (branch main), and watch the staging smoke
-   before approving production.
+   min 0 and max at least 1. Any image works for creation; the first run replaces it.
+4. **Variables.** Under Settings, Secrets and variables, Actions, Variables, add the repository variables
+   `RUNPOD_STAGING_ENDPOINT_ID` (the new id) and `RUNPOD_PROD_ENDPOINT_ID` (`rcybvy10rvnu2q`). The staging job
+   fails if the two are equal or either is missing.
+5. **GHCR visibility.** The first run creates the package `ghcr.io/<owner>/msj-runpod-llm` as private. Either make
+   it public (profile or org, Packages, `msj-runpod-llm`, Package settings, Change visibility; the image holds no
+   secrets), or keep it private, create a RunPod container registry credential for GHCR (a token with
+   `read:packages`) and set `registry = "<credential id>"` under `[image]` in `endpoint.toml`. Without a
+   credential, the deploy checks anonymous pull access first and stops with "package is private or missing".
+   Push once (first run, or rerun the workflow) before changing visibility.
+6. **Reconcile `endpoint.toml` with the live endpoint** before the first run. The live production endpoint has max
+   1 worker (the file says the same); the first `--apply` prints a live-vs-rendered diff in the log. Fill in
+   `flashboot`, `idle_timeout_s`, `execution_timeout_ms` and `[scaling]` if their live values must stay explicit,
+   and remember `[env]` and `[gpu].pools` replace the live values wholesale.
+7. **First run.** Trigger it with Actions, RunPod LLM CD, Run workflow (branch main), watch the staging smoke, then
+   approve production. To roll back later, run it with `image-ref` set (see the worker README).
 
 ## Candidate shortlist (from 2026-11-06 web research; verify model cards)
 
