@@ -258,6 +258,10 @@ def test_create_and_patch_return_canonical_entry_dates(client: tuple[TestClient,
 
 
 _AUTH_CASES: tuple[tuple[str, str, dict[str, Any]], ...] = (
+    ("GET", "/api/v1/streams", {}),
+    ("PUT", "/api/v1/streams/not-found", {"json": {}}),
+    ("DELETE", "/api/v1/streams/not-found?version=1", {}),
+    ("POST", "/api/v1/streams/not-found/suggestions", {"json": {}}),
     ("POST", "/api/v1/entries", {"json": {"text": "authenticated"}}),
     ("GET", "/api/v1/entries", {}),
     ("GET", "/api/v1/entries/not-found", {}),
@@ -312,6 +316,7 @@ def test_auth_cases_cover_each_route_except_health(client: tuple[TestClient, str
             path.split("?", maxsplit=1)[0]
             .replace("/entries/not-found", "/entries/{entry_id}")
             .replace("/jobs/not-found/", "/jobs/{job_id}/")
+            .replace("/streams/not-found", "/streams/{stream_id}")
             .replace("/compilations/not-found", "/compilations/{compilation_id}"),
         )
         for method, path, _ in _AUTH_CASES

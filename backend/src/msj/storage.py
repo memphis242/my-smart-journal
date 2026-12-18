@@ -637,6 +637,21 @@ class Store:
                 "(SELECT 1 FROM json_each(compilations.entry_ids) WHERE value=?)",
                 (entry_id,),
             )
+            for row in db.execute(
+                "SELECT id, data FROM streams WHERE EXISTS "
+                "(SELECT 1 FROM json_each(streams.data, '$.links') "
+                "WHERE json_extract(value, '$.entry_id') = ?)",
+                (entry_id,),
+            ).fetchall():
+                stream = json.loads(row["data"])
+                links = [link for link in stream["links"] if link["entry_id"] != entry_id]
+                if len(links) != len(stream["links"]):
+                    stream["links"] = links
+                    stream["version"] += 1
+                    _ = db.execute(
+                        "UPDATE streams SET version=?, data=? WHERE id=?",
+                        (stream["version"], json.dumps(stream, ensure_ascii=False), row["id"]),
+                    )
             _ = db.execute("DELETE FROM entries WHERE id=?", (entry_id,))
         _ = self._drain_deletions()
 

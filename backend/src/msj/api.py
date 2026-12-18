@@ -1,7 +1,9 @@
 """Authenticated HTTP API for journal entries and batch processing."""
 
+import asyncio
 import json
 import logging
+import threading
 from collections.abc import Iterator
 from datetime import date
 from typing import Annotated, Any
@@ -423,7 +425,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
             raise APIProblem(401, "Unauthorized", "Sign in with a valid token.", "UNAUTHORIZED")
         if (
             cookie_valid
-            and request.method in {"POST", "PATCH", "DELETE"}
+            and request.method in {"POST", "PUT", "PATCH", "DELETE"}
             and request.headers.get("X-MSJ-CSRF") != "1"
         ):
             raise APIProblem(
@@ -432,6 +434,128 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
                 "Cookie-authenticated changes require X-MSJ-CSRF: 1.",
                 "CSRF_HEADER_MISSING",
             )
+
+    from .streams import Stream, delete_stream, list_streams, save_stream
+
+    async def stream_body[T: BaseModel](request: Request, model: type[T], limit: int) -> T:
+        body = await _body(request, limit)
+        try:
+            return model.model_validate(_json(body))
+        except ValidationError as exc:
+            raise RequestValidationError(
+                exc.errors(include_input=False, include_context=False)
+            ) from exc
+        except ValueError, RecursionError:
+            raise APIProblem(
+                422, "Invalid stream data", "Send a valid UTF-8 JSON object.", "INVALID_STREAM_JSON"
+            ) from None
+
+    @app.get("/api/v1/streams", dependencies=[Depends(authorized)])
+    def get_streams() -> dict[str, Any]:
+        return {"streams": list_streams(store)}
+
+    @app.put("/api/v1/streams/{stream_id}", dependencies=[Depends(authorized)])
+    async def put_stream(stream_id: str, request: Request) -> dict[str, Any]:
+        stream = await stream_body(request, Stream, 4 * 1024 * 1024)
+        if stream_id != stream.id:
+            raise APIProblem(
+                400, "Invalid stream", "The URL and stream IDs must match.", "STREAM_ID_MISMATCH"
+            )
+        return await run_in_threadpool(save_stream, store, stream)
+
+    @app.delete("/api/v1/streams/{stream_id}", status_code=204, dependencies=[Depends(authorized)])
+    def remove_stream(stream_id: str, version: int = Query(ge=1)) -> None:
+        delete_stream(store, stream_id, version)
+
+    from .stream_suggestions import SuggestionError, SuggestionService
+
+    suggestion_service = SuggestionService()
+
+    class SuggestionRequest(BaseModel):
+        model_config = ConfigDict(extra="forbid", strict=True)
+        version: int = Field(ge=1)
+        today: str
+        fresh: bool = False
+
+        @field_validator("today")
+        @classmethod
+        def validate_today(cls, value: str) -> str:
+            if date.fromisoformat(value).isoformat() != value:
+                raise ValueError("Use a date in YYYY-MM-DD format")
+            return value
+
+    @app.post("/api/v1/streams/{stream_id}/suggestions", dependencies=[Depends(authorized)])
+    async def suggest_stream(stream_id: str, http_request: Request) -> dict[str, Any]:
+        request = await stream_body(http_request, SuggestionRequest, 4096)
+        streams = await run_in_threadpool(list_streams, store)
+        stream = next((item for item in streams if item["id"] == stream_id), None)
+        if stream is None:
+            raise NotFound("Stream does not exist.")
+        if stream["version"] != request.version:
+            raise Conflict("Stream changed elsewhere. Reload it before requesting suggestions.")
+
+        def child_summaries(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            return sorted(
+                (
+                    {
+                        "id": child["id"],
+                        "version": child["version"],
+                        "title": child["title"],
+                        "objective": child["objective"],
+                        "complete": child["complete"],
+                        "due": child["due"],
+                        "open_steps": sum(
+                            item["kind"] == "step" and not item["done"] for item in child["items"]
+                        ),
+                        "open_blockers": sum(
+                            item["kind"] == "blocker" and not item["done"]
+                            for item in child["items"]
+                        ),
+                    }
+                    for child in records
+                    if child["parent_id"] == stream_id
+                ),
+                key=lambda child: child["id"],
+            )
+
+        children = child_summaries(streams)
+        context = {**stream, "children": children}
+        stop = threading.Event()
+        task = asyncio.create_task(
+            asyncio.to_thread(
+                suggestion_service.generate,
+                context,
+                request.today,
+                request.fresh,
+                actual_settings,
+                stop,
+            )
+        )
+        try:
+            while not task.done():
+                if await http_request.is_disconnected():
+                    stop.set()
+                    task.cancel()
+                    raise asyncio.CancelledError
+                await asyncio.wait({task}, timeout=0.1)
+            result = await task
+        except SuggestionError as exc:
+            raise APIProblem(
+                502, "Suggestions unavailable", str(exc), "SUGGESTIONS_INVALID"
+            ) from exc
+        finally:
+            stop.set()
+        current = await run_in_threadpool(list_streams, store)
+        if (
+            not any(
+                item["id"] == stream_id and item["version"] == request.version for item in current
+            )
+            or child_summaries(current) != children
+        ):
+            raise Conflict(
+                "Stream or child streams changed while generating suggestions. Reload and try again."
+            )
+        return result
 
     @app.get("/api/v1/health")
     async def health() -> dict[str, str]:

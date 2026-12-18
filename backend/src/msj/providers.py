@@ -239,6 +239,7 @@ def _chat_body(
     *,
     runpod: bool,
     messages: Sequence[Message] | None = None,
+    response_schema: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if kind == "transcribe":
         raise SafeProviderError("Transcription requires audio input")
@@ -258,7 +259,16 @@ def _chat_body(
         body["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
     else:
         body["chat_template_kwargs"] = {"enable_thinking": False}
-    if kind in {"extract", "compile"}:
+    if response_schema is not None:
+        body["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "stream_suggestions",
+                "strict": True,
+                "schema": response_schema,
+            },
+        }
+    elif kind in {"extract", "compile"}:
         from importlib.resources import files
 
         schema_name = "compile.schema.json" if kind == "compile" else "extraction.schema.json"
@@ -313,6 +323,7 @@ class InferenceProvider:
         candidate: str | None = None,
         audio: bytes | None = None,
         messages: Sequence[Message] | None = None,
+        response_schema: dict[str, Any] | None = None,
     ) -> Generation:
         if self._stop is not None and self._stop.is_set():
             raise ShutdownRequested("Worker is shutting down; the job was not submitted")
@@ -320,9 +331,13 @@ class InferenceProvider:
             case "fake":
                 generation = self._fake(kind, route, source, candidate, audio, messages)
             case "runpod":
-                generation = self._runpod(kind, route, source, candidate, audio, messages)
+                generation = self._runpod(
+                    kind, route, source, candidate, audio, messages, response_schema
+                )
             case "openai":
-                generation = self._openai(kind, route, source, candidate, audio, messages)
+                generation = self._openai(
+                    kind, route, source, candidate, audio, messages, response_schema
+                )
         return ensure_model(generation, route)
 
     @staticmethod
@@ -383,6 +398,7 @@ class InferenceProvider:
         candidate: str | None,
         audio: bytes | None,
         messages: Sequence[Message] | None,
+        response_schema: dict[str, Any] | None,
     ) -> Generation:
         if kind == "transcribe":
             if audio is None:
@@ -405,7 +421,13 @@ class InferenceProvider:
             payload = {
                 "openai_route": "/v1/chat/completions",
                 "openai_input": _chat_body(
-                    route, kind, source, candidate, runpod=True, messages=messages
+                    route,
+                    kind,
+                    source,
+                    candidate,
+                    runpod=True,
+                    messages=messages,
+                    response_schema=response_schema,
                 ),
             }
             submission = {"json": {"input": payload}}
@@ -577,11 +599,14 @@ class InferenceProvider:
         candidate: str | None,
         audio: bytes | None,
         messages: Sequence[Message] | None,
+        response_schema: dict[str, Any] | None,
     ) -> Generation:
         try:
             return asyncio.run(
                 self._until_stopped(
-                    self._openai_request(kind, route, source, candidate, audio, messages)
+                    self._openai_request(
+                        kind, route, source, candidate, audio, messages, response_schema
+                    )
                 )
             )
         except TimeoutError:
@@ -623,6 +648,7 @@ class InferenceProvider:
         candidate: str | None,
         audio: bytes | None,
         messages: Sequence[Message] | None,
+        response_schema: dict[str, Any] | None,
     ) -> Generation:
         base = route.base_url.rstrip("/")
         timeout = self._settings.provider_timeout_s
@@ -664,7 +690,13 @@ class InferenceProvider:
                         )
                     else:
                         body = _chat_body(
-                            route, kind, source, candidate, runpod=False, messages=messages
+                            route,
+                            kind,
+                            source,
+                            candidate,
+                            runpod=False,
+                            messages=messages,
+                            response_schema=response_schema,
                         )
                         response = await client.post(
                             f"{base}/chat/completions", headers=headers, json=body
