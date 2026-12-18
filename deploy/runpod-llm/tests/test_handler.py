@@ -1,11 +1,12 @@
 """worker/handler.py: the request/response contract against a fake llama-server."""
 
 import asyncio
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
 import json
 from typing import Any
 
 import httpx
+import pytest
 
 import handler
 
@@ -13,7 +14,8 @@ CHAT_REPLY = {"id": "c1", "model": "org/m:Q4", "choices": [{"index": 0, "finish_
               "message": {"role": "assistant", "content": "hello"}}], "usage": {"prompt_tokens": 3, "completion_tokens": 1}}
 
 
-def run(job: dict[str, Any], respond: Callable[[httpx.Request], httpx.Response]) -> tuple[list[Any], list[httpx.Request]]:
+def run(job: dict[str, Any], respond: Callable[[httpx.Request], httpx.Response],
+        image_tag: str | None = None) -> tuple[list[Any], list[httpx.Request]]:
     seen: list[httpx.Request] = []
 
     def transport(request: httpx.Request) -> httpx.Response:
@@ -22,7 +24,7 @@ def run(job: dict[str, Any], respond: Callable[[httpx.Request], httpx.Response])
 
     async def collect() -> list[Any]:
         async with httpx.AsyncClient(base_url="http://llama", transport=httpx.MockTransport(transport)) as client:
-            return [item async for item in handler.handle(client, job)]
+            return [item async for item in handler.handle(client, job, image_tag=image_tag)]
 
     return asyncio.run(collect()), seen
 
@@ -100,3 +102,52 @@ def test_unreachable_and_timeout_and_garbage_are_errors_not_exceptions() -> None
     assert "cannot reach llama-server" in run(job, refuse)[0][0]["error"]
     assert "did not answer in time" in run(job, slow)[0][0]["error"]
     assert "unexpected llama-server response" in run(job, lambda _: httpx.Response(200, text="not json"))[0][0]["error"]
+
+
+def test_models_route_reports_the_image_tag_only_when_known() -> None:
+    items, _ = run({"openai_route": "/v1/models"}, ok, image_tag="b1-abc1234")
+    assert items[0]["msj_image_tag"] == "b1-abc1234" and items[0]["data"] == [{"id": "org/m:Q4"}]
+    items, _ = run({"openai_route": "/v1/models"}, ok)
+    assert "msj_image_tag" not in items[0]
+
+
+def test_models_lookup_failure_for_legacy_input_uses_the_upstream_message() -> None:
+    def respond(_: httpx.Request) -> httpx.Response:
+        return httpx.Response(503, json={"error": {"message": "Loading model"}})
+
+    items, _ = run({"prompt": "hi"}, respond)
+    assert items == [{"error": "llama-server returned HTTP 503: Loading model"}]
+
+
+def test_transport_errors_keep_a_bounded_cause() -> None:
+    def refuse(_: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("connection refused " + "x" * 5000)
+
+    error = run({"openai_route": "/v1/chat/completions", "openai_input": {"messages": []}}, refuse)[0][0]["error"]
+    assert "ConnectError: connection refused" in error and len(error) < 2100
+
+
+def test_runpod_sdk_turns_an_error_item_into_a_failed_job(monkeypatch: pytest.MonkeyPatch) -> None:
+    rp_job = pytest.importorskip("runpod.serverless.modules.rp_job")
+
+    async def run_job(job: dict[str, Any]) -> AsyncIterator[Any]:
+        transport = httpx.MockTransport(ok)
+        async with httpx.AsyncClient(base_url="http://llama", transport=transport) as client:
+            async for item in handler.handle(client, job["input"]):
+                yield item
+
+    async def ignore(*_args: object, **_kwargs: object) -> None:
+        return None
+
+    monkeypatch.setattr(rp_job, "send_result", ignore)
+    monkeypatch.setattr(rp_job, "stream_result", ignore)
+    config = {"handler": run_job, "return_aggregate_stream": True}
+
+    async def submit(payload: dict[str, Any]) -> dict[str, Any]:
+        result: dict[str, Any] = await rp_job.handle_job(None, config, {"id": "j1", "input": payload})
+        return result
+
+    good = asyncio.run(submit({"openai_route": "/v1/chat/completions", "openai_input": {"messages": []}}))
+    assert good == {"output": [CHAT_REPLY]}
+    bad = asyncio.run(submit({"openai_route": "/v1/embeddings", "openai_input": {}}))
+    assert set(bad) == {"error"} and "invalid route" in bad["error"]

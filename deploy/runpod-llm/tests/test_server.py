@@ -42,6 +42,12 @@ def test_command_rejects_address_flags(args: str) -> None:
         server.build_command({"LLAMA_ARG_HF_REPO": "org/m", "LLAMA_SERVER_CMD_ARGS": args})
 
 
+@pytest.mark.parametrize("args", ["-hft abc", "--hf-token=abc", "--api-key abc", "--api-key-file /x"])
+def test_command_rejects_credential_flags(args: str) -> None:
+    with pytest.raises(server.ConfigError, match="credentials do not belong"):
+        server.build_command({"LLAMA_ARG_HF_REPO": "org/m", "LLAMA_SERVER_CMD_ARGS": args})
+
+
 def test_command_requires_a_model_and_valid_quoting() -> None:
     with pytest.raises(server.ConfigError, match="No model configured"):
         server.build_command({})

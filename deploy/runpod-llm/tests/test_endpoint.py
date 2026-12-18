@@ -1,6 +1,8 @@
 """endpoint.py: config validation, payload rendering and failure messages."""
 
 import copy
+from email.message import Message
+import io
 import json
 from pathlib import Path
 import tomllib
@@ -54,12 +56,13 @@ def test_optional_fields_are_rendered(config: dict[str, Any]) -> None:
     assert body["workers"] == {"min": 0, "max": 1, "idleTimeout": 5, "initTimeout": 1800}
 
 
-def test_role_override_replaces_env_and_workers(config: dict[str, Any]) -> None:
-    config["role"] = {"staging": {"workers": {"max": 3}, "env": {"LLAMA_ARG_CTX_SIZE": "8192"}}}
-    staging = endpoint.render(config, "staging", "t1")
-    production = endpoint.render(config, "production", "t1")
-    assert staging["workers"]["max"] == 3 and staging["env"]["LLAMA_ARG_CTX_SIZE"] == "8192"
-    assert production["workers"]["max"] == 1 and production["env"]["LLAMA_ARG_CTX_SIZE"] == "16384"
+def test_role_override_changes_workers_only(config: dict[str, Any]) -> None:
+    config["role"] = {"staging": {"workers": {"max": 3}}}
+    assert endpoint.render(config, "staging", "t1")["workers"]["max"] == 3
+    assert endpoint.render(config, "production", "t1")["workers"]["max"] == 1
+    config["role"] = {"staging": {"env": {"LLAMA_ARG_CTX_SIZE": "8192"}}}
+    with pytest.raises(endpoint.ConfigError, match="unknown field"):
+        endpoint.validate(config, "staging")
 
 
 @pytest.mark.parametrize(
@@ -81,6 +84,12 @@ def test_role_override_replaces_env_and_workers(config: dict[str, Any]) -> None:
         (lambda c: c.update(surprise=1), "unknown field"),
         (lambda c: c["image"].update(repository="ghcr.io/Owner/Name"), "[image].repository"),
         (lambda c: c.update(role={"qa": {}}), "unknown field"),
+        (lambda c: c["env"].update(SOME_VALUE="hf_abcdefghijklmnop"), "credential-shaped"),
+        (lambda c: c["env"].update(SOME_VALUE="x rpa_ABCDEFGHIJKLMN"), "credential-shaped"),
+        (lambda c: c["env"].update(SOME_VALUE="sk-abcdefghijklmnop"), "credential-shaped"),
+        (lambda c: c["env"].update(LLAMA_SERVER_CMD_ARGS="--no-warmup --hf-token=abc"), "--hf-token"),
+        (lambda c: c["env"].update(LLAMA_SERVER_CMD_ARGS="-hft abc"), "-hft"),
+        (lambda c: c["env"].update(LLAMA_SERVER_CMD_ARGS="--api-key abc"), "--api-key"),
     ],
 )
 def test_invalid_config_names_the_field(config: dict[str, Any], mutate: Any, fragment: str) -> None:
@@ -176,3 +185,116 @@ def test_expected_model_follows_the_worker_naming(config: dict[str, Any]) -> Non
     assert endpoint.expected_model(config, "staging") == "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL"
     config["env"]["LLAMA_ARG_ALIAS"] = "journal-llm"
     assert endpoint.expected_model(config, "production") == "journal-llm"
+
+
+def test_digest_pins_the_image_and_cuda_list_is_cleared(config: dict[str, Any]) -> None:
+    digest = "sha256:" + "ab" * 32
+    body = endpoint.render(config, "production", "t1", digest)
+    assert body["image"].endswith(f":t1@{digest}")
+    assert body["gpu"]["minCudaVersion"] == "12.8" and body["gpu"]["allowedCudaVersions"] == []
+    with pytest.raises(endpoint.ConfigError, match="sha256"):
+        endpoint.render(config, "production", "t1", "sha256:short")
+
+
+# Field names of PATCH /v2/serverless/{id} (UpdateEndpointRequest) in the published Runpod REST v2 spec,
+# https://docs.runpod.io/api-reference-v2/serverless/update-a-serverless-endpoint
+SPEC_TOP = {"args", "cmd", "entrypoint", "disk", "env", "image", "ports", "registry", "cpu", "dataCenterIds",
+            "flashboot", "gpu", "name", "networkVolumes", "mounts", "scaling", "templateId", "timeout", "workers"}
+SPEC_GPU = {"pools", "excludedTypes", "count", "allowedCudaVersions", "minCudaVersion"}
+SPEC_WORKERS = {"min", "max", "idleTimeout", "initTimeout"}
+SPEC_SCALING = {"type", "queueDelay", "requestCount"}
+SPEC_MOUNTS = {"network", "global", "external"}
+
+
+def test_every_rendered_field_is_a_published_v2_field(config: dict[str, Any]) -> None:
+    config["scaling"] = {"type": "QUEUE_DELAY", "queue_delay_s": 4}
+    config["flashboot"] = "FLASHBOOT"
+    config["execution_timeout_ms"] = 600000
+    config["container_disk_gb"] = 20
+    config["image"]["registry"] = "cred123"
+    config["workers"].update(idle_timeout_s=5, init_timeout_s=1800)
+    config["gpu"]["count"] = 1
+    body = endpoint.render(config, "production", "t1")
+    assert set(body) <= SPEC_TOP and {"image", "env", "gpu", "workers", "mounts", "scaling"} <= set(body)
+    assert set(body["gpu"]) <= SPEC_GPU and set(body["workers"]) <= SPEC_WORKERS
+    assert set(body["scaling"]) <= SPEC_SCALING and set(body["mounts"]) <= SPEC_MOUNTS
+    assert set(body["mounts"]["network"][0]) == {"volumeId"}
+
+
+def test_diff_shows_changes_and_masks_secret_looking_env() -> None:
+    live = {"image": "old:1", "env": {"A": "1", "HF_TOKEN": "{{ RUNPOD_SECRET_x }}", "GONE": "x"},
+            "workers": {"min": 0, "max": 1}}
+    new = {"image": "new:2", "env": {"A": "1", "HF_TOKEN": "{{ RUNPOD_SECRET_y }}", "B": "2"},
+           "workers": {"min": 0, "max": 1}}
+    text = "\n".join(endpoint.diff_live(live, new))
+    assert "image: old:1 -> new:2" in text and "env.B: <unset> -> 2" in text and "env.GONE: x -> <removed>" in text
+    assert "env.HF_TOKEN: <masked> -> <masked>" in text and "RUNPOD_SECRET" not in text
+    assert "workers" not in text and "env.A" not in text
+
+
+def test_unpause_needs_the_explicit_flag() -> None:
+    live = {"workers": {"min": 0, "max": 0}}
+    rendered = {"workers": {"min": 0, "max": 1}}
+    with pytest.raises(endpoint.ConfigError, match="--allow-unpause"):
+        endpoint.check_unpause(live, rendered, False)
+    endpoint.check_unpause(live, rendered, True)
+    endpoint.check_unpause({"workers": {"max": 1}}, rendered, False)
+    endpoint.check_unpause(live, {"workers": {"min": 0, "max": 0}}, False)
+
+
+class _Body:
+    def __init__(self, data: bytes) -> None:
+        self._data = data
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        return None
+
+    def read(self, _limit: int) -> bytes:
+        return self._data
+
+
+def _http_error(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("https://ghcr.io/x", code, "x", Message(), io.BytesIO(b""))
+
+
+def test_private_or_missing_package_is_reported_with_the_fix() -> None:
+    def private(request: Any, timeout: float) -> _Body:
+        if isinstance(request, str):
+            return _Body(b'{"token": "t"}')
+        raise _http_error(401)
+
+    with pytest.raises(endpoint.ConfigError, match=r"private or missing.*\[image\]\.registry"):
+        endpoint.check_registry_access("ghcr.io/o/n:t1@sha256:" + "0" * 64, opener=private)
+
+    def public(request: Any, timeout: float) -> _Body:
+        return _Body(b'{"token": "t"}')
+
+    endpoint.check_registry_access("ghcr.io/o/n:t1", opener=public)
+    endpoint.check_registry_access("registry.example.com/o/n:t1", opener=private)
+
+
+def test_apply_reads_live_then_patches_and_refuses_unpause(monkeypatch: pytest.MonkeyPatch,
+                                                           capsys: pytest.CaptureFixture[str]) -> None:
+    calls: list[str] = []
+    monkeypatch.setenv("RUNPOD_API_KEY", "k-test")
+
+    def registry(image: str) -> None:
+        calls.append("registry")
+
+    def get(endpoint_id: str, key: str) -> dict[str, Any]:
+        calls.append("get")
+        return {"workers": {"max": 0}}
+
+    def patch(endpoint_id: str, body: Any, key: str) -> dict[str, Any]:
+        calls.append("patch")
+        return {}
+
+    monkeypatch.setattr(endpoint, "check_registry_access", registry)
+    monkeypatch.setattr(endpoint, "get_endpoint", get)
+    monkeypatch.setattr(endpoint, "apply", patch)
+    argv = ["--role", "production", "--endpoint-id", "ep123", "--image-tag", "t1", "--apply"]
+    assert endpoint.main(argv) == 2
+    assert calls == ["registry", "get"] and "--allow-unpause" in capsys.readouterr().err

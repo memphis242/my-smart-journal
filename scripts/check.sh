@@ -152,7 +152,7 @@ run_gate() {
             cd "${repo_root}/deploy/runpod-llm"
             "${bin}/ruff" check .
             "${bin}/mypy" --config-file mypy.ini --cache-dir "${build}/mypy-cache-runpod-llm" \
-                endpoint.py worker tests
+                endpoint.py check_worker.py worker tests
             "${bin}/python" endpoint.py --validate-only
             "${bin}/python" -m pytest -q --basetemp="${build}/pytest/runpod-llm"
             ;;
