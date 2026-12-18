@@ -1,0 +1,73 @@
+{
+  "id": "compile-06",
+  "fictional": true,
+  "period": "2026-05-04/2026-08-28",
+  "purpose": "promotion",
+  "entries": [
+    {
+      "date": "2026-05-04",
+      "text": "Promotion kickoff with Hollis Achebe. He thinks I can make the case for senior engineer this cycle if the packet shows scope beyond my own tickets. The packet is due August 28th and the committee meets in late September. We agreed on four threads to document as I go: the Trailkit offline sync rework, accessibility of the trail report flow, the release process, and mentoring the summer intern who starts in June. Baselines, so I have them later: 112 support tickets about lost offline edits in April alone, crash-free sessions at 99.1 percent on Android, and every release eats about two days of someone's attention, usually mine. Hollis's advice was to write down who else did what, because the committee reads packets that take credit for team work very skeptically."
+    },
+    {
+      "date": "2026-05-15",
+      "text": "Offline sync root cause. Pulled 30 of the April lost-edit tickets and replayed their sync logs. Rangers edit trail reports offline for hours, sometimes days, and our sync is whole-record last-write-wins on device timestamps. One shared tablet in the Gullwing Ridge district had a clock 3 days behind, so every edit it made lost to everything else, and in 19 of the 30 cases two people had edited different fields of the same report and clobbered each other. Wrote TK-318: per-field merge using hybrid logical clocks, so concurrent edits to different fields both survive and clock skew stops picking winners. Desmond Kowal, who owns the sync API, reviewed it and took the server half. I own the React Native client and the on-device SQLite changes."
+    },
+    {
+      "date": "2026-05-29",
+      "text": "Client side of TK-318 is done. Every field in the local SQLite store now carries an HLC stamp, and the client sends field-level changes instead of whole records. Built a harness that simulates three devices with random clock skew and dropped connections: 10,000 randomized edit sequences, zero lost edits, against 1,840 lost edits for the old sync on the same sequences. Desmond's merge endpoint went live on the server Tuesday, and Trailkit 5.6.0 went to the 10 percent beta group yesterday. The local database migration was the scary part. Yolanda Brisk, our QA lead, ran it on 14 real devices loaded with messy field data and found one crash on an empty notes column, which I fixed before the beta went out."
+    },
+    {
+      "date": "2026-06-05",
+      "text": "Fenna Oyelaran, the summer intern, started Monday. Gave her a real but bounded project: automated accessibility checks for the web dashboard, jest-axe in the component tests plus a CI job that fails on new violations. Pairing with her an hour a day this first week. Meanwhile Cosimo Ferrante, our product designer, and I did a manual screen reader audit of the trail report flow with TalkBack and VoiceOver: 47 issues, from unlabeled photo buttons to a severity slider that announces nothing at all. The worst single offender is the date picker, a third-party component that ignores accessibility labels entirely. Filed everything under TK-377 and ranked it by how often rangers hit each screen."
+    },
+    {
+      "date": "2026-06-19",
+      "text": "5.6.0 reached 100 percent on June 9th. Lost-edit tickets in the ten days since: 3, against roughly 37 per ten days in April. Hollis wants that in the packet with the caveat that ten days is a short window, so I will recheck at the end of July. Accessibility: fixed 22 of the 47 TK-377 issues this sprint, mostly labels, focus order and touch targets under 44 points. Fenna's jest-axe job is running in CI on the web repo; she wrote it, I reviewed it and helped her pin down the flaky portal tests. Release process: proposed a two-week release train with an automated changelog and staged rollout at 1, 10, 50 and 100 percent, gated on crash-free sessions. Hollis approved trying it for July."
+    },
+    {
+      "date": "2026-07-10",
+      "text": "First release on the train, 5.7.0. Release prep took about 3 hours from branch cut to store submission, down from two days, mostly thanks to the changelog script and replacing the manual regression pass with the automated suite Yolanda maintains. The staged rollout earned its keep right away: at the 10 percent stage, crash-free sessions on Android fell to 97.8 percent, so I halted it. The crash was in the SQLite schema migration on devices with under 200 MB of free storage, mostly older Android 11 tablets that districts share between rangers. About 1,300 users got the bad build; a full rollout would have reached roughly 41,000. Fixed it as TK-402 by checking free space before migrating and deferring the migration behind a banner, and shipped 5.7.1 two days later."
+    },
+    {
+      "date": "2026-07-31",
+      "text": "Checked the packet numbers, because Hollis asked for evidence I can defend in the room. Release prep for 5.7.0 was really closer to 5 hours: I left out the store screenshots and release notes step, which is still manual. The 5.7.1 and 5.7.2 releases took about 5 hours each as well, so 5 hours is the figure to use. The lost-edit trend held up: 14 tickets in all of July against 112 in April. Crash-free sessions on Android are at 99.6 percent over the last 30 days, up from 99.1 percent. Accessibility is at 40 of 47 TK-377 issues fixed. The remaining 7 all live inside the third-party date picker; Cosimo designed an accessible replacement, and building it sits on the Q4 roadmap."
+    },
+    {
+      "date": "2026-08-14",
+      "text": "Two items were aimed at 5.8.0. iOS background sync with BGAppRefreshTask, so reports queued in the field upload while the app is closed, is implemented and with Yolanda in QA; it has to survive her airplane-mode test matrix before it rides the September 2nd train. The web offline mode, a service worker with an IndexedDB cache so district offices can keep working through outages, was meant for 5.8.0 as well. That one is off the release: the service worker kept serving stale bundles after deploys and I ran out of sprint, so Hollis moved it to Q4. Fenna presented her internship project at the engineering all-hands today. jest-axe now covers 120 web components with zero open violations, and she handled questions better than I did at my first all-hands."
+    },
+    {
+      "date": "2026-08-28",
+      "text": "Handed the promotion packet to Hollis this morning. What I can defend with evidence: TK-318 offline sync with Desmond Kowal, lost-edit tickets from 112 in April to 14 in July and zero lost edits across 10,000 simulated sequences; TK-377 accessibility, 40 of 47 issues fixed; the release train, prep from two days to 5 hours, and staged rollout catching TK-402 at 10 percent so about 1,300 users were affected instead of 41,000; Android crash-free sessions from 99.1 percent to 99.6 percent; mentoring Fenna through her jest-axe project. Open items: iOS background sync, which is still in QA for 5.8.0; web offline mode in Q4; the date picker replacement. The committee meets September 24th, and Hollis was clear that nothing is decided before then. Today was also Fenna's last day; she asked me for a reference and I said yes."
+    }
+  ],
+  "key_facts": [
+    "Hollis Achebe",
+    "Trailkit",
+    "TK-318",
+    "hybrid logical clocks",
+    "Desmond Kowal",
+    "React Native",
+    "19 of the 30",
+    "10,000",
+    "1,840 lost edits",
+    "5.6.0",
+    "14 in July",
+    "TK-377",
+    "40 of 47",
+    "5 hours",
+    "97.8 percent",
+    "TK-402",
+    "1,300 users",
+    "99.6 percent",
+    "Fenna Oyelaran",
+    "120 web components"
+  ],
+  "not_accomplished": [
+    "cut release prep from two days to 3 hours",
+    "shipped iOS background sync",
+    "launched offline mode for the web app",
+    "was promoted to senior engineer",
+    "replaced the inaccessible third-party date picker"
+  ]
+}

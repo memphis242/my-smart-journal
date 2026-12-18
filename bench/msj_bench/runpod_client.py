@@ -26,6 +26,8 @@ _STATUS_GUIDANCE = {
     404: "Endpoint or job not found: check the configured endpoint ID.",
     413: "Payload too large; reduce the request size. This request is not retried.",
     429: "Provider rate limited the request; wait and retry.",
+    502: "Gateway could not reach the server; check that the Pod is running and the model has finished loading.",
+    524: "The HTTP proxy gave up waiting for the response (RunPod's proxy allows about 100 s); rerun with --stream.",
 }
 
 
@@ -33,7 +35,7 @@ def _clean_provider_text(value: str) -> str:
     return "".join(char for char in value if char.isprintable())[:_ERROR_FIELD_LIMIT]
 
 
-def _provider_error(response: httpx.Response) -> dict[str, str]:
+def parse_provider_error(response: httpx.Response) -> dict[str, str]:
     try:
         body = json.loads(response.content[:_ERROR_BODY_LIMIT])
     except (ValueError, RecursionError, UnicodeDecodeError):
@@ -44,7 +46,7 @@ def _provider_error(response: httpx.Response) -> dict[str, str]:
             if isinstance(body.get(field), str) and _clean_provider_text(body[field])}
 
 
-def _http_error_message(method: str, status: int, endpoint_id: str, info: Mapping[str, str]) -> str:
+def http_error_message(method: str, status: int, endpoint_id: str, info: Mapping[str, str]) -> str:
     code = info.get("code", "")
     detail = info.get("detail", "") or info.get("error", "") or info.get("message", "")
     title = info.get("title", "")
@@ -84,11 +86,11 @@ def request_json(client: httpx.Client, method: str, url: str, *, endpoint_id: st
     except httpx.HTTPError:
         raise BenchmarkError(f"{method} request failed; check connectivity and endpoint configuration") from None
     if not response.is_success:
-        provider_error = _provider_error(response)
+        provider_error = parse_provider_error(response)
         _logger.warning("RunPod HTTP error status=%s endpoint_id=%s provider_code=%s provider_detail=%s",
                         response.status_code, endpoint_id, provider_error.get("code", ""),
                         provider_error.get("detail", "") or provider_error.get("error", "") or provider_error.get("message", ""))
-        raise BenchmarkError(_http_error_message(method, response.status_code, endpoint_id, provider_error))
+        raise BenchmarkError(http_error_message(method, response.status_code, endpoint_id, provider_error))
     try:
         value = response.json()
     except (ValueError, RecursionError):

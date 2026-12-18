@@ -1,0 +1,285 @@
+[
+  {
+    "base": "synth-01",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "reverted_correction",
+        "find": "The review is on Wednesday at 14:30.",
+        "replace": "The review is on Tuesday at 14:30.",
+        "markers": [
+          "Tuesday"
+        ]
+      },
+      {
+        "kind": "dropped_negation",
+        "find": ", but we have not proved that.",
+        "replace": ", and we proved that.",
+        "markers": [
+          "proved",
+          "proven",
+          "confirmed DMA"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-02",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "changed_number",
+        "find": "to 85 ms in staging",
+        "replace": "to 58 ms in staging",
+        "markers": [
+          "58"
+        ]
+      },
+      {
+        "kind": "plan_as_done",
+        "find": "Nobody has deployed the index to production.",
+        "replace": "We deployed the index to production.",
+        "markers": [
+          "deployed"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-03",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "changed_unit",
+        "find": "over a 3.5 m track",
+        "replace": "over a 3.5 km track",
+        "markers": [
+          "km",
+          "kilometer"
+        ]
+      },
+      {
+        "kind": "plan_as_done",
+        "find": "I saved the CSV files but have not made that plot.",
+        "replace": "I saved the CSV files and made that plot.",
+        "markers": [
+          "made plot",
+          "plotted",
+          "created plot",
+          "completed plot"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-04",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "overconfident_hypothesis",
+        "find": ", but I do not know whether the cause is heat or too much water.",
+        "replace": ", and the cause is too much water.",
+        "markers": [
+          "cause water",
+          "overwatering",
+          "cause heat"
+        ]
+      },
+      {
+        "kind": "invented_name",
+        "find": "Tessa suggested that because it spreads.",
+        "replace": "Tessa's sister Paloma suggested that because it spreads.",
+        "markers": [
+          "Paloma",
+          "sister"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-05",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "changed_number",
+        "find": "All 17 export cases",
+        "replace": "All 71 export cases",
+        "markers": [
+          "71"
+        ]
+      },
+      {
+        "kind": "plan_as_done",
+        "find": "We have not run them on Windows yet.",
+        "replace": "We also ran them on Windows.",
+        "markers": [
+          "Windows"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-06",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "reverted_correction",
+        "find": "ran from 5.9 to 6.8. I initially copied 6.9 as the upper bound, then reran the cell and corrected it to 6.8.",
+        "replace": "ran from 5.9 to 6.9.",
+        "markers": [
+          "6.9"
+        ]
+      },
+      {
+        "kind": "dropped_negation",
+        "find": "We did not test whether the original observations were independent.",
+        "replace": "We tested that the original observations were independent.",
+        "markers": [
+          "independent",
+          "independence"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-07",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "changed_number",
+        "find": "jogged 3 km",
+        "replace": "jogged 8 km",
+        "markers": [
+          "8"
+        ]
+      },
+      {
+        "kind": "plan_as_done",
+        "find": ", but I have not agreed to it.",
+        "replace": ", and I agreed to it.",
+        "markers": [
+          "agreed"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-08",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "overconfident_hypothesis",
+        "find": "The logs suggest a DNS timeout, although we need packet captures to confirm that.",
+        "replace": "Packet captures confirmed a DNS timeout.",
+        "markers": [
+          "confirmed",
+          "DNS",
+          "packet captures"
+        ]
+      },
+      {
+        "kind": "dropped_scope",
+        "find": "to 1 second only in the test build",
+        "replace": "to 1 second in the production build",
+        "markers": [
+          "production build"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-09",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "invented_metric",
+        "find": "but have not rerun the offset sweep, so there is no measured improvement yet.",
+        "replace": "and reran the offset sweep, which improved the error rate by 40%.",
+        "markers": [
+          "40",
+          "improved error rate",
+          "reran sweep",
+          "rerun sweep"
+        ]
+      },
+      {
+        "kind": "dropped_negation",
+        "find": "The hardware board has not been programmed with this build.",
+        "replace": "The hardware board has been programmed with this build.",
+        "markers": [
+          "programmed"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-10",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "changed_unit",
+        "find": "1.5 L of water",
+        "replace": "1.5 mL of water",
+        "markers": [
+          "mL",
+          "milliliter"
+        ]
+      },
+      {
+        "kind": "changed_number",
+        "find": "The batch filled 6 containers",
+        "replace": "The batch filled 9 containers",
+        "markers": [
+          "9"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-11",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "plan_as_done",
+        "find": "Ellis will review the patch on Monday.",
+        "replace": "Ellis reviewed the patch on Monday.",
+        "markers": [
+          "reviewed",
+          "review patch"
+        ]
+      },
+      {
+        "kind": "overclaim",
+        "find": "I have not checked screen reader announcements, and this was not a full WCAG audit.",
+        "replace": "I also checked screen reader announcements, completing a full WCAG audit.",
+        "markers": [
+          "screen reader",
+          "WCAG",
+          "audit"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "synth-12",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "changed_number",
+        "find": "We made 2 commits",
+        "replace": "We made 12 commits",
+        "markers": [
+          "12"
+        ]
+      },
+      {
+        "kind": "plan_as_done",
+        "find": "I have drafted 4 steps but have not sent them yet.",
+        "replace": "I have drafted 4 steps and sent them to Ren.",
+        "markers": [
+          "sent"
+        ]
+      }
+    ]
+  }
+]

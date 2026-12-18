@@ -65,3 +65,91 @@ def test_parse_chat_unwraps_runpod_list_output() -> None:
     data = [{"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
              "model": "m", "usage": {"prompt_tokens": 3, "completion_tokens": 1}}]
     assert parse_chat(data, 0.1).text == "ok"
+
+
+def _generation(text, **kwargs):
+    from msj_bench.backends import Generation
+    return Generation(text, "m", 1.0, **kwargs)
+
+
+def test_thinking_evidence_from_reasoning_field_markup_and_token_count():
+    from msj_bench.backends import thinking_evidence
+    assert thinking_evidence(_generation('{"unsupported_claims": []}', completion_tokens=14)) is None
+    assert thinking_evidence(_generation("A plain summary of the day.", completion_tokens=7)) is None
+    assert "reasoning_content" in thinking_evidence(_generation("answer", reasoning_chars=120))
+    assert "markup" in thinking_evidence(_generation("<think>hmm</think>answer"))
+    assert "markup" in thinking_evidence(_generation("<|channel>thought\nplan<channel|>answer"))
+    assert "completion tokens" in thinking_evidence(_generation("short answer", completion_tokens=300))
+    # A reply that is only reasoning is still a parsed generation, so the caller can report it as thinking.
+    spent = parse_chat({"choices": [{"message": {"content": None, "reasoning_content": "thinking..."}, "finish_reason": "length"}]}, 1)
+    assert spent.text == "" and spent.reasoning_chars == 11
+
+
+def test_llama_timings_and_server_metadata():
+    def handler(request):
+        if request.url.path == "/v1/models":
+            return httpx.Response(200, json={"data": [{"id": "gemma-Q8_0.gguf", "meta": {"size": 123, "n_ctx_train": 131072, "vocab_type": "x"}}]})
+        if request.url.path == "/props":
+            return httpx.Response(200, json={"default_generation_settings": {"n_ctx": 16384}, "total_slots": 1,
+                                             "model_path": "/secret/dir/gemma-Q8_0.gguf", "chat_template": "{{ t }}", "build_info": "b1"})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
+                                         "timings": {"predicted_per_second": 91.5, "prompt_per_second": 2000}})
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        backend = OpenAIBackend(http, base_url="https://pod.test/v1", api_key="k")
+        assert backend.served_models() == [{"id": "gemma-Q8_0.gguf", "size": 123, "n_ctx_train": 131072}]
+        props = backend.server_props()
+        generation = backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+    assert props["model_file"] == "gemma-Q8_0.gguf" and props["n_ctx"] == 16384 and len(props["chat_template_sha256"]) == 64
+    assert generation.decode_tokens_per_s == 91.5 and generation.prompt_tokens_per_s == 2000
+
+
+def test_streamed_completion_is_reassembled_and_a_cut_stream_is_an_error():
+    def events(*chunks, done=True):
+        return "".join(f"data: {json.dumps(chunk)}\n\n" for chunk in chunks) + ("data: [DONE]\n\n" if done else "")
+    parts = [{"model": "gemma", "choices": [{"delta": {"role": "assistant", "content": None}, "finish_reason": None}]},
+             {"choices": [{"delta": {"reasoning_content": "hm"}, "finish_reason": None}]},
+             {"choices": [{"delta": {"content": "Hello "}, "finish_reason": None}]},
+             {"choices": [{"delta": {"content": "world"}, "finish_reason": None}]}]
+    end = [{"choices": [{"delta": {}, "finish_reason": "stop"}]},
+           {"choices": [], "usage": {"prompt_tokens": 9, "completion_tokens": 3}, "timings": {"predicted_per_second": 50}}]
+    bodies = []
+    replies = iter([httpx.Response(200, text=events(*parts, *end)), httpx.Response(200, text=events(*parts, done=False)),
+                    httpx.Response(524, text="proxy timeout")])
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        return next(replies)
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        backend = OpenAIBackend(http, base_url="http://pod.test/v1", stream=True)
+        generation = backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+        with pytest.raises(BenchmarkError, match="without a finish_reason"):
+            backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+        with pytest.raises(BenchmarkError, match="524.*--stream"):
+            backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+    assert bodies[0]["stream"] is True and bodies[0]["stream_options"] == {"include_usage": True}
+    assert (generation.text, generation.model, generation.completion_tokens, generation.finish_reason) == ("Hello world", "gemma", 3, "stop")
+    assert generation.reasoning_chars == 2 and generation.decode_tokens_per_s == 50 and generation.first_token_s is not None
+
+
+def test_stream_error_event_and_malformed_choices_are_benchmark_errors():
+    def sse(*chunks):
+        return httpx.Response(200, text="".join(f"data: {json.dumps(chunk)}\n\n" for chunk in chunks))
+    start = {"choices": [{"delta": {"content": "Hel"}, "finish_reason": None}]}
+    replies = iter([sse(start, {"error": {"code": 500, "type": "server_error", "message": "context size exceeded " + "x" * 900}}),
+                    sse(start, {"choices": "oops"}), sse(start, {"choices": [{"delta": "oops"}]}),
+                    sse(start, {"choices": [{"delta": {}, "finish_reason": 7}]})])
+    with httpx.Client(transport=httpx.MockTransport(lambda request: next(replies))) as http:
+        backend = OpenAIBackend(http, base_url="http://pod.test/v1", stream=True)
+        with pytest.raises(BenchmarkError, match="mid-stream after 1 content events: code=500; type=server_error; message=context size") as raised:
+            backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+        assert len(str(raised.value)) < 420
+        for pattern in ("malformed choices", "malformed choices", "finish_reason"):
+            with pytest.raises(BenchmarkError, match=pattern):
+                backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+
+
+def test_served_model_paths_are_reduced_to_file_names():
+    ids = ["/workspace/models/private/gemma-Q8_0.gguf", "models/sub/qwen-BF16.gguf", "C:\\models\\x.gguf", "unsloth/gemma-4-26B-A4B-it-GGUF:Q8_0", "local"]
+    handler = lambda request: httpx.Response(200, json={"data": [{"id": model} for model in ids]})
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        listed = [row["id"] for row in OpenAIBackend(http, base_url="http://pod.test/v1").served_models()]
+    assert listed == ["gemma-Q8_0.gguf", "qwen-BF16.gguf", "x.gguf", "unsloth/gemma-4-26B-A4B-it-GGUF:Q8_0", "local"]

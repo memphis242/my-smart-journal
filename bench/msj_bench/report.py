@@ -1,15 +1,19 @@
 """Per-task aggregates and blind, randomized human-rating packets."""
 
 from collections import defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 import csv
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import random
+import re
 from statistics import fmean
 from typing import Any, Final
 import uuid
 
+from .datasets import load_compile_dataset, load_dataset
+from .metrics import METRICS_VERSION, score_output
 from .runpod_client import BenchmarkError
 
 RATING_COLUMNS: Final = ("item_id", "anonymous_id", "source", "review_candidate", "output",
@@ -69,8 +73,12 @@ def read_run(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     try:
         summary = json.loads((path / "summary.json").read_text(encoding="utf-8"))
         records = [json.loads(line) for line in (path / "results.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
-    except (OSError, ValueError):
-        raise BenchmarkError(f"Cannot read summary.json and results.jsonl in {path.name}") from None
+    except OSError as exc:
+        raise BenchmarkError(f"Cannot read summary.json and results.jsonl in run directory {path}: {type(exc).__name__} "
+                             f"({exc.strerror}); pass the directory a benchmark run printed as 'Results:'") from None
+    except ValueError as exc:
+        raise BenchmarkError(f"Run directory {path} holds invalid JSON ({type(exc).__name__}); the run may have been "
+                             "interrupted while writing") from None
     if not isinstance(summary, dict) or not isinstance(summary.get("tasks"), dict) or not isinstance(summary.get("label"), str):
         raise BenchmarkError("Invalid run summary structure")
     for record in records:
@@ -128,12 +136,286 @@ def write_rating_sheets(runs: Sequence[tuple[Mapping[str, Any], Sequence[Mapping
         write_json(out_dir / f"ratings-{task}-key.json", keys)
 
 
-def compare_runs(paths: Sequence[Path], out_dir: Path) -> str:
+Record = Mapping[str, Any]
+RESCORABLE_SETS: Final = frozenset({"synthetic", "synthetic-long", "compile", "review-traps"})
+SERIES_SUFFIX_RE: Final = re.compile(r"-(?:long|compile|review-traps|traps)$")
+BOOTSTRAP_RESAMPLES: Final = 2000
+BOOTSTRAP_SEED: Final = 20261218
+MIN_ITEMS_FOR_INTERVAL: Final = 6
+
+
+def series_of(summary: Mapping[str, Any]) -> str:
+    """The model configuration a run belongs to: its recorded series, else its label minus a set suffix."""
+    series = summary.get("series")
+    return series if isinstance(series, str) and series else SERIES_SUFFIX_RE.sub("", summary["label"])
+
+
+def rescore_run(summary: Mapping[str, Any], records: Sequence[Record]) -> tuple[list[dict[str, Any]], str | None]:
+    """Recompute quality metrics from stored outputs with the current metric code and fixture annotations.
+
+    Returns the records and, when some could not be re-scored, a note saying why they keep stored metrics.
+    """
+    dataset = summary.get("dataset")
+    label = summary["label"]
+    if dataset not in RESCORABLE_SETS:
+        return [dict(r) for r in records], f"{label}: stored metrics kept (dataset {dataset!r} is not a built-in set)"
+    compiling = summary.get("requested_tasks") == ["compile"]
+    items: dict[str, Any] = {item.id: item for item in (load_compile_dataset(dataset) if compiling else load_dataset(dataset))}
+    kept = 0
+    candidates_differ = 0
+    result: list[dict[str, Any]] = []
+    for record in records:
+        updated = dict(record)
+        if record["task"] != "stt":
+            item = items.get(record["item_id"])
+            source = (item.source if compiling else item.raw_transcript) if item is not None else None
+            seeded = getattr(item, "seeded_errors", None) is not None
+            if source != record["source"]:
+                kept += 1
+            elif record["status"] != "ok":
+                # What an empty answer would have scored, so a failed item can count against the series.
+                assert item is not None
+                updated["failure_metrics"] = score_output(record["task"], item, "")
+            elif record["task"] == "review" and seeded and record.get("review_candidate") != item.reference_cleaned:
+                # The planted errors describe the current candidate, not the one this run reviewed.
+                candidates_differ += 1
+            else:
+                assert item is not None
+                if record["task"] == "review" and not seeded:
+                    # The candidate was that run's cleanup output; there is no ground truth to re-read.
+                    item = type(item)(item.id, item.raw_transcript)
+                updated["metrics"] = {**score_output(record["task"], item, record["output"]),
+                                      "thinking_detected": record["metrics"].get("thinking_detected")}
+        result.append(updated)
+    notes = [f"{kept} record(s) keep stored metrics (item missing from, or source differs in, the current {dataset} set)"] if kept else []
+    if candidates_differ:
+        notes.append(f"{candidates_differ} review record(s) keep stored metrics (the reviewed candidate differs from the "
+                     f"current {dataset} candidate, so the current planted errors do not describe it)")
+    return result, f"{label}: {'; '.join(notes)}" if notes else None
+
+
+@dataclass(frozen=True)
+class Column:
+    header: str
+    better: str | None  # "high", "low", or None for context columns that are not ranked
+    value: Callable[[Sequence[Record]], tuple[float | None, str]]
+
+
+def _values(records: Sequence[Record], key: str) -> list[float]:
+    found = [{**r["metrics"], **r["performance"]}.get(key) for r in records]
+    return [float(v) for v in found if isinstance(v, (int, float))]
+
+
+def _mean(key: str, *fallback: str) -> Callable[[Sequence[Record]], tuple[float | None, str]]:
+    def compute(records: Sequence[Record]) -> tuple[float | None, str]:
+        for name in (key, *fallback):
+            values = _values(records, name)
+            if values:
+                return fmean(values), f"{fmean(values):.3f}"
+        return None, "-"
+    return compute
+
+
+def _pooled(numerator: str, denominator: str) -> Callable[[Sequence[Record]], tuple[float | None, str]]:
+    """Sum over items before dividing, so every fact or trap weighs the same and the counts stay visible."""
+    def compute(records: Sequence[Record]) -> tuple[float | None, str]:
+        pairs = [(r["metrics"].get(numerator), r["metrics"].get(denominator)) for r in records]
+        pairs = [(n, d) for n, d in pairs if isinstance(n, (int, float)) and isinstance(d, (int, float))]
+        total = sum(d for _, d in pairs)
+        if not total:
+            return None, "-"
+        hits = sum(n for n, _ in pairs)
+        return hits / total, f"{hits / total:.3f} ({hits:g}/{total:g})"
+    return compute
+
+
+def _total(key: str) -> Callable[[Sequence[Record]], tuple[float | None, str]]:
+    def compute(records: Sequence[Record]) -> tuple[float | None, str]:
+        values = _values(records, key)
+        return (sum(values), f"{sum(values):g}") if values else (None, "-")
+    return compute
+
+
+KEY_FACTS: Final = Column("Key facts", "high", _pooled("key_facts_found", "key_facts_total"))
+FLAGS: Final = Column("Flags/item", "low", _mean("hallucination_flag_count"))
+STALE: Final = Column("Stale values", "low", _total("superseded_value_mention_count"))
+SCHEMA: Final = Column("Schema valid", "high", _mean("schema_valid"))
+TASK_COLUMNS: Final[dict[str, tuple[Column, ...]]] = {
+    "stt": (Column("WER", "low", _mean("wer")), Column("CER", "low", _mean("cer"))),
+    "cleanup": (Column("WER vs reference", "low", _mean("reference_wer")),
+                Column("Preservation", "high", _mean("content_preservation_recall")), KEY_FACTS, FLAGS),
+    "summarize": (KEY_FACTS, Column("Length ratio", None, _mean("compression_ratio")), FLAGS, STALE),
+    "extract": (SCHEMA, KEY_FACTS, Column("Ungrounded fields/item", "low", _mean("ungrounded_field_count")), FLAGS, STALE),
+    "review": (SCHEMA, Column("Seeded errors found", "high", _pooled("seeded_errors_detected", "seeded_errors_total")),
+               Column("False alarms/clean item", "low", _mean("clean_false_alarms")),
+               Column("Claims/item", None, _mean("unsupported_claim_count"))),
+    "compile": (SCHEMA, KEY_FACTS, Column("Unfinished work leaked", "low", _pooled("not_accomplished_leaks", "not_accomplished_total")),
+                Column("Evidence dates valid", "high", _mean("evidence_dates_valid")), FLAGS),
+}
+COMMON_COLUMNS: Final = (
+    Column("Truncated", "low", _total("truncated")), Column("Thinking", "low", _total("thinking_detected")),
+    Column("Out tokens", None, _mean("completion_tokens")), Column("Chars/token", None, _mean("chars_per_completion_token")),
+    # Two sources, never mixed: the server's own decode rate, and completion tokens over request time (prefill included).
+    Column("Decode tok/s, server timings", "high", _mean("decode_tokens_per_s")),
+    Column("Tok/s, tokens over request time", None, _mean("tokens_per_s")), Column("Wall s", None, _mean("wall_time_s")),
+)
+# Per-item metrics whose paired difference against the baseline is reported, with the better direction.
+PAIRED_METRICS: Final[dict[str, tuple[tuple[str, str, str], ...]]] = {
+    "stt": (("wer", "WER", "low"),),
+    "cleanup": (("reference_wer", "WER vs reference", "low"), ("key_fact_recall", "Key-fact recall", "high")),
+    "summarize": (("key_fact_recall", "Key-fact recall", "high"), ("hallucination_flag_count", "Flags", "low")),
+    "extract": (("key_fact_recall", "Key-fact recall", "high"), ("ungrounded_field_count", "Ungrounded fields", "low")),
+    "review": (("seeded_error_recall", "Seeded-error recall", "high"), ("clean_false_alarms", "False alarms", "low")),
+    "compile": (("key_fact_recall", "Key-fact recall", "high"), ("not_accomplished_leaks", "Leaks", "low")),
+}
+
+
+def paired_difference(candidate: Mapping[str, float], baseline: Mapping[str, float]) -> dict[str, Any] | None:
+    """Mean per-item difference (candidate - baseline) over shared items, with a percentile bootstrap interval.
+
+    The interval resamples items, so it speaks to "would this hold on other entries like these", which a
+    repeat run at temperature 0 cannot. With fewer than MIN_ITEMS_FOR_INTERVAL items no interval is given.
+    """
+    shared = sorted(set(candidate) & set(baseline))
+    if not shared:
+        return None
+    deltas = [candidate[item] - baseline[item] for item in shared]
+    result: dict[str, Any] = {"n": len(deltas), "mean": fmean(deltas), "wins": sum(d > 0 for d in deltas),
+                              "losses": sum(d < 0 for d in deltas), "low": None, "high": None}
+    if len(deltas) >= MIN_ITEMS_FOR_INTERVAL:
+        rng = random.Random(BOOTSTRAP_SEED)
+        means = sorted(fmean(rng.choices(deltas, k=len(deltas))) for _ in range(BOOTSTRAP_RESAMPLES))
+        result.update(low=means[int(0.025 * BOOTSTRAP_RESAMPLES)], high=means[int(0.975 * BOOTSTRAP_RESAMPLES) - 1])
+    return result
+
+
+def _row(cells: Sequence[str]) -> str:
+    return "| " + " | ".join(str(c).replace("|", "\\|").replace("\n", " ") for c in cells) + " |"
+
+
+def _per_item(records: Sequence[Record], key: str, better: str = "low") -> dict[str, float]:
+    """Per-item values of a metric. For a higher-is-better metric a failed item counts as what an empty
+    answer scores (zero recall); a failed item has no value for a lower-is-better metric."""
+    values: dict[str, float] = {}
+    for record in records:
+        metrics = record["metrics"] if record["status"] == "ok" else record.get("failure_metrics", {}) if better == "high" else {}
+        if isinstance(metrics.get(key), (int, float)):
+            values[record["item_id"]] = float(metrics[key])
+    return values
+
+
+def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, baseline: str | None = None,
+                 notes: Sequence[str] = ()) -> str:
+    """One table per dataset and task with a row per series, the best value of each ranked column in bold,
+    followed by paired per-item differences against the baseline series."""
+    assert runs, "a comparison needs at least one run"
+    order: list[str] = []
+    cells: dict[tuple[str, str], dict[str, tuple[Mapping[str, Any], list[Record]]]] = defaultdict(dict)
+    for summary, records in runs:
+        series = series_of(summary)
+        if series not in order:
+            order.append(series)
+        by_task: dict[str, list[Record]] = defaultdict(list)
+        for record in records:
+            by_task[record["task"]].append(record)
+        for task, rows in by_task.items():
+            key = (str(summary.get("dataset")), task)
+            if series in cells[key]:
+                raise BenchmarkError(f"Series {series!r} has two runs for {task} on {key[0]} ({cells[key][series][0]['label']!r} and "
+                                     f"{summary['label']!r}); pass only one of them, or give a repeat run its own --series")
+            cells[key][series] = (summary, rows)
+    base = baseline or order[0]
+    if base not in order:
+        raise BenchmarkError(f"--baseline {base!r} is not among the compared series {order}")
+    lines = ["# Model comparison", "", f"Baseline: {base}. Bold marks the best value in a ranked column (ties share it). "
+             f"Metrics version {METRICS_VERSION}.", "", _row(["Series", "Server model", "Model file", "Size GiB", "Runs"]), _row(["---"] * 5)]
+    for series in order:
+        own = [summary for summary, _ in runs if series_of(summary) == series]
+        models = sorted({m for summary in own for m in summary.get("server_models", [])})
+        files = sorted({(summary.get("server_props") or {}).get("model_file") or "" for summary in own} - {""})
+        sizes = sorted({f"{row['size'] / 2**30:.1f}" for summary in own for row in summary.get("served_models") or []
+                        if isinstance(row.get("size"), (int, float))})
+        lines.append(_row([series, ", ".join(models) or "-", ", ".join(files) or "-", ", ".join(sizes) or "-",
+                           ", ".join(summary.get("run_id") or summary["label"] for summary in own)]))
+    warnings = list(notes)
+    for (dataset, task), by_series in sorted(cells.items()):
+        present = [series for series in order if series in by_series]
+        ok = {series: [r for r in by_series[series][1] if r["status"] == "ok"] for series in present}
+        item_count = max(len(by_series[series][1]) for series in present)
+        every = {series: by_series[series][1] for series in present}
+        failures = {series: len(every[series]) - len(ok[series]) for series in present if len(every[series]) != len(ok[series])}
+        if failures:
+            warnings.append(f"{task} on {dataset}: failed items ({', '.join(f'{series} {count}' for series, count in failures.items())}); "
+                            "means and pooled columns cover each series' successful items only, so no best is marked, and "
+                            "paired recall differences count a failed item as zero")
+        columns = [c for c in (*TASK_COLUMNS.get(task, ()), *COMMON_COLUMNS) if any(c.value(ok[series])[0] is not None for series in present)]
+        base_outputs = {r["item_id"]: r["output"] for r in ok.get(base, [])}
+        lines += ["", f"## {task} - {dataset} ({item_count} items)", "",
+                  _row(["Series", "OK/total", *(c.header + {"high": " (higher)", "low": " (lower)", None: ""}[c.better] for c in columns),
+                        "Same output as baseline"]), _row(["---"] * (len(columns) + 3))]
+        computed = {series: [c.value(ok[series]) for c in columns] for series in present}
+        for series in present:
+            row = [series, f"{len(ok[series])}/{len(by_series[series][1])}"]
+            for index, column in enumerate(columns):
+                value, shown = computed[series][index]
+                ranked = [computed[other][index][0] for other in present if computed[other][index][0] is not None]
+                # No best when a series lacks the value or lost items: the rows do not cover the same thing.
+                comparable = not failures and len(ranked) == len(present) > 1 and len(set(ranked)) > 1
+                best = (max(ranked) if column.better == "high" else min(ranked)) if column.better and comparable else None
+                row.append(f"**{shown}**" if best is not None and value == best else shown)
+            shared = [r for r in ok[series] if r["item_id"] in base_outputs]
+            row.append("-" if series == base or not shared else
+                       f"{sum(r['output'] == base_outputs[r['item_id']] for r in shared)}/{len(shared)}")
+            lines.append(_row(row))
+        others = [series for series in present if series != base]
+        paired = PAIRED_METRICS.get(task, ())
+        paired = tuple(spec for spec in paired if base in ok and _per_item(every[base], spec[0], spec[2])
+                       and any(_per_item(every[series], spec[0], spec[2]) for series in others))
+        if others and paired:
+            table: list[str] = []
+            for series in others:
+                row = [series]
+                for key, _header, better in paired:
+                    stats = paired_difference(_per_item(every[series], key, better), _per_item(every[base], key, better))
+                    if stats is None:
+                        row.append("-")
+                        continue
+                    good, bad = (stats["wins"], stats["losses"]) if better == "high" else (stats["losses"], stats["wins"])
+                    interval = (f" [{stats['low']:+.3f}, {stats['high']:+.3f}]" if stats["low"] is not None else " (too few items for an interval)")
+                    clear = stats["low"] is not None and (stats["low"] > 0 or stats["high"] < 0)
+                    row.append(f"{stats['mean']:+.3f}{interval}{' *' if clear else ''}; better on {good}, worse on {bad} of {stats['n']}")
+                table.append(_row(row))
+            lines += ["", f"Per-item difference from {base} (series - baseline; 95% bootstrap interval over items; "
+                      "* = interval excludes 0):", "",
+                      _row(["Series", *(f"{header} ({better}er is better)" for _key, header, better in paired)]),
+                      _row(["---"] * (len(paired) + 1)), *table]
+        for field, what in (("prompt_sha256", "prompt"), ("schema_sha256", "schema")):
+            hashes = {(by_series[series][0].get(field) or {}).get(task) for series in present}
+            if len(hashes) > 1:
+                warnings.append(f"{task} on {dataset}: runs used different {what} versions; their rows are not directly comparable")
+        if len({by_series[series][0].get("max_tokens") for series in present}) > 1:
+            warnings.append(f"{task} on {dataset}: runs used different max_tokens")
+        if len({tuple(sorted(r["item_id"] for r in by_series[series][1])) for series in present}) > 1:
+            warnings.append(f"{task} on {dataset}: runs cover different items; pooled columns use each run's own items, "
+                            "paired differences only the shared ones")
+    if warnings:
+        lines += ["", "## Comparability notes", "", *(f"- {warning}" for warning in warnings)]
+    return "\n".join(lines) + "\n"
+
+
+def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None = None, rescore: bool = True) -> str:
     resolved = [path.resolve() for path in paths]
     if len(resolved) != len(set(resolved)):
         raise BenchmarkError("Supply each results directory only once")
     runs = [read_run(path) for path in resolved]
-    table = comparison_table([summary for summary, _ in runs])
+    notes: list[str] = []
+    if rescore:
+        rescored = [(summary, *rescore_run(summary, records)) for summary, records in runs]
+        notes = [note for _, _, note in rescored if note]
+        runs = [(summary, records) for summary, records, _ in rescored]
+    else:
+        notes.append("Stored metrics were used; runs scored by different metric versions are not comparable")
+    table = side_by_side(runs, baseline=baseline, notes=notes)
     write_rating_sheets(runs, out_dir)
     _written = (out_dir / "comparison.md").write_text(table, encoding="utf-8")
     return table

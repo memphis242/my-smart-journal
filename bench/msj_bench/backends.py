@@ -3,13 +3,21 @@
 import base64
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+import hashlib
+import json
 from pathlib import Path
+import re
 import time
-from typing import Any, Protocol, TypedDict
+from typing import Any, Final, Protocol, TypedDict
 
 import httpx
 
-from .runpod_client import BenchmarkError, JobResult, RunPodClient, request_json
+from .runpod_client import BenchmarkError, JobResult, RunPodClient, http_error_message, parse_provider_error, request_json
+
+# Reasoning markup that reaches the visible answer when a chat template ignores enable_thinking=false.
+THINKING_TAG_RE: Final = re.compile(
+    r"</?think(?:ing)?>|<\|?channel\|?>|<\|?(?:start|begin|end)_of_(?:thought|thinking)\|?>|<unused\d+>|\u25c1/?think\u25b7",
+    re.IGNORECASE)
 
 
 class Message(TypedDict):
@@ -29,6 +37,29 @@ class Generation:
     worker_id: str | None = None
     job_id: str | None = None
     finish_reason: str | None = None
+    # Characters of separate reasoning output (message.reasoning_content); nonzero means thinking ran.
+    reasoning_chars: int = 0
+    # Server-measured rates (llama.cpp "timings"), free of network and queue time.
+    decode_tokens_per_s: float | None = None
+    prompt_tokens_per_s: float | None = None
+    first_token_s: float | None = None
+
+
+def thinking_evidence(generation: Generation) -> str | None:
+    """Why this generation looks like the model reasoned despite enable_thinking=false, or None.
+
+    Reports counts only, never text. The token check catches reasoning a server strips without
+    reporting: visible text of n characters cannot need more than about n tokens.
+    """
+    if generation.reasoning_chars:
+        return f"the server returned {generation.reasoning_chars} characters of reasoning_content"
+    tag = THINKING_TAG_RE.search(generation.text)
+    if tag:
+        return f"the answer contains reasoning markup {tag.group()!r}"
+    tokens, visible = generation.completion_tokens, len(generation.text)
+    if tokens is not None and tokens > visible / 1.25 + 16:
+        return f"{tokens} completion tokens were reported for {visible} visible characters"
+    return None
 
 
 class LLMBackend(Protocol):
@@ -37,11 +68,14 @@ class LLMBackend(Protocol):
 
 
 def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
-              schema: Mapping[str, Any] | None, *, passthrough: bool) -> dict[str, Any]:
+              schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False) -> dict[str, Any]:
     if max_tokens <= 0:
         raise BenchmarkError("max_tokens must be positive")
+    assert not (passthrough and stream), "the RunPod passthrough worker returns one complete response"
     body: dict[str, Any] = {"model": model, "messages": list(messages),
-                            "max_tokens": max_tokens, "temperature": 0, "stream": False}
+                            "max_tokens": max_tokens, "temperature": 0, "stream": stream}
+    if stream:
+        body["stream_options"] = {"include_usage": True}
     template = {"chat_template_kwargs": {"enable_thinking": False}}
     if passthrough:
         body["extra_body"] = template
@@ -54,22 +88,30 @@ def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
     return body
 
 
-def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None) -> Generation:
+def _rate(timings: Any, key: str) -> float | None:
+    value = timings.get(key) if isinstance(timings, dict) else None
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0 else None
+
+
+def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
+               first_token_s: float | None = None) -> Generation:
     if isinstance(data, str):
-        import json
         try:
             data = json.loads(data)
         except ValueError:
             raise BenchmarkError("LLM worker returned invalid JSON") from None
     # The RunPod llama.cpp worker returns its (non-streamed) output as a one-element list.
     if isinstance(data, list) and len(data) == 1:
-        return parse_chat(data[0], wall_time_s, job)
+        return parse_chat(data[0], wall_time_s, job, first_token_s=first_token_s)
     # Some passthrough worker releases wrap the HTTP response in a body field.
     if isinstance(data, dict) and "choices" not in data and "body" in data:
-        return parse_chat(data["body"], wall_time_s, job)
+        return parse_chat(data["body"], wall_time_s, job, first_token_s=first_token_s)
     try:
         choice = data["choices"][0]
-        text = choice["message"]["content"]
+        message = choice["message"]
+        text = message["content"]
+        reasoning = message.get("reasoning_content") or message.get("reasoning") or ""
+        timings = data.get("timings")
         model = data.get("model")
         usage = data.get("usage") or {}
         prompt_tokens = usage.get("prompt_tokens")
@@ -77,8 +119,12 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None) -> G
         finish_reason = choice.get("finish_reason")
     except (KeyError, IndexError, TypeError, AttributeError):
         raise BenchmarkError("LLM response lacks choices[0].message.content") from None
+    if text is None and reasoning:
+        text = ""  # the whole budget went to reasoning; thinking_evidence reports it
     if not isinstance(text, str) or (model is not None and not isinstance(model, str)):
         raise BenchmarkError("LLM content/model has an invalid type; check for refusals or unsupported schemas")
+    if not isinstance(reasoning, str):
+        raise BenchmarkError("LLM response has a non-text reasoning_content")
     if finish_reason is not None and not isinstance(finish_reason, str):
         raise BenchmarkError("LLM response has an invalid finish_reason")
     for value in (prompt_tokens, completion_tokens):
@@ -86,7 +132,9 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None) -> G
             raise BenchmarkError("LLM response has invalid token usage")
     return Generation(text, model, wall_time_s, prompt_tokens, completion_tokens,
                       job.delay_time_ms if job else None, job.execution_time_ms if job else None,
-                      job.worker_id if job else None, job.job_id if job else None, finish_reason)
+                      job.worker_id if job else None, job.job_id if job else None, finish_reason,
+                      len(reasoning), _rate(timings, "predicted_per_second"), _rate(timings, "prompt_per_second"),
+                      first_token_s)
 
 
 class RunPodLLM:
@@ -101,22 +149,124 @@ class RunPodLLM:
         return parse_chat(job.output, job.wall_time_s, job)
 
 
+STREAM_ERROR_LIMIT: Final = 300
+
+
+def _stream_error(error: Any) -> str:
+    """Code, type and message of a server error event, printable and bounded."""
+    fields = error if isinstance(error, dict) else {"message": error}
+    parts = [f"{key}={fields[key]}" for key in ("code", "type", "message") if isinstance(fields.get(key), (str, int))]
+    text = "; ".join(parts) or "no code or message given"
+    return "".join(char for char in text if char.isprintable())[:STREAM_ERROR_LIMIT]
+
+
+def _model_id(model: str) -> str:
+    """A model id that is a filesystem path is reduced to its file name; repository ids ("org/name:quant") stay."""
+    is_path = model.startswith(("/", "~", ".")) or "\\" in model or ("/" in model and model.casefold().endswith(".gguf"))
+    return Path(model.replace("\\", "/")).name if is_path else model
+
+
 class OpenAIBackend:
     def __init__(self, http: httpx.Client, *, base_url: str, model: str = "local",
-                 api_key: str | None = None, timeout_s: float = 300) -> None:
+                 api_key: str | None = None, timeout_s: float = 300, stream: bool = False) -> None:
         self._http = http
-        self._url = f"{base_url.rstrip('/')}/chat/completions"
+        self._base = base_url.rstrip("/")
+        self._url = f"{self._base}/chat/completions"
         self._model = model
         self._headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self._timeout_s = timeout_s
+        self._stream = stream
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
         started = time.monotonic()
-        data = request_json(self._http, "POST", self._url, headers=self._headers,
-                            json=chat_body(messages, self._model, max_tokens, schema, passthrough=False),
-                            timeout=self._timeout_s)
+        body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream)
+        if self._stream:
+            data, first_token_s = self._streamed(body, started)
+            return parse_chat(data, time.monotonic() - started, first_token_s=first_token_s)
+        data = request_json(self._http, "POST", self._url, headers=self._headers, json=body, timeout=self._timeout_s)
         return parse_chat(data, time.monotonic() - started)
+
+    def _streamed(self, body: Mapping[str, Any], started: float) -> tuple[dict[str, Any], float | None]:
+        """Read a server-sent-event completion and rebuild the non-streamed response shape.
+
+        Streaming keeps bytes flowing, so an HTTP proxy with a response time limit (RunPod's is about
+        100 s) does not cut a long generation.
+        """
+        content: list[str] = []
+        reasoning: list[str] = []
+        merged: dict[str, Any] = {}
+        finish: str | None = None
+        first_token_s: float | None = None
+        try:
+            with self._http.stream("POST", self._url, headers=self._headers, json=dict(body), timeout=self._timeout_s) as response:
+                if not response.is_success:
+                    _body = response.read()
+                    raise BenchmarkError(http_error_message("POST", response.status_code, "", parse_provider_error(response)))
+                for line in response.iter_lines():
+                    if not line.startswith("data:") or line[5:].strip() == "[DONE]":
+                        continue
+                    try:
+                        chunk = json.loads(line[5:])
+                    except ValueError:
+                        raise BenchmarkError("Streamed completion contained an event that is not valid JSON") from None
+                    if not isinstance(chunk, dict):
+                        raise BenchmarkError("Streamed completion event must be a JSON object")
+                    if chunk.get("error"):
+                        raise BenchmarkError(f"Server reported an error mid-stream after {len(content)} content events: "
+                                             f"{_stream_error(chunk['error'])}")
+                    choices = chunk.get("choices") or []
+                    if not isinstance(choices, list) or not all(
+                            isinstance(choice, dict) and isinstance(choice.get("delta") or {}, dict) for choice in choices):
+                        raise BenchmarkError("Streamed completion event has malformed choices; expected a list of "
+                                             "objects with a delta object")
+                    for key in ("model", "usage", "timings"):
+                        if chunk.get(key):
+                            merged[key] = chunk[key]
+                    for choice in choices:
+                        delta = choice.get("delta") or {}
+                        for parts, key in ((content, "content"), (reasoning, "reasoning_content")):
+                            if isinstance(delta.get(key), str) and delta[key]:
+                                parts.append(delta[key])
+                                first_token_s = first_token_s if first_token_s is not None else time.monotonic() - started
+                        if choice.get("finish_reason") is not None and not isinstance(choice["finish_reason"], str):
+                            raise BenchmarkError("Streamed completion event has a non-text finish_reason")
+                        finish = choice.get("finish_reason") or finish
+        except httpx.HTTPError as exc:
+            raise BenchmarkError(f"POST stream failed with {type(exc).__name__} after {len(content)} content events; "
+                                 "check connectivity, the proxy time limit, and [openai].timeout_s") from None
+        if finish is None:
+            raise BenchmarkError(f"Streamed completion ended without a finish_reason after {len(content)} content events; "
+                                 "the server or proxy closed the stream early")
+        merged["choices"] = [{"message": {"content": "".join(content), "reasoning_content": "".join(reasoning)},
+                              "finish_reason": finish}]
+        return merged, first_token_s
+
+    def served_models(self) -> list[dict[str, Any]]:
+        """Models the server itself lists (GET /models): ids plus llama.cpp's numeric metadata (size, parameters)."""
+        data = request_json(self._http, "GET", f"{self._base}/models", headers=self._headers, timeout=min(self._timeout_s, 30))
+        rows = data.get("data")
+        if not isinstance(rows, list) or not all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in rows):
+            raise BenchmarkError("GET /models returned no model list; the server cannot be asked which model it serves")
+        return [{"id": _model_id(row["id"]), **{key: value for key, value in (row.get("meta") or {}).items()
+                                     if isinstance(value, (int, float)) and not isinstance(value, bool)}}
+                for row in rows]
+
+    def server_props(self) -> dict[str, Any] | None:
+        """llama.cpp server properties (GET /props beside /v1), or None for servers without that route."""
+        root = self._base[:-3] if self._base.endswith("/v1") else self._base
+        try:
+            data = request_json(self._http, "GET", f"{root}/props", headers=self._headers, timeout=min(self._timeout_s, 30))
+        except BenchmarkError:
+            return None
+        settings = data.get("default_generation_settings")
+        template = data.get("chat_template")
+        path = data.get("model_path")
+        return {"n_ctx": settings.get("n_ctx") if isinstance(settings, dict) else None,
+                "total_slots": data.get("total_slots"),
+                "model_file": Path(path).name if isinstance(path, str) else None,
+                "build_info": data.get("build_info") if isinstance(data.get("build_info"), str) else None,
+                "chat_template_sha256": hashlib.sha256(template.encode()).hexdigest() if isinstance(template, str) else None}
 
 
 class WhisperBackend:

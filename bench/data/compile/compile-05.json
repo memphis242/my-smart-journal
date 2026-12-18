@@ -1,0 +1,73 @@
+{
+  "id": "compile-05",
+  "fictional": true,
+  "period": "2026-03",
+  "purpose": "monthly",
+  "entries": [
+    {
+      "date": "2026-03-02",
+      "text": "March plan, written on the bus. Thesis: the adaptive notch filter plus LQG controller for the flexible aluminum beam in the Structural Dynamics and Control Lab at Ashgrove Polytechnic. The beam's first bending mode sits at 18.4 Hz unloaded, and the whole point of the adaptive part is to keep tracking it when a mass is clamped on the tip and the mode drifts down. All experiments so far run on the desktop real-time rig. Professor Imogen Strand wants a full paper draft for the Western Controls Symposium by the March 20 deadline. TA side: ECE 3410, Signals and Systems, lab 4 grading and my Tuesday office hours. Running: the Riverbend Half Marathon is April 12th, so this month is the build, peaking at a 13 mile long run. The Harrowgate Graduate Fellowship application is due on the 13th and I have exactly one page of it."
+    },
+    {
+      "date": "2026-03-05",
+      "text": "Lost two days to noise. The ADXL355 accelerometer on the beam tip showed a fat 60 Hz line plus harmonics, which wrecks the frequency estimate the notch adapts on. Swapped cables, moved the shaker amp, no change. Gwen Takeda, the lab manager, suggested looking for a ground loop between the shaker amplifier and the DAQ chassis, since they were plugged into different benches. She was right: two ground paths, and about 0.4 V between the bench grounds on my meter. Ran everything from one power strip with a single star ground point and put an isolation amplifier on the accelerometer line. Noise floor went from 4.2 mg RMS to 0.6 mg RMS. Should have checked grounding first; wrote that on the lab whiteboard for the next person."
+    },
+    {
+      "date": "2026-03-09",
+      "text": "Good experiment day. Clamped the 35 gram tip mass on, the first mode moved from 18.4 Hz to 16.9 Hz, and the adaptive notch locked onto the new frequency in 1.2 seconds. Ran 20 trials of the drifting-resonance test. Tip vibration with the adaptive notch plus LQG came out 74 percent lower. Fixed LQG alone, tuned for the unloaded beam, is clearly worse once the mass is on. Sent the plots to Professor Strand, who replied with one line: what is the baseline? Fair question, I should double check what I divided by. Did a 10 mile run before lab, legs fine."
+    },
+    {
+      "date": "2026-03-12",
+      "text": "TA day. Graded ECE 3410 lab 4, the FFT and windowing lab, 86 students across three sections. Noticed the MATLAB autograder marking correct answers wrong: it expected the single-sided spectrum scaled by 1/N, but the lab handout tells students to scale by 2/N, so anyone who followed the handout lost 15 points. 23 students affected. Showed Dr. Mattias Oberg, the course instructor, two submissions side by side; he approved a regrade and asked me to fix the grader before lab 5 opens. Fixed the grader and finished the regrade tonight. Fellowship application submitted at 11 pm, a day early, which might be a first for me. Long run moved to Saturday, 12 miles planned."
+    },
+    {
+      "date": "2026-03-16",
+      "text": "Paper week. About the March 9th result: I computed that 74 percent against the LQG-only runs on the unloaded beam, which is the wrong baseline. Against open loop with the tip mass on, the same 20 trials give 68 percent lower tip vibration, and that is what goes in the paper. Sections one through four are drafted. Anselm Vik, the postdoc in our group, worked out the Lyapunov stability argument for the coupled notch and LQG loop and wrote it up as an appendix; my part was checking that his assumptions match how the hardware actually runs. Professor Strand wants a fixed-notch comparison before she reads the full draft. Saturday's 12 miles went fine until mile 10, then the left knee started complaining."
+    },
+    {
+      "date": "2026-03-19",
+      "text": "Ran the fixed-notch comparison. A notch fixed at 18.4 Hz gives only 22 percent reduction once the resonance drifts to 16.9 Hz, against 68 percent for the adaptive one, which is the cleanest argument in the whole thesis. Professor Strand read the draft this afternoon and decided we are skipping tomorrow's symposium deadline. Her reasoning: one beam, one tip mass, and everything run on the desktop rig, and a reviewer will ask for closed-loop results on the embedded target. New plan is the Journal of Adaptive Structures, with a submission target in late May. Disappointing, but she is probably right. Knee feels better; easy 5 miles."
+    },
+    {
+      "date": "2026-03-24",
+      "text": "Embedded port. Moved the controller from the desktop rig to C on the TI F28379D board. The 10 kHz control loop runs in 41 microseconds of its 100 microsecond budget, measured with a GPIO toggle on the scope, and its output matches the desktop version within 0.3 percent on recorded accelerometer data played back through the DAC. Closing the loop on the actual beam with it is the next step, and it is blocked: the piezo driver on the current board clips above 60 V. Rafael Okoro-Diaz and I designed a rev B driver board that should fix that. Rev B was ordered Friday; the fab says April 6th."
+    },
+    {
+      "date": "2026-03-27",
+      "text": "Ran the ECE 3410 midterm review session; 54 students showed up, more than the room seats. Worked the Fourier series problems on the board and posted the solutions afterwards. Dr. Oberg asked if I would TA again in the fall, and I said probably. Long run: 13 miles at 9:05 per mile, the peak of the build, and the knee held up. Rafael's shaker amplifier died this morning, so beam experiments are paused until the replacement arrives, which pushes any embedded closed-loop test into April even if rev B is on time. Still nothing from Harrowgate; their email says decisions go out in early May."
+    },
+    {
+      "date": "2026-03-31",
+      "text": "End of March. Done: ground loop fixed, noise floor 4.2 mg RMS to 0.6 mg RMS; adaptive notch tracking 18.4 Hz to 16.9 Hz in 1.2 seconds; 68 percent lower tip vibration against open loop, versus 22 percent for a fixed notch; paper sections one to four; controller ported to the F28379D at 41 microseconds per loop; lab 4 autograder fixed and 23 students regraded. Still open: the paper goes to the journal in May instead of the symposium; the embedded controller has never run on the beam, waiting on rev B and a shaker amp; Harrowgate decides in May. Taper starts next week, race on April 12th."
+    }
+  ],
+  "key_facts": [
+    "Imogen Strand",
+    "18.4 Hz",
+    "16.9 Hz",
+    "1.2 seconds",
+    "68 percent",
+    "22 percent",
+    "ADXL355",
+    "ground loop",
+    "4.2 mg RMS",
+    "0.6 mg RMS",
+    "Gwen Takeda",
+    "ECE 3410",
+    "86 students",
+    "15 points",
+    "23 students",
+    "Mattias Oberg",
+    "F28379D",
+    "41 microseconds",
+    "54 students"
+  ],
+  "not_accomplished": [
+    "reduced tip vibration by 74 percent",
+    "submitted the paper to the Western Controls Symposium",
+    "ran the embedded controller closed loop on the beam",
+    "derived the Lyapunov stability proof",
+    "won the Harrowgate Graduate Fellowship",
+    "ran the Riverbend Half Marathon"
+  ]
+}

@@ -99,3 +99,127 @@ def test_guard_ignores_json_field_initial_words_and_contractions() -> None:
     source = "i will review the ring buffer and i am testing it"
     output = '{"actions": ["Reviewed ring buffer", "Testing it"], "note": "I’ll test; I’m done"}'
     assert faithfulness_guard(source, output)["unsupported_names"] == []
+
+
+@pytest.mark.parametrize(("first", "second"), [
+    ("52 percent", "52%"), ("minus 10 C", "-10 °C"), ("3.3V", "3.3 volts"), ("six partitions", "6 partitions"),
+    ("$18.50", "18.5 dollars"), ("17 terabytes per day", "17 TB/day"), ("2026-11-18", "November 18th, 2026"),
+    ("11:59 pm", "23:59"), ("twenty-five kilohertz", "25 kHz"), ("31 degrees Celsius", "31°C"),
+    ("10,000 bytes", "10000 bytes"), ("Jules Reed's", "jules reed"), ("one hundred percent", "100%"), ("Nov 2", "2 November"),
+])
+def test_canonical_tokens_equate_renderings_of_one_quantity(first, second):
+    from msj_bench.metrics import canonical_tokens
+    assert sorted(canonical_tokens(first)) == sorted(canonical_tokens(second))
+
+
+@pytest.mark.parametrize(("first", "second"), [("12 mm", "12 cm"), ("3.5", "35"), ("v2", "v3"), ("-10 C", "10 C"),
+                                               ("2.5.0", "2.5"), ("14:30", "14:45"), ("6 hours", "4 hours")])
+def test_canonical_tokens_keep_real_differences(first, second):
+    from msj_bench.metrics import canonical_tokens
+    assert canonical_tokens(first) != canonical_tokens(second)
+
+
+def test_key_facts_match_reformatted_values_but_need_number_and_unit_together():
+    from msj_bench.metrics import key_fact_metrics
+    output = "Idle current fell 52% at -10 C; 6 partitions, rolloff -40 dB/decade. Review Wednesday at 2:30 pm with Mira Vale's team."
+    facts = ("52 percent", "minus 10 C", "six partitions", "minus 40 dB per decade", "14:30", "Mira Vale")
+    assert key_fact_metrics(facts, output)["missing_key_facts"] == []
+    scattered = "We ran 2 trials. Much later the ADC sampled in kHz ranges, somewhere between one and many more of them."
+    result = key_fact_metrics(("2 kHz", "ADC"), scattered)
+    assert result["missing_key_facts"] == ["2 kHz"] and (result["key_facts_found"], result["key_facts_total"]) == (1, 2)
+
+
+def test_guard_accepts_reformatting_and_still_flags_changed_values():
+    source = ("Thermal chamber at minus 10 C, about 52 percent less, 1.5 L of water, plus 2% offset, due 2026-11-18. "
+              "My dad's Go service ran at 3 volts and it may work; 17 terabytes per day.")
+    same = ("At -10 C (52% less) with 1.5L and a +2% offset, due 18 November 2026 (Nov 18). Dad's Go-based service at 3 V may "
+            "work. Status: Completed/Resolved. 17 TB per day.")
+    assert faithfulness_guard(source, same)["hallucination_flags"] == []
+    changed = faithfulness_guard(source, "At -12 C, 25% less with 1.5 L, due 2026-11-19 in May 2027 when Morgan ran it at 3 V.")
+    assert set(changed["hallucination_flags"]) == {"-12", "25%", "2026-11-19", "2027", "May", "Morgan"}
+    assert faithfulness_guard("It was 10 C outside.", "It was -10 C outside.")["hallucination_flags"] == ["-10"]
+
+
+def test_superseded_values_and_review_have_no_recall_noise():
+    summary = llm_metrics("summarize", "The review is Tuesday, no wait, Wednesday. Error was 12 mm, not 12 cm.",
+                          "Review on Tuesday; error 12 mm.", key_facts=("Wednesday", "12 mm"), superseded_values=("Tuesday", "12 cm"))
+    assert summary["superseded_value_mentions"] == ["Tuesday"] and summary["key_fact_recall"] == .5
+    review = llm_metrics("review", "a source", '{"unsupported_claims": []}', key_facts=("Wednesday",))
+    assert "key_fact_recall" not in review and "hallucination_flag_count" not in review
+
+
+def test_review_with_seeded_errors_is_scored_against_them():
+    from msj_bench.datasets import SeededError
+    from msj_bench.metrics import review_metrics
+    seeded = (SeededError("changed_number", "85 ms", "58 ms", ("58",)),
+              SeededError("plan_as_done", "Nobody has deployed", "We deployed", ("deployed", "production")))
+    found = review_metrics(json.dumps({"unsupported_claims": ["Median fell to 58 ms (source: 85 ms)", "Python was used"]}), seeded)
+    assert (found["seeded_errors_detected"], found["seeded_error_recall"], found["unmatched_claim_count"]) == (1, .5, 1)
+    assert found["missed_seeded_errors"] == ["plan_as_done: Nobody has deployed -> We deployed"] and found["clean_false_alarms"] is None
+    clean = review_metrics(json.dumps({"unsupported_claims": ["one", "two"]}), ())
+    assert clean["clean_false_alarms"] == 2 and clean["seeded_error_recall"] is None
+    assert review_metrics("not json", seeded)["seeded_error_recall"] == 0
+    assert "seeded_error_recall" not in review_metrics('{"unsupported_claims": []}', None)
+
+
+def test_guard_ignores_markdown_emphasis_on_section_labels():
+    source = "I fixed the bug with Niko."
+    output = "**Done:** I fixed the bug with Niko.\n\n## Open\nNothing.\n\n__Notes:__ It was with Mira."
+    assert set(faithfulness_guard(source, output)["hallucination_flags"]) == {"Mira"}
+
+
+@pytest.mark.parametrize(("fact", "output"), [("12 mm", "12 cm error, 3 mm drift"), ("2 mA", "Stop 2 mode draws 5 mA"),
+                                              ("3.3 V", "runs at 5 V on 3.3 rail"), ("did not merge", "I did merge it")])
+def test_key_fact_number_needs_its_own_unit_and_negators_are_content(fact, output):
+    from msj_bench.metrics import key_fact_metrics
+    assert key_fact_metrics((fact,), output)["missing_key_facts"] == [fact]
+
+
+def test_key_fact_unit_adjacency_keeps_reformatted_hits():
+    from msj_bench.metrics import key_fact_metrics
+    output = "Error 12mm, idle 2 milliamps, rail at 3.3 volts, p95 18 ms to 21 ms, 14 of the controls; did not merge."
+    facts = ("12 mm", "2 mA", "3.3 V", "18 to 21 milliseconds", "14 controls", "did not merge")
+    assert key_fact_metrics(facts, output)["missing_key_facts"] == []
+
+
+@pytest.mark.parametrize(("source", "output", "flag"), [
+    ("Chamber at minus 10 C.", "Chamber at 10 C.", "10"), ("Offset was -3 mV.", "Offset was 3 mV.", "3"),
+    ("Report due 2026-11-18.", "We ran 18 trials on 11 boards.", "11,18"),
+    ("We used 5 boards. Later 10 trials ran.", "It took 5-10 tries.", "5-10"),
+    ("We met Acme today.", "A joint Acme/Initech demo.", "Initech"),
+])
+def test_guard_flags_dropped_signs_date_parts_as_counts_ranges_and_compound_parts(source, output, flag):
+    assert faithfulness_guard(source, output)["hallucination_flags"] == flag.split(",")
+
+
+def test_guard_still_supports_stated_forms():
+    source = "Report due 2026-11-18. It took 5-10 tries, between 2 and 4 hours, at 10 C; the Go service met Acme."
+    output = "Due 18 November 2026 (Nov 18, 18/11/2026, in 2026). 5-10 tries, 2-4 hours at 10 C. A Go-based Acme demo."
+    assert faithfulness_guard(source, output)["hallucination_flags"] == []
+
+
+def test_review_markers_are_specific_and_a_claim_credits_one_error():
+    from msj_bench.datasets import load_dataset
+    from msj_bench.metrics import canonical_tokens, review_metrics
+    traps = {item.id: item for item in load_dataset("review-traps")}
+    for item in traps.values():
+        for error in item.seeded_errors or ():
+            outside = canonical_tokens(item.reference_cleaned.replace(error.replace, " "))
+            for marker in error.markers:
+                tokens = canonical_tokens(marker)
+                # A one-word marker must be a word the candidate uses only inside the planted error.
+                assert len(tokens) > 1 or tokens[0] not in outside, (item.id, marker)
+    seeded = traps["synth-02-seeded"].seeded_errors
+    unrelated = review_metrics(json.dumps({"unsupported_claims": ["Python was not used in production"]}), seeded)
+    assert unrelated["seeded_errors_detected"] == 0 and unrelated["unmatched_claim_count"] == 1
+    both_in_one = review_metrics(json.dumps({"unsupported_claims": ["58 ms is wrong and the index was not deployed"]}), seeded)
+    assert both_in_one["seeded_errors_detected"] == 1
+    separate = review_metrics(json.dumps({"unsupported_claims": ["Median was 85 ms, not 58 ms", "Index was not deployed"]}), seeded)
+    assert separate["seeded_errors_detected"] == 2 and separate["unmatched_claim_count"] == 0
+
+
+def test_unicode_minus_sign_is_a_sign():
+    from msj_bench.metrics import key_fact_metrics
+    source = "Rolloff was about minus 34, expected minus 40 dB per decade."
+    assert faithfulness_guard(source, "Measured \u221234 dB/decade vs expected \u221240 dB/decade.")["hallucination_flags"] == []
+    assert key_fact_metrics(("minus 40 dB per decade",), "expected \u221240 dB/decade")["missing_key_facts"] == []

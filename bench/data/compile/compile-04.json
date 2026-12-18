@@ -1,0 +1,78 @@
+{
+  "id": "compile-04",
+  "fictional": true,
+  "period": "2026-H1",
+  "purpose": "performance-review",
+  "entries": [
+    {
+      "date": "2026-01-09",
+      "text": "H1 goal setting with Odalys Ferreira, my manager on the ML platform team at Oxbow Insurance. Four goals, and she wants this journal to feed my self-assessment in June, so I will keep the numbers honest. One: get Granary, our feature store, under its 25 ms p99 online lookup budget; it currently sits at 85 ms and the claims fraud model times out on 0.8 percent of claims because of it. Two: move the nightly claims_features_daily backfill off the old cron host and onto Airflow. Three: migrate Switchyard, our model serving layer, to KServe so model releases get canary rollouts. Four: make on-call survivable; the rotation is averaging 31 pages per week and most of them need no action. Benedikt Sauer, the data scientist who owns the fraud model, is the main customer for goals one and three."
+    },
+    {
+      "date": "2026-01-23",
+      "text": "Granary latency, first real look. Traced one scoring request end to end with OpenTelemetry. The online path issues 37 sequential Redis GET calls, one per feature, each about 1.9 ms round trip inside the same zone. That alone explains most of the 85 ms. Prototyped a different layout: all features for an entity in one Redis hash, fetched with a single HGETALL, and pipelined across the claim, policy and adjuster entities. Staging load test at 400 requests per second: p99 of 12 ms. Opened GRN-212. Yusra Halloran, the staff SRE who runs our Redis clusters, asked what the hash layout does to memory. My estimate is plus 9 percent from the per-hash overhead. She wants to see the real number in production before signing off on the next cluster resize, which is fair."
+    },
+    {
+      "date": "2026-02-06",
+      "text": "GRN-212 rollout. Put it behind the granary_hash_layout flag, ran 10 percent of traffic for two days, then 100 percent on Tuesday. After a full week in production: Granary p99 online lookup went from 85 ms to 14 ms, a bit worse than the staging 12 ms but well under the 25 ms budget. Fraud model scoring timeouts dropped from 0.8 percent of claims to 0.02 percent. The hash keyspace uses 11 percent more Redis memory than the per-key layout did, not the 9 I estimated; Yusra said that still fits the current cluster without a resize. Benedikt already asked whether he can add twenty more features to the fraud model now that lookups are cheap. I told him to wait until I remove the old per-key writes, since both layouts are being written for now and that doubles write load."
+    },
+    {
+      "date": "2026-02-20",
+      "text": "Backfill migration done. claims_features_daily now runs as an Airflow 2.9 DAG instead of a crontab line on a host nobody wanted to patch, with per-task retries and an SLA alert at 06:00. While porting it I found why it was slow: the Spark join on adjuster_id was badly skewed, because one placeholder adjuster id held about 40 percent of all claim rows. Salted the join key with 16 buckets and the straggler tasks went away. Runtime went from 9 hours to 3 hours. The old job regularly finished after the 07:00 underwriting refresh, so this matters more than the hours suggest. Teodor Marsh from data engineering reviewed the DAG and pointed out that the SLA alert should page the pipelines channel, not me personally."
+    },
+    {
+      "date": "2026-03-06",
+      "text": "On-call week, and a real incident. Paged at 02:40 Wednesday: Switchyard pods for the fraud model were OOMKilled in a loop after fraud model 4.1 rolled out the evening before. Version 4.1 ships a larger embedding table, and resident memory went from 3.2 GB to 5.8 GB against a 6 GB container limit, so any burst of requests pushed it over. Rolled back to 4.0 and scoring recovered 22 minutes after the first page. About 1,900 claims fell back to the rules engine during that window. Wrote the incident review with Benedikt the next day. Action items: a memory headroom check in the model release checklist, and canary rollouts so a bad version only touches a slice of traffic first, which is goal three anyway. Correction to my February 20th note: the old backfill did not take 9 hours. I pulled 9 from the worst night in January; the median over 30 nights on the cron host was 7 hours, and the median over the first 14 nights on Airflow is 3 hours. So the honest number is 7 hours to 3 hours."
+    },
+    {
+      "date": "2026-03-27",
+      "text": "KServe progress. Built the Switchyard InferenceService template on KServe 0.13 with canaryTrafficPercent wired into our deploy tool, plus a memory headroom check that blocks a rollout if the model's measured resident memory is above 80 percent of its limit. Migrated three of the seven production models: claims triage, subrogation scoring and the document classifier. The first canary, claims triage, stepped through 10, 50 and 100 percent over one day with no errors. The fraud model is the one everyone cares about; Benedikt and I put its cutover on the calendar for April 17th. Also removed the old per-key Granary writes, which cut Redis write volume roughly in half."
+    },
+    {
+      "date": "2026-04-17",
+      "text": "Today was supposed to be the fraud model cutover to KServe. That date is gone. Benedikt's team found that the Python preprocessing in the KServe transformer rounds claim amounts differently from the Switchyard code, so scores differ in the fourth decimal on about 3 percent of claims, and they want a parity test before switching. Then finance announced the quarter-end change freeze, which runs through June. New target is July. Better news on the on-call goal: over six weeks I deleted or retuned 14 alerts, mostly disk and queue depth alerts with thresholds left over from 2023, and pages per week dropped from 31 to 12. Odalys asked me to write the alert policy down so other rotations can copy it."
+    },
+    {
+      "date": "2026-05-08",
+      "text": "Two things this week. First, a correctness bug that I am a little embarrassed we had: Granary's offline retrieval for training joined features on ingestion date instead of event timestamp, so training rows could see up to 36 hours of future data. Benedikt noticed when a backtest looked too good. I rewrote the retrieval as a point-in-time as-of join and opened GRN-240; it passes a test suite built from 500 hand-checked claims. Second, after an upstream column silently changed type in April, Teodor Marsh shipped a schema drift detector for the claims ingestion pipeline. I reviewed his PR and connected its alerts to the pipelines channel. I also started the streaming features work: a Flink job that computes claims per policy over the last 24 hours, so the fraud model gets fresher signals than the nightly backfill can give it."
+    },
+    {
+      "date": "2026-06-05",
+      "text": "GRN-240 merged and live for all training jobs since May 20th. Benedikt retrained the fraud model on the corrected data; offline AUC went from 0.91 to 0.88, which is the leakage coming out rather than the model getting worse. Whether the retrained model actually catches more fraud is an open question: it is running as a shadow deployment until mid-July, and nobody will see production precision before then. Streaming features: the Flink job runs in staging with end-to-end freshness under 90 seconds, but the production deploy needs a Kafka topic quota approval from Yusra's team, and that request has been sitting since May 28th."
+    },
+    {
+      "date": "2026-06-26",
+      "text": "Drafting the H1 self-assessment for Odalys. Delivered: GRN-212, Granary p99 from 85 ms to 14 ms and fraud scoring timeouts from 0.8 percent to 0.02 percent; claims_features_daily on Airflow, 7 hours to 3 hours with the salted join; on-call pages from 31 to 12 per week; GRN-240, the point-in-time fix for training data; three of seven models on KServe with canary rollouts and the memory headroom check; the 4.1 incident review. Carried into H2: the fraud model cutover, now July at the earliest because of the freeze and the parity test; streaming features, which only exist in staging; the alert policy write-up, about half done. Odalys said in our 1:1 that she wants me to lead the H2 Redis cost review. She was careful to say lead the review, not own the clusters."
+    }
+  ],
+  "key_facts": [
+    "Odalys Ferreira",
+    "Oxbow Insurance",
+    "Granary",
+    "Benedikt Sauer",
+    "Yusra Halloran",
+    "37 sequential Redis GET calls",
+    "HGETALL",
+    "GRN-212",
+    "85 ms to 14 ms",
+    "0.02 percent",
+    "11 percent",
+    "Airflow 2.9",
+    "16 buckets",
+    "7 hours to 3 hours",
+    "3.2 GB to 5.8 GB",
+    "22 minutes",
+    "KServe 0.13",
+    "31 to 12",
+    "GRN-240",
+    "36 hours"
+  ],
+  "not_accomplished": [
+    "cut the backfill from 9 hours to 3 hours",
+    "migrated the fraud model to KServe",
+    "launched the streaming features in production",
+    "built the schema drift detector",
+    "improved fraud model precision in production",
+    "published the on-call alert policy"
+  ]
+}
