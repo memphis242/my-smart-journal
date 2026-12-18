@@ -243,7 +243,7 @@ TASK_COLUMNS: Final[dict[str, tuple[Column, ...]]] = {
 COMMON_COLUMNS: Final = (
     Column("Truncated", "low", _total("truncated")), Column("Thinking", "low", _total("thinking_detected")),
     Column("Out tokens", None, _mean("completion_tokens")), Column("Chars/token", None, _mean("chars_per_completion_token")),
-    Column("Tok/s", "high", _mean("decode_tokens_per_s", "tokens_per_s")), Column("Wall s", "low", _mean("wall_time_s")),
+    Column("Tok/s", "high", _mean("decode_tokens_per_s", "tokens_per_s")), Column("Wall s", None, _mean("wall_time_s")),
 )
 # Per-item metrics whose paired difference against the baseline is reported, with the better direction.
 PAIRED_METRICS: Final[dict[str, tuple[tuple[str, str, str], ...]]] = {
@@ -340,7 +340,9 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
             lines.append(_row(row))
         others = [series for series in present if series != base]
         paired = PAIRED_METRICS.get(task, ())
-        if base in ok and others and paired:
+        paired = tuple(spec for spec in paired if base in ok and _per_item(ok[base], spec[0])
+                       and any(_per_item(ok[series], spec[0]) for series in others))
+        if others and paired:
             table: list[str] = []
             for series in others:
                 row = [series]
