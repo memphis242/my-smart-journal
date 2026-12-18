@@ -160,3 +160,9 @@ def test_review_with_seeded_errors_is_scored_against_them():
     assert clean["clean_false_alarms"] == 2 and clean["seeded_error_recall"] is None
     assert review_metrics("not json", seeded)["seeded_error_recall"] == 0
     assert "seeded_error_recall" not in review_metrics('{"unsupported_claims": []}', None)
+
+
+def test_guard_ignores_markdown_emphasis_on_section_labels():
+    source = "I fixed the bug with Niko."
+    output = "**Done:** I fixed the bug with Niko.\n\n## Open\nNothing.\n\n__Notes:__ It was with Mira."
+    assert set(faithfulness_guard(source, output)["hallucination_flags"]) == {"Mira"}

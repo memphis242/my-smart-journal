@@ -203,6 +203,7 @@ def fact_present(fact: str, output_tokens: tuple[str, ...]) -> bool:
 
 POSSESSIVE_RE: Final = re.compile(r"(?:'|\u2019)(?:s|ll|m|re|ve|d|t)$", re.IGNORECASE)
 SENTENCE_START_RE: Final = re.compile(r"(?:(?:^|\n)\s*(?:[-*]|\d+\.)?\s*|[.!?:;]\s+|[\"\u201c\u2018\[(]\s*)$")
+MARKDOWN_MARKUP_RE: Final = re.compile(r"\*\*|__|^[ \t]*#{1,6}[ \t]+", re.MULTILINE)
 NUMERIC_PREFIX_RE: Final = re.compile(r"\d+(?:[.,:]\d+)*")
 MONTH_CONTEXT_RE: Final = re.compile(r"(?:\d(?:st|nd|rd|th)?,?\s+|\b(?:in|of|since|until|by|from|during|last|next|this|early|late|mid)\s+)$",
                                      re.IGNORECASE)
@@ -215,6 +216,8 @@ def _unsupported_names(output: str, source_words: set[str]) -> set[str]:
     and hyphen or slash compounds with a supported part ("Go-based") are not names.
     """
     source_units = {UNIT_ALIASES.get(word, word) for word in source_words}
+    # Markdown emphasis and heading markers ("**Done:**", "## Open") would hide a sentence start.
+    output = MARKDOWN_MARKUP_RE.sub("", output)
 
     def supported(part: str) -> bool:
         folded = part.casefold()
