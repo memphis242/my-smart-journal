@@ -1,0 +1,279 @@
+# Continuous deployment of the RunPod Serverless llama.cpp LLM worker.
+#
+#   plan        image name and tag; validates a rollback image-ref when one is given
+#   build       image from deploy/runpod-llm -> ghcr.io, tagged <llama.cpp tag>-<short sha>, pinned by digest
+#   staging     point the staging endpoint at it, confirm the new worker answers, run a one-item smoke
+#   production  point the production endpoint at it; only after staging passed, and only after a
+#               reviewer approves the "runpod-production" environment
+#
+# Pull requests only build the image (no push, no secrets). A manual run with image-ref skips the
+# build and re-promotes a known-good image (rollback); it still passes staging and approval.
+# One-time setup (environments, secrets, variables, GHCR visibility): docs/phase0-runpod.md.
+# The model, GPU pools and scaling come from deploy/runpod-llm/endpoint.toml.
+name: RunPod LLM CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - deploy/runpod-llm/**
+      - "!deploy/runpod-llm/README.md"
+      - "!deploy/runpod-llm/tests/**"
+      - .github/workflows/runpod-llm-cd.yml
+  pull_request:
+    paths:
+      - deploy/runpod-llm/**
+      - "!deploy/runpod-llm/README.md"
+      - "!deploy/runpod-llm/tests/**"
+      - .github/workflows/runpod-llm-cd.yml
+  workflow_dispatch:
+    inputs:
+      image-ref:
+        description: "Rollback: deploy this existing image instead of building (ghcr.io/<owner>/msj-runpod-llm:<tag>@sha256:<digest>)"
+        required: false
+        default: ""
+        type: string
+      allow-unpause:
+        description: "Allow raising workers.max on an endpoint that is currently paused (max 0)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runpod-llm-cd-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  build-check:
+    name: Build image (no push)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: python3 deploy/runpod-llm/endpoint.py --validate-only
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: deploy/runpod-llm
+          push: false
+
+  plan:
+    name: Plan the image
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      repository: ${{ steps.plan.outputs.repository }}
+      image-tag: ${{ steps.plan.outputs.image-tag }}
+      image-digest: ${{ steps.plan.outputs.image-digest }}
+      rollback: ${{ steps.plan.outputs.rollback }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Validate the endpoint config
+        run: python3 deploy/runpod-llm/endpoint.py --validate-only
+      - name: Compute the image name and tag
+        id: plan
+        env:
+          OWNER: ${{ github.repository_owner }}
+          SHA: ${{ github.sha }}
+          IMAGE_REF: ${{ inputs.image-ref }}
+        run: |
+          set -euo pipefail
+          repository="$(python3 deploy/runpod-llm/endpoint.py --print-repository)"
+          expected="ghcr.io/${OWNER,,}/msj-runpod-llm"
+          if [[ "${repository}" != "${expected}" ]]; then
+            echo "::error file=deploy/runpod-llm/endpoint.toml::[image].repository is ${repository} but this repository publishes ${expected}"
+            exit 1
+          fi
+          if [[ -n "${IMAGE_REF}" ]]; then
+            pattern="^${expected//./\\.}:([A-Za-z0-9_][A-Za-z0-9_.-]{0,127})@(sha256:[0-9a-f]{64})$"
+            if [[ ! "${IMAGE_REF}" =~ ${pattern} ]]; then
+              echo "::error::image-ref must look like ${expected}:<tag>@sha256:<64 hex digits>"
+              exit 1
+            fi
+            tag="${BASH_REMATCH[1]}"
+            digest="${BASH_REMATCH[2]}"
+            rollback=true
+          else
+            llama_tag="$(sed -nE 's#^FROM ghcr.io/ggml-org/llama.cpp:server-cuda[0-9]*-(b[0-9]+)@sha256:[0-9a-f]{64}$#\1#p' deploy/runpod-llm/Dockerfile)"
+            if [[ -z "${llama_tag}" ]]; then
+              echo "::error file=deploy/runpod-llm/Dockerfile::FROM must pin ghcr.io/ggml-org/llama.cpp:server-cuda<N>-b<build>@sha256:<digest>"
+              exit 1
+            fi
+            tag="${llama_tag}-${SHA:0:7}"
+            digest=""
+            rollback=false
+          fi
+          {
+            echo "repository=${repository}"
+            echo "image-tag=${tag}"
+            echo "image-digest=${digest}"
+            echo "rollback=${rollback}"
+          } >> "${GITHUB_OUTPUT}"
+
+  build:
+    name: Build and push worker image
+    needs: plan
+    if: needs.plan.outputs.rollback != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        id: push
+        with:
+          context: deploy/runpod-llm
+          push: true
+          tags: ${{ needs.plan.outputs.repository }}:${{ needs.plan.outputs.image-tag }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+
+  staging:
+    name: Deploy to staging and smoke test
+    needs: [plan, build]
+    if: ${{ always() && needs.plan.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.build.result) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: runpod-staging
+    env:
+      IMAGE_TAG: ${{ needs.plan.outputs.image-tag }}
+      IMAGE_DIGEST: ${{ needs.build.outputs.digest || needs.plan.outputs.image-digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Refuse identical or missing staging and production endpoints
+        env:
+          STAGING_ID: ${{ vars.RUNPOD_STAGING_ENDPOINT_ID }}
+          PROD_ID: ${{ vars.RUNPOD_PROD_ENDPOINT_ID }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${STAGING_ID}" || -z "${PROD_ID}" ]]; then
+            echo "::error::set the repository variables RUNPOD_STAGING_ENDPOINT_ID and RUNPOD_PROD_ENDPOINT_ID (docs/phase0-runpod.md)"
+            exit 1
+          fi
+          if [[ "${STAGING_ID}" == "${PROD_ID}" ]]; then
+            echo "::error::RUNPOD_STAGING_ENDPOINT_ID equals RUNPOD_PROD_ENDPOINT_ID; staging must be a separate endpoint"
+            exit 1
+          fi
+      - name: Install the benchmark harness (no secrets in this step)
+        run: |
+          python3 -m venv "${RUNNER_TEMP}/bench-venv"
+          "${RUNNER_TEMP}/bench-venv/bin/python" -m pip install --quiet -r bench/requirements.txt
+          "${RUNNER_TEMP}/bench-venv/bin/python" -m pip install --quiet --no-build-isolation --no-deps -e ./bench
+      - name: Update the staging endpoint
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          RUNPOD_ENDPOINT_ID: ${{ vars.RUNPOD_STAGING_ENDPOINT_ID }}
+          ALLOW_UNPAUSE: ${{ inputs.allow-unpause }}
+        run: |
+          set -euo pipefail
+          args=(--role staging --image-tag "${IMAGE_TAG}" --apply)
+          [[ -n "${IMAGE_DIGEST}" ]] && args+=(--image-digest "${IMAGE_DIGEST}")
+          [[ "${ALLOW_UNPAUSE}" == "true" ]] && args+=(--allow-unpause)
+          python3 deploy/runpod-llm/endpoint.py "${args[@]}"
+      - name: Confirm the new worker answers with the deployed tag and exact model
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          RUNPOD_ENDPOINT_ID: ${{ vars.RUNPOD_STAGING_ENDPOINT_ID }}
+        run: |
+          set -euo pipefail
+          expected="$(python3 deploy/runpod-llm/endpoint.py --role staging --print-expected-model)"
+          python3 deploy/runpod-llm/check_worker.py --expect-image-tag "${IMAGE_TAG}" --expect-model "${expected}"
+      - name: One-item smoke against the staging endpoint
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          RUNPOD_ENDPOINT_ID: ${{ vars.RUNPOD_STAGING_ENDPOINT_ID }}
+        run: |
+          set -euo pipefail
+          expected="$(python3 deploy/runpod-llm/endpoint.py --role staging --print-expected-model)"
+          cat > "${RUNNER_TEMP}/bench-staging.toml" <<EOF
+          [runpod]
+          timeout_s = 1800.0
+          [llm]
+          endpoint_id = "${RUNPOD_ENDPOINT_ID}"
+          [output]
+          out_dir = "${RUNNER_TEMP}/bench-results"
+          EOF
+          "${RUNNER_TEMP}/bench-venv/bin/python" -m msj_bench llm --set synthetic --limit 1 \
+            --tasks cleanup,extract,review --config "${RUNNER_TEMP}/bench-staging.toml" \
+            --label "cd-${GITHUB_SHA:0:7}" --expect-model "${expected}"
+          python3 deploy/runpod-llm/check_worker.py --verify-results "${RUNNER_TEMP}/bench-results" --expect-model "${expected}"
+      - name: Upload smoke results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: runpod-llm-smoke
+          path: ${{ runner.temp }}/bench-results
+          if-no-files-found: ignore
+
+  production:
+    name: Promote to production
+    needs: [plan, build, staging]
+    if: ${{ always() && needs.staging.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: runpod-production
+    env:
+      IMAGE_TAG: ${{ needs.plan.outputs.image-tag }}
+      IMAGE_DIGEST: ${{ needs.build.outputs.digest || needs.plan.outputs.image-digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Update the production endpoint
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          RUNPOD_ENDPOINT_ID: ${{ vars.RUNPOD_PROD_ENDPOINT_ID }}
+          ALLOW_UNPAUSE: ${{ inputs.allow-unpause }}
+        run: |
+          set -euo pipefail
+          args=(--role production --image-tag "${IMAGE_TAG}" --apply)
+          [[ -n "${IMAGE_DIGEST}" ]] && args+=(--image-digest "${IMAGE_DIGEST}")
+          [[ "${ALLOW_UNPAUSE}" == "true" ]] && args+=(--allow-unpause)
+          python3 deploy/runpod-llm/endpoint.py "${args[@]}"
+      - name: Confirm the new production worker answers with the deployed tag and exact model
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          RUNPOD_ENDPOINT_ID: ${{ vars.RUNPOD_PROD_ENDPOINT_ID }}
+        run: |
+          set -euo pipefail
+          expected="$(python3 deploy/runpod-llm/endpoint.py --role production --print-expected-model)"
+          python3 deploy/runpod-llm/check_worker.py --expect-image-tag "${IMAGE_TAG}" --expect-model "${expected}"

@@ -22,6 +22,7 @@ secret or a real hostname; those live only on the box.
 | `caddy/Caddyfile` | TLS via DNS-01, reverse proxy to loopback; values from the environment | `/etc/caddy/Caddyfile` |
 | `config.production.toml` | The app configuration with the RunPod endpoints | `/etc/msj/config.toml` (first install only) |
 | `env/msj.env` | Non-secret service environment | `/etc/msj/msj.env` |
+| `runpod-llm/` | RunPod Serverless llama.cpp worker image, endpoint config and CD pipeline; see its README | built and deployed by `.github/workflows/runpod-llm-cd.yml`, not installed on the VPS |
 | `env/*.example` | Templates for `host.env`, `healthchecks.env` and the secrets | by hand, per the runbook |
 
 Checks to run after editing:

@@ -1,0 +1,75 @@
+# Single source of truth for the RunPod Serverless llama.cpp LLM endpoints (staging and
+# production). Swap models, quantizations, context size, GPU pools or scaling by editing this
+# file and merging to main; the CD workflow renders it into a RunPod REST v2 endpoint update
+# (see README.md and endpoint.py). The image tag is not stored here: the workflow supplies the
+# tag it just built.
+#
+# This repository is public. Put no secret here; endpoint.py rejects secret-looking env names
+# unless the value is a RunPod secret reference such as "{{ RUNPOD_SECRET_hf_token }}".
+#
+# Fields left out are not sent, so the endpoint keeps its current value for them, with one
+# exception: [env], [gpu].pools and the CUDA constraint are replaced wholesale when sent, so a
+# variable or pool set in the console but missing here is removed by the next deploy.
+
+[image]
+# The repository the CD workflow publishes to (ghcr.io/<owner>/<name>, lowercase).
+repository = "ghcr.io/memphis242/msj-runpod-llm"
+# Container registry credential id (RunPod "registry") for a private image. Leave unset
+# while the GHCR package is public.
+# registry = ""
+
+[env]
+# llama-server reads LLAMA_ARG_* itself; see the llama.cpp server README for each flag.
+# The worker joins LLAMA_HF_QUANT to LLAMA_ARG_HF_REPO as "repo:quant".
+LLAMA_ARG_HF_REPO = "unsloth/gemma-4-26B-A4B-it-GGUF"
+LLAMA_HF_QUANT = "UD-Q4_K_XL"
+LLAMA_ARG_CTX_SIZE = "16384"
+LLAMA_ARG_N_GPU_LAYERS = "999"
+LLAMA_ARG_JINJA = "true"
+LLAMA_ARG_FLASH_ATTN = "auto"
+LLAMA_ARG_BATCH = "2048"
+LLAMA_ARG_UBATCH = "512"
+LLAMA_ARG_N_PARALLEL = "1"
+LLAMA_ARG_N_CPU_MOE = "0"
+LLAMA_ARG_CACHE_TYPE_K = "f16"
+LLAMA_ARG_CACHE_TYPE_V = "f16"
+LLAMA_CACHE = "/runpod-volume/llama-cache"
+# Jobs a worker accepts at once. llama-server serves LLAMA_ARG_N_PARALLEL requests at a time and
+# queues the rest, so a value above N_PARALLEL only lets jobs wait inside the worker.
+MAX_CONCURRENCY = "8"
+# Optional: keep specific tensors on the CPU (for example Qwen4's per-layer token embeddings):
+# LLAMA_ARG_OVERRIDE_TENSOR = "per_layer_token_embd=CPU"
+# Optional: the model name the worker reports (what the backend's expect_model compares to):
+# LLAMA_ARG_ALIAS = "..."
+
+[gpu]
+pools = ["AMPERE_24", "ADA_24", "ADA_32_PRO"]
+min_cuda_version = "12.8"
+# count = 1
+
+[storage]
+# EU-RO-1 network volume holding the llama.cpp download cache (/runpod-volume).
+network_volume_id = "0z2iu0cso1"
+data_center_ids = ["EU-RO-1"]
+
+[workers]
+# Live production currently has max 1; a deploy refuses to raise max from 0 unless told to.
+min = 0
+max = 1
+# Seconds a worker may take to become ready (model download plus load). Applies to workers
+# that start after the change; no rollout.
+# init_timeout_s = 1800
+# idle_timeout_s = 5
+
+# [scaling]
+# type = "QUEUE_DELAY"
+# queue_delay_s = 4
+
+# flashboot = "FLASHBOOT"        # OFF | FLASHBOOT | PRIORITY_FLASHBOOT
+# execution_timeout_ms = 600000
+# container_disk_gb = 20
+
+# Per-role overrides of [workers] only (the model and env are shared so staging proves what
+# production runs). A role is "staging" or "production".
+# [role.staging.workers]
+# max = 1

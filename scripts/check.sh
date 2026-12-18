@@ -33,7 +33,7 @@ die() {
     exit 2
 }
 
-backend_gates=(ruff format mypy basedpyright deptry lock scripts audit tests integration)
+backend_gates=(ruff format mypy basedpyright deptry lock scripts runpod-llm audit tests integration)
 web_gates=(web-typecheck web-lint web-test web-build web-audit)
 network_gates=(audit web-audit)
 
@@ -146,10 +146,20 @@ run_gate() {
             "${bin}/shellcheck" scripts/*.sh
             "${bin}/actionlint" -shellcheck "${bin}/shellcheck" .github/workflows/*.yml
             ;;
+        runpod-llm)
+            # The RunPod llama.cpp worker and its endpoint config (deploy/runpod-llm); it has
+            # its own ruff.toml, mypy.ini and pytest.ini and does not use the backend's.
+            cd "${repo_root}/deploy/runpod-llm"
+            "${bin}/ruff" check .
+            "${bin}/mypy" --config-file mypy.ini --cache-dir "${build}/mypy-cache-runpod-llm" \
+                endpoint.py check_worker.py worker tests
+            "${bin}/python" endpoint.py --validate-only
+            "${bin}/python" -m pytest -q --basetemp="${build}/pytest/runpod-llm"
+            ;;
         audit)
             cd "${backend}"
             local status=0 file
-            for file in requirements/deploy.txt requirements/dev.txt; do
+            for file in requirements/deploy.txt requirements/dev.txt ../deploy/runpod-llm/requirements.txt; do
                 echo "== pip-audit ${file}"
                 # OSV also covers torch's +cpu build, which the PyPI service cannot look up;
                 # --strict fails on any package that could not be audited.
