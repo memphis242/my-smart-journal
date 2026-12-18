@@ -27,6 +27,38 @@ about voice quality. Headless Chromium here exposed no installed speech voices.
 Check for a local voice on the real device and offer a self-hosted fallback.
 Never silently forward private speech or text to a different service.
 
+## GPU comparison for a single speaker
+
+Test the same fictional turns on the existing configuration first. Record the
+actual GPU for each stage when available. The [existing pools](phase0-runpod.md)
+allow several devices, so the historical L4 run is only one baseline. Keep the
+model, quantization, speech clips, context, worker image and request path fixed
+when changing GPU. Then test a combined worker separately to isolate the effect
+of eliminating one network round trip. Verify both models fit at the intended
+context length, including runtime memory, before timing that configuration.
+
+Illustrative compute costs from the [RunPod Serverless pricing table](https://www.runpod.io/pricing)
+checked 2026-12-18. Each row represents one worker for 15 billable minutes.
+These are estimates, not quotes or measured speeds. Add any extra startup and
+idle time, storage and other workers. Check the console rate and availability in
+EU-RO-1 before renting. The existing network volume constrains placement.
+
+| GPU or pool | Listed USD/hour | USD/15 min | Purpose |
+|---|---:|---:|---|
+| L4 / A5000 / 3090 class, 24 GB | 0.75 | 0.19 | Establish the baseline |
+| RTX 5090, 32 GB | 1.89 | 0.47 | Test short responses if supported by the worker image |
+| L40S class, 48 GB | 1.89 | 0.47 | First combined Whisper and Gemma candidate |
+| A100, 80 GB | 2.99 | 0.75 | Compare against the 48 GB option |
+| H100, 80 GB | 5.89 | 1.47 | Test the benefit of more compute for a single speaker |
+| H200, 141 GB | 6.99 | 1.75 | Follow up if model execution still dominates on H100 |
+| B200, 180 GB | 12.19 | 3.05 | Optional upper-end comparison if warranted |
+
+Start with the baseline, L40S and H100. If latency outside model execution already
+exceeds the target, address that delay first. Compare startup, median and p95
+speech-to-audio time, correct actions, restarts after pauses and total billed cost
+per completed session. Select the least costly configuration that passes reliably
+across repeated sessions. Do not infer single-user response time from batch throughput.
+
 ## First experiment
 
 1. Check the two existing [Serverless endpoints](https://console.runpod.io/serverless)
