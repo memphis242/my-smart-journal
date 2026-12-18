@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!worker/
+**/__pycache__
