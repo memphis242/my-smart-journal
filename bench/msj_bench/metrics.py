@@ -112,7 +112,8 @@ def _clock_24h(match: re.Match[str]) -> str:
 
 def _presubstitute(text: str) -> str:
     """Rewrite spoken or locale number forms to one spelling ("minus 10" -> "-10", "$5" -> "5 $", "2:30 pm" -> "14:30")."""
-    text = unicodedata.normalize("NFKC", text)
+    # U+2212 MINUS SIGN is a sign like "-"; NFKC leaves it alone.
+    text = unicodedata.normalize("NFKC", text).replace("\u2212", "-")
     text = THOUSANDS_SEP_RE.sub("", text)
     text = PLUS_WORD_RE.sub("", SIGN_WORD_RE.sub("-", text))
     return CLOCK_RE.sub(_clock_24h, CURRENCY_RE.sub(r"\1 $", text))
@@ -494,7 +495,8 @@ def llm_metrics(task: str, source: str, output: str, reference: str | None = Non
 
 # Words that deny the action when they come before it, and status words that mark it unfinished anywhere.
 DENIAL_TOKENS: Final = frozenset({"not", "no", "never", "without"})
-UNFINISHED_TOKENS: Final = frozenset({"unconfirmed", "unresolved", "pending", "yet", "remain", "remained"})
+UNFINISHED_TOKENS: Final = frozenset({"unconfirmed", "unresolved", "pending", "yet", "remain", "remained", "remaining",
+                                      "proposed", "proposing", "planned", "scheduled", "future", "roadmap"})
 LEAK_OVERLAP: Final = 0.6
 
 

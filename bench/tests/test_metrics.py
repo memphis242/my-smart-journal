@@ -216,3 +216,10 @@ def test_review_markers_are_specific_and_a_claim_credits_one_error():
     assert both_in_one["seeded_errors_detected"] == 1
     separate = review_metrics(json.dumps({"unsupported_claims": ["Median was 85 ms, not 58 ms", "Index was not deployed"]}), seeded)
     assert separate["seeded_errors_detected"] == 2 and separate["unmatched_claim_count"] == 0
+
+
+def test_unicode_minus_sign_is_a_sign():
+    from msj_bench.metrics import key_fact_metrics
+    source = "Rolloff was about minus 34, expected minus 40 dB per decade."
+    assert faithfulness_guard(source, "Measured \u221234 dB/decade vs expected \u221240 dB/decade.")["hallucination_flags"] == []
+    assert key_fact_metrics(("minus 40 dB per decade",), "expected \u221240 dB/decade")["missing_key_facts"] == []
