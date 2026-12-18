@@ -3,6 +3,7 @@
  * boundary; failures surface as `ApiError` with a stable code.
  */
 
+import { stream, streamList, suggestions, type Stream, type Suggestions } from '../streams/contract';
 import { assert } from '../lib/assert';
 import { ApiError, bounded, codeForStatus, hintForCode, isAbort, type DetailLine } from './errors';
 import {
@@ -53,7 +54,7 @@ export interface ClientOptions {
   readonly onUnauthorized: (error: ApiError) => void;
 }
 
-type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+type Method = 'PUT' | 'GET' | 'POST' | 'PATCH' | 'DELETE';
 type QueryValue = string | number | readonly string[] | undefined;
 type Query = Readonly<Record<string, QueryValue>>;
 
@@ -398,6 +399,25 @@ export class ApiClient {
       { operation: 'Save entry', method: 'PATCH', path: `/entries/${encodeURIComponent(id)}`, json: patch },
       entryDetail,
     );
+  }
+
+  listStreams(): Promise<{ readonly streams: readonly Stream[] }> {
+    return this.#json({ operation: 'Load streams', method: 'GET', path: '/streams' }, streamList);
+  }
+
+  putStream(next: Stream): Promise<Stream> {
+    return this.#json({ operation: 'Save stream', method: 'PUT', path: `/streams/${encodeURIComponent(next.id)}`, json: next }, stream);
+  }
+
+  deleteStream(current: Stream): Promise<void> {
+    return this.#empty({ operation: 'Delete stream', method: 'DELETE', path: `/streams/${encodeURIComponent(current.id)}`, query: { version: current.version } });
+  }
+
+  suggest(current: Stream, today: string, fresh: boolean, signal: AbortSignal): Promise<Suggestions> {
+    return this.#json({
+      operation: 'Review stream', method: 'POST', path: `/streams/${encodeURIComponent(current.id)}/suggestions`,
+      json: { version: current.version, today, fresh }, signal,
+    }, suggestions);
   }
 
   deleteEntry(id: string): Promise<void> {

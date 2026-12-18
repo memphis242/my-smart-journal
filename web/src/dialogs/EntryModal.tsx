@@ -26,6 +26,7 @@ import { pokeQueue } from '../state/queue';
 import { forgetSelected } from '../state/selection';
 import { toast } from '../state/toasts';
 import { EntryEditor } from './EntryEditor';
+import { EntryStreamLinks } from '../streams/EntryStreamLinks';
 
 interface NeighborState {
   readonly newer: string | null;
@@ -298,6 +299,7 @@ function EntryBody({
       </Section>
 
       <LabelRows entry={entry} />
+      <EntryStreamLinks entryId={entry.id} />
 
       {extraction !== null && extraction.accomplishments.length > 0 && (
         <Section title="Accomplishments">

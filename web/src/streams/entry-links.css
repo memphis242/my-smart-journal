@@ -1,0 +1,41 @@
+.entry-link-body {
+  gap: 16px;
+}
+.entry-links-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.entry-links-heading h3 {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.entry-linked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-linked-list li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: var(--hairline) solid var(--rule);
+  padding-top: 12px;
+}
+.entry-linked-list li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.entry-linked-list li > button {
+  flex-shrink: 0;
+}
+.entry-linked-list p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}

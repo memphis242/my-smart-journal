@@ -39,6 +39,7 @@ import { facetState } from '../state/facets';
 import { pokeQueue, runBatchNow } from '../state/queue';
 import { toast } from '../state/toasts';
 import { today } from '../state/view';
+import { EntryStreamLinkDialog } from '../streams/EntryStreamLinks';
 
 type Mode = 'write' | 'record';
 
@@ -104,6 +105,8 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
   const [take, setTake] = useState<AudioTake | null>(null);
   const [recording, setRecording] = useState(false);
   const [pending, setPending] = useState(false);
+  const [linkAfterSaving, setLinkAfterSaving] = useState(false);
+  const [createdId, setCreatedId] = useState<string | null>(null);
   const [error, setError] = useState<AppError | null>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const textRef = useRef<HTMLTextAreaElement>(null);
@@ -209,19 +212,25 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
         setPending(false);
         return;
       }
+      let created: EntryDetail | null = null;
       if (mode === 'write') {
-        await api().createTextEntry({ text: text.trim(), title: titleValue, tags, entry_date: date });
+        created = await api().createTextEntry({ text: text.trim(), title: titleValue, tags, entry_date: date });
         void saveNewDraft(null);
         toast('Entry added to the queue', { label: 'Run batch now', run: () => void runBatchNow() });
       } else if (take !== null) {
-        await api().createAudioEntry({ audio: take.blob, mimeType: take.mimeType, fileName: take.fileName, title: titleValue, tags, entry_date: date });
+        created = await api().createAudioEntry({ audio: take.blob, mimeType: take.mimeType, fileName: take.fileName, title: titleValue, tags, entry_date: date });
         // The title, tags and date belonged to this recording; written text not yet added stays as the draft.
         void saveNewDraft({ text, title: '', tags: [], date: today.value });
         toast('Recording uploaded and queued', { label: 'Run batch now', run: () => void runBatchNow() });
       }
       bumpData();
       pokeQueue();
-      props.onClose();
+      if (linkAfterSaving && created !== null) {
+        setCreatedId(created.id);
+        setPending(false);
+      } else {
+        props.onClose();
+      }
     } catch (caught) {
       setError(toAppError(caught, editing !== null ? 'Save entry' : mode === 'write' ? 'Add entry' : 'Upload recording'));
       setPending(false);
@@ -229,6 +238,8 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
   };
 
   const heading = editing !== null ? 'Edit entry' : 'New entry';
+
+  if (createdId !== null) return <EntryStreamLinkDialog entryId={createdId} onClose={props.onClose} savedEntry />;
 
   return (
     <Dialog label={heading} onClose={close} class="dialog-editor" initialFocus={mode === 'write' ? textRef : undefined} testId="entry-editor">
@@ -413,6 +424,10 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
               <p class="field-hint">The recording is transcribed in the next batch, then cleaned up like typed text.</p>
             </div>
           )}
+          {editing === null && <label class="check">
+            <input type="checkbox" checked={linkAfterSaving} disabled={pending} onChange={(event) => { setLinkAfterSaving(event.currentTarget.checked); }} data-testid="entry-link-after-save" />
+            Link to a stream after saving
+          </label>}
           {error !== null && <ErrorNotice error={error} />}
         </div>
         <footer class="dialog-foot">

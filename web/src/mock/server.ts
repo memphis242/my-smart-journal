@@ -1,3 +1,4 @@
+import { stream, type Stream } from '../streams/contract';
 import type { FetchLike } from '../api/client';
 import type { EntryFilters, EntrySummary, ExportInclude, ExportRequest, SearchTier } from '../api/types';
 import { assert } from '../lib/assert';
@@ -42,7 +43,7 @@ const AUDIO_TYPES: ReadonlyMap<string, string> = new Map([
   ['audio/webm', 'webm'], ['audio/ogg', 'ogg'], ['audio/flac', 'flac'], ['audio/x-flac', 'flac'],
 ]);
 const TIER_NAMES = ['exact', 'substring', 'fuzzy', 'deterministic', 'semantic'] as const;
-const MUTATIONS = new Set(['POST', 'PATCH', 'DELETE']);
+const MUTATIONS = new Set(['PUT', 'POST', 'PATCH', 'DELETE']);
 
 async function body(request: Request, entryCreate = false): Promise<Readonly<Record<string, unknown>>> {
   let value: unknown;
@@ -240,6 +241,7 @@ export function createMockApi(options: MockOptions): MockApi {
     return new Response(stream, { headers: { 'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' } });
   };
 
+  const streams = new Map<string, Stream>();
   const route = async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
     const path = url.pathname;
@@ -261,6 +263,26 @@ export function createMockApi(options: MockOptions): MockApi {
       }
     }
     if (MUTATIONS.has(method) && request.headers.get('X-MSJ-CSRF') !== '1') throw new HttpProblem(403, 'Forbidden', 'Include X-MSJ-CSRF: 1 when changing journal data.', 'CSRF_HEADER_MISSING');
+    if (path === '/api/v1/streams' && method === 'GET') return json({ streams: [...streams.values()] });
+    const streamRoute = /^\/api\/v1\/streams\/([^/]+)(\/suggestions)?$/.exec(path);
+    if (streamRoute?.[1] !== undefined) {
+      const id = streamRoute[1];
+      const current = streams.get(id);
+      if (streamRoute[2] !== undefined && method === 'POST') {
+        return json({ cached: false, questions: ['What changed since the last review?'], risks: [{ text: 'A dependency may slip', mitigation: 'Confirm the handoff date.' }] });
+      }
+      if (method === 'PUT') {
+        const draft = stream(await body(request), 'stream');
+        if (draft.version !== (current?.version ?? 0)) throw new HttpProblem(409, 'Conflict', 'Reload the stream before saving.');
+        const saved = { ...draft, version: draft.version + 1 };
+        void streams.set(id, saved);
+        return json(saved);
+      }
+      if (method === 'DELETE') {
+        void streams.delete(id);
+        return new Response(null, { status: 204 });
+      }
+    }
     const allowed: Readonly<Record<string, readonly string[]>> = {
       '/api/v1/health': ['GET'], '/api/v1/session': ['GET', 'POST', 'DELETE'], '/api/v1/entries': ['GET', 'POST'], '/api/v1/facets': ['GET'],
       '/api/v1/search': ['GET'], '/api/v1/retrieve': ['POST'], '/api/v1/queue': ['GET'], '/api/v1/batches/run': ['POST'], '/api/v1/export': ['POST'],

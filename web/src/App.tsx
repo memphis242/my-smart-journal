@@ -18,6 +18,8 @@ import { closeEntry } from './state/entry-modal';
 import { loadFacets } from './state/facets';
 import { pokeQueue, startQueuePolling } from './state/queue';
 import { listenToHistory, page } from './state/route';
+import { StreamsPage, DailyPrompt } from './streams/StreamsPage';
+import { refreshStreams, resetStreams } from './streams/model';
 import { watchDayChange } from './state/view';
 
 
@@ -45,12 +47,17 @@ export function App(): JSX.Element {
       // Reload facets whenever entries change while signed in.
       if (auth.value === 'signed-in' && dataVersion.value >= 0) void loadFacets();
     });
+    const stopStreams = effect(() => {
+      if (auth.value === 'signed-in' && dataVersion.value >= 0) refreshStreams();
+      else resetStreams();
+    });
     const stopSignedOut = effect(() => {
       if (auth.value === 'signed-out') closeEntry();
     });
     return () => {
       for (const stop of stops) stop();
       stopFacets();
+      stopStreams();
       stopSignedOut();
     };
   }, []);
@@ -59,9 +66,12 @@ export function App(): JSX.Element {
   return (
     <div class="app">
       <TopBar />
+      {state === 'signed-in' && <DailyPrompt />}
       {state === 'signed-in' ? (
         page.value === 'compilations' ? (
           <CompilationsPage />
+        ) : page.value === 'streams' ? (
+          <StreamsPage />
         ) : (
           <EntriesPage />
         )

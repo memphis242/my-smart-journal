@@ -16,6 +16,7 @@ import { ThemeSwitch } from './ThemeSwitch';
 
 const PAGES: readonly { readonly page: Page; readonly label: string; readonly hint: string }[] = [
   { page: 'entries', label: 'Entries', hint: 'Browse, search, select and export entries' },
+  { page: 'streams', label: 'Streams', hint: 'Track objectives, steps and daily check-ins' },
   { page: 'compilations', label: 'Compilations', hint: 'Resume bullets, STAR stories and open threads compiled from selected entries' },
 ];
 
@@ -24,7 +25,7 @@ function NavLink({ target, label, hint }: { readonly target: Page; readonly labe
   return (
     <a
       class={current ? 'nav-link nav-current' : 'nav-link'}
-      href={target === 'entries' ? '/' : '/compilations'}
+      href={target === 'entries' ? '/' : `/${target}`}
       aria-current={current ? 'page' : undefined}
       title={hint}
       data-testid={`nav-${target}`}
