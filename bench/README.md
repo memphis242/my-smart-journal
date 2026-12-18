@@ -51,11 +51,42 @@ python -m msj_bench llm --set synthetic --backend openai \
   --tasks cleanup,summarize,extract,review --label local-cpu
 ```
 
+### One model configuration on a Pod (llama-server)
+
+`scripts/model_round_openai.sh` runs everything one configuration needs for a
+comparison: a one-item smoke run, then the short set (cleanup, summarize,
+extract, review), the long set (summarize, extract), the compile set, and the
+review traps. Start the server with one slot, an explicit context, Jinja
+templates, thinking off and an API key, for example
+`llama-server -hf <repo>:<quant> --jinja --reasoning-budget 0 -c 16384 -np 1 --api-key "$KEY" --host 0.0.0.0 --port 8080`.
+
+```sh
+export OPENAI_API_KEY=...   # the --api-key value; never printed or written to results
+bench/scripts/model_round_openai.sh gemma-4-26b-a4b-q8_0 Q8_0 https://<pod-id>-8080.proxy.runpod.net/v1
+```
+
+The second argument must be a substring of the model id the server lists at
+`/v1/models`; it is checked before any generation, so a Pod still serving the
+previous quantization fails at once. The same check runs for
+`--backend openai --expect-model` in general. `run.json` records the listed
+models with llama.cpp's size and parameter counts, plus `/props` (context per
+slot, slot count, model file name, chat template hash). Set
+`MSJ_BENCH_STREAM=1` (CLI: `--stream`) if the HTTP proxy answers 524 on long
+generations; RunPod's proxy allows about 100 s per response.
+
+Thinking stays disabled through `chat_template_kwargs.enable_thinking=false`.
+A template that ignores the switch is detected per item from any of: a
+nonempty `reasoning_content`, reasoning markup in the answer, or more
+completion tokens than the visible text can hold. Such an item is recorded as
+an error (counts only, no text) unless `--allow-thinking` is given, which
+records `thinking_detected` instead.
+
 Use `--set synthetic`, `--set user`, a JSON file, or a directory containing JSON
 entries or paired recordings. See [the private-data layout](data/user/README.md).
 JSON accepts one object or an array. Required fields are `id` and
 `raw_transcript`; optional fields are `reference_cleaned`, `key_facts` (strings),
-and `audio` (a relative file path or HTTP(S) URL). IDs must be unique. Directory
+`superseded_values` (values the speaker corrected away; they must not be key
+facts), and `audio` (a relative file path or HTTP(S) URL). IDs must be unique. Directory
 loading checks recording/reference pairs and skips recordings already named in
 a JSON manifest. STT requires audio on every item. The text-only synthetic set
 cannot serve as an STT benchmark until corresponding recordings are supplied.
@@ -109,8 +140,16 @@ Review takes the raw source plus that run's cleanup output and returns
 order. If cleanup failed, review is recorded as an error without a request.
 When review is selected without cleanup, each item's cleaned reference is used
 as the candidate; it must exist before any requests are made. Results record
-the actual candidate and its origin. This makes review a model task whose
-output can be inspected and rated. It is not an automatic judge score.
+the actual candidate and its origin. Neither candidate has known errors, so on
+these sets review only yields a claim count to inspect.
+
+`--set review-traps --tasks review` gives review a ground truth. Each
+synthetic entry appears twice: its cleaned reference unchanged (a clean
+control, where every reported claim is a false alarm) and the same reference
+with two planted errors from `data/review-traps/traps.json` (changed numbers
+and units, dropped negations, plans stated as done, reverted corrections,
+invented names). A planted error counts as found when one reported claim
+contains all words of any of its `markers`.
 
 A run creates `<UTC timestamp>-<label>/` containing:
 
@@ -147,14 +186,20 @@ LLM results contain these diagnostics:
 
 | Metric | Meaning |
 | --- | --- |
-| `hallucination_flags` / count | Distinct output numbers/date tokens (including English weekdays/months regardless of case), version strings, or capitalized/name-like tokens absent from the source. The individual lists preserve categories. Lower is better. |
+| `hallucination_flags` / count | Distinct output numbers, dates (weekdays, months), version strings, or capitalized name-like tokens absent from the source. Numbers compare by value, so "52%" for "52 percent", "-10" for "minus 10", "1.5L" for "1.5 L" and "18 November 2026" for "2026-11-18" are not flags. Lower is better. |
 | `content_preservation_recall` | Fraction of distinct source content terms retained by cleanup after stopword and filler removal. Higher is better; an empty source content set scores 1. |
 | `reference_wer` | Cleanup WER against an optional cleaned reference using the STT normalization. Lower is better. |
 | `json_parses`, `schema_valid` | Strict JSON parsing and schema validation for extract/review. Code fences, missing properties, extra properties, and NaN constants fail. |
-| `all_strings_grounded`, `ungrounded_fields` | For extract, every nested string field's content terms must occur in the source. Missing terms are listed with field paths. Invalid JSON has unknown grounding (`null`). |
-| `key_fact_recall`, `missing_key_facts` | Optional fixture diagnostics: each fact's normalized terms must all appear in the output, regardless of their order. Summaries may intentionally omit facts. |
+| `ungrounded_field_count`, `ungrounded_fields`, `all_strings_grounded` | For extract, every nested string field's canonical tokens must occur in the source. Missing terms are listed with field paths. Invalid JSON has unknown grounding (`null`). |
+| `key_fact_recall`, `key_facts_found` / `key_facts_total`, `missing_key_facts` | A fact is present when all its canonical tokens (stopwords dropped) occur within one window of its length plus three tokens, in any order. Canonical tokens equate renderings of a quantity: digits and number words, "%" and "percent", unit symbols and names, "minus 10" and "-10", "$5" and "5 dollars", ISO and written dates, singular and plural. The counts let reports pool facts across items. |
+| `superseded_value_mentions` / count | `superseded_values` that the output still states. Meaningful for summarize and extract, whose prompts ask for the final value only; a cleanup may legitimately narrate a correction. Lower is better. |
 | `compression_ratio` | Summary word count / source word count after normalization. Lower means shorter, not necessarily better. An empty source yields `null`. |
-| `unsupported_claim_count` | Review model's own number of reported unsupported claims. This is not trusted ground truth. |
+| `unsupported_claim_count` | Review model's own number of reported unsupported claims. Not ground truth. |
+| `seeded_error_recall`, `seeded_errors_detected` / `seeded_errors_total`, `missed_seeded_errors` | Review traps: planted errors named by a claim. Higher is better. |
+| `clean_false_alarms`, `unmatched_claim_count` | Review traps: claims reported on a clean control (lower is better), and claims on a seeded candidate that name no planted error (context only; they may be valid or duplicates). |
+| `not_accomplished_leaks`, `leaked_phrases` | Compile: unfinished-work phrases restated by an affirmative resume bullet or STAR result. A sentence restates a phrase when it shares at least 60% of its content tokens and states each of its numbers with the same unit, so "6 hours to 40 minutes" does not leak "4 hours to 40 minutes". Lower is better. |
+| `thinking_detected`, `reasoning_chars`, `chars_per_completion_token` | Evidence that the model reasoned despite `enable_thinking=false`; see above. |
+| `decode_tokens_per_s`, `prompt_tokens_per_s`, `first_token_s` | llama.cpp's own generation and prompt rates (`timings`), and time to first streamed token. Use these, not `tokens_per_s`, to compare quantizations. |
 | `wall_time_s` | Submission/request through completed response, including polling intervals for RunPod. |
 | `delayTime`, `executionTime` | RunPod-reported milliseconds; missing fields stay `null`. Cold model loads can be included in execution. |
 | `prompt_tokens`, `completion_tokens` | Server-reported counts; missing usage stays `null`. |
@@ -162,8 +207,8 @@ LLM results contain these diagnostics:
 | `estimated_cost_usd` | `(executionTime + delayTime) / 1000 / 3600 * GPU hourly USD`. Both timings must be present. Local HTTP cost is unknown (`null`). This requested comparison estimate is not an invoice calculation. |
 
 The lexical guard cannot prove faithfulness: it misses changed relationships,
-negations, and false claims that reuse source words. Sentence-initial capitals
-can produce false flags. A wrong pre-correction number can pass because it
+negations, changed units, and false claims that reuse source words. A new name
+that only appears sentence-initially is not flagged. A wrong pre-correction number can pass because it
 occurs in the source. Grounding requires exact normalized words and can reject
 valid paraphrases or inflections. Removing a false-start fact can reduce recall
 even when cleanup is correct. Punctuation normalization can also collapse
@@ -182,14 +227,36 @@ harness does not submit unrequested warmup calls or parallel jobs.
 ## Comparing and rating
 
 ```sh
-python -m msj_bench report \
-  /workspace/build/my-smart-journal-phase0/results/<run-a> \
-  /workspace/build/my-smart-journal-phase0/results/<run-b>
+python -m msj_bench report <run-dir>... [--baseline <series>] [--stored-metrics]
 ```
 
-This prints a comparison table and creates a timestamped comparison directory
-under the build results root. Use `report --out-dir <root>` to change it. The
-report command is fully offline and does not load `.env`.
+This prints a comparison and creates a timestamped comparison directory
+(`comparison.md` plus rating sheets) under the build results root. Use
+`report --out-dir <root>` to change it. The command is fully offline.
+
+Runs are grouped into series: the `--series` given at run time (the round
+script sets it), else the label without a `-long`, `-compile` or
+`-review-traps` suffix. The report has one table per dataset and task with one
+row per series, and marks the best value of each ranked column in bold (ties
+are not marked). Key facts, planted review errors and compile leaks are pooled
+over items and shown with their counts. "Same output as baseline" counts items
+whose output is byte-identical to the baseline's.
+
+Under each table, every other series gets its per-item difference from the
+baseline (the first run's series unless `--baseline` names one) with a 95%
+bootstrap interval over items and the number of items it did better and worse
+on. An interval that excludes 0 is starred. Read it as "would this difference
+hold on other entries like these": with 12, 6 or 6 items only large
+differences clear that bar, and sets with fewer than 6 shared items get no
+interval. Repeating a run at temperature 0 does not narrow these intervals; it
+only shows how deterministic the server is, which "Same output as baseline"
+between two runs of one configuration answers directly.
+
+By default the report re-scores every stored output with the current metric
+code and fixture annotations, so runs made before a metric change stay
+comparable; `--stored-metrics` skips that. Runs on other datasets keep their
+stored metrics, and the comparability notes at the end say so. The notes also
+flag tasks whose runs used different prompts, schemas, token caps or items.
 
 For each task, successful outputs are grouped by item ID and shuffled across
 runs. Every row gets an independent random anonymous ID, with source and output
@@ -216,6 +283,7 @@ export PYTHONDONTWRITEBYTECODE=1
 /workspace/build/my-smart-journal-phase0/.venv/bin/python -m pytest -q -n auto bench/tests
 ```
 
+The suite needs `PYTHONPATH=bench` unless the package is installed in the venv.
 Pytest caching is disabled in `pyproject.toml`; test temporary files are directed
 to `/workspace/build/my-smart-journal-phase0/pytest-tmp`. Tests use
 `httpx.MockTransport` and reject real socket connections. They also replace

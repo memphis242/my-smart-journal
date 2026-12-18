@@ -93,3 +93,30 @@ v1 read "accomplishments with metrics" narrowly: it left `metrics` empty and ski
 - Long-entry extractions need 730-1280 output tokens; the bench default `max_tokens` is now 3072 (1024 truncated 2 of 6). The backend default is 4096.
 - About $0.0017 per short entry and $0.003 per long entry for extraction.
 - Decision: Gemma-4-26B-A4B for summary, extraction, review and compile; Phi-4-mini for cleanup.
+
+## 12. Metrics v2 re-score (2026-12-18)
+
+Before comparing quantizations, the metrics were made quantity-aware (`bench/README.md`, "Deterministic metrics") and the stored
+Gemma-4-26B-A4B UD-Q4_K_XL outputs were re-scored with `msj_bench report`. No model was rerun.
+
+| Task (set) | Metric | Stored (v1) | Re-scored (v2) |
+|---|---|---|---|
+| summarize (short, 12) | key facts | 0.984 | 0.992 (118/119) |
+| summarize (short, 12) | flags/item | 0.083 | 0 |
+| summarize (long, 6) | key facts | 0.955 | 0.954 (124/130) |
+| summarize (long, 6) | flags/item | 0.5 | 0 |
+| extract v2 (short, 11 OK) | key facts | 0.964 | 0.990 (104/105) |
+| extract v2 (long, 6) | key facts | 0.899 | 0.900 (117/130) |
+| compile (3) | key facts | 0.832 | 0.868 (46/53) |
+| compile (3) | leaks | 2 | 0 of 14 |
+| compile (3) | flags/item | 1.67 | 0 |
+
+- Every v1 flag and both v1 compile leaks on this model were reformatting ("52%", "-10", "may", "Dad's", "Go-based") or shared
+  words ("Stop 2 mode ... mA" against "2 mA", "6 hours to 40 minutes" against "4 hours to 40 minutes").
+- "12 cm", "6.9" and "25 minutes" were key facts although the speaker corrected them away; they are now `superseded_values`.
+  The short summaries still state two of them (new "stale values" column).
+- v2 key facts are pooled over facts and need number and unit together, so some v1 hits that matched scattered words are now
+  misses ("600 motor starts" against "600 starts").
+- Review on cleanup candidates reported zero claims for all 12 items for both this model and Qwen3.5-9B, so it could not separate
+  models; `--set review-traps` (24 candidates, 24 planted errors) replaces it for comparisons.
+- The compile set grew from 3 to 6 periods (53 to 112 key facts, 14 to 31 traps); ids compile-01..03 are unchanged.
