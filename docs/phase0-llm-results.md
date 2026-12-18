@@ -120,3 +120,32 @@ Gemma-4-26B-A4B UD-Q4_K_XL outputs were re-scored with `msj_bench report`. No mo
 - Review on cleanup candidates reported zero claims for all 12 items for both this model and Qwen3.5-9B, so it could not separate
   models; `--set review-traps` (24 candidates, 24 planted errors) replaces it for comparisons.
 - The compile set grew from 3 to 6 periods (53 to 112 key facts, 14 to 31 traps); ids compile-01..03 are unchanged.
+
+## 13. Quantization and Qwen4 round (2026-12-18)
+
+One RTX PRO 6000 (96 GB) Pod, official llama.cpp `server-cuda12-b13449`, `--reasoning-budget 0`,
+16k context, temperature 0, metrics v2. Qwen4's per-layer n-gram table stays in host RAM
+(`-ot per_layer_token_embd=CPU`). Gemma UD-Q4_K_XL was run twice: every output was identical, so
+any difference between quants is a real model difference, not server noise. Qwen4 compile was
+re-run with `--max-tokens 6144` because Q4 and Q8 each hit the 3072 cap on one item.
+
+| Config | GPU GiB | Cleanup WER | Summary recall (short / long) | Summary length (short / long) | Extract recall (short / long) | Compile recall | Review traps found / false alarms | Decode tok/s |
+|---|---|---|---|---|---|---|---|---|
+| Gemma-4-26B-A4B UD-Q4_K_XL | 15.8 | 0.073 | 0.992 / 0.946 | 0.81 / 0.36 | 1.000 / 0.900 | 0.839 | 24/24 / 0 | 217 |
+| Gemma-4-26B-A4B Q8_0 | 25.0 | 0.072 | 0.992 / 0.938 | 0.82 / 0.36 | 1.000 / 0.862 | 0.821 | 24/24 / 0 | 204 |
+| Gemma-4-26B-A4B BF16 | 47.0 | 0.057 | 0.992 / 0.938 | 0.85 / 0.35 | 0.992 / 0.854 | 0.839 | 23/24 / 0 | 137 |
+| Qwen4-35B-A3B UD-Q4_K_XL | 24.7 + 11.5 RAM | 0.038 | 1.000 / 0.977 | 0.97 / 0.53 | 0.992 / 0.931 | 0.955 | 24/24 / 1 | 184 |
+| Qwen4-35B-A3B Q8_0 | 38.2 + 21.8 RAM | 0.036 | 1.000 / 0.992 | 0.95 / 0.51 | 1.000 / 0.954 | 0.982 | 24/24 / 1 | 181 |
+| Qwen4-35B-A3B BF16 | 68 used + 41 RAM | 0.035 | 1.000 / 0.992 | 0.96 / 0.52 | 1.000 / 0.923 | 0.973 | 24/24 / 0 | 137 |
+
+- Quantization does not matter measurably for either model: Q8 and BF16 differ from Q4 by a
+  point or two in both directions, and every per-item bootstrap interval includes zero. Keep 4-bit.
+- Qwen4 beats Gemma where the intervals exclude zero: compile recall +0.12 to +0.14 (better on 6/6
+  periods), cleanup WER roughly halved, long-summary recall +0.03 to +0.05.
+- Qwen4 costs: summaries barely compress (95-97% of source length on short entries vs 81%; about
+  52% vs 36% on long ones), extraction paraphrases more (more ungrounded fields, mostly inflected
+  words), some summaries mention corrected values ("I misspoke as 12 cm"), compile needs more
+  than 3072 output tokens, and decode is about 15% slower. Q4 needs a 32 GB GPU plus ~12 GB host RAM.
+- Qwen4's higher compile "leak" counts are metric false positives on inspection ("proposed the
+  dedup backfill ... for next quarter", "merged for firmware 2.5.0"); its wording overlaps traps more.
+- Qwen4 writes `**Done:**` markdown labels; the name guard now strips emphasis (they were all flagged).
