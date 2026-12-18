@@ -162,24 +162,36 @@ def rescore_run(summary: Mapping[str, Any], records: Sequence[Record]) -> tuple[
     compiling = summary.get("requested_tasks") == ["compile"]
     items: dict[str, Any] = {item.id: item for item in (load_compile_dataset(dataset) if compiling else load_dataset(dataset))}
     kept = 0
+    candidates_differ = 0
     result: list[dict[str, Any]] = []
     for record in records:
         updated = dict(record)
-        if record["status"] == "ok" and record["task"] != "stt":
+        if record["task"] != "stt":
             item = items.get(record["item_id"])
             source = (item.source if compiling else item.raw_transcript) if item is not None else None
+            seeded = getattr(item, "seeded_errors", None) is not None
             if source != record["source"]:
                 kept += 1
+            elif record["status"] != "ok":
+                # What an empty answer would have scored, so a failed item can count against the series.
+                assert item is not None
+                updated["failure_metrics"] = score_output(record["task"], item, "")
+            elif record["task"] == "review" and seeded and record.get("review_candidate") != item.reference_cleaned:
+                # The planted errors describe the current candidate, not the one this run reviewed.
+                candidates_differ += 1
             else:
                 assert item is not None
-                if record["task"] == "review" and item.seeded_errors is None:
+                if record["task"] == "review" and not seeded:
                     # The candidate was that run's cleanup output; there is no ground truth to re-read.
                     item = type(item)(item.id, item.raw_transcript)
                 updated["metrics"] = {**score_output(record["task"], item, record["output"]),
                                       "thinking_detected": record["metrics"].get("thinking_detected")}
         result.append(updated)
-    note = f"{label}: {kept} record(s) keep stored metrics (item missing from, or source differs in, the current {dataset} set)" if kept else None
-    return result, note
+    notes = [f"{kept} record(s) keep stored metrics (item missing from, or source differs in, the current {dataset} set)"] if kept else []
+    if candidates_differ:
+        notes.append(f"{candidates_differ} review record(s) keep stored metrics (the reviewed candidate differs from the "
+                     f"current {dataset} candidate, so the current planted errors do not describe it)")
+    return result, f"{label}: {'; '.join(notes)}" if notes else None
 
 
 @dataclass(frozen=True)
@@ -243,7 +255,9 @@ TASK_COLUMNS: Final[dict[str, tuple[Column, ...]]] = {
 COMMON_COLUMNS: Final = (
     Column("Truncated", "low", _total("truncated")), Column("Thinking", "low", _total("thinking_detected")),
     Column("Out tokens", None, _mean("completion_tokens")), Column("Chars/token", None, _mean("chars_per_completion_token")),
-    Column("Tok/s", "high", _mean("decode_tokens_per_s", "tokens_per_s")), Column("Wall s", None, _mean("wall_time_s")),
+    # Two sources, never mixed: the server's own decode rate, and completion tokens over request time (prefill included).
+    Column("Decode tok/s, server timings", "high", _mean("decode_tokens_per_s")),
+    Column("Tok/s, tokens over request time", None, _mean("tokens_per_s")), Column("Wall s", None, _mean("wall_time_s")),
 )
 # Per-item metrics whose paired difference against the baseline is reported, with the better direction.
 PAIRED_METRICS: Final[dict[str, tuple[tuple[str, str, str], ...]]] = {
@@ -279,8 +293,15 @@ def _row(cells: Sequence[str]) -> str:
     return "| " + " | ".join(str(c).replace("|", "\\|").replace("\n", " ") for c in cells) + " |"
 
 
-def _per_item(records: Sequence[Record], key: str) -> dict[str, float]:
-    return {r["item_id"]: float(r["metrics"][key]) for r in records if isinstance(r["metrics"].get(key), (int, float))}
+def _per_item(records: Sequence[Record], key: str, better: str = "low") -> dict[str, float]:
+    """Per-item values of a metric. For a higher-is-better metric a failed item counts as what an empty
+    answer scores (zero recall); a failed item has no value for a lower-is-better metric."""
+    values: dict[str, float] = {}
+    for record in records:
+        metrics = record["metrics"] if record["status"] == "ok" else record.get("failure_metrics", {}) if better == "high" else {}
+        if isinstance(metrics.get(key), (int, float)):
+            values[record["item_id"]] = float(metrics[key])
+    return values
 
 
 def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, baseline: str | None = None,
@@ -321,6 +342,12 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
         present = [series for series in order if series in by_series]
         ok = {series: [r for r in by_series[series][1] if r["status"] == "ok"] for series in present}
         item_count = max(len(by_series[series][1]) for series in present)
+        every = {series: by_series[series][1] for series in present}
+        failures = {series: len(every[series]) - len(ok[series]) for series in present if len(every[series]) != len(ok[series])}
+        if failures:
+            warnings.append(f"{task} on {dataset}: failed items ({', '.join(f'{series} {count}' for series, count in failures.items())}); "
+                            "means and pooled columns cover each series' successful items only, so no best is marked, and "
+                            "paired recall differences count a failed item as zero")
         columns = [c for c in (*TASK_COLUMNS.get(task, ()), *COMMON_COLUMNS) if any(c.value(ok[series])[0] is not None for series in present)]
         base_outputs = {r["item_id"]: r["output"] for r in ok.get(base, [])}
         lines += ["", f"## {task} - {dataset} ({item_count} items)", "",
@@ -332,7 +359,9 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
             for index, column in enumerate(columns):
                 value, shown = computed[series][index]
                 ranked = [computed[other][index][0] for other in present if computed[other][index][0] is not None]
-                best = (max(ranked) if column.better == "high" else min(ranked)) if column.better and len(ranked) > 1 and len(set(ranked)) > 1 else None
+                # No best when a series lacks the value or lost items: the rows do not cover the same thing.
+                comparable = not failures and len(ranked) == len(present) > 1 and len(set(ranked)) > 1
+                best = (max(ranked) if column.better == "high" else min(ranked)) if column.better and comparable else None
                 row.append(f"**{shown}**" if best is not None and value == best else shown)
             shared = [r for r in ok[series] if r["item_id"] in base_outputs]
             row.append("-" if series == base or not shared else
@@ -340,14 +369,14 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
             lines.append(_row(row))
         others = [series for series in present if series != base]
         paired = PAIRED_METRICS.get(task, ())
-        paired = tuple(spec for spec in paired if base in ok and _per_item(ok[base], spec[0])
-                       and any(_per_item(ok[series], spec[0]) for series in others))
+        paired = tuple(spec for spec in paired if base in ok and _per_item(every[base], spec[0], spec[2])
+                       and any(_per_item(every[series], spec[0], spec[2]) for series in others))
         if others and paired:
             table: list[str] = []
             for series in others:
                 row = [series]
                 for key, _header, better in paired:
-                    stats = paired_difference(_per_item(ok[series], key), _per_item(ok[base], key))
+                    stats = paired_difference(_per_item(every[series], key, better), _per_item(every[base], key, better))
                     if stats is None:
                         row.append("-")
                         continue

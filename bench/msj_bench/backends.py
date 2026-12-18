@@ -149,6 +149,23 @@ class RunPodLLM:
         return parse_chat(job.output, job.wall_time_s, job)
 
 
+STREAM_ERROR_LIMIT: Final = 300
+
+
+def _stream_error(error: Any) -> str:
+    """Code, type and message of a server error event, printable and bounded."""
+    fields = error if isinstance(error, dict) else {"message": error}
+    parts = [f"{key}={fields[key]}" for key in ("code", "type", "message") if isinstance(fields.get(key), (str, int))]
+    text = "; ".join(parts) or "no code or message given"
+    return "".join(char for char in text if char.isprintable())[:STREAM_ERROR_LIMIT]
+
+
+def _model_id(model: str) -> str:
+    """A model id that is a filesystem path is reduced to its file name; repository ids ("org/name:quant") stay."""
+    is_path = model.startswith(("/", "~", ".")) or "\\" in model or ("/" in model and model.casefold().endswith(".gguf"))
+    return Path(model.replace("\\", "/")).name if is_path else model
+
+
 class OpenAIBackend:
     def __init__(self, http: httpx.Client, *, base_url: str, model: str = "local",
                  api_key: str | None = None, timeout_s: float = 300, stream: bool = False) -> None:
@@ -195,15 +212,25 @@ class OpenAIBackend:
                         raise BenchmarkError("Streamed completion contained an event that is not valid JSON") from None
                     if not isinstance(chunk, dict):
                         raise BenchmarkError("Streamed completion event must be a JSON object")
+                    if chunk.get("error"):
+                        raise BenchmarkError(f"Server reported an error mid-stream after {len(content)} content events: "
+                                             f"{_stream_error(chunk['error'])}")
+                    choices = chunk.get("choices") or []
+                    if not isinstance(choices, list) or not all(
+                            isinstance(choice, dict) and isinstance(choice.get("delta") or {}, dict) for choice in choices):
+                        raise BenchmarkError("Streamed completion event has malformed choices; expected a list of "
+                                             "objects with a delta object")
                     for key in ("model", "usage", "timings"):
                         if chunk.get(key):
                             merged[key] = chunk[key]
-                    for choice in chunk.get("choices") or []:
+                    for choice in choices:
                         delta = choice.get("delta") or {}
                         for parts, key in ((content, "content"), (reasoning, "reasoning_content")):
                             if isinstance(delta.get(key), str) and delta[key]:
                                 parts.append(delta[key])
                                 first_token_s = first_token_s if first_token_s is not None else time.monotonic() - started
+                        if choice.get("finish_reason") is not None and not isinstance(choice["finish_reason"], str):
+                            raise BenchmarkError("Streamed completion event has a non-text finish_reason")
                         finish = choice.get("finish_reason") or finish
         except httpx.HTTPError as exc:
             raise BenchmarkError(f"POST stream failed with {type(exc).__name__} after {len(content)} content events; "
@@ -221,7 +248,7 @@ class OpenAIBackend:
         rows = data.get("data")
         if not isinstance(rows, list) or not all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in rows):
             raise BenchmarkError("GET /models returned no model list; the server cannot be asked which model it serves")
-        return [{"id": row["id"], **{key: value for key, value in (row.get("meta") or {}).items()
+        return [{"id": _model_id(row["id"]), **{key: value for key, value in (row.get("meta") or {}).items()
                                      if isinstance(value, (int, float)) and not isinstance(value, bool)}}
                 for row in rows]
 

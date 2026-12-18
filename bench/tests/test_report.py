@@ -123,3 +123,47 @@ def test_report_rescores_stored_outputs_with_current_metrics(tmp_path):
     text = compare_runs([run], tmp_path / "cmp")
     assert f"({len(item.key_facts)}/{len(item.key_facts)})" in text and "1 record(s) keep stored metrics" in text
     assert "keep stored metrics" not in compare_runs([run], tmp_path / "cmp2", rescore=False)
+
+
+def test_failed_items_block_best_marks_and_count_as_zero_recall():
+    from msj_bench.report import side_by_side
+    items = [f"i{n}" for n in range(8)]
+    full = _run("a", "synthetic", "summarize", {i: ("x", _facts(8)) for i in items})
+    partial = _run("b", "synthetic", "summarize", {i: ("y", _facts(10)) for i in items})
+    for record in partial[1][:2]:
+        record.update(status="error", error="request failed", failure_metrics={"key_fact_recall": 0.0})
+        del record["output"], record["metrics"]
+    text = side_by_side([full, partial])
+    assert "| 6/8 |" in text and "**" not in text
+    assert "failed items (b 2)" in text and "better on 6, worse on 2 of 8" in text and "-0.050 [" in text
+    assert "**1.000 (80/80)**" in side_by_side([full, _run("c", "synthetic", "summarize", {i: ("y", _facts(10)) for i in items})])
+
+
+def test_speed_columns_are_not_mixed_and_decode_rate_needs_every_series():
+    from msj_bench.report import side_by_side
+    timed = _run("timed", "synthetic", "summarize", {"i0": ("x", _facts(8))})
+    untimed = _run("untimed", "synthetic", "summarize", {"i0": ("y", _facts(8))})
+    timed[1][0]["performance"].update(decode_tokens_per_s=200.0, tokens_per_s=150.0)
+    untimed[1][0]["performance"].update(tokens_per_s=40.0)
+    text = side_by_side([timed, untimed])
+    assert "Decode tok/s, server timings" in text and "Tok/s, tokens over request time" in text
+    assert "| 200.000 | 150.000 |" in text and "| - | 40.000 |" in text and "**200.000**" not in text
+
+
+def test_rescore_keeps_stored_review_metrics_when_the_candidate_changed(tmp_path):
+    from msj_bench.datasets import load_dataset
+    from msj_bench.report import rescore_run
+    item = load_dataset("review-traps")[1]
+    stored = {"seeded_error_recall": 0.5, "seeded_errors_detected": 1, "seeded_errors_total": 2}
+    def run(candidate):
+        summary, records = _run("old", "review-traps", "review", {item.id: ('{"unsupported_claims": []}', dict(stored))})
+        records[0].update(source=item.raw_transcript, review_candidate=candidate)
+        return summary, records
+    same, note = rescore_run(*run(item.reference_cleaned))
+    assert note is None and same[0]["metrics"]["seeded_errors_detected"] == 0
+    changed, note = rescore_run(*run(item.reference_cleaned + " Extra sentence."))
+    assert changed[0]["metrics"]["seeded_errors_detected"] == 1 and "reviewed candidate differs" in note
+    failed = run(item.reference_cleaned)
+    failed[1][0].update(status="error")
+    rescored, _ = rescore_run(*failed)
+    assert rescored[0]["failure_metrics"]["seeded_error_recall"] == 0

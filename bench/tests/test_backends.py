@@ -128,3 +128,28 @@ def test_streamed_completion_is_reassembled_and_a_cut_stream_is_an_error():
     assert bodies[0]["stream"] is True and bodies[0]["stream_options"] == {"include_usage": True}
     assert (generation.text, generation.model, generation.completion_tokens, generation.finish_reason) == ("Hello world", "gemma", 3, "stop")
     assert generation.reasoning_chars == 2 and generation.decode_tokens_per_s == 50 and generation.first_token_s is not None
+
+
+def test_stream_error_event_and_malformed_choices_are_benchmark_errors():
+    def sse(*chunks):
+        return httpx.Response(200, text="".join(f"data: {json.dumps(chunk)}\n\n" for chunk in chunks))
+    start = {"choices": [{"delta": {"content": "Hel"}, "finish_reason": None}]}
+    replies = iter([sse(start, {"error": {"code": 500, "type": "server_error", "message": "context size exceeded " + "x" * 900}}),
+                    sse(start, {"choices": "oops"}), sse(start, {"choices": [{"delta": "oops"}]}),
+                    sse(start, {"choices": [{"delta": {}, "finish_reason": 7}]})])
+    with httpx.Client(transport=httpx.MockTransport(lambda request: next(replies))) as http:
+        backend = OpenAIBackend(http, base_url="http://pod.test/v1", stream=True)
+        with pytest.raises(BenchmarkError, match="mid-stream after 1 content events: code=500; type=server_error; message=context size") as raised:
+            backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+        assert len(str(raised.value)) < 420
+        for pattern in ("malformed choices", "malformed choices", "finish_reason"):
+            with pytest.raises(BenchmarkError, match=pattern):
+                backend.generate([{"role": "user", "content": "x"}], max_tokens=5)
+
+
+def test_served_model_paths_are_reduced_to_file_names():
+    ids = ["/workspace/models/private/gemma-Q8_0.gguf", "models/sub/qwen-BF16.gguf", "C:\\models\\x.gguf", "unsloth/gemma-4-26B-A4B-it-GGUF:Q8_0", "local"]
+    handler = lambda request: httpx.Response(200, json={"data": [{"id": model} for model in ids]})
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        listed = [row["id"] for row in OpenAIBackend(http, base_url="http://pod.test/v1").served_models()]
+    assert listed == ["gemma-Q8_0.gguf", "qwen-BF16.gguf", "x.gguf", "unsloth/gemma-4-26B-A4B-it-GGUF:Q8_0", "local"]
