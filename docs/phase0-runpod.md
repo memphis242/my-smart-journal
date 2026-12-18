@@ -5,7 +5,7 @@
 | Name | Endpoint ID | Worker (Hub release) | GPU pools | Model |
 |---|---|---|---|---|
 | msj-bench-whisper | b92qs7e2v6wi3n | runpod-workers/worker-faster_whisper 1.0.10 | AMPERE_16, AMPERE_24, ADA_24; min CUDA 12.3, no upper cap | Whisper large-v3-turbo (`"model": "turbo"`; the worker reports `"turbo"`) |
-| msj-bench-llm | rcybvy10rvnu2q | eniewold/llama-cpp-runpod b11723 | AMPERE_24, ADA_24, ADA_32_PRO; min CUDA 12.8 | unsloth/gemma-4-26B-A4B-it-GGUF UD-Q4_K_XL, ctx 16384 |
+| msj-bench-llm | rcybvy10rvnu2q | eniewold/llama-cpp-runpod b11723 (console-managed; replaced by our own worker, see CD below) | AMPERE_24, ADA_24, ADA_32_PRO; min CUDA 12.8 | unsloth/gemma-4-26B-A4B-it-GGUF UD-Q4_K_XL, ctx 16384 |
 
 Serverless prices (list-gpu-types, 2026-11-10): AMPERE_16 $0.58/hr, AMPERE_24 $0.75/hr, ADA_24 $1.34/hr, ADA_32_PRO $1.79/hr.
 
@@ -38,8 +38,39 @@ LLM (OpenAI passthrough; `max_tokens` is ignored outside this form):
 ## Follow-ups
 
 - Enable RunPod model caching (`LLAMA_CACHED_MODEL`) or a network volume to cut LLM cold start.
-- Swap LLM candidates via the `LLAMA_ARG_HF_REPO` / `LLAMA_HF_QUANT` env (new release per change).
+- Swap LLM candidates by editing `deploy/runpod-llm/endpoint.toml` (`LLAMA_ARG_HF_REPO` / `LLAMA_HF_QUANT`) and merging; see CD below.
 - Longer term: our own worker image combining STT + LLM so one cold start serves a whole batch.
+
+## CD for the LLM worker
+
+`deploy/runpod-llm/` holds our own llama.cpp worker image and `endpoint.toml`, the checked-in source of truth
+for the LLM endpoints (model, env, GPU pools, volume, scaling). `.github/workflows/runpod-llm-cd.yml` builds the
+image to GHCR on every merge to main that touches that directory, updates a staging endpoint, runs the one-item
+benchmark smoke (`msj_bench llm --set synthetic --limit 1 --tasks cleanup --expect-model ...`), then updates the
+production endpoint after a reviewer approves. Details: [deploy/runpod-llm/README.md](../deploy/runpod-llm/README.md).
+
+### One-time setup
+
+1. **GHCR visibility.** The first pipeline run creates the package `ghcr.io/<owner>/msj-runpod-llm` as private.
+   Either make it public (GitHub profile or org, Packages, `msj-runpod-llm`, Package settings, Change visibility;
+   the image holds no secrets) or keep it private and create a RunPod container registry credential for GHCR (a
+   token with `read:packages`), then set `registry = "<credential id>"` under `[image]` in `endpoint.toml`.
+2. **RunPod API key.** Create a RunPod API key (RunPod console, Settings, API Keys) with the `serverless:write`
+   scope, restricted to the endpoints if the console allows it. Store it as the repository secret
+   `RUNPOD_API_KEY` (Settings, Secrets and variables, Actions). It is only read by the deploy jobs.
+3. **Staging endpoint.** In the RunPod console create a second queue endpoint (for example `msj-bench-llm-staging`)
+   by cloning `msj-bench-llm`: same network volume `0z2iu0cso1`, region EU-RO-1, GPU pools, min CUDA 12.8, workers
+   min 0. Any image works for creation; the first pipeline run replaces it. Its max workers must be at least 1.
+   Add the repository variables `RUNPOD_STAGING_ENDPOINT_ID` (the new id) and `RUNPOD_PROD_ENDPOINT_ID`
+   (`rcybvy10rvnu2q`) under Settings, Secrets and variables, Actions, Variables.
+4. **Production approval.** Settings, Environments, New environment `runpod-production`; tick Required reviewers
+   and add yourself. The production job waits there until approved.
+5. **Reconcile `endpoint.toml` with the live endpoint** before the first run: the first `--apply` sets every field
+   present in the file. Compare `[workers]` (the live production endpoint is currently paused at max 0; the file
+   says max 1), and uncomment and fill `flashboot`, `idle_timeout_s`, `execution_timeout_ms` and `[scaling]` if the
+   endpoint's current values must be kept explicit.
+6. **First run.** Trigger it with Actions, RunPod LLM CD, Run workflow (branch main), and watch the staging smoke
+   before approving production.
 
 ## Candidate shortlist (from 2026-11-06 web research; verify model cards)
 

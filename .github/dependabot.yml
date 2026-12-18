@@ -32,3 +32,21 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  # The RunPod worker's base image (ghcr.io/ggml-org/llama.cpp, tag and digest pinned) and its
+  # Python requirements. A bump PR is built and smoke-tested by the RunPod LLM CD workflow after
+  # merge; see deploy/runpod-llm/README.md ("Bumping llama.cpp").
+  - package-ecosystem: docker
+    directory: /deploy/runpod-llm
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+
+  - package-ecosystem: pip
+    directory: /deploy/runpod-llm
+    schedule:
+      interval: weekly
+    groups:
+      runpod-llm:
+        patterns: ["*"]
+    open-pull-requests-limit: 2
