@@ -11,6 +11,19 @@ BENCH_ROOT: Final = Path(__file__).resolve().parents[1]
 AUDIO_SUFFIXES: Final = frozenset({".wav", ".m4a", ".mp3", ".ogg"})
 
 
+BUILTIN_SETS: Final = frozenset({"synthetic", "synthetic-long", "compile", "review-traps", "user"})
+REVIEW_TRAPS: Final = "review-traps"
+
+
+@dataclass(frozen=True)
+class SeededError:
+    """One factual error planted in a review candidate, and the words a reviewer's claim must use to name it."""
+    kind: str
+    find: str
+    replace: str
+    markers: tuple[str, ...]
+
+
 @dataclass(frozen=True)
 class JournalItem:
     id: str
@@ -18,6 +31,10 @@ class JournalItem:
     reference_cleaned: str | None = None
     key_facts: tuple[str, ...] = ()
     audio: Path | str | None = None
+    # Values the speaker stated and then corrected away; a summary or extraction should not repeat them.
+    superseded_values: tuple[str, ...] = ()
+    # None: an ordinary item. Empty: a clean review control. Otherwise the errors planted in reference_cleaned.
+    seeded_errors: tuple[SeededError, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -75,8 +92,10 @@ def _json_items(path: Path) -> list[JournalItem]:
         if reference is not None:
             reference = _text(reference, "reference_cleaned")
         facts = entry.get("key_facts", [])
-        if not isinstance(facts, list) or not all(isinstance(v, str) and v.strip() for v in facts):
-            raise BenchmarkError("key_facts must be a list of nonempty strings")
+        superseded = entry.get("superseded_values", [])
+        for field, values in (("key_facts", facts), ("superseded_values", superseded)):
+            if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
+                raise BenchmarkError(f"{field} must be a list of nonempty strings (item {item_id} in {path.name})")
         audio_value = entry.get("audio")
         audio: Path | str | None = None
         if audio_value is not None:
@@ -84,16 +103,55 @@ def _json_items(path: Path) -> list[JournalItem]:
             audio = value if value.startswith(("http://", "https://")) else (path.parent / value).resolve()
             if isinstance(audio, Path) and not audio.is_file():
                 raise BenchmarkError(f"Missing audio file for item {item_id}")
-        items.append(JournalItem(item_id, raw, reference, tuple(facts), audio))
+        items.append(JournalItem(item_id, raw, reference, tuple(facts), audio, tuple(superseded)))
+    return items
+
+
+def _review_trap_items(path: Path) -> list[JournalItem]:
+    """Review candidates with known answers, built from the synthetic set.
+
+    Each synthetic entry yields a clean control (its cleaned reference, which has no unsupported claims)
+    and a seeded candidate: the same reference with the edits listed in traps.json applied.
+    """
+    bases = {item.id: item for item in load_dataset("synthetic")}
+    try:
+        rows = json.loads((path / "traps.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise BenchmarkError(f"Cannot read valid review traps JSON: {path / 'traps.json'}") from None
+    items: list[JournalItem] = []
+    for row in rows:
+        base = bases.get(row.get("base")) if isinstance(row, dict) else None
+        edits = row.get("edits") if isinstance(row, dict) else None
+        if base is None or base.reference_cleaned is None or not isinstance(edits, list) or not edits:
+            raise BenchmarkError("Each review trap needs a synthetic base id with a cleaned reference and a nonempty edits list")
+        candidate = base.reference_cleaned
+        seeded: list[SeededError] = []
+        for edit in edits:
+            fields = [edit.get(key) for key in ("kind", "find", "replace")] if isinstance(edit, dict) else []
+            markers = edit.get("markers") if isinstance(edit, dict) else None
+            if not fields or not all(isinstance(v, str) and v for v in fields) or not isinstance(markers, list) \
+                    or not markers or not all(isinstance(m, str) and m.strip() for m in markers):
+                raise BenchmarkError(f"Review trap edits for {base.id} need kind, find, replace and markers")
+            kind, find, replace = fields
+            if candidate.count(find) != 1:
+                raise BenchmarkError(f"Review trap text {find!r} must occur exactly once in the candidate for {base.id}")
+            candidate = candidate.replace(find, replace)
+            seeded.append(SeededError(kind, find, replace, tuple(markers)))
+        items.append(JournalItem(f"{base.id}-clean", base.raw_transcript, base.reference_cleaned, seeded_errors=()))
+        items.append(JournalItem(f"{base.id}-seeded", base.raw_transcript, candidate, seeded_errors=tuple(seeded)))
     return items
 
 
 def load_dataset(dataset: str | Path, *, mode: str = "llm") -> tuple[JournalItem, ...]:
-    path = BENCH_ROOT / "data" / str(dataset) if str(dataset) in {"synthetic", "synthetic-long", "compile", "user"} else Path(dataset)
+    path = BENCH_ROOT / "data" / str(dataset) if str(dataset) in BUILTIN_SETS else Path(dataset)
     if not path.exists():
         raise BenchmarkError(f"Dataset does not exist: {path}")
     items: list[JournalItem] = []
-    files = sorted(path.glob("*.json")) if path.is_dir() else [path]
+    if str(dataset) == REVIEW_TRAPS:
+        items.extend(_review_trap_items(path))
+        files = []
+    else:
+        files = sorted(path.glob("*.json")) if path.is_dir() else [path]
     for file in files:
         items.extend(_json_items(file))
     if path.is_dir():

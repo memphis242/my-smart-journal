@@ -61,3 +61,65 @@ def test_failed_task_still_has_an_empty_sheet(tmp_path):
     with (tmp_path / "ratings-cleanup.csv").open() as handle:
         assert list(csv.DictReader(handle)) == []
     assert json.loads((tmp_path / "ratings-cleanup-key.json").read_text()) == []
+
+
+def _run(series, dataset, task, rows, **meta):
+    """rows: item id -> (output, metrics)."""
+    records = [{"item_id": item, "task": task, "source": f"source {item}", "output": output, "status": "ok",
+                "server_model": f"{series}.gguf", "metrics": metrics,
+                "performance": {"wall_time_s": 1.0, "completion_tokens": 10, "truncated": False}}
+               for item, (output, metrics) in rows.items()]
+    return ({"label": f"{series}-{dataset}", "series": series, "run_id": f"run-{series}-{dataset}-{task}", "dataset": dataset,
+             "requested_tasks": [task], "server_models": [f"{series}.gguf"], "prompt_sha256": {task: "p1"}, **meta}, records)
+
+
+def _facts(found, total=10):
+    return {"key_facts_found": found, "key_facts_total": total, "key_fact_recall": found / total, "hallucination_flag_count": 0}
+
+
+def test_side_by_side_groups_series_marks_best_and_reports_paired_differences():
+    from msj_bench.report import side_by_side
+    items = [f"i{n}" for n in range(8)]
+    base = _run("gemma-q4", "synthetic", "summarize", {i: ("same", _facts(8)) for i in items})
+    better = _run("gemma-q8", "synthetic", "summarize", {i: ("same" if i == "i0" else "other", _facts(8 if i == "i0" else 10)) for i in items})
+    compile_base = _run("gemma-q4", "compile", "compile", {"c1": ("x", {**_facts(5), "not_accomplished_leaks": 1, "not_accomplished_total": 5})})
+    compile_other = _run("gemma-q8", "compile", "compile", {"c1": ("y", {**_facts(5), "not_accomplished_leaks": 0, "not_accomplished_total": 5})},
+                         prompt_sha256={"compile": "p2"})
+    text = side_by_side([base, better, compile_base, compile_other])
+    assert text.count("## ") == 3 and "## summarize - synthetic (8 items)" in text and "## compile - compile (1 items)" in text
+    summarize, compiled = text.split("## summarize")[1], text.split("## compile - compile")[1].split("## summarize")[0]
+    assert "**0.975 (78/80)**" in summarize and "| 0.800 (64/80) |" in summarize and "| 1/8 |" in summarize
+    assert "+0.175 [" in summarize and "*; better on 7, worse on 0 of 8" in summarize
+    assert "**0.000 (0/5)**" in compiled and "too few items for an interval" in compiled
+    assert "0.500 (5/10)" in compiled and "**0.500 (5/10)**" not in compiled  # a tie is not a best
+    assert "different prompt versions" in text
+    reversed_baseline = side_by_side([base, better], baseline="gemma-q8")
+    assert "-0.175 [" in reversed_baseline
+    with pytest.raises(BenchmarkError, match="two runs"):
+        side_by_side([base, base])
+    with pytest.raises(BenchmarkError, match="--baseline"):
+        side_by_side([base], baseline="missing")
+
+
+def test_paired_difference_interval_covers_zero_for_noise():
+    from msj_bench.report import paired_difference
+    noisy = paired_difference({f"i{n}": (0.1 if n % 2 else -0.1) for n in range(12)}, {f"i{n}": 0.0 for n in range(12)})
+    assert noisy["low"] < 0 < noisy["high"] and (noisy["wins"], noisy["losses"], noisy["n"]) == (6, 6, 12)
+    assert paired_difference({"a": 1.0}, {"b": 1.0}) is None
+    assert paired_difference({"a": 1.0, "b": 2.0}, {"a": 0.0, "b": 0.0})["low"] is None
+
+
+def test_report_rescores_stored_outputs_with_current_metrics(tmp_path):
+    from msj_bench.datasets import load_dataset
+    item = load_dataset("synthetic")[2]
+    assert item.superseded_values == ("12 cm",)
+    stale = {"key_fact_recall": 0.0, "missing_key_facts": ["everything"]}
+    summary, records = _run("old", "synthetic", "summarize", {item.id: (item.reference_cleaned, stale), "gone": ("text", stale)})
+    records[0]["source"] = item.raw_transcript
+    run = tmp_path / "old"
+    run.mkdir()
+    write_json(run / "summary.json", {**summary, "tasks": {}})
+    _written = (run / "results.jsonl").write_text("\n".join(json.dumps(r) for r in records))
+    text = compare_runs([run], tmp_path / "cmp")
+    assert f"({len(item.key_facts)}/{len(item.key_facts)})" in text and "1 record(s) keep stored metrics" in text
+    assert "keep stored metrics" not in compare_runs([run], tmp_path / "cmp2", rescore=False)

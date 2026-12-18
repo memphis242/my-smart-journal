@@ -99,3 +99,64 @@ def test_guard_ignores_json_field_initial_words_and_contractions() -> None:
     source = "i will review the ring buffer and i am testing it"
     output = '{"actions": ["Reviewed ring buffer", "Testing it"], "note": "I’ll test; I’m done"}'
     assert faithfulness_guard(source, output)["unsupported_names"] == []
+
+
+@pytest.mark.parametrize(("first", "second"), [
+    ("52 percent", "52%"), ("minus 10 C", "-10 °C"), ("3.3V", "3.3 volts"), ("six partitions", "6 partitions"),
+    ("$18.50", "18.5 dollars"), ("17 terabytes per day", "17 TB/day"), ("2026-11-18", "November 18th, 2026"),
+    ("11:59 pm", "23:59"), ("twenty-five kilohertz", "25 kHz"), ("31 degrees Celsius", "31°C"),
+    ("10,000 bytes", "10000 bytes"), ("Jules Reed's", "jules reed"), ("one hundred percent", "100%"), ("Nov 2", "2 November"),
+])
+def test_canonical_tokens_equate_renderings_of_one_quantity(first, second):
+    from msj_bench.metrics import canonical_tokens
+    assert sorted(canonical_tokens(first)) == sorted(canonical_tokens(second))
+
+
+@pytest.mark.parametrize(("first", "second"), [("12 mm", "12 cm"), ("3.5", "35"), ("v2", "v3"), ("-10 C", "10 C"),
+                                               ("2.5.0", "2.5"), ("14:30", "14:45"), ("6 hours", "4 hours")])
+def test_canonical_tokens_keep_real_differences(first, second):
+    from msj_bench.metrics import canonical_tokens
+    assert canonical_tokens(first) != canonical_tokens(second)
+
+
+def test_key_facts_match_reformatted_values_but_need_number_and_unit_together():
+    from msj_bench.metrics import key_fact_metrics
+    output = "Idle current fell 52% at -10 C; 6 partitions, rolloff -40 dB/decade. Review Wednesday at 2:30 pm with Mira Vale's team."
+    facts = ("52 percent", "minus 10 C", "six partitions", "minus 40 dB per decade", "14:30", "Mira Vale")
+    assert key_fact_metrics(facts, output)["missing_key_facts"] == []
+    scattered = "We ran 2 trials. Much later the ADC sampled in kHz ranges, somewhere between one and many more of them."
+    result = key_fact_metrics(("2 kHz", "ADC"), scattered)
+    assert result["missing_key_facts"] == ["2 kHz"] and (result["key_facts_found"], result["key_facts_total"]) == (1, 2)
+
+
+def test_guard_accepts_reformatting_and_still_flags_changed_values():
+    source = ("Thermal chamber at minus 10 C, about 52 percent less, 1.5 L of water, plus 2% offset, due 2026-11-18. "
+              "My dad's Go service ran at 3 volts and it may work; 17 terabytes per day.")
+    same = ("At -10 C (52% less) with 1.5L and a +2% offset, due 18 November 2026 (Nov 18). Dad's Go-based service at 3 V may "
+            "work. Status: Completed/Resolved. 17 TB per day.")
+    assert faithfulness_guard(source, same)["hallucination_flags"] == []
+    changed = faithfulness_guard(source, "At -12 C, 25% less with 1.5 L, due 2026-11-19 in May 2027 when Morgan ran it at 3 V.")
+    assert set(changed["hallucination_flags"]) == {"-12", "25%", "2026-11-19", "2027", "May", "Morgan"}
+    assert faithfulness_guard("It was 10 C outside.", "It was -10 C outside.")["hallucination_flags"] == ["-10"]
+
+
+def test_superseded_values_and_review_have_no_recall_noise():
+    summary = llm_metrics("summarize", "The review is Tuesday, no wait, Wednesday. Error was 12 mm, not 12 cm.",
+                          "Review on Tuesday; error 12 mm.", key_facts=("Wednesday", "12 mm"), superseded_values=("Tuesday", "12 cm"))
+    assert summary["superseded_value_mentions"] == ["Tuesday"] and summary["key_fact_recall"] == .5
+    review = llm_metrics("review", "a source", '{"unsupported_claims": []}', key_facts=("Wednesday",))
+    assert "key_fact_recall" not in review and "hallucination_flag_count" not in review
+
+
+def test_review_with_seeded_errors_is_scored_against_them():
+    from msj_bench.datasets import SeededError
+    from msj_bench.metrics import review_metrics
+    seeded = (SeededError("changed_number", "85 ms", "58 ms", ("58",)),
+              SeededError("plan_as_done", "Nobody has deployed", "We deployed", ("deployed", "production")))
+    found = review_metrics(json.dumps({"unsupported_claims": ["Median fell to 58 ms (source: 85 ms)", "Python was used"]}), seeded)
+    assert (found["seeded_errors_detected"], found["seeded_error_recall"], found["unmatched_claim_count"]) == (1, .5, 1)
+    assert found["missed_seeded_errors"] == ["plan_as_done: Nobody has deployed -> We deployed"] and found["clean_false_alarms"] is None
+    clean = review_metrics(json.dumps({"unsupported_claims": ["one", "two"]}), ())
+    assert clean["clean_false_alarms"] == 2 and clean["seeded_error_recall"] is None
+    assert review_metrics("not json", seeded)["seeded_error_recall"] == 0
+    assert "seeded_error_recall" not in review_metrics('{"unsupported_claims": []}', None)

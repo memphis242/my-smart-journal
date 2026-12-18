@@ -9,15 +9,15 @@ import os
 from pathlib import Path
 import re
 import sys
-from typing import Any
+from typing import Any, Final
 
 from dotenv import load_dotenv
 import httpx
 
-from .backends import LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend
+from .backends import LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
-from .datasets import BENCH_ROOT, JournalItem, load_dataset, load_compile_dataset
-from .metrics import compile_metrics, llm_metrics, performance_metrics, stt_metrics
+from .datasets import BENCH_ROOT, REVIEW_TRAPS, JournalItem, load_dataset, load_compile_dataset
+from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
 from .runpod_client import BenchmarkError, RunPodClient
 from .tasks import TASK_NAMES, compile_schema_for, messages_for, resource_path, task_schema
@@ -40,8 +40,17 @@ def parser() -> argparse.ArgumentParser:
             sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
             sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
             sub.add_argument("--max-tokens", type=int, help="Positive output token cap for each request")
+            sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
+                                              "puts runs of one series on one row (default: the label)")
+            sub.add_argument("--stream", action="store_true",
+                             help="openai backend: stream the response so an HTTP proxy time limit cannot cut it")
+            sub.add_argument("--allow-thinking", action="store_true",
+                             help="Record reasoning output as a metric instead of failing the item")
     report = commands.add_parser("report", help="Compare runs and create blind rating sheets")
     report.add_argument("results_dirs", nargs="+", type=Path)
+    report.add_argument("--baseline", help="Series that differences are measured against (default: the first run's)")
+    report.add_argument("--stored-metrics", action="store_true",
+                        help="Use the metrics stored in each run instead of re-scoring outputs with the current metrics")
     report.add_argument("--out-dir", type=Path, default=DEFAULT_BUILD / "results", help="Comparison root outside the source tree")
     return cli
 
@@ -53,6 +62,32 @@ def _runpod(http: httpx.Client, config: Config, endpoint: str) -> RunPodClient:
     return RunPodClient(http, api_key=key, endpoint_id=endpoint, api_base=config.api_base,
                         timeout_s=config.timeout_s, request_timeout_s=config.request_timeout_s,
                         poll_initial_s=config.poll_initial_s, poll_max_s=config.poll_max_s, backoff=config.backoff)
+
+
+MIN_CONTEXT_TOKENS: Final = 8192
+
+
+def _preflight(backend: OpenAIBackend, expect_model: str | None, max_tokens: int) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
+    """Ask the server what it serves before any generation, so a wrong model or quantization costs nothing.
+
+    The model list is required when --expect-model is given and best-effort otherwise.
+    """
+    try:
+        models: list[dict[str, Any]] | None = backend.served_models()
+    except BenchmarkError as exc:
+        if expect_model:
+            raise BenchmarkError(f"Cannot verify --expect-model {expect_model!r} before the run: {exc}") from exc
+        models = None
+    if expect_model and models is not None and not any(expect_model.casefold() in row["id"].casefold() for row in models):
+        raise BenchmarkError(f"Server lists models {[row['id'] for row in models]}, none containing --expect-model "
+                             f"{expect_model!r}; load the intended model (and quantization) or correct the expectation")
+    props = backend.server_props()
+    context = props.get("n_ctx") if props else None
+    if isinstance(context, int) and context < MIN_CONTEXT_TOKENS + max_tokens:
+        print(f"Warning: server context is {context} tokens per slot, below {MIN_CONTEXT_TOKENS} prompt + {max_tokens} "
+              "output tokens; long prompts may be truncated or rejected. Raise --ctx-size or lower --parallel on the server",
+              file=sys.stderr, flush=True)
+    return models, props
 
 
 def _new_directory(root: Path, label: str) -> Path:
@@ -94,27 +129,39 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError("--max-tokens must be positive")
         if "review" in tasks and "cleanup" not in tasks and any(item.reference_cleaned is None for item in items):
             raise BenchmarkError("Review without cleanup requires a reference_cleaned candidate for every item")
+        if str(args.dataset) == REVIEW_TRAPS and tasks != ("review",):
+            raise BenchmarkError(f"--set {REVIEW_TRAPS} holds prepared review candidates; run it with --tasks review only")
+        if args.stream and args.backend == "runpod":
+            raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
     # A missing .env is valid when credentials are supplied through the environment.
     _loaded = load_dotenv(BENCH_ROOT.parent / ".env", override=False)
     backend_name = "runpod" if args.command == "stt" else args.backend
     with httpx.Client(follow_redirects=False) as http:
         llm: LLMBackend | None = None
         whisper: WhisperBackend | None = None
+        served_models: list[dict[str, Any]] | None = None
+        server_props: dict[str, Any] | None = None
         if args.command == "stt":
             whisper = WhisperBackend(_runpod(http, config, config.stt_endpoint), args.model or config.stt_model)
         elif backend_name == "runpod":
             llm = RunPodLLM(_runpod(http, config, config.llm_endpoint), args.model or config.llm_model)
         else:
-            llm = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
-                                model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
-                                timeout_s=config.openai_timeout_s)
+            openai = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
+                                   model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
+                                   timeout_s=config.openai_timeout_s, stream=args.stream)
+            llm = openai
+            served_models, server_props = _preflight(openai, args.expect_model, max_tokens)
+        requested_model = args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model)
         directory = _new_directory(args.out_dir or config.out_dir, args.label)
         metadata: dict[str, Any] = {
             "format_version": 1, "run_id": directory.name, "label": args.label,
+            "series": getattr(args, "series", None) or args.label, "metrics_version": METRICS_VERSION,
+            "served_models": served_models, "server_props": server_props,
+            "stream": bool(getattr(args, "stream", False)), "thinking_allowed": bool(getattr(args, "allow_thinking", False)),
             "created_at": datetime.now(timezone.utc).isoformat(), "backend": backend_name,
             "dataset": str(args.dataset), "dataset_sha256": _fingerprint(items),
             "item_ids": [item.id for item in items], "requested_tasks": list(tasks),
-            "requested_model": args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model),
+            "requested_model": requested_model,
             "endpoint_id": (config.stt_endpoint if args.command == "stt" else config.llm_endpoint) if backend_name == "runpod" else None,
             "max_tokens": max_tokens if args.command == "llm" else None,
             "gpu_hourly_usd": config.hourly_usd if backend_name == "runpod" else None,
@@ -153,14 +200,21 @@ def benchmark(args: argparse.Namespace) -> int:
                                 prompt_source = json.dumps({"period": item.period, "purpose": item.purpose, "entries": list(item.entries)}, ensure_ascii=False) if task == "compile" else item.raw_transcript
                                 generation = llm.generate(messages_for(task, prompt_source, candidate=candidate),
                                                           max_tokens=max_tokens, schema=compile_schema_for([e["date"] for e in item.entries]) if task == "compile" else task_schema(task))
-                                if args.expect_model and args.expect_model.casefold() not in (generation.model or "").casefold():
+                                # Some servers echo the request's model name; then only the preflight listing identifies the model.
+                                echoed = served_models is not None and generation.model == requested_model
+                                if args.expect_model and not echoed and args.expect_model.casefold() not in (generation.model or "").casefold():
                                     raise BenchmarkError(f"Server model {generation.model!r} does not match "
                                                          f"--expect-model {args.expect_model!r} (stale worker?)")
+                                evidence = thinking_evidence(generation)
+                                if evidence and not args.allow_thinking:
+                                    raise BenchmarkError(
+                                        f"Reasoning output detected although enable_thinking=false was requested: {evidence}. "
+                                        "The chat template ignored the switch; start the server with --jinja and "
+                                        "--reasoning-budget 0 (or fix the template), or pass --allow-thinking to record it")
                                 if task == "cleanup":
                                     cleanup_output = generation.text
-                                metrics = (compile_metrics(generation.text, item, task_schema(task)) if task == "compile" else
-                                           llm_metrics(task, item.raw_transcript, generation.text,
-                                                       item.reference_cleaned, item.key_facts))
+                                metrics = score_output(task, item, generation.text)
+                                metrics["thinking_detected"] = evidence is not None
                             record.update(output=generation.text, server_model=generation.model, metrics=metrics,
                                           performance=performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None))
                         except BenchmarkError as exc:
@@ -184,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "report":
             directory = _new_directory(args.out_dir, "comparison")
-            print(compare_runs(args.results_dirs, directory), end="")
+            print(compare_runs(args.results_dirs, directory, baseline=args.baseline, rescore=not args.stored_metrics), end="")
             print(f"Rating sheets and comparison: {directory}")
             return 0
         return benchmark(args)

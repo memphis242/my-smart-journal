@@ -17,6 +17,8 @@ def test_cli_llm_all_tasks_and_comparison_offline(tmp_path, monkeypatch, empty_e
     requests = []
     outputs = iter(["Mira tested v2 at 3.5 V.", "Mira tested v2.", json.dumps(empty_extraction), '{"unsupported_claims": []}'])
     def handler(request):
+        if request.method == "GET":
+            return httpx.Response(404)
         requests.append(json.loads(request.content))
         return httpx.Response(200, json={"model": "server-model", "choices": [{"message": {"content": next(outputs)}, "finish_reason": "stop"}],
                                        "usage": {"prompt_tokens": 30, "completion_tokens": 10}})
@@ -60,6 +62,8 @@ def test_cli_failure_is_recorded_and_remaining_tasks_continue(tmp_path, monkeypa
     calls = []
     real_client = httpx.Client
     def handler(request):
+        if request.method == "GET":
+            return httpx.Response(404)
         calls.append(request)
         if len(calls) == 1:
             return httpx.Response(500, text="never reflect remote error contents")
@@ -83,3 +87,93 @@ def test_config_and_output_validation(tmp_path):
     _written = path.write_text('[runpod]\ntimeout_s = -1\n')
     with pytest.raises(BenchmarkError, match="timeout_s"):
         load_config(path)
+
+
+def _serve(monkeypatch, chat, *, models=("models/gemma-4-26B-A4B-it-Q8_0.gguf",), props=None):
+    """Fake llama-server: /v1/models, /props and a chat handler; returns the list of chat request bodies."""
+    bodies = []
+    real_client = httpx.Client
+    def handler(request):
+        if request.url.path == "/v1/models":
+            return httpx.Response(200, json={"data": [{"id": m, "meta": {"size": 2**34, "n_params": 26_000_000_000}} for m in models]})
+        if request.url.path == "/props":
+            return httpx.Response(200, json=props) if props else httpx.Response(404)
+        bodies.append(json.loads(request.content))
+        return chat(request)
+    monkeypatch.setattr("msj_bench.run.httpx.Client", lambda **kwargs: real_client(transport=httpx.MockTransport(handler), **kwargs))
+    return bodies
+
+
+def _one_item(tmp_path):
+    dataset = tmp_path / "one.json"
+    _written = dataset.write_text(json.dumps({"id": "one", "raw_transcript": "Um, Mira tested v2 at 3.5 V."}))
+    return ["llm", "--set", str(dataset), "--backend", "openai", "--tasks", "cleanup", "--out-dir", str(tmp_path / "out"), "--label", "x"]
+
+
+def _reply(content, **extra):
+    message = {"content": content, **{k: v for k, v in extra.items() if k == "reasoning_content"}}
+    return httpx.Response(200, json={"model": extra.get("model", "local"), "choices": [{"message": message, "finish_reason": "stop"}],
+                                     "usage": {"prompt_tokens": 20, "completion_tokens": extra.get("completion_tokens", 8)}})
+
+
+def test_expect_model_is_checked_against_the_server_listing_before_any_generation(tmp_path, monkeypatch, capsys):
+    bodies = _serve(monkeypatch, lambda request: _reply("Mira tested v2 at 3.5 V."))
+    assert main([*_one_item(tmp_path), "--expect-model", "Q4_K_XL"]) == 1
+    assert not bodies and not (tmp_path / "out").exists()
+    assert "Q8_0" in capsys.readouterr().err
+    # The server echoes the request model name ("local"); the listing is what identifies the quantization.
+    assert main([*_one_item(tmp_path), "--expect-model", "q8_0", "--series", "gemma-q8"]) == 0
+    directory, = (tmp_path / "out").iterdir()
+    run = json.loads((directory / "run.json").read_text())
+    assert run["served_models"][0]["size"] == 2**34 and run["series"] == "gemma-q8" and run["metrics_version"] >= 2
+
+
+def test_expect_model_needs_a_model_listing(tmp_path, monkeypatch, capsys):
+    real_client = httpx.Client
+    monkeypatch.setattr("msj_bench.run.httpx.Client",
+                        lambda **kwargs: real_client(transport=httpx.MockTransport(lambda request: httpx.Response(404)), **kwargs))
+    assert main([*_one_item(tmp_path), "--expect-model", "gemma"]) == 1
+    assert "Cannot verify --expect-model" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("extra", [{"reasoning_content": "Let me think."}, {"completion_tokens": 400}])
+def test_reasoning_output_fails_the_item_unless_allowed(tmp_path, monkeypatch, extra):
+    _bodies = _serve(monkeypatch, lambda request: _reply("Mira tested v2 at 3.5 V.", **extra))
+    assert main(_one_item(tmp_path)) == 1
+    first, = (tmp_path / "out").iterdir()
+    record = json.loads((first / "results.jsonl").read_text())
+    assert record["status"] == "error" and "enable_thinking" in record["error"] and "think." not in record["error"]
+    assert main([*_one_item(tmp_path), "--allow-thinking", "--label", "allowed"]) == 0
+    allowed, = [d for d in (tmp_path / "out").iterdir() if d.name.endswith("allowed")]
+    assert json.loads((allowed / "results.jsonl").read_text())["metrics"]["thinking_detected"] is True
+
+
+def test_api_key_is_sent_but_never_written(tmp_path, monkeypatch):
+    seen = []
+    def chat(request):
+        seen.append(request.headers.get("authorization"))
+        return _reply("Mira tested v2 at 3.5 V.")
+    _bodies = _serve(monkeypatch, chat, props={"default_generation_settings": {"n_ctx": 16384}, "total_slots": 1,
+                                               "model_path": "/models/private-dir/gemma-Q8_0.gguf", "chat_template": "{{ x }}"})
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-offline-secret")
+    assert main(_one_item(tmp_path)) == 0
+    assert seen == ["Bearer sk-offline-secret"]
+    directory, = (tmp_path / "out").iterdir()
+    written = "".join(path.read_text() for path in directory.iterdir())
+    assert "sk-offline-secret" not in written and "private-dir" not in written
+    assert json.loads((directory / "run.json").read_text())["server_props"]["model_file"] == "gemma-Q8_0.gguf"
+
+
+def test_review_traps_run_scores_seeded_errors(tmp_path, monkeypatch):
+    def chat(request):
+        candidate = json.loads(json.loads(request.content)["messages"][-1]["content"])["candidate"]
+        claims = ["The review is on Tuesday"] if "Tuesday" in candidate else []
+        return _reply(json.dumps({"unsupported_claims": claims}), completion_tokens=12)
+    _bodies = _serve(monkeypatch, chat)
+    args = ["llm", "--set", "review-traps", "--backend", "openai", "--out-dir", str(tmp_path / "out"), "--label", "traps", "--limit", "2"]
+    assert main([*args, "--tasks", "cleanup,review"]) == 1
+    assert main([*args, "--tasks", "review"]) == 0
+    directory, = (tmp_path / "out").iterdir()
+    clean, seeded = [json.loads(line)["metrics"] for line in (directory / "results.jsonl").read_text().splitlines()]
+    assert clean["clean_false_alarms"] == 0 and clean["seeded_error_recall"] is None
+    assert seeded["seeded_errors_detected"] == 1 and seeded["seeded_errors_total"] == 2

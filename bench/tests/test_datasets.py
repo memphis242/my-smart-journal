@@ -63,3 +63,26 @@ def test_manifest_audio_paths_are_relative_and_not_duplicated(tmp_path):
     item, = load_dataset(tmp_path, mode="stt")
     assert item.id == "custom-id"
     assert item.audio == tmp_path / "record.wav"
+
+
+def test_review_traps_pair_each_synthetic_entry_with_a_clean_and_a_seeded_candidate():
+    from msj_bench.datasets import load_dataset
+    bases = {item.id: item for item in load_dataset("synthetic")}
+    traps = load_dataset("review-traps")
+    assert len(traps) == 2 * len(bases)
+    for clean, seeded in zip(traps[::2], traps[1::2], strict=True):
+        base = bases[clean.id.removesuffix("-clean")]
+        assert seeded.id == f"{base.id}-seeded" and clean.raw_transcript == seeded.raw_transcript == base.raw_transcript
+        assert clean.reference_cleaned == base.reference_cleaned and clean.seeded_errors == ()
+        assert seeded.seeded_errors and seeded.reference_cleaned != base.reference_cleaned
+        for error in seeded.seeded_errors:
+            assert error.replace in seeded.reference_cleaned and error.find not in seeded.reference_cleaned and error.markers
+
+
+def test_superseded_values_are_stated_in_the_source_and_are_not_key_facts():
+    from msj_bench.datasets import load_dataset
+    annotated = [item for name in ("synthetic", "synthetic-long") for item in load_dataset(name) if item.superseded_values]
+    assert len(annotated) >= 5
+    for item in annotated:
+        assert all(value in item.raw_transcript for value in item.superseded_values)
+        assert not set(item.superseded_values) & set(item.key_facts)
