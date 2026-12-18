@@ -40,6 +40,11 @@ _REPOSITORY = re.compile(r"[a-z0-9.-]+(:[0-9]+)?(/[a-z0-9._-]+)+")
 _POOL = re.compile(r"[A-Z0-9_]+")
 _CUDA = re.compile(r"\d+\.\d+")
 _ID = re.compile(r"[A-Za-z0-9_-]+")
+_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
+# Credential-shaped values (Hugging Face, RunPod and OpenAI-style keys) must not live in this public file.
+_SECRET_VALUE = re.compile(r"(?<![A-Za-z0-9])(hf_|rpa_|sk-)[A-Za-z0-9_-]{10,}")
+# llama-server flags that carry credentials; they would be visible in the worker's argv and in this file.
+FORBIDDEN_SERVER_FLAGS = frozenset({"-hft", "--hf-token", "--api-key", "--api-key-file"})
 _FLASHBOOT = ("OFF", "FLASHBOOT", "PRIORITY_FLASHBOOT")
 _SCALING = ("QUEUE_DELAY", "REQUEST_COUNT")
 _TOP_LEVEL = {"image", "env", "gpu", "storage", "workers", "scaling", "flashboot",
@@ -117,6 +122,14 @@ def _check_env(env: Mapping[str, Any], where: str) -> dict[str, str]:
                 f"{where}.{name} looks like a secret but is not a RunPod secret reference. This file is "
                 "public: create the value as a RunPod secret and reference it as \"{{ RUNPOD_SECRET_<name> }}\"."
             )
+        if _SECRET_VALUE.search(value):
+            raise ConfigError(f"{where}.{name} contains a credential-shaped value (hf_, rpa_ or sk- prefix). "
+                              "This file is public: use a RunPod secret reference instead.")
+        if name == "LLAMA_SERVER_CMD_ARGS":
+            used = sorted(FORBIDDEN_SERVER_FLAGS & {arg.split("=", 1)[0] for arg in value.split()})
+            if used:
+                raise ConfigError(f"{where}.{name} must not contain {', '.join(used)}: credentials do not belong "
+                                  "in command-line flags; use a RunPod secret reference in an env variable.")
         checked[name] = value
     return checked
 
@@ -140,13 +153,12 @@ def validate(config: Mapping[str, Any], role: str | None = None) -> dict[str, An
     for name, override in roles.items():
         if not isinstance(override, dict):
             raise ConfigError(f"[role.{name}] must be a table")
-        _unknown(override, {"env", "workers"}, f"[role.{name}]")
-        _check_env(_table(override, "env"), f"[role.{name}.env]")
+        # Only scaling may differ per role: the model and env are shared so staging proves what production runs.
+        _unknown(override, {"workers"}, f"[role.{name}]")
 
     env = dict(_table(config, "env", required=True))
     workers = dict(_table(config, "workers", required=True))
     if role is not None and role in roles:
-        env.update(_table(roles[role], "env"))
         workers.update(_table(roles[role], "workers"))
     env = _check_env(env, "[env]")
     if not (env.get("LLAMA_ARG_HF_REPO") or env.get("LLAMA_ARG_MODEL") or env.get("LLAMA_SERVER_CMD_ARGS")):
@@ -208,15 +220,20 @@ def validate(config: Mapping[str, Any], role: str | None = None) -> dict[str, An
     }
 
 
-def render(config: Mapping[str, Any], role: str, image_tag: str) -> dict[str, Any]:
-    """Return the JSON body of ``PATCH /v2/serverless/{id}`` for ``role`` and ``image_tag``."""
+def render(config: Mapping[str, Any], role: str, image_tag: str, image_digest: str | None = None) -> dict[str, Any]:
+    """Return the JSON body of ``PATCH /v2/serverless/{id}`` for ``role``, ``image_tag`` and optional digest."""
     if not _IMAGE_TAG.fullmatch(image_tag):
         raise ConfigError(f"--image-tag {image_tag!r} is not a valid image tag")
+    if image_digest is not None and not _DIGEST.fullmatch(image_digest):
+        raise ConfigError(f"--image-digest {image_digest!r} must look like sha256:<64 hex digits>")
     v = validate(config, role)
     env = {**v["env"], "MSJ_IMAGE_TAG": image_tag}
     gpu: dict[str, Any] = {"pools": v["pools"]}
     if v["min_cuda"] is not None:
+        # RunPod rejects a floor together with a non-empty allow-list, and an explicit empty list
+        # clears an allow-list the endpoint may still carry.
         gpu["minCudaVersion"] = v["min_cuda"]
+        gpu["allowedCudaVersions"] = []
     if v["count"] is not None:
         gpu["count"] = v["count"]
     workers: dict[str, Any] = {"min": v["workers_min"], "max": v["workers_max"]}
@@ -224,7 +241,7 @@ def render(config: Mapping[str, Any], role: str, image_tag: str) -> dict[str, An
         workers["idleTimeout"] = v["idle"]
     if v["init"] is not None:
         workers["initTimeout"] = v["init"]
-    body: dict[str, Any] = {"image": f"{v['repository']}:{image_tag}", "env": env, "gpu": gpu, "workers": workers}
+    body: dict[str, Any] = {"image": f"{v['repository']}:{image_tag}" + (f"@{image_digest}" if image_digest else ""), "env": env, "gpu": gpu, "workers": workers}
     if v["registry"] is not None:
         body["registry"] = v["registry"]
     if v["volume"] is not None:
@@ -272,7 +289,8 @@ def _clean(value: object) -> str:
     return "".join(ch for ch in str(value) if ch.isprintable())[:_FIELD_LIMIT]
 
 
-def describe_http_error(status: int, endpoint_id: str, body: bytes, retry_after: str | None = None) -> str:
+def describe_http_error(status: int, endpoint_id: str, body: bytes, retry_after: str | None = None,
+                        method: str = "PATCH") -> str:
     """A safe, actionable message for a failed update; only whitelisted problem fields are shown."""
     fields: dict[str, str] = {}
     errors: list[str] = []
@@ -297,7 +315,7 @@ def describe_http_error(status: int, endpoint_id: str, body: bytes, retry_after:
         422: "The update is well-formed but unprocessable; the provider detail names the field.",
         429: "Rate limited by RunPod" + (f"; retry after {_clean(retry_after)} s." if retry_after else "; retry later."),
     }.get(status, "RunPod-side error; retry later." if status >= 500 else "Unexpected response.")
-    parts = [f"PATCH {API_BASE}/serverless/{endpoint_id} returned HTTP {status}. {guidance}"]
+    parts = [f"{method} {API_BASE}/serverless/{endpoint_id} returned HTTP {status}. {guidance}"]
     for name in ("code", "title", "detail"):
         if name in fields:
             parts.append(f"provider {name}: {fields[name]}")
@@ -306,32 +324,129 @@ def describe_http_error(status: int, endpoint_id: str, body: bytes, retry_after:
     return " ".join(parts)
 
 
-def apply(endpoint_id: str, body: Mapping[str, Any], api_key: str) -> dict[str, Any]:
-    """Send the update; return a summary of the endpoint RunPod reports back."""
+def _call(method: str, endpoint_id: str, api_key: str, body: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """One authenticated call on the endpoint resource; returns the JSON object RunPod answers with."""
+    url = f"{API_BASE}/serverless/{endpoint_id}"
+    headers = {"Authorization": f"Bearer {api_key}"}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
     request = urllib.request.Request(
-        f"{API_BASE}/serverless/{endpoint_id}",
-        data=json.dumps(body).encode("utf-8"),
-        method="PATCH",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        url, data=None if body is None else json.dumps(body).encode("utf-8"), method=method, headers=headers
     )
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_S) as response:
             payload = json.loads(response.read(1 << 20))
     except urllib.error.HTTPError as exc:
-        raise ApiError(describe_http_error(exc.code, endpoint_id, exc.read(8192), exc.headers.get("Retry-After"))) from None
+        message = describe_http_error(exc.code, endpoint_id, exc.read(8192), exc.headers.get("Retry-After"), method)
+        exc.close()
+        raise ApiError(message) from None
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         reason = getattr(exc, "reason", exc)
-        raise ApiError(f"PATCH {API_BASE}/serverless/{endpoint_id} failed before a response ({type(reason).__name__}); "
+        raise ApiError(f"{method} {url} failed before a response ({type(reason).__name__}); "
                        "check connectivity to api.runpod.io and retry.") from None
     except ValueError:
-        raise ApiError(f"PATCH {API_BASE}/serverless/{endpoint_id} returned a non-JSON success response; "
+        raise ApiError(f"{method} {url} returned a non-JSON success response; "
                        "check the endpoint in the RunPod console.") from None
     if not isinstance(payload, dict):
-        raise ApiError(f"PATCH {API_BASE}/serverless/{endpoint_id} returned an unexpected success body; "
+        raise ApiError(f"{method} {url} returned an unexpected success body; "
                        "check the endpoint in the RunPod console.")
+    return payload
+
+
+def get_endpoint(endpoint_id: str, api_key: str) -> dict[str, Any]:
+    """Read the live endpoint (read-only GET)."""
+    return _call("GET", endpoint_id, api_key)
+
+
+def apply(endpoint_id: str, body: Mapping[str, Any], api_key: str) -> dict[str, Any]:
+    """Send the update; return a summary of the endpoint RunPod reports back."""
+    payload = _call("PATCH", endpoint_id, api_key, body)
     workers = payload.get("workers") if isinstance(payload.get("workers"), dict) else {}
     return {"id": _clean(payload.get("id", endpoint_id)), "image": _clean(payload.get("image", "")),
             "version": payload.get("version"), "workers": workers}
+
+
+def _flatten(value: Any, prefix: str = "") -> dict[str, Any]:
+    if isinstance(value, Mapping):
+        out: dict[str, Any] = {}
+        for key, item in value.items():
+            out.update(_flatten(item, f"{prefix}.{key}" if prefix else str(key)))
+        return out
+    return {prefix: value}
+
+
+def _is_masked(path: str, value: Any) -> bool:
+    name = path.rsplit(".", 1)[-1]
+    text = str(value)
+    return (path.startswith("env.") and bool(_SECRET_NAME.search(name))) or bool(
+        _SECRET_REFERENCE.search(text) or _SECRET_VALUE.search(text))
+
+
+def diff_live(live: Mapping[str, Any], rendered: Mapping[str, Any]) -> list[str]:
+    """Lines describing every rendered field that differs from the live endpoint.
+
+    Secret-looking env values (by name or shape) are masked on both sides. Fields the live
+    endpoint has but the rendered update omits are untouched by the PATCH and not listed,
+    except inside env, pools and CUDA lists, which RunPod replaces wholesale.
+    """
+    live_flat, new_flat = _flatten(live), _flatten(rendered)
+    lines: list[str] = []
+    live_env = {k: v for k, v in live_flat.items() if k.startswith("env.")}
+    for path in sorted(set(new_flat) | set(live_env)):
+        old, new = live_flat.get(path, "<unset>"), new_flat.get(path, "<removed>")
+        if path in new_flat or path.startswith("env."):
+            if old == new:
+                continue
+            if _is_masked(path, old) or _is_masked(path, new):
+                old, new = ("<masked>" if old != "<unset>" else old), ("<masked>" if new != "<removed>" else new)
+            lines.append(f"  {path}: {_clean(old)} -> {_clean(new)}")
+    return lines
+
+
+def check_unpause(live: Mapping[str, Any], rendered: Mapping[str, Any], allow_unpause: bool) -> None:
+    """Refuse to raise workers.max from 0 (a paused endpoint) without explicit permission."""
+    workers = live.get("workers")
+    live_max = workers.get("max") if isinstance(workers, Mapping) else None
+    new_max = rendered.get("workers", {}).get("max")
+    if live_max == 0 and isinstance(new_max, int) and new_max > 0 and not allow_unpause:
+        raise ConfigError(
+            f"the live endpoint is paused (workers.max 0) and endpoint.toml would set workers.max {new_max}. "
+            "Nothing was changed. Pass --allow-unpause (workflow input allow-unpause) to unpause it on purpose."
+        )
+
+
+def check_registry_access(image: str, *, opener: Any = None) -> None:
+    """Fail unless a ghcr.io image is anonymously pullable (only meaningful when no registry credential is set)."""
+    reference = image.split("@", 1)[0]
+    host, _, rest = reference.partition("/")
+    if host != "ghcr.io":
+        return
+    repository, _, tag = rest.partition(":")
+    ref = image.split("@", 1)[1] if "@" in image else tag
+    open_url = opener or urllib.request.urlopen
+    hint = (f"{image.split('@', 1)[0]}: package is private or missing; make it public (GitHub package settings) "
+            "or set [image].registry to a RunPod registry credential id")
+    try:
+        with open_url(f"https://ghcr.io/token?service=ghcr.io&scope=repository:{repository}:pull",
+                      timeout=REQUEST_TIMEOUT_S) as response:
+            token = json.loads(response.read(1 << 16)).get("token", "")
+        request = urllib.request.Request(
+            f"https://ghcr.io/v2/{repository}/manifests/{ref}", method="HEAD",
+            headers={"Authorization": f"Bearer {token}", "Accept": ", ".join((
+                "application/vnd.oci.image.index.v1+json", "application/vnd.oci.image.manifest.v1+json",
+                "application/vnd.docker.distribution.manifest.list.v2+json",
+                "application/vnd.docker.distribution.manifest.v2+json"))})
+        with open_url(request, timeout=REQUEST_TIMEOUT_S):
+            return
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        if exc.code in (401, 403, 404):
+            raise ConfigError(f"anonymous GHCR check returned HTTP {exc.code} for {hint}") from None
+        raise ApiError(f"anonymous GHCR check for {image.split('@', 1)[0]} returned HTTP {exc.code}; "
+                       "retry later.") from None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        raise ApiError(f"anonymous GHCR check for {image.split('@', 1)[0]} failed ({type(exc).__name__}); "
+                       "check connectivity to ghcr.io and retry.") from None
 
 
 def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
@@ -345,6 +460,9 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--endpoint-id", default=os.environ.get("RUNPOD_ENDPOINT_ID", ""),
                         help="endpoint to update (default: $RUNPOD_ENDPOINT_ID)")
     parser.add_argument("--image-tag", help="tag of the image to deploy")
+    parser.add_argument("--image-digest", help="sha256:<hex> digest to pin the deployed image to")
+    parser.add_argument("--allow-unpause", action="store_true",
+                        help="allow --apply to raise workers.max above a live value of 0")
     parser.add_argument("--apply", action="store_true", help="send the update (needs RUNPOD_API_KEY); default is a dry run")
     return parser.parse_args(argv)
 
@@ -368,7 +486,7 @@ def run(args: argparse.Namespace) -> int:
     if not _ENDPOINT_ID.fullmatch(args.endpoint_id):
         raise ConfigError("an endpoint id is required: pass --endpoint-id or set RUNPOD_ENDPOINT_ID "
                           f"(got {_clean(args.endpoint_id)!r})")
-    body = render(config, args.role, args.image_tag)
+    body = render(config, args.role, args.image_tag, args.image_digest)
     print(f"{'APPLY' if args.apply else 'DRY RUN'}: PATCH {API_BASE}/serverless/{args.endpoint_id} (role {args.role})")
     print(json.dumps(body, indent=2, sort_keys=True))
     if not args.apply:
@@ -377,6 +495,13 @@ def run(args: argparse.Namespace) -> int:
     api_key = os.environ.get("RUNPOD_API_KEY", "")
     if not api_key:
         raise ConfigError("--apply needs RUNPOD_API_KEY in the environment (it is never read from a file or flag)")
+    if validate(config, args.role)["registry"] is None:
+        check_registry_access(body["image"])
+    live = get_endpoint(args.endpoint_id, api_key)
+    changes = diff_live(live, body)
+    print("live vs rendered (secret-looking env values masked):")
+    print("\n".join(changes) if changes else "  no differences in the fields this update sets")
+    check_unpause(live, body, args.allow_unpause)
     summary = apply(args.endpoint_id, body, api_key)
     print(f"applied: endpoint {summary['id']} now reports image {summary['image']!r}, "
           f"version {summary['version']}, workers {json.dumps(summary['workers'], sort_keys=True)}")
