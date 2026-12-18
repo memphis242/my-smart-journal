@@ -19,5 +19,8 @@
     "14:30",
     "RAM",
     "3.3 V"
+  ],
+  "superseded_values": [
+    "Tuesday"
   ]
 }

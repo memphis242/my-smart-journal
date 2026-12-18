@@ -12,9 +12,11 @@
     "8 trials",
     "3.5 m",
     "12 mm",
-    "12 cm",
     "7.2 V",
     "CSV",
     "2026-11-18"
+  ],
+  "superseded_values": [
+    "12 cm"
   ]
 }

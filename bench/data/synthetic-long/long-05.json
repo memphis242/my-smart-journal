@@ -27,5 +27,6 @@
     "Thanksgiving",
     "120 dollars",
     "November 20th"
-  ]
+  ],
+  "superseded_values": ["6.5"]
 }

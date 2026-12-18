@@ -8,10 +8,12 @@
     "Imani Cove",
     "300 g",
     "1.5 L",
-    "25 minutes",
     "35 minutes",
     "6 containers",
     "2",
     "12 dollars"
+  ],
+  "superseded_values": [
+    "25 minutes"
   ]
 }
