@@ -149,7 +149,9 @@ control, where every reported claim is a false alarm) and the same reference
 with two planted errors from `data/review-traps/traps.json` (changed numbers
 and units, dropped negations, plans stated as done, reverted corrections,
 invented names). A planted error counts as found when one reported claim
-contains all words of any of its `markers`.
+contains all words of any of its `markers`; one claim credits at most one
+error. A one-word marker must be a word the candidate uses only inside the
+planted error (a test enforces this), so generic words cannot earn credit.
 
 A run creates `<UTC timestamp>-<label>/` containing:
 
@@ -186,18 +188,18 @@ LLM results contain these diagnostics:
 
 | Metric | Meaning |
 | --- | --- |
-| `hallucination_flags` / count | Distinct output numbers, dates (weekdays, months), version strings, or capitalized name-like tokens absent from the source. Numbers compare by value, so "52%" for "52 percent", "-10" for "minus 10", "1.5L" for "1.5 L" and "18 November 2026" for "2026-11-18" are not flags. Lower is better. |
+| `hallucination_flags` / count | Distinct output numbers, dates (weekdays, months), version strings, or capitalized name-like tokens absent from the source. Numbers compare by value, so "52%" for "52 percent", "-10" for "minus 10", "1.5L" for "1.5 L" and "18 November 2026" for "2026-11-18" are not flags. A sign is part of the value ("10 C" for "minus 10 C" is a flag), the day of an ISO date supports a written date but not a bare count, an output range needs one source sentence that states its parts, and each capitalized part of a hyphen or slash compound needs support. Lower is better. |
 | `content_preservation_recall` | Fraction of distinct source content terms retained by cleanup after stopword and filler removal. Higher is better; an empty source content set scores 1. |
 | `reference_wer` | Cleanup WER against an optional cleaned reference using the STT normalization. Lower is better. |
 | `json_parses`, `schema_valid` | Strict JSON parsing and schema validation for extract/review. Code fences, missing properties, extra properties, and NaN constants fail. |
 | `ungrounded_field_count`, `ungrounded_fields`, `all_strings_grounded` | For extract, every nested string field's canonical tokens must occur in the source. Missing terms are listed with field paths. Invalid JSON has unknown grounding (`null`). |
-| `key_fact_recall`, `key_facts_found` / `key_facts_total`, `missing_key_facts` | A fact is present when all its canonical tokens (stopwords dropped) occur within one window of its length plus three tokens, in any order. Canonical tokens equate renderings of a quantity: digits and number words, "%" and "percent", unit symbols and names, "minus 10" and "-10", "$5" and "5 dollars", ISO and written dates, singular and plural. The counts let reports pool facts across items. |
+| `key_fact_recall`, `key_facts_found` / `key_facts_total`, `missing_key_facts` | A fact is present when all its canonical tokens (stopwords dropped, but "not", "no" and "never" kept) occur within one window of its length plus three tokens, in any order, and each of its numbers sits next to its own unit there ("12 mm" is absent from "12 cm error, 3 mm drift"). Canonical tokens equate renderings of a quantity: digits and number words, "%" and "percent", unit symbols and names, "minus 10" and "-10", "$5" and "5 dollars", ISO and written dates, singular and plural. The counts let reports pool facts across items. |
 | `superseded_value_mentions` / count | `superseded_values` that the output still states. Meaningful for summarize and extract, whose prompts ask for the final value only; a cleanup may legitimately narrate a correction. Lower is better. |
 | `compression_ratio` | Summary word count / source word count after normalization. Lower means shorter, not necessarily better. An empty source yields `null`. |
 | `unsupported_claim_count` | Review model's own number of reported unsupported claims. Not ground truth. |
 | `seeded_error_recall`, `seeded_errors_detected` / `seeded_errors_total`, `missed_seeded_errors` | Review traps: planted errors named by a claim. Higher is better. |
 | `clean_false_alarms`, `unmatched_claim_count` | Review traps: claims reported on a clean control (lower is better), and claims on a seeded candidate that name no planted error (context only; they may be valid or duplicates). |
-| `not_accomplished_leaks`, `leaked_phrases` | Compile: unfinished-work phrases restated by an affirmative resume bullet or STAR result. A sentence restates a phrase when it shares at least 60% of its content tokens and states each of its numbers with the same unit, so "6 hours to 40 minutes" does not leak "4 hours to 40 minutes". Lower is better. |
+| `not_accomplished_leaks`, `leaked_phrases` | Compile: unfinished-work phrases restated by an affirmative resume bullet or STAR result. A sentence restates a phrase when it shares at least 60% of its content tokens and states each of its numbers with the same unit, so "6 hours to 40 minutes" does not leak "4 hours to 40 minutes". A sentence does not leak when it denies the action before naming it ("was not deployed"; "with no downtime" after the action is not a denial) or marks it unfinished or planned (pending, yet, remaining, proposed, planned, scheduled, future, roadmap). Lower is better. |
 | `thinking_detected`, `reasoning_chars`, `chars_per_completion_token` | Evidence that the model reasoned despite `enable_thinking=false`; see above. |
 | `decode_tokens_per_s`, `prompt_tokens_per_s`, `first_token_s` | llama.cpp's own generation and prompt rates (`timings`), and time to first streamed token. Use these, not `tokens_per_s`, to compare quantizations. |
 | `wall_time_s` | Submission/request through completed response, including polling intervals for RunPod. |
@@ -240,12 +242,18 @@ script sets it), else the label without a `-long`, `-compile` or
 row per series, and marks the best value of each ranked column in bold (ties
 are not marked). Key facts, planted review errors and compile leaks are pooled
 over items and shown with their counts. "Same output as baseline" counts items
-whose output is byte-identical to the baseline's.
+whose output is byte-identical to the baseline's. A column is only marked when
+every series has a value and no series in the table has failed items; failed
+items are listed in the comparability notes and count as zero in paired recall
+differences. Speed has two columns that are never mixed: the server's own
+decode rate (llama.cpp `timings`) and completion tokens over request time,
+which includes prompt processing and network time.
 
 Under each table, every other series gets its per-item difference from the
 baseline (the first run's series unless `--baseline` names one) with a 95%
 bootstrap interval over items and the number of items it did better and worse
-on. An interval that excludes 0 is starred. Read it as "would this difference
+on. An interval that excludes 0 is starred; with this many columns and series,
+some stars are expected by chance, so treat one as a pointer, not a test. Read it as "would this difference
 hold on other entries like these": with 12, 6 or 6 items only large
 differences clear that bar, and sets with fewer than 6 shared items get no
 interval. Repeating a run at temperature 0 does not narrow these intervals; it

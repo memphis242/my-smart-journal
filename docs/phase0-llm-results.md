@@ -124,28 +124,53 @@ Gemma-4-26B-A4B UD-Q4_K_XL outputs were re-scored with `msj_bench report`. No mo
 ## 13. Quantization and Qwen4 round (2026-12-18)
 
 One RTX PRO 6000 (96 GB) Pod, official llama.cpp `server-cuda12-b13449`, `--reasoning-budget 0`,
-16k context, temperature 0, metrics v2. Qwen4's per-layer n-gram table stays in host RAM
-(`-ot per_layer_token_embd=CPU`). Gemma UD-Q4_K_XL was run twice: every output was identical, so
-any difference between quants is a real model difference, not server noise. Qwen4 compile was
-re-run with `--max-tokens 6144` because Q4 and Q8 each hit the 3072 cap on one item.
+16k context, temperature 0. Qwen4's per-layer n-gram table stays in host RAM
+(`-ot per_layer_token_embd=CPU`). Gemma UD-Q4_K_XL was run twice and every output was identical,
+which shows only that run-to-run server noise is zero; it says nothing about how a difference
+would hold on other entries. Qwen4 compile was re-run with `--max-tokens 6144` because Q4 and Q8
+each hit the 3072 cap on one item; the Qwen4 compile columns below are from those reruns.
+All numbers are the stored outputs re-scored with metrics v3 (`msj_bench report`).
 
-| Config | GPU GiB | Cleanup WER | Summary recall (short / long) | Summary length (short / long) | Extract recall (short / long) | Compile recall | Review traps found / false alarms | Decode tok/s |
-|---|---|---|---|---|---|---|---|---|
-| Gemma-4-26B-A4B UD-Q4_K_XL | 15.8 | 0.073 | 0.992 / 0.946 | 0.81 / 0.36 | 1.000 / 0.900 | 0.839 | 24/24 / 0 | 217 |
-| Gemma-4-26B-A4B Q8_0 | 25.0 | 0.072 | 0.992 / 0.938 | 0.82 / 0.36 | 1.000 / 0.862 | 0.821 | 24/24 / 0 | 204 |
-| Gemma-4-26B-A4B BF16 | 47.0 | 0.057 | 0.992 / 0.938 | 0.85 / 0.35 | 0.992 / 0.854 | 0.839 | 23/24 / 0 | 137 |
-| Qwen4-35B-A3B UD-Q4_K_XL | 24.7 + 11.5 RAM | 0.038 | 1.000 / 0.977 | 0.97 / 0.53 | 0.992 / 0.931 | 0.955 | 24/24 / 1 | 184 |
-| Qwen4-35B-A3B Q8_0 | 38.2 + 21.8 RAM | 0.036 | 1.000 / 0.992 | 0.95 / 0.51 | 1.000 / 0.954 | 0.982 | 24/24 / 1 | 181 |
-| Qwen4-35B-A3B BF16 | 68 used + 41 RAM | 0.035 | 1.000 / 0.992 | 0.96 / 0.52 | 1.000 / 0.923 | 0.973 | 24/24 / 0 | 137 |
+| Config | GPU GiB | Cleanup WER | Summary recall (short / long) | Summary length (short / long) | Extract recall (short / long) | Compile recall | Compile leaks (of 31 traps) | Review traps found / false alarms | Decode tok/s |
+|---|---|---|---|---|---|---|---|---|---|
+| Gemma-4-26B-A4B UD-Q4_K_XL | 15.8 | 0.073 | 0.992 / 0.946 | 0.81 / 0.36 | 1.000 / 0.900 | 0.839 | 1 | 24/24 / 0 | 217 |
+| Gemma-4-26B-A4B Q8_0 | 25.0 | 0.072 | 0.992 / 0.938 | 0.82 / 0.36 | 1.000 / 0.862 | 0.821 | 1 | 24/24 / 0 | 204 |
+| Gemma-4-26B-A4B BF16 | 47.0 | 0.057 | 0.992 / 0.938 | 0.85 / 0.35 | 0.992 / 0.854 | 0.839 | 1 | 23/24 / 0 | 137 |
+| Qwen4-35B-A3B UD-Q4_K_XL | 24.7 + 11.5 RAM | 0.038 | 1.000 / 0.992 | 0.97 / 0.53 | 0.992 / 0.931 | 0.964 | 1 | 24/24 / 1 | 184 |
+| Qwen4-35B-A3B Q8_0 | 38.2 + 21.8 RAM | 0.036 | 1.000 / 0.992 | 0.95 / 0.51 | 1.000 / 0.954 | 0.991 | 2 | 24/24 / 1 | 181 |
+| Qwen4-35B-A3B BF16 | 68 used + 41 RAM | 0.035 | 1.000 / 1.000 | 0.96 / 0.52 | 1.000 / 0.923 | 0.982 | 2 | 24/24 / 0 | 137 |
 
-- Quantization does not matter measurably for either model: Q8 and BF16 differ from Q4 by a
-  point or two in both directions, and every per-item bootstrap interval includes zero. Keep 4-bit.
-- Qwen4 beats Gemma where the intervals exclude zero: compile recall +0.12 to +0.14 (better on 6/6
-  periods), cleanup WER roughly halved, long-summary recall +0.03 to +0.05.
-- Qwen4 costs: summaries barely compress (95-97% of source length on short entries vs 81%; about
-  52% vs 36% on long ones), extraction paraphrases more (more ungrounded fields, mostly inflected
-  words), some summaries mention corrected values ("I misspoke as 12 cm"), compile needs more
-  than 3072 output tokens, and decode is about 15% slower. Q4 needs a 32 GB GPU plus ~12 GB host RAM.
-- Qwen4's higher compile "leak" counts are metric false positives on inspection ("proposed the
-  dedup backfill ... for next quarter", "merged for firmware 2.5.0"); its wording overlaps traps more.
-- Qwen4 writes `**Done:**` markdown labels; the name guard now strips emphasis (they were all flagged).
+Differences below are per item against Gemma UD-Q4_K_XL with a 95% percentile bootstrap interval
+over items. The sets hold 6 to 12 items and many comparisons were made, so an interval that
+excludes zero is suggestive, not a significance test.
+
+- Quantization: no detectable difference at this sample size (6-12 items, percentile bootstrap,
+  many comparisons) for either model. Q8 and BF16 differ from Q4 by a point or two in both
+  directions and every interval includes zero. The largest gaps are Gemma long-entry extraction
+  (Q8 -0.038 [-0.098, 0.000], BF16 -0.045 [-0.106, +0.008]). Nothing here argues for more than 4-bit.
+- Qwen4 over Gemma, intervals excluding zero for all three Qwen4 quants: compile recall +0.13 to
+  +0.15 (better on 6/6 periods; Q4 +0.127 [+0.103, +0.152]), cleanup WER -0.034 to -0.038 (upper
+  bounds -0.001 to -0.002, so barely; better on 6 and worse on 3-4 of 12 entries), long-summary
+  recall +0.046 to +0.053 (better on 4/6, worse on 0). Long-entry extraction recall is higher for
+  Qwen4 too, but only Q8's interval excludes zero.
+- Qwen4 costs: summaries barely compress (95-97% of source length on short entries vs 81-85%;
+  51-53% vs 35-36% on long ones), long-entry extraction paraphrases far more (8-10 ungrounded
+  fields per entry vs 2, mostly inflected words), 2-3 short summaries and one extraction state a
+  value the speaker corrected away (Gemma: none), compile needs more than 3072 output tokens, and
+  decode is about 15% slower at 4-bit. Q4 needs a 32 GB GPU plus about 12 GB host RAM.
+- Compile leaks do not separate the models: 1 to 2 of 31 traps each. On inspection the ones left are
+  the metric over-matching, not plans reported as done: every config's hit on "migrated the fraud
+  model to KServe" is a bullet about three other models migrated to KServe, and Qwen4 Q8/BF16 add
+  "a workaround until 2.5.0 is released" (Q8 wrote "was released", which is the one arguable leak).
+- Review traps do not separate the models either: 23-24 of 24 planted errors found, 0-1 false
+  alarms on 12 clean controls. The set is too easy to rank these two.
+- Qwen4 writes `**Done:**` markdown labels; the name guard strips emphasis.
+
+Effect of metrics v3 on this round (v2 -> v3; anything not listed is unchanged, including every
+Gemma number): Qwen4 compile recall 0.955 / 0.982 / 0.973 -> 0.964 / 0.991 / 0.982 and long-summary
+recall for Q4 0.977 -> 0.992 and BF16 0.992 -> 1.000, all from reading U+2212 as a minus sign;
+Qwen4 compile leaks 5 / 6 / 6 -> 1 / 2 / 2, because a sentence that marks an item as proposed,
+planned or scheduled no longer counts as claiming it. The stricter checks (number next to its unit,
+dropped minus signs, date parts as counts, one claim per planted error, specific markers) changed
+no score on these outputs. No conclusion changed; the v2 note that Qwen4 had higher leak counts no
+longer applies.
