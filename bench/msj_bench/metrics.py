@@ -1,6 +1,7 @@
 """Deterministic lexical diagnostics, not a semantic truth oracle."""
 
 from collections.abc import Iterator, Mapping, Sequence
+from dataclasses import dataclass
 import json
 import re
 import unicodedata
@@ -51,7 +52,7 @@ def content_terms(text: str) -> frozenset[str]:
     return frozenset(word for word in normalize(text).split() if word not in STOPWORDS)
 
 
-METRICS_VERSION: Final = 2
+METRICS_VERSION: Final = 3
 
 NUMBER_WORDS: Final = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -89,6 +90,7 @@ ISO_DATE_RE: Final = re.compile(r"(?<![\w-])(\d{4})-(\d{2})-(\d{2})(?![\w-])")
 TOKEN_RE: Final = re.compile(r"\d{4}-\d{2}-\d{2}(?![\w-])|(?<![\w.])-?\d+(?:[.:]\d+)*|\d+(?:[.:]\d+)*|[%$°]|[^\W\d_]+")
 POSSESSIVE_S_RE: Final = re.compile(r"(?<=\w)['\u2019]s\b")
 APOSTROPHE_RE: Final = re.compile(r"['\u2019]")
+NOT_CONTRACTION_RE: Final = re.compile(r"n['\u2019]t\b")  # "wasn't" -> "was not", so a negation stays a token
 CLOCK_TOKEN_RE: Final = re.compile(r"(\d{1,2}):(\d{2})")
 PLAIN_NUMBER_RE: Final = re.compile(r"-?\d+(?:\.\d+)?")
 
@@ -122,7 +124,7 @@ def canonical_tokens(text: str) -> tuple[str, ...]:
     "52 percent" == "52%", "minus 10 C" == "-10 °C", "3.3V" == "3.3 volts", "six" == "6", "$18.50" ==
     "18.50 dollars", "2026-11-18" == "18 November 2026", "2nd" == "2". Letters and digits are separate tokens.
     """
-    text = APOSTROPHE_RE.sub("", POSSESSIVE_S_RE.sub("", _presubstitute(text).casefold()))
+    text = APOSTROPHE_RE.sub("", POSSESSIVE_S_RE.sub("", NOT_CONTRACTION_RE.sub(" not", _presubstitute(text).casefold())))
     raw: list[str] = []
     for token in TOKEN_RE.findall(text):
         iso = ISO_DATE_RE.fullmatch(token)
@@ -182,25 +184,57 @@ def canonical_tokens(text: str) -> tuple[str, ...]:
     return tuple(tokens)
 
 
-def phrase_present(phrase: tuple[str, ...], tokens: tuple[str, ...], *, slack: int = 3) -> bool:
-    """True when every phrase token occurs, in any order, inside one window of len(phrase) + slack tokens."""
+def phrase_present(phrase: tuple[str, ...], tokens: tuple[str, ...], *, slack: int = 3,
+                   pairs: Sequence[tuple[str, ...]] = ()) -> bool:
+    """True when every phrase token occurs, in any order, inside one window of len(phrase) + slack tokens,
+    and every pair in pairs is adjacent inside that same window."""
     wanted = set(phrase)
     if not wanted:
         return False
     width = len(phrase) + slack if len(wanted) > 1 else 1
-    return any(wanted <= set(tokens[start: start + width]) for start in range(len(tokens)))
+    for start in range(len(tokens)):
+        window = tokens[start: start + width]
+        if wanted <= set(window) and all(_adjacent(pair, window) for pair in pairs):
+            return True
+    return False
+
+
+CANONICAL_UNITS: Final = frozenset(UNIT_ALIASES.values())
+NEGATORS: Final = frozenset({"not", "no", "never"})
+
+
+def _quantity_anchors(tokens: tuple[str, ...]) -> list[tuple[str, ...]]:
+    """Each number in a phrase with the unit or noun that follows it ("2 mA" -> ("2", "ma"))."""
+    anchors: list[tuple[str, ...]] = []
+    for index, token in enumerate(tokens):
+        if token[-1].isdigit():
+            following = tokens[index + 1] if index + 1 < len(tokens) else ""
+            anchors.append((token, following) if following and following not in STOPWORDS and not following[-1].isdigit() else (token,))
+    return anchors
+
+
+def _adjacent(anchor: tuple[str, ...], tokens: Sequence[str]) -> bool:
+    """A one-token anchor is present; a pair is two neighbouring tokens in either order ("18 November" == "November 18")."""
+    if len(anchor) == 1:
+        return anchor[0] in tokens
+    return any({tokens[i], tokens[i + 1]} == set(anchor) for i in range(len(tokens) - 1))
 
 
 def _fact_tokens(fact: str) -> tuple[str, ...]:
+    """Content tokens of a fact. Negators are content: "did not merge" is a different fact from "merge"."""
     tokens = canonical_tokens(fact)
-    content = tuple(token for token in tokens if token not in STOPWORDS)
+    content = tuple(token for token in tokens if token not in STOPWORDS or token in NEGATORS)
     return content or tokens
 
 
 def fact_present(fact: str, output_tokens: tuple[str, ...]) -> bool:
-    return phrase_present(_fact_tokens(fact), output_tokens)
+    """A fact's tokens must share one window, and each of its numbers must sit next to its own unit:
+    "12 mm" is not present in "12 cm error, 3 mm drift"."""
+    units = [anchor for anchor in _quantity_anchors(canonical_tokens(fact)) if len(anchor) == 2 and anchor[1] in CANONICAL_UNITS]
+    return phrase_present(_fact_tokens(fact), output_tokens, pairs=units)
 
 
+CLAIM_SPLIT_RE: Final = re.compile(r"(?<=[.!?;])\s+")
 POSSESSIVE_RE: Final = re.compile(r"(?:'|\u2019)(?:s|ll|m|re|ve|d|t)$", re.IGNORECASE)
 SENTENCE_START_RE: Final = re.compile(r"(?:(?:^|\n)\s*(?:[-*]|\d+\.)?\s*|[.!?:;]\s+|[\"\u201c\u2018\[(]\s*)$")
 MARKDOWN_MARKUP_RE: Final = re.compile(r"\*\*|__|^[ \t]*#{1,6}[ \t]+", re.MULTILINE)
@@ -212,8 +246,8 @@ MONTH_CONTEXT_RE: Final = re.compile(r"(?:\d(?:st|nd|rd|th)?,?\s+|\b(?:in|of|sin
 def _unsupported_names(output: str, source_words: set[str]) -> set[str]:
     """Capitalized tokens absent from the source, ignoring possessives and ordinary sentence-initial words.
 
-    A unit glued to its number ("1.5L"), a unit symbol for a spelled-out source unit ("V" for "volts"),
-    and hyphen or slash compounds with a supported part ("Go-based") are not names.
+    A unit glued to its number ("1.5L") and a unit symbol for a spelled-out source unit ("V" for "volts")
+    are not names. A hyphen or slash compound is judged part by part.
     """
     source_units = {UNIT_ALIASES.get(word, word) for word in source_words}
     # Markdown emphasis and heading markers ("**Done:**", "## Open") would hide a sentence start.
@@ -232,28 +266,54 @@ def _unsupported_names(output: str, source_words: set[str]) -> set[str]:
         if not token or not any(c.isupper() for c in token) or supported(token):
             continue
         parts = [part for part in re.split(r"[/-]", token) if part]
-        if len(parts) > 1 and any(supported(part) for part in parts if any(c.isupper() for c in part)):
+        # Every capitalized part of a compound needs support ("Acme/Initech"); lowercase suffixes ("Go-based") do not.
+        unsupported = [part for part in parts if not supported(part)]
+        if not unsupported:
             continue
         sentence_initial = SENTENCE_START_RE.search(output[: match.start()]) is not None
         if sentence_initial and all(part[1:].islower() for part in parts):
             continue
-        found.add(shown)
+        found.update([shown] if len(parts) == 1 else unsupported)
     return found
 
 
-def _source_numbers(source: str) -> tuple[set[str], set[int]]:
-    """Every numeric value the source states, plus the month numbers its dates imply."""
-    numbers: set[str] = set()
-    for match in NUMBER_RE.finditer(source):
+@dataclass(frozen=True)
+class _SourceNumbers:
+    """What a source supports numerically.
+
+    values: numbers as stated, sign included ("-10" does not support "10"), plus the years of ISO dates.
+    date_days: days of ISO dates, which support a date rendering but never a bare count. months: month
+    numbers of its dates.
+    sentences: the values of each source sentence, for judging an output range.
+    """
+    values: frozenset[str]
+    date_days: frozenset[str]
+    months: frozenset[int]
+    sentences: tuple[frozenset[str], ...]
+
+
+def _stated_values(text: str) -> set[str]:
+    values: set[str] = set()
+    for match in NUMBER_RE.finditer(text):
         core = _number_core(match.group())
-        numbers |= {core, core.lstrip("-"), *(_plain_number(part) for part in re.split(r"[-/]", core.lstrip("-")) if part)}
-    tokens = canonical_tokens(source)
-    numbers |= {token for token in tokens if token[-1].isdigit()} | {token.lstrip("-") for token in tokens if token[-1].isdigit()}
+        # A stated range or fraction ("5-10") also states its parts.
+        values |= {core, *(_plain_number(part) for part in re.split(r"[-/]", core.lstrip("-")) if part and core.lstrip("-") != part)}
+    return values | {token for token in canonical_tokens(text) if token[-1].isdigit()}
+
+
+def _source_numbers(source: str) -> _SourceNumbers:
+    dates = [match for match in ISO_DATE_RE.finditer(source) if 1 <= int(match.group(2)) <= 12]
+    undated = ISO_DATE_RE.sub(" ", source)
+    tokens = canonical_tokens(undated)
     # "may" as a token is usually the verb; the month counts only through _date_words or an ISO date.
     months = {MONTHS.index(token) + 1 for token in tokens if token in MONTHS and token != "may"}
-    months |= {int(match.group(2)) for match in ISO_DATE_RE.finditer(source) if 1 <= int(match.group(2)) <= 12}
+    months |= {int(match.group(2)) for match in dates}
     months |= {5} if any(word == "May" for word in _date_words(source)) else set()
-    return numbers, months
+    return _SourceNumbers(
+        frozenset(_stated_values(undated) | {match.group(1) for match in dates}),
+        frozenset(str(int(match.group(3))) for match in dates),
+        frozenset(months),
+        tuple(frozenset(_stated_values(sentence)) for sentence in CLAIM_SPLIT_RE.split(undated) if sentence.strip()))
 
 
 def _number_core(text: str) -> str:
@@ -261,17 +321,30 @@ def _number_core(text: str) -> str:
     return _plain_number(re.sub(r"(?:%|°[CFcf])$", "", text).lstrip("+"))
 
 
-def _number_supported(text: str, numbers: set[str], months: set[int]) -> bool:
-    core = _number_core(text)
-    if core in numbers:
+MONTH_WORD: Final = r"(?:" + "|".join((*MONTHS, *MONTH_ABBREVIATIONS)) + r")\b\.?"
+DATE_BEFORE_RE: Final = re.compile(MONTH_WORD + r",?\s+(?:the\s+)?(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?$", re.IGNORECASE)
+DATE_AFTER_RE: Final = re.compile(r"(?:st|nd|rd|th)?,?\s+(?:of\s+)?" + MONTH_WORD, re.IGNORECASE)
+
+
+def _number_supported(output: str, match: re.Match[str], source: _SourceNumbers) -> bool:
+    core = _number_core(match.group())
+    if core in source.values:
         return True
     iso = ISO_DATE_RE.fullmatch(core)
     if iso:
-        return iso.group(1) in numbers and str(int(iso.group(3))) in numbers and (
-            int(iso.group(2)) in months or str(int(iso.group(2))) in numbers)
-    # A range or fraction ("5-10", "3/4") is supported by its parts; a clock time or version is not.
-    parts = [part for part in re.split(r"[-/]", core.lstrip("-")) if part]
-    return len(parts) > 1 and all(_plain_number(part) in numbers for part in parts)
+        days = source.values | source.date_days
+        return iso.group(1) in source.values and str(int(iso.group(3))) in days and (
+            int(iso.group(2)) in source.months or str(int(iso.group(2))) in source.values)
+    if core in source.date_days:
+        # The day of a source date, written next to a month ("18 November 2026", "Nov 18").
+        return bool(DATE_BEFORE_RE.search(output[: match.start()]) or DATE_AFTER_RE.match(output[match.end():]))
+    parts = {_plain_number(part) for part in re.split(r"[-/]", core.lstrip("-")) if part}
+    if len(parts) < 2:
+        return False
+    # A numeric rendering of a source date ("18/11/2026"), else a range or fraction ("5-10", "3/4"), which
+    # needs one source sentence that states all its parts.
+    date_numbers = source.date_days | {str(month) for month in source.months} | {v for v in source.values if len(v) == 4}
+    return bool(source.date_days) and parts <= date_numbers or any(parts <= sentence for sentence in source.sentences)
 
 
 def _date_words(text: str) -> set[str]:
@@ -285,13 +358,12 @@ def _date_words(text: str) -> set[str]:
 def faithfulness_guard(source: str, output: str) -> dict[str, Any]:
     source = _presubstitute(source)
     output = _presubstitute(output)
-    source_numbers, source_months = _source_numbers(source)
+    stated = _source_numbers(source)
     source_versions = {m.group().casefold() for m in VERSION_RE.finditer(source)}
-    source_dates = {word.casefold() for word in _date_words(source)} | {MONTHS[month - 1] for month in source_months}
+    source_dates = {word.casefold() for word in _date_words(source)} | {MONTHS[month - 1] for month in stated.months}
     source_words = {token.casefold() for token in WORD_RE.findall(source)}
     source_words |= {POSSESSIVE_RE.sub("", word) for word in source_words} | source_dates
-    numbers = sorted({m.group() for m in NUMBER_RE.finditer(output)
-                      if not _number_supported(m.group(), source_numbers, source_months)})
+    numbers = sorted({m.group() for m in NUMBER_RE.finditer(output) if not _number_supported(output, m, stated)})
     dates = {word for word in _date_words(output) if word.casefold() not in source_dates}
     versions = sorted({m.group() for m in VERSION_RE.finditer(output) if m.group().casefold() not in source_versions})
     names = sorted(_unsupported_names(output, source_words) - {"May", "may"})
@@ -356,8 +428,8 @@ def review_metrics(output: str, seeded_errors: Sequence[Any] | None) -> dict[str
     """Schema checks for a review; with a seeded candidate, also which planted errors the claims name.
 
     seeded_errors is None for an ordinary candidate (no ground truth), empty for a clean control (every
-    claim is a false alarm), and otherwise the planted errors, each detected when one claim contains all
-    tokens of any of its markers.
+    claim is a false alarm), and otherwise the planted errors, each detected when a claim of its own
+    contains all tokens of any of its markers.
     """
     result = json_checks(output, REVIEW_SCHEMA)
     if not result["schema_valid"]:
@@ -374,8 +446,15 @@ def review_metrics(output: str, seeded_errors: Sequence[Any] | None) -> dict[str
     def names(claim: tuple[str, ...], error: Any) -> bool:
         return any(phrase_present(_fact_tokens(marker), claim, slack=len(claim)) for marker in error.markers)
 
-    missed = [error for error in seeded_errors if not any(names(claim, error) for claim in claims)]
-    unmatched = sum(1 for claim in claims if not any(names(claim, error) for error in seeded_errors))
+    # One claim credits at most one planted error; errors with the fewest naming claims choose first.
+    naming = {index: [c for c, claim in enumerate(claims) if names(claim, error)] for index, error in enumerate(seeded_errors)}
+    credited: dict[int, int] = {}
+    for index in sorted(naming, key=lambda i: len(naming[i])):
+        free = [c for c in naming[index] if c not in credited.values()]
+        if free:
+            credited[index] = free[0]
+    missed = [error for index, error in enumerate(seeded_errors) if index not in credited]
+    unmatched = len(claims) - len(credited)
     result.update(seeded_errors_total=len(seeded_errors), seeded_errors_detected=len(seeded_errors) - len(missed),
                   seeded_error_recall=1 - len(missed) / len(seeded_errors) if seeded_errors else None,
                   missed_seeded_errors=[f"{error.kind}: {error.find} -> {error.replace}" for error in missed],
@@ -413,19 +492,25 @@ def llm_metrics(task: str, source: str, output: str, reference: str | None = Non
     return result
 
 
-CLAIM_SPLIT_RE: Final = re.compile(r"(?<=[.!?;])\s+")
-NEGATION_RE: Final = re.compile(r"\b(?:not|no|never|without|unconfirmed|unresolved|pending|remain(?:s|ed)?|yet)\b|n't\b", re.IGNORECASE)
+# Words that deny the action when they come before it, and status words that mark it unfinished anywhere.
+DENIAL_TOKENS: Final = frozenset({"not", "no", "never", "without"})
+UNFINISHED_TOKENS: Final = frozenset({"unconfirmed", "unresolved", "pending", "yet", "remain", "remained"})
 LEAK_OVERLAP: Final = 0.6
 
 
-def _quantity_anchors(tokens: tuple[str, ...]) -> list[tuple[str, ...]]:
-    """Each number in a phrase with the unit or noun that follows it ("2 mA" -> ("2", "ma"))."""
-    anchors: list[tuple[str, ...]] = []
-    for index, token in enumerate(tokens):
-        if token[-1].isdigit():
-            following = tokens[index + 1] if index + 1 < len(tokens) else ""
-            anchors.append((token, following) if following and following not in STOPWORDS and not following[-1].isdigit() else (token,))
-    return anchors
+def _denied(sentence: tuple[str, ...], phrase: tuple[str, ...], terms: set[str]) -> bool:
+    """True when the sentence reports the phrase's action as not done.
+
+    A denial counts only before the action it denies: the phrase's verb when the sentence uses it, else
+    the last phrase term it uses. "Was not deployed to production" is denied; "launched offline mode with
+    no downtime" is not.
+    """
+    if UNFINISHED_TOKENS & set(sentence):
+        return True
+    verb = next((token for token in phrase if token in terms), None)
+    positions = [index for index, token in enumerate(sentence) if token == verb] or \
+                [index for index, token in enumerate(sentence) if token in terms][-1:]
+    return bool(positions) and any(token in DENIAL_TOKENS for token in sentence[: positions[-1]])
 
 
 def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
@@ -433,25 +518,21 @@ def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
 
     A sentence restates a phrase when it shares at least LEAK_OVERLAP of the phrase's content tokens and
     states every quantity of the phrase with the same unit: "6 hours to 40 minutes" does not restate
-    "4 hours to 40 minutes", and "Stop 2 mode ... mA" does not restate "2 mA".
+    "4 hours to 40 minutes", and "Stop 2 mode ... mA" does not restate "2 mA". A sentence that denies the
+    action ("was not deployed") reports the gap honestly and does not leak.
     """
-    # A negated sentence ("was not deployed") reports the gap honestly, so only affirmative sentences can leak.
-    sentences = [canonical_tokens(sentence) for claim in claims for sentence in CLAIM_SPLIT_RE.split(claim)
-                 if sentence.strip() and not NEGATION_RE.search(sentence)]
+    sentences = [canonical_tokens(sentence) for claim in claims for sentence in CLAIM_SPLIT_RE.split(claim) if sentence.strip()]
     leaked: list[str] = []
     for phrase in phrases:
         tokens = canonical_tokens(phrase)
         terms = set(tokens) - STOPWORDS
         anchors = _quantity_anchors(tokens)
         if terms and any(len(terms & set(sentence)) / len(terms) >= LEAK_OVERLAP
-                         and all(phrase_present(anchor, sentence, slack=0) and _adjacent(anchor, sentence) for anchor in anchors)
+                         and all(_adjacent(anchor, sentence) for anchor in anchors)
+                         and not _denied(sentence, tokens, terms)
                          for sentence in sentences):
             leaked.append(phrase)
     return leaked
-
-
-def _adjacent(anchor: tuple[str, ...], tokens: tuple[str, ...]) -> bool:
-    return len(anchor) == 1 or any(tokens[i: i + 2] == anchor for i in range(len(tokens) - 1))
 
 
 def compile_metrics(output: str, item: Any, schema: Mapping[str, Any]) -> dict[str, Any]:

@@ -166,3 +166,53 @@ def test_guard_ignores_markdown_emphasis_on_section_labels():
     source = "I fixed the bug with Niko."
     output = "**Done:** I fixed the bug with Niko.\n\n## Open\nNothing.\n\n__Notes:__ It was with Mira."
     assert set(faithfulness_guard(source, output)["hallucination_flags"]) == {"Mira"}
+
+
+@pytest.mark.parametrize(("fact", "output"), [("12 mm", "12 cm error, 3 mm drift"), ("2 mA", "Stop 2 mode draws 5 mA"),
+                                              ("3.3 V", "runs at 5 V on 3.3 rail"), ("did not merge", "I did merge it")])
+def test_key_fact_number_needs_its_own_unit_and_negators_are_content(fact, output):
+    from msj_bench.metrics import key_fact_metrics
+    assert key_fact_metrics((fact,), output)["missing_key_facts"] == [fact]
+
+
+def test_key_fact_unit_adjacency_keeps_reformatted_hits():
+    from msj_bench.metrics import key_fact_metrics
+    output = "Error 12mm, idle 2 milliamps, rail at 3.3 volts, p95 18 ms to 21 ms, 14 of the controls; did not merge."
+    facts = ("12 mm", "2 mA", "3.3 V", "18 to 21 milliseconds", "14 controls", "did not merge")
+    assert key_fact_metrics(facts, output)["missing_key_facts"] == []
+
+
+@pytest.mark.parametrize(("source", "output", "flag"), [
+    ("Chamber at minus 10 C.", "Chamber at 10 C.", "10"), ("Offset was -3 mV.", "Offset was 3 mV.", "3"),
+    ("Report due 2026-11-18.", "We ran 18 trials on 11 boards.", "11,18"),
+    ("We used 5 boards. Later 10 trials ran.", "It took 5-10 tries.", "5-10"),
+    ("We met Acme today.", "A joint Acme/Initech demo.", "Initech"),
+])
+def test_guard_flags_dropped_signs_date_parts_as_counts_ranges_and_compound_parts(source, output, flag):
+    assert faithfulness_guard(source, output)["hallucination_flags"] == flag.split(",")
+
+
+def test_guard_still_supports_stated_forms():
+    source = "Report due 2026-11-18. It took 5-10 tries, between 2 and 4 hours, at 10 C; the Go service met Acme."
+    output = "Due 18 November 2026 (Nov 18, 18/11/2026, in 2026). 5-10 tries, 2-4 hours at 10 C. A Go-based Acme demo."
+    assert faithfulness_guard(source, output)["hallucination_flags"] == []
+
+
+def test_review_markers_are_specific_and_a_claim_credits_one_error():
+    from msj_bench.datasets import load_dataset
+    from msj_bench.metrics import canonical_tokens, review_metrics
+    traps = {item.id: item for item in load_dataset("review-traps")}
+    for item in traps.values():
+        for error in item.seeded_errors or ():
+            outside = canonical_tokens(item.reference_cleaned.replace(error.replace, " "))
+            for marker in error.markers:
+                tokens = canonical_tokens(marker)
+                # A one-word marker must be a word the candidate uses only inside the planted error.
+                assert len(tokens) > 1 or tokens[0] not in outside, (item.id, marker)
+    seeded = traps["synth-02-seeded"].seeded_errors
+    unrelated = review_metrics(json.dumps({"unsupported_claims": ["Python was not used in production"]}), seeded)
+    assert unrelated["seeded_errors_detected"] == 0 and unrelated["unmatched_claim_count"] == 1
+    both_in_one = review_metrics(json.dumps({"unsupported_claims": ["58 ms is wrong and the index was not deployed"]}), seeded)
+    assert both_in_one["seeded_errors_detected"] == 1
+    separate = review_metrics(json.dumps({"unsupported_claims": ["Median was 85 ms, not 58 ms", "Index was not deployed"]}), seeded)
+    assert separate["seeded_errors_detected"] == 2 and separate["unmatched_claim_count"] == 0

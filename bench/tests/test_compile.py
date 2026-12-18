@@ -82,3 +82,15 @@ def test_compile_schema_restricts_evidence_dates():
     bad = {"resume_bullets": [{"text": "x", "evidence_dates": ["2026-9-21"]}], "star_stories": [],
            "technical_topics": [], "open_threads": []}
     assert list(Draft202012Validator(schema).iter_errors(bad))
+
+
+def test_leak_check_dates_in_either_order_and_denial_must_precede_the_action():
+    from msj_bench.metrics import leaked_phrases
+    assert leaked_phrases(["presented the design on 18 November"], ["Presented the design on November 18."]) != []
+    assert leaked_phrases(["presented the design on 2026-11-18"], ["Presented the design on 18 November 2026."]) != []
+    trap = ["launched offline mode for the web app"]
+    assert leaked_phrases(trap, ["Launched offline mode for the web app with no downtime."]) == trap
+    assert leaked_phrases(trap, ["Launched offline mode for the web app without incident."]) == trap
+    assert leaked_phrases(trap, ["Offline mode for the web app was not launched; it moved to Q4."]) == []
+    assert leaked_phrases(trap, ["Offline mode for the web app wasn't launched."]) == []
+    assert leaked_phrases(trap, ["Launch of offline mode for the web app is still pending."]) == []

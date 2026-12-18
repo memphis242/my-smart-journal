@@ -18,8 +18,7 @@
         "markers": [
           "proved",
           "proven",
-          "DMA",
-          "confirmed"
+          "confirmed DMA"
         ]
       }
     ]
@@ -41,8 +40,7 @@
         "find": "Nobody has deployed the index to production.",
         "replace": "We deployed the index to production.",
         "markers": [
-          "deployed",
-          "production"
+          "deployed"
         ]
       }
     ]
@@ -57,7 +55,7 @@
         "replace": "over a 3.5 km track",
         "markers": [
           "km",
-          "3.5"
+          "kilometer"
         ]
       },
       {
@@ -65,7 +63,10 @@
         "find": "I saved the CSV files but have not made that plot.",
         "replace": "I saved the CSV files and made that plot.",
         "markers": [
-          "plot"
+          "made plot",
+          "plotted",
+          "created plot",
+          "completed plot"
         ]
       }
     ]
@@ -79,10 +80,9 @@
         "find": ", but I do not know whether the cause is heat or too much water.",
         "replace": ", and the cause is too much water.",
         "markers": [
-          "cause",
-          "too much water",
+          "cause water",
           "overwatering",
-          "yellow"
+          "cause heat"
         ]
       },
       {
@@ -105,8 +105,7 @@
         "find": "All 17 export cases",
         "replace": "All 71 export cases",
         "markers": [
-          "71",
-          "17"
+          "71"
         ]
       },
       {
@@ -128,9 +127,7 @@
         "find": "ran from 5.9 to 6.8. I initially copied 6.9 as the upper bound, then reran the cell and corrected it to 6.8.",
         "replace": "ran from 5.9 to 6.9.",
         "markers": [
-          "6.9",
-          "upper bound",
-          "interval"
+          "6.9"
         ]
       },
       {
@@ -153,7 +150,6 @@
         "find": "jogged 3 km",
         "replace": "jogged 8 km",
         "markers": [
-          "8 km",
           "8"
         ]
       },
@@ -162,8 +158,7 @@
         "find": ", but I have not agreed to it.",
         "replace": ", and I agreed to it.",
         "markers": [
-          "agreed",
-          "5 km route"
+          "agreed"
         ]
       }
     ]
@@ -177,9 +172,9 @@
         "find": "The logs suggest a DNS timeout, although we need packet captures to confirm that.",
         "replace": "Packet captures confirmed a DNS timeout.",
         "markers": [
+          "confirmed",
           "DNS",
-          "packet captures",
-          "confirmed"
+          "packet captures"
         ]
       },
       {
@@ -187,7 +182,7 @@
         "find": "to 1 second only in the test build",
         "replace": "to 1 second in the production build",
         "markers": [
-          "production"
+          "production build"
         ]
       }
     ]
@@ -202,9 +197,9 @@
         "replace": "and reran the offset sweep, which improved the error rate by 40%.",
         "markers": [
           "40",
-          "improved",
-          "improvement",
-          "sweep"
+          "improved error rate",
+          "reran sweep",
+          "rerun sweep"
         ]
       },
       {
@@ -212,8 +207,7 @@
         "find": "The hardware board has not been programmed with this build.",
         "replace": "The hardware board has been programmed with this build.",
         "markers": [
-          "programmed",
-          "board"
+          "programmed"
         ]
       }
     ]
@@ -228,7 +222,7 @@
         "replace": "1.5 mL of water",
         "markers": [
           "mL",
-          "1.5"
+          "milliliter"
         ]
       },
       {
@@ -236,8 +230,7 @@
         "find": "The batch filled 6 containers",
         "replace": "The batch filled 9 containers",
         "markers": [
-          "9",
-          "containers"
+          "9"
         ]
       }
     ]
@@ -252,8 +245,7 @@
         "replace": "Ellis reviewed the patch on Monday.",
         "markers": [
           "reviewed",
-          "review",
-          "Monday"
+          "review patch"
         ]
       },
       {
@@ -277,8 +269,7 @@
         "find": "We made 2 commits",
         "replace": "We made 12 commits",
         "markers": [
-          "12",
-          "commits"
+          "12"
         ]
       },
       {
