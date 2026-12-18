@@ -8,6 +8,7 @@ import { Review } from './Suggestions';
 import {
   checkIns,
   coverage,
+  labels,
   names,
   newItem,
   openStream,
@@ -143,6 +144,13 @@ function Branches({ s, item, edit }: { readonly s: Stream; readonly item: Item; 
           >
             <span>{child.title}</span>
             <Progress s={child} />
+            <span class="branch-track" aria-hidden="true">
+              {child.items
+                .filter((i) => i.kind === 'step')
+                .map((i) => (
+                  <span key={i.id} class={i.done ? 'joined' : ''} title={i.text} />
+                ))}
+            </span>
           </button>
         </div>
       ))}
@@ -285,6 +293,14 @@ function Detail({ s, edit }: { readonly s: Stream; readonly edit: SetEdit }) {
       : (tabs.find((key) => sections[key].kinds.some((k) => k === section)) ?? 'timeline');
   const [review, setReview] = useState(false);
   const parent = streams.value.find((v) => v.id === s.parent_id);
+  const journal = s.links
+    .slice()
+    .reverse()
+    .sort((a, b) =>
+      (labels.value.get(b.entry_id)?.entry_date ?? '').localeCompare(
+        labels.value.get(a.entry_id)?.entry_date ?? '',
+      ),
+    );
   const kinds: readonly Kind[] = sections[tab].kinds;
   const items = s.items
     .filter((i) => kinds.includes(i.kind))
@@ -386,28 +402,29 @@ function Detail({ s, edit }: { readonly s: Stream; readonly edit: SetEdit }) {
               {!s.links.length && (
                 <p class="stream-empty">Link an entry from the journal to record progress here.</p>
               )}
-              {s.links
-                .slice()
-                .reverse()
-                .map((link) => (
-                  <article class="stream-row stream-line" key={link.entry_id}>
-                    <p class="stream-grow stream-prose">{link.note || 'Linked entry'}</p>
-                    <button
-                      class="button button-small"
-                      data-testid="linked-entry"
-                      onClick={() => {
-                        showEntry(link.entry_id, {
-                          newestFirst: s.links.map((l) => l.entry_id).reverse(),
-                          previews: new Map(),
-                          filters: {},
-                          complete: true,
-                        });
-                      }}
-                    >
-                      Open entry
-                    </button>
-                  </article>
-                ))}
+              {journal.map((link) => (
+                <article class="stream-row stream-line" key={link.entry_id}>
+                  <div class="stream-grow">
+                    <time>{labels.value.get(link.entry_id)?.entry_date}</time>
+                    <strong> · {labels.value.get(link.entry_id)?.title ?? 'Journal entry'}</strong>
+                    {link.note && <p class="stream-prose">{link.note}</p>}
+                  </div>
+                  <button
+                    class="button button-small"
+                    data-testid="linked-entry"
+                    onClick={() => {
+                      showEntry(link.entry_id, {
+                        newestFirst: journal.map((l) => l.entry_id),
+                        previews: new Map(),
+                        filters: {},
+                        complete: true,
+                      });
+                    }}
+                  >
+                    Open entry
+                  </button>
+                </article>
+              ))}
             </>
           ) : (
             <>

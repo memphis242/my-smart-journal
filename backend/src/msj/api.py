@@ -435,7 +435,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
                 "CSRF_HEADER_MISSING",
             )
 
-    from .streams import Stream, delete_stream, list_streams, save_stream
+    from .streams import Stream, delete_stream, related_streams, save_stream, stream_index
 
     async def stream_body[T: BaseModel](request: Request, model: type[T], limit: int) -> T:
         body = await _body(request, limit)
@@ -452,7 +452,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
 
     @app.get("/api/v1/streams", dependencies=[Depends(authorized)])
     def get_streams() -> dict[str, Any]:
-        return {"streams": list_streams(store)}
+        return stream_index(store)
 
     @app.put("/api/v1/streams/{stream_id}", dependencies=[Depends(authorized)])
     async def put_stream(stream_id: str, request: Request) -> dict[str, Any]:
@@ -487,7 +487,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
     @app.post("/api/v1/streams/{stream_id}/suggestions", dependencies=[Depends(authorized)])
     async def suggest_stream(stream_id: str, http_request: Request) -> dict[str, Any]:
         request = await stream_body(http_request, SuggestionRequest, 4096)
-        streams = await run_in_threadpool(list_streams, store)
+        streams = await run_in_threadpool(related_streams, store, stream_id)
         stream = next((item for item in streams if item["id"] == stream_id), None)
         if stream is None:
             raise NotFound("Stream does not exist.")
@@ -545,7 +545,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
             ) from exc
         finally:
             stop.set()
-        current = await run_in_threadpool(list_streams, store)
+        current = await run_in_threadpool(related_streams, store, stream_id)
         if (
             not any(
                 item["id"] == stream_id and item["version"] == request.version for item in current

@@ -7,7 +7,7 @@ This contract covers the endpoints the web UI needs. The backend and the web UI 
 - `POST /session` takes `{"token": "<bearer token>"}`. On success it returns 204 and sets the `__Host-msj_session` cookie with HttpOnly, SameSite=Strict, Path=/ and a 30-day Max-Age. The cookie is marked Secure unless `MSJ_INSECURE_COOKIES=1` is set, which is for loopback development only and instead uses the unprefixed `msj_session` cookie because browsers require Secure on `__Host-` cookies. A wrong token returns 401 with code `BAD_TOKEN`. Only failed attempts consume the per-client limit; IPv6 clients share a /64 bucket. Failed bearer requests (including GET /session) have a separate per-client limit. Attempts are rate-limited per client address; when the limit is hit, the response is 429 with code `RATE_LIMITED` and a `Retry-After` header.
 - `DELETE /session` clears the cookie and returns 204.
 - `GET /session` returns 204 when the request is authenticated and 401 otherwise. The UI uses it to decide whether to show the sign-in dialog.
-- Every other endpoint except `/health` accepts either `Authorization: Bearer` or the cookie. Mutating requests (POST, PATCH or DELETE) that authenticate by cookie must also send `X-MSJ-CSRF: 1`; without it the response is 403 with code `CSRF_HEADER_MISSING`.
+- Every other endpoint except `/health` accepts either `Authorization: Bearer` or the cookie. Mutating requests (POST, PUT, PATCH or DELETE) that authenticate by cookie must also send `X-MSJ-CSRF: 1`; without it the response is 403 with code `CSRF_HEADER_MISSING`.
 - The cookie stores an opaque server-side session id, never the token itself. Sessions live in SQLite, and only a hash of each session id is stored. Changing the token with `msj create-token` invalidates every session.
 
 Valid bearer tokens remain accepted when the client's failed-auth bucket is full. Only `msj create-token` creates `token.secret`. Digests use `hmac-sha256$<kid>$<hex>` so a missing or mismatched key returns 401 `TOKEN_REISSUE_REQUIRED`, with instructions to run `msj create-token`; logs identify the key file. Legacy digests also require reissue. An unsafe or unreadable key returns 500 `TOKEN_SECRET_INVALID` with an actionable detail. The key must be a regular 32-byte file with no group/other permission bits; owner-only read mode `0400` is accepted.
@@ -186,3 +186,61 @@ Every problem response includes a stable `code`, including framework errors: `NO
 Migration invalidates legacy scrypt tokens and revokes their browser sessions. API authentication returns 401 `TOKEN_REISSUE_REQUIRED` with instructions to run `msj create-token`; CLI commands provide the same instruction. New tokens contain 256 random bits and only key-identified HMAC-SHA256 digests are stored, keyed with a private server secret in the data directory. Rotate the token after upgrading. All API responses, including JSON, errors, NDJSON and exports, carry `Cache-Control: no-store`.
 
 Trust forwarded client addresses only from the explicit `forwarded_allow_ips` setting (`MSJ_FORWARDED_ALLOW_IPS`, default `127.0.0.1,::1`). Configure the precise proxy address when Caddy is remote or containerized; never trust arbitrary internet senders. The deployment units bound memory and privileges, disable model downloads (`HF_HUB_OFFLINE=1`), and Caddy adds HSTS.
+
+## Streams
+
+Open **Streams** in the web journal. Start with a name and an objective. Use **Add item**
+for a step, to-do, question, highlight, blocker, risk or recurring check-in. A step's
+position controls its place on the horizontal timeline. Select the step to change its
+position or mark it done. Steps and blockers can branch into child streams. Finish
+the children before closing the parent item. Finish steps and resolve blockers before
+marking the objective complete in **Edit stream**. Other items are advisory.
+
+When creating a journal entry, select **Link to a stream after saving**. You can also
+open an existing entry and select **Link to stream**. One entry can advance several
+objectives, each with its own progress note. The stream's **Journal** tab opens the
+original entry. Saving the journal entry and linking it are separate operations. If a
+link fails, retry the link without re-submitting the entry.
+
+A daily check-in stays due until you answer it for your local calendar day. **Later**
+hides the reminder until the next launch or day. **Check-ins** keeps dated answers
+and lets you edit today's answer or retire the question. To pause reminders for one
+stream, choose **Edit stream** and add an inclusive unavailable period. The timeline
+flags dates inside these periods. Dates are never automatically moved, and the plan
+remains editable. Child streams have independent availability.
+
+Score each risk on three scales from 1 to 5. Priority is severity × likelihood ×
+urgency (1 to 125). A mitigation scores the lower of effectiveness and feasibility
+within the available time. For example, an effective fallback rated 5 that cannot
+be delivered in time (1) scores 1. Missing mitigations are flagged. The same two
+ratings apply to a blocker's mitigation.
+
+**Suggest questions & risks** uses the configured compilation provider on demand.
+It includes this stream's answers and progress notes and summaries of direct children.
+Linked journal text and titles are excluded. Review and edit a suggestion before saving.
+No model is called when the journal opens. The fake provider generates example
+questions from open items. Stream operations require a server connection.
+
+### HTTP operations
+
+Cookie-authenticated changes require the CSRF header described above.
+
+| Method and path | Request and result |
+|---|---|
+| GET /streams | Returns `streams` and `entries` (only the id, date and title of linked entries). |
+| PUT /streams/{id} | Send a full record, up to 4 MiB. Start at version 0 and use the returned incremented version for the next edit. |
+| DELETE /streams/{id}?version=N | Deletes a leaf stream and its links, leaving journal entries intact. Returns 204. |
+| POST /streams/{id}/suggestions | Send `version`, local `today` and optional `fresh` boolean. Returns `cached`, `questions` and `risks` with text and mitigation. |
+
+The [validated record definitions](../backend/src/msj/streams.py) and
+[web response guards](../web/src/streams/contract.ts) define the fields.
+Stream and item IDs are canonical UUID strings. Dates use YYYY-MM-DD. Optional
+dates and absent parent references use an empty string. Parent references are
+immutable. Version mismatches and dependency conflicts return 409. Reload the
+stream before reapplying a conflicting change. Deleting an entry removes its
+links and increments the affected streams' versions in the same transaction.
+
+The suggestion cache holds up to 64 validated results per server process for
+24 hours. The key includes the complete model input, local day, prompt, schema
+and configured route. **Run fresh** skips lookup. Requests with more than
+100,000 bytes of serialized context require shortening the plan or notes.

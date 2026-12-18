@@ -3,7 +3,7 @@
  * boundary; failures surface as `ApiError` with a stable code.
  */
 
-import { stream, streamList, suggestions, type Stream, type Suggestions } from '../streams/contract';
+import { stream, streamList, suggestions, type Stream, type StreamList, type Suggestions } from '../streams/contract';
 import { assert } from '../lib/assert';
 import { ApiError, bounded, codeForStatus, hintForCode, isAbort, type DetailLine } from './errors';
 import {
@@ -401,7 +401,7 @@ export class ApiClient {
     );
   }
 
-  listStreams(): Promise<{ readonly streams: readonly Stream[] }> {
+  listStreams(): Promise<StreamList> {
     return this.#json({ operation: 'Load streams', method: 'GET', path: '/streams' }, streamList);
   }
 

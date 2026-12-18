@@ -263,7 +263,13 @@ export function createMockApi(options: MockOptions): MockApi {
       }
     }
     if (MUTATIONS.has(method) && request.headers.get('X-MSJ-CSRF') !== '1') throw new HttpProblem(403, 'Forbidden', 'Include X-MSJ-CSRF: 1 when changing journal data.', 'CSRF_HEADER_MISSING');
-    if (path === '/api/v1/streams' && method === 'GET') return json({ streams: [...streams.values()] });
+    if (path === '/api/v1/streams' && method === 'GET') {
+      const plans = [...streams.values()];
+      const ids = new Set(plans.flatMap((plan) => plan.links.map((link) => link.entry_id)));
+      const entries = [...store.entries.values()].filter((e) => ids.has(e.id))
+        .map(({ id, entry_date, title }) => ({ id, entry_date, title }));
+      return json({ streams: plans, entries });
+    }
     const streamRoute = /^\/api\/v1\/streams\/([^/]+)(\/suggestions)?$/.exec(path);
     if (streamRoute?.[1] !== undefined) {
       const id = streamRoute[1];
@@ -334,6 +340,10 @@ export function createMockApi(options: MockOptions): MockApi {
         case 'GET': return json(store.detail(entry, params.get('history') === '1' || params.get('history') === 'true'));
         case 'DELETE':
           store.deleteEntry(id);
+          for (const plan of streams.values()) {
+            const links = plan.links.filter((link) => link.entry_id !== id);
+            if (links.length !== plan.links.length) void streams.set(plan.id, { ...plan, links, version: plan.version + 1 });
+          }
           return new Response(null, { status: 204 });
         case 'PATCH': {
           const payload = await body(request);

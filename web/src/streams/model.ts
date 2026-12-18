@@ -3,10 +3,11 @@ import { api, auth } from '../state/app';
 import { navigate } from '../state/route';
 import { today } from '../state/view';
 import { toAppError, type AppError } from '../api/errors';
-import type { Stream, Item, Kind } from './contract';
+import type { Stream, Item, Kind, EntryLabel } from './contract';
 export type { Stream, Item, Kind } from './contract';
 
 export const streams = signal<readonly Stream[]>([]);
+export const labels = signal<ReadonlyMap<string, EntryLabel>>(new Map());
 export const selected = signal('');
 export const sectionByStream = signal<ReadonlyMap<string, Kind | 'journal'>>(new Map());
 
@@ -22,6 +23,7 @@ export function resetStreams(): void {
   revision++;
   session++;
   streams.value = [];
+  labels.value = new Map();
   selected.value = '';
   sectionByStream.value = new Map();
   streamError.value = null;
@@ -38,6 +40,7 @@ export async function loadStreams(): Promise<void> {
   try {
     const data = await api().listStreams();
     if (request === revision && auth.value === 'signed-in') {
+      labels.value = new Map(data.entries.map((e) => [e.id, e]));
       streams.value = data.streams;
       streamError.value = null;
       ready.value = true;
@@ -58,6 +61,7 @@ export async function saveStream(next: Stream): Promise<Stream> {
   const saved = await api().putStream(next);
   if (session === owner && auth.value === 'signed-in') {
     revision++;
+    if (saved.links.some((link) => !labels.value.has(link.entry_id))) refreshStreams();
     const all = streams.value;
     const current = all.find((s) => s.id === saved.id);
     if (current === undefined) streams.value = [saved, ...all];

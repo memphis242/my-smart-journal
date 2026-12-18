@@ -282,6 +282,24 @@
   width: 100%;
   overflow-wrap: anywhere;
 }
+.branch-track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 3px;
+}
+.branch-track:empty {
+  display: none;
+}
+.branch-track span {
+  flex: 1;
+  height: 5px;
+  border: 1px solid var(--st-queued);
+}
+.branch-track .joined {
+  background: var(--st-done);
+  border-color: var(--st-done);
+}
 .stream-branch .button span {
   max-width: 100%;
 }

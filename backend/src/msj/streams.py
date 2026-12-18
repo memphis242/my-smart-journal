@@ -130,9 +130,32 @@ class Stream(StrictModel):
         return self
 
 
-def list_streams(store: Store) -> list[dict[str, Any]]:
+def stream_index(store: Store) -> dict[str, Any]:
+    """Read plans and just the linked journal labels in the same snapshot."""
     with store.connect() as db:
-        return [json.loads(row[0]) for row in db.execute("SELECT data FROM streams ORDER BY rowid")]
+        _ = db.execute("BEGIN")
+        plans = [
+            json.loads(row[0]) for row in db.execute("SELECT data FROM streams ORDER BY rowid")
+        ]
+        linked = [
+            dict(row)
+            for row in db.execute(
+                "SELECT id, title, entry_date FROM entries WHERE id IN "
+                "(SELECT json_extract(link.value, '$.entry_id') FROM streams, "
+                "json_each(streams.data, '$.links') AS link)"
+            )
+        ]
+        return {"streams": plans, "entries": linked}
+
+
+def related_streams(store: Store, stream_id: str) -> list[dict[str, Any]]:
+    with store.connect() as db:
+        return [
+            json.loads(row[0])
+            for row in db.execute(
+                "SELECT data FROM streams WHERE id=? OR parent_id=?", (stream_id, stream_id)
+            )
+        ]
 
 
 def _check_parent(store_db: sqlite3.Connection, stream: Stream) -> None:

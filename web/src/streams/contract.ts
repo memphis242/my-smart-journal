@@ -1,4 +1,4 @@
-import { arrayOf, bool, int, isoDate, object, oneOf, str, type Infer } from '../api/guards';
+import { arrayOf, bool, int, isoDate, nullable, object, oneOf, str, type Infer } from '../api/guards';
 
 export const kinds = ['step', 'todo', 'question', 'highlight', 'daily', 'blocker', 'risk'] as const;
 const rating = oneOf([1, 2, 3, 4, 5]);
@@ -29,7 +29,10 @@ export const stream = object({
   breaks: arrayOf(object({ start: isoDate, end: isoDate })),
   links: arrayOf(object({ entry_id: str, note: str })),
 });
-export const streamList = object({ streams: arrayOf(stream) });
+const entryLabel = object({ id: str, title: nullable(str), entry_date: isoDate });
+export type EntryLabel = Infer<typeof entryLabel>;
+export const streamList = object({ streams: arrayOf(stream), entries: arrayOf(entryLabel) });
+export type StreamList = Infer<typeof streamList>;
 export const suggestions = object({
   cached: bool,
   questions: arrayOf(str),

@@ -1,5 +1,7 @@
 """Stream persistence and parent-child integrity through the API."""
 
+import json
+from typing import Any
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
@@ -9,44 +11,49 @@ from msj.auth import create_token
 from msj.config import EmbeddingSettings, Settings
 
 
+def _plan(sid: str, item_id: str, kind: str = "step") -> dict[str, Any]:
+    return {
+        "id": sid,
+        "version": 0,
+        "title": "Parent",
+        "objective": "Launch the service",
+        "due": "",
+        "complete": False,
+        "parent_id": "",
+        "parent_item_id": "",
+        "breaks": [],
+        "links": [],
+        "items": [
+            {
+                "id": item_id,
+                "kind": kind,
+                "text": "Check",
+                "done": False,
+                "date": "",
+                "mitigation": "",
+                "severity": 1,
+                "likelihood": 1,
+                "urgency": 1,
+                "effectiveness": 1,
+                "feasibility": 1,
+                "answers": [],
+            }
+        ],
+    }
+
+
 def test_stream_lifecycle(tmp_path):
     app = create_app(Settings(data_dir=tmp_path, embedding=EmbeddingSettings(provider="fake")))
     token = create_token(app.state.store)
     headers = {"Authorization": f"Bearer {token}"}
     with TestClient(app) as client:
         sid, item_id, child_id = (str(uuid4()) for _ in range(3))
-        item = dict(
-            id=item_id,
-            kind="step",
-            text="step",
-            done=False,
-            date="",
-            mitigation="",
-            severity=1,
-            likelihood=1,
-            urgency=1,
-            effectiveness=1,
-            feasibility=1,
-            answers=[],
-        )
-        parent = dict(
-            id=sid,
-            version=0,
-            title="Parent",
-            objective="Launch the service",
-            due="",
-            complete=False,
-            parent_id="",
-            parent_item_id="",
-            items=[item],
-            breaks=[],
-            links=[],
-        )
+        parent = _plan(sid, item_id)
         url = f"/api/v1/streams/{sid}"
         saved = client.put(url, headers=headers, json=parent)
         assert saved.status_code == 200, saved.text
         parent = saved.json()
-        child = dict(
+        child: dict[str, Any] = dict(
             parent,
             id=child_id,
             version=0,
@@ -73,8 +80,6 @@ def test_stream_lifecycle(tmp_path):
 
 
 def test_validation_links_and_cookie_csrf(tmp_path):
-    import json
-
     app = create_app(
         Settings(
             data_dir=tmp_path, insecure_cookies=True, embedding=EmbeddingSettings(provider="fake")
@@ -85,33 +90,8 @@ def test_validation_links_and_cookie_csrf(tmp_path):
         assert client.post("/api/v1/session", json={"token": token}).status_code == 204
         csrf = {"X-MSJ-CSRF": "1"}
         sid = str(uuid4())
-        item = dict(
-            id=str(uuid4()),
-            kind="daily",
-            text="Check",
-            done=False,
-            date="",
-            mitigation="",
-            severity=1,
-            likelihood=1,
-            urgency=1,
-            effectiveness=1,
-            feasibility=1,
-            answers=[],
-        )
-        stream = dict(
-            id=sid,
-            version=0,
-            title="Stream",
-            objective="Launch the service",
-            due="",
-            complete=False,
-            parent_id="",
-            parent_item_id="",
-            items=[item],
-            breaks=[],
-            links=[],
-        )
+        stream = _plan(sid, str(uuid4()), "daily")
+        item = stream["items"][0]
         url = f"/api/v1/streams/{sid}"
         assert client.put(url, json=stream).status_code == 403
         for answers in (
@@ -138,7 +118,10 @@ def test_validation_links_and_cookie_csrf(tmp_path):
         stream["links"] = [{"entry_id": entry_id, "note": ""}]
         response = client.put(url, headers=csrf, json=stream)
         assert response.status_code == 200, response.text
+        labels = client.get("/api/v1/streams").json()["entries"]
+        assert labels == [{"id": entry_id, "title": None, "entry_date": entry.json()["entry_date"]}]
         assert client.delete(f"/api/v1/entries/{entry_id}", headers=csrf).status_code == 204
+        assert not client.get("/api/v1/streams").json()["entries"]
         saved = client.get("/api/v1/streams").json()["streams"][0]
         assert saved["links"] == []
         assert saved["version"] == 2
@@ -154,34 +137,8 @@ def test_suggestions_include_children_and_reject_child_changes(tmp_path, monkeyp
     token = create_token(app.state.store)
     headers = {"Authorization": f"Bearer {token}"}
     sid, item_id, child_id = (str(uuid4()) for _ in range(3))
-    item = dict(
-        id=item_id,
-        kind="step",
-        text="step",
-        done=False,
-        date="",
-        mitigation="",
-        severity=1,
-        likelihood=1,
-        urgency=1,
-        effectiveness=1,
-        feasibility=1,
-        answers=[],
-    )
-    parent = dict(
-        id=sid,
-        version=0,
-        title="Parent",
-        objective="Launch the service",
-        due="",
-        complete=False,
-        parent_id="",
-        parent_item_id="",
-        items=[item],
-        breaks=[],
-        links=[],
-    )
-    child = dict(
+    parent = _plan(sid, item_id)
+    child: dict[str, Any] = dict(
         parent, id=child_id, title="Child", parent_id=sid, parent_item_id=item_id, items=[]
     )
     seen = []
