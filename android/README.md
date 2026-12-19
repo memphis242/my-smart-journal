@@ -141,6 +141,28 @@ The instrumented tests (`app/src/androidTest`) find nodes by test tags and read 
 - `BackendReachabilityTest`: the harness smoke test (health, and the token accepted).
 - `ScreenshotTour`: opt-in (`msjScreenshots=1`). It captures every main screen in light and dark for review and checks nothing.
 
+## Use a local server over USB before VPS deployment
+
+Enable USB debugging as described below, connect one unlocked phone with a data cable,
+and accept the authorization prompt only for your own computer. Start the existing
+journal API on loopback with its usual data directory and configuration. From
+`android/`, use the port from `msj serve` (default 8765).
+
+```sh
+scripts/phone.sh install 8765   # build, update the debug app, connect and launch
+scripts/phone.sh connect 8765   # restore the tunnel after reconnecting the cable
+```
+
+Use the printed address and your existing token in Journal. Test the connection,
+then sign in. Creating a replacement token revokes existing sessions. The USB
+tunnel requires neither NetBird nor a LAN listener. Other apps on the phone can
+reach the forwarded port while connected. Unplug to close the tunnel and disable
+USB debugging when finished. After sign-in, new captures queue offline until
+you reconnect. Check that the outbox is empty before changing servers or removing
+the debug app. The HTTPS release app has separate storage and cannot upload the
+debug app's pending entries. Moving local journal history to a VPS requires
+migrating the backend data separately.
+
 ## Install on the phone (Samsung Galaxy S26 Ultra, One UI 9 / Android 17)
 
 On the phone, enable Developer options (tap Settings > About phone > Software information > Build number seven times). In Developer options, turn on USB debugging, and optionally Wireless debugging. ADB is not on `PATH` here, so use the SDK's:
