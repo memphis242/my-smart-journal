@@ -113,7 +113,7 @@ export class Store {
     const attention = records[attentionIndex];
     if (attention !== undefined) {
       void exceptional.add(attentionIndex); // Prevent different seed states from hiding each other.
-      attention.sessions.extract.status = 'needs_attention'; attention.sessions.extract.turns_used = 3;
+      attention.sessions.extract.status = 'needs_attention'; attention.sessions.extract.turns_used = 1;
       attention.sessions.extract.remaining_claims = ['The extraction lists a 40% latency reduction; the entry reports 18 ms to 21 ms, an increase.'];
       const index = attention.artifacts.findIndex((artifact) => artifact.kind === 'extraction');
       const candidate = attention.artifacts[index];

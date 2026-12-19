@@ -2,15 +2,15 @@
  * Design tokens. Components use only these names; no component carries a
  * literal color that works in one theme only.
  *
- * Light: ruled notebook paper, fountain-pen blue-black ink as the accent.
- * Dark: graphite desk at night, paper-white text, a cooler and brighter ink.
+ * Light: warm paper and evergreen ink.
+ * Dark: midnight blue and lamplight.
  * State colors (queued, progress, done, attention, failed) carry state only.
  */
 
 :root {
-  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-sans: 'Nunito Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-reading: 'Lexend Variable', var(--font-sans);
+  --font-mono: 'Red Hat Mono Variable', ui-monospace, monospace;
 
   --fs-xs: 0.75rem; /* 12 */
   --fs-sm: 0.8125rem; /* 13 */
@@ -34,14 +34,14 @@
   --space-8: 48px;
 
   --gutter: 16px;
-  --bar-h: 52px;
+  --bar-h: 60px;
   --row-h: 44px;
-  --control-h: 34px;
+  --control-h: 36px;
   --nav-bar-w: 56px;
 
   --radius-sm: 2px;
-  --radius: 4px;
-  --radius-lg: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --hairline: 1px;
 
   --dur-fast: 120ms;
@@ -63,10 +63,17 @@
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
+  --sky: #eeefe3;
+  --ridge-far: #c6d5c5;
+  --ridge-mid: #93b3a2;
+  --ridge-near: #578676;
+  --ridge-ink: #285549;
+  --sky-disc: #e6a655;
+  --sky-detail: #516e62;
 
-  --bg: #f4f2ec;
-  --bg-band: #ece9e1;
-  --surface: #fbfaf7;
+  --bg: #fbfaf5;
+  --bg-band: #f0f0e7;
+  --surface: #f6f5ee;
   --surface-raised: #ffffff;
   --field: #ffffff;
   --field-readonly: #f0ede6;
@@ -76,17 +83,17 @@
   --rule: #dcd7cc;
   --rule-strong: #c3bcae;
 
-  --ink: #1c1b18;
-  --ink-2: #4c4841;
-  --ink-3: #686358;
+  --ink: #1e332e;
+  --ink-2: #43534e;
+  --ink-3: #5c6964;
   --ink-disabled: #9f998d;
 
-  --accent: #2350a0;
-  --accent-hover: #1b4189;
+  --accent: #17604d;
+  --accent-hover: #104936;
   --accent-ink: #ffffff;
-  --accent-tint: #e2e8f4;
-  --accent-tint-strong: #cdd8ee;
-  --focus-ring: #2350a0;
+  --accent-tint: #e0eee6;
+  --accent-tint-strong: #c3dfd1;
+  --focus-ring: #17604d;
 
   --hover: rgb(28 27 24 / 0.05);
   --press: rgb(28 27 24 / 0.09);
@@ -95,6 +102,8 @@
   --backdrop: rgb(30 28 24 / 0.42);
   --shadow-float: 0 1px 2px rgb(40 32 18 / 0.08), 0 10px 30px rgb(40 32 18 / 0.14);
 
+  --step-warning: #e3b20c;
+  --step-track: #d5d9d8;
   --st-queued: #6c665b;
   --st-progress: #0b6a77;
   --st-done: #2b6c3e;
@@ -108,30 +117,37 @@
 /* ------------------------------------------------------------------ dark */
 :root[data-theme='dark'] {
   color-scheme: dark;
+  --sky: #192c46;
+  --ridge-far: #384f70;
+  --ridge-mid: #2b4363;
+  --ridge-near: #1b3451;
+  --ridge-ink: #091728;
+  --sky-disc: #fbe6b8;
+  --sky-detail: #b6cbe1;
 
-  --bg: #151618;
-  --bg-band: #1b1d20;
-  --surface: #1f2124;
-  --surface-raised: #26292d;
-  --field: #111214;
-  --field-readonly: #1a1c1f;
+  --bg: #111c2a;
+  --bg-band: #182638;
+  --surface: #1b2a3b;
+  --surface-raised: #223448;
+  --field: #101a29;
+  --field-readonly: #172537;
   --field-border: #6b6f77;
   --field-border-hover: #9a9ea6;
 
-  --rule: #2a2d31;
-  --rule-strong: #3b3f45;
+  --rule: #293a4d;
+  --rule-strong: #42536a;
 
-  --ink: #ebe7df;
-  --ink-2: #bcb8af;
-  --ink-3: #959189;
+  --ink: #f4ede0;
+  --ink-2: #c4d1df;
+  --ink-3: #a3b5ca;
   --ink-disabled: #64625e;
 
-  --accent: #8aacf0;
-  --accent-hover: #a8c2f6;
-  --accent-ink: #0c1427;
-  --accent-tint: #1d283b;
-  --accent-tint-strong: #26365a;
-  --focus-ring: #8aacf0;
+  --accent: #f6c785;
+  --accent-hover: #ffda9d;
+  --accent-ink: #231d15;
+  --accent-tint: #3b322b;
+  --accent-tint-strong: #514331;
+  --focus-ring: #f6c785;
 
   --hover: rgb(235 231 223 / 0.06);
   --press: rgb(235 231 223 / 0.1);
@@ -140,6 +156,8 @@
   --backdrop: rgb(4 5 6 / 0.62);
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
 
+  --step-warning: #f7d34f;
+  --step-track: #526172;
   --st-queued: #9a978f;
   --st-progress: #52b6c2;
   --st-done: #72c088;

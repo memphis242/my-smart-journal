@@ -75,7 +75,7 @@ export function CompileDialog({ entries, onClose }: CompileDialogProps): JSX.Ele
   return (
     <Dialog label={title} onClose={onClose} class="dialog-compile" initialFocus={purposeRef} testId="compile-dialog">
       <form class="dialog-panel" onSubmit={(event) => void submit(event)}>
-        <DialogHeader title={title} onClose={onClose} />
+        <DialogHeader icon="compile" title={title} onClose={onClose} />
         <div class="dialog-body">
           <p class="lede">
             Produces resume bullets, STAR stories, technical topics and open threads using only what these entries state.

@@ -151,7 +151,7 @@ export const facetFilterCount = computed(
 );
 
 const DENSITY_KEY = 'density';
-export const density = signal<Density>(readPref(DENSITY_KEY) === 'summaries' ? 'summaries' : 'lines');
+export const density = signal<Density>(readPref(DENSITY_KEY) === 'lines' ? 'lines' : 'summaries');
 
 export function setDensity(next: Density): void {
   density.value = next;

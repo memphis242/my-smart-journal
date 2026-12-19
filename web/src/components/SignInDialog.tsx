@@ -5,6 +5,9 @@ import { useRef, useState } from 'preact/hooks';
 import { toAppError, type AppError } from '../api/errors';
 import { api, auth, authReason, bumpData, isMock } from '../state/app';
 import { pokeQueue } from '../state/queue';
+import { JournalLandscape } from './JournalLandscape';
+import { ThemeSwitch } from './ThemeSwitch';
+import { Icon } from './Icon';
 import { Dialog } from './Dialog';
 import { ErrorNotice } from './ErrorNotice';
 
@@ -48,8 +51,11 @@ export function SignInDialog(): JSX.Element {
       testId="sign-in-dialog"
     >
       <form class="dialog-panel" onSubmit={(event) => void submit(event)}>
-        <header class="dialog-head">
-          <h2 class="dialog-title">Sign in</h2>
+        <header class="dialog-head signin-cover">
+          <JournalLandscape />
+          <Icon name="feather" size={28} />
+          <h2 class="dialog-title">Journal</h2>
+          <ThemeSwitch />
         </header>
         <div class="dialog-body">
           {authReason.value?.code === 'TOKEN_REISSUE_REQUIRED' ? (
@@ -68,7 +74,7 @@ export function SignInDialog(): JSX.Element {
             authReason.value !== null && <p class="lede">Your session ended; sign in again to continue.</p>
           )}
           <p class="lede">
-            Paste the access token printed by <code>msj create-token</code>. The browser keeps a session for 30 days; the
+            To sign in, paste the access token printed by <code>msj create-token</code>. The browser keeps a session for 30 days; the
             token itself is not stored.
           </p>
           <div class="field">

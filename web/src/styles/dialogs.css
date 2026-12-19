@@ -53,7 +53,8 @@ dialog.dialog[open]::backdrop {
   flex: none;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
+  min-height: 62px;
+  background: var(--sky);
   padding: 10px 12px 10px 20px;
   border-bottom: var(--hairline) solid var(--rule);
 }
@@ -62,10 +63,9 @@ dialog.dialog[open]::backdrop {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: -0.005em;
   font-optical-sizing: auto;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -135,7 +135,8 @@ dialog.dialog[open]::backdrop {
 }
 
 .editor-body {
-  gap: 14px;
+  gap: 18px;
+  background: var(--bg);
 }
 
 .editor-meta {
@@ -542,7 +543,7 @@ dialog.dialog[open]::backdrop {
 }
 
 .story-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: 1.125rem;
   font-weight: 600;
 }
@@ -574,7 +575,7 @@ dialog.dialog[open]::backdrop {
 }
 
 .star dd {
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: 15.5px;
   line-height: 1.5;
 }
@@ -652,8 +653,8 @@ dialog.dialog-sheet[open] {
 .queue-group-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
+  align-items: center;
+  gap: 4px 10px;
   margin-bottom: 4px;
 }
 
@@ -879,11 +880,10 @@ dialog.dialog-entry {
 
 .entry-title {
   margin-top: 6px;
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.22;
-  letter-spacing: -0.012em;
   font-optical-sizing: auto;
   overflow-wrap: anywhere;
 }
@@ -953,7 +953,7 @@ dialog.dialog-entry {
 
 .prose {
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: var(--fs-prose);
   line-height: var(--lh-prose);
   font-optical-sizing: auto;
@@ -1375,4 +1375,79 @@ dialog.dialog-entry {
   .facet-popover {
     width: 100vw;
   }
+}
+
+/* The compiled reading sheet shares the journal's quiet paper and binding. */
+.dialog-compilation .dialog-title { font: 550 26px/1.3 var(--font-reading); }
+.dialog-compilation .dialog-sub { padding-block: 12px; background: var(--surface); }
+.dialog-compilation .tab { display: inline-flex; align-items: center; gap: 7px; }
+.dialog-compilation .compile-item { font: 400 16px/1.65 var(--font-reading); border-left: 2px solid var(--rule-strong); padding-left: 18px; }
+.dialog-compilation .story { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.dialog-compilation .story-title, .dialog-compilation .topic-name { font: 550 22px/1.35 var(--font-reading); color: var(--ink); }
+.dialog-compilation .evidence { margin-top: 12px; }
+@media (max-width: 759px) {
+  .dialog-compilation .dialog-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: 20px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .dialog-compilation .tab { gap: 4px; }
+  .dialog-compilation .tab > .icon { display: none; }
+}
+
+.dialog-symbol { color: var(--ink-2); }
+
+.signin-cover {
+  position: relative;
+  isolation: isolate;
+  min-height: 116px;
+  padding-bottom: 50px;
+}
+.signin-cover .journal-landscape { max-width: 100%; height: 50%; }
+.signin-cover .dialog-title { font-size: 26px; }
+.dialog-signin .dialog-body { background: var(--bg); }
+.dialog-signin .lede { line-height: 1.65; }
+
+.dialog-editor .segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dialog-editor .field-label,
+.dialog-compile .field-label,
+.dialog-export .field-label,
+.dialog-signin .field-label {
+  font: 500 14px/1.45 var(--font-reading);
+}
+.dialog-editor .textarea {
+  padding: 16px 18px;
+  line-height: 1.8;
+}
+.field-title .input { font: 500 16px/1.4 var(--font-reading); }
+.dialog-editor .recorder { background: var(--field); }
+
+.sheet-body { background: var(--bg); }
+.queue-group-head > .icon { color: var(--ink-3); }
+.queue-group-title { max-width: 100%; }
+.queue-group-name { font: 500 15px/1.45 var(--font-reading); }
+.queue-counts {
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  justify-content: space-between;
+}
+
+@media (max-width: 480px) {
+  .dialog-head:not(.signin-cover) { gap: 7px; padding-inline: 12px 8px; }
+  .dialog-head-tools { gap: 4px; }
+  .dialog-head .dialog-symbol, .dialog-editor .segment .icon { display: none; }
+  .dialog-head:not(.signin-cover) .dialog-title { font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
+  .dialog-editor .segment { padding-inline: 7px; }
+  .queue-counts { display: grid; grid-template-columns: 1fr 1fr; }
+  .queue-group-head > .icon { display: none; }
 }

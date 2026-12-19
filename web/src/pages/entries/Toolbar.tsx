@@ -4,6 +4,7 @@ import type { JSX, RefObject } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { FacetValue } from '../../api/types';
 import { ErrorNotice } from '../../components/ErrorNotice';
+import { JournalLandscape } from '../../components/JournalLandscape';
 import { Icon } from '../../components/Icon';
 import { Popover, hidePopover } from '../../components/Popover';
 import { WIDE, useMediaQuery } from '../../hooks/useMediaQuery';
@@ -117,6 +118,7 @@ function RangeControl(): JSX.Element {
           title={`Date range: ${describeBounds(bounds.value)}`}
           data-testid="range-menu-button"
         >
+          <Icon name="calendar" />
           <span>{current === 'custom' ? customLabel : RANGE_LONG[current]}</span>
           <Icon name="chevron-down" size={14} />
         </button>
@@ -356,9 +358,10 @@ function FacetButton({ kind }: { readonly kind: FacetKind }): JSX.Element {
         title={count > 0 ? `${FACET_LABELS[kind]}: ${viewValues(view.value, kind).join(', ')}` : `Filter by ${FACET_HINTS[kind].toLowerCase()}`}
         data-testid={`filter-${kind}`}
       >
+        <Icon name={kind} />
         <span>{FACET_LABELS[kind]}</span>
         <span class="filter-badge" aria-label={count > 0 ? `${count} selected` : 'no filter'}>
-          <Icon name="filter" size={14} />
+          <Icon name="chevron-down" size={14} />
           {count > 0 && <span class="filter-count mono">{count}</span>}
         </span>
       </button>
@@ -382,9 +385,10 @@ function FiltersSheetButton(): JSX.Element {
         title="Filter by tags, projects or skills"
         data-testid="filter-all"
       >
+        <Icon name="filter" />
         <span>Filters</span>
         <span class="filter-badge">
-          <Icon name="filter" size={14} />
+          <Icon name="chevron-down" size={14} />
           {count > 0 && <span class="filter-count mono">{count}</span>}
         </span>
       </button>
@@ -499,7 +503,15 @@ export function Toolbar({ onNewEntry, searchRef }: ToolbarProps): JSX.Element {
   const wide = useMediaQuery(WIDE);
   return (
     <div class="toolbar" data-testid="toolbar">
-      <div class="toolbar-row">
+      <div class="journal-cover">
+        <JournalLandscape />
+        <h1>Journal entries</h1>
+        <button type="button" class="button button-primary" title="Write or record a new entry (N)" data-testid="new-entry" onClick={onNewEntry}>
+          <Icon name="edit" size={18} />
+          <span>New entry</span>
+        </button>
+      </div>
+      <div class="journal-tools">
         <RangeControl />
         {wide ? (
           <div class="filter-group">
@@ -510,18 +522,8 @@ export function Toolbar({ onNewEntry, searchRef }: ToolbarProps): JSX.Element {
         ) : (
           <FiltersSheetButton />
         )}
-        {wide && <SearchBox inputRef={searchRef} />}
-        <span class="toolbar-spacer" />
-        <button type="button" class="button button-primary" title="Write or record a new entry (N)" data-testid="new-entry" onClick={onNewEntry}>
-          <Icon name="plus" size={16} />
-          <span>New entry</span>
-        </button>
+        <SearchBox inputRef={searchRef} />
       </div>
-      {!wide && (
-        <div class="toolbar-row">
-          <SearchBox inputRef={searchRef} />
-        </div>
-      )}
     </div>
   );
 }

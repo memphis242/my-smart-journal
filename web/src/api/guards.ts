@@ -233,6 +233,7 @@ const reviewSession = object({
   status: oneOf(REVIEW_SESSION_STATUSES),
   turns_used: withDefault(int, 0),
   remaining_claims: withDefault(strings, []),
+  history: withDefault(arrayOf(artifact), []),
 });
 
 const reviewSessions: Guard<Readonly<Partial<Record<ReviewTarget, ReviewSession>>>> = (value, path) => {

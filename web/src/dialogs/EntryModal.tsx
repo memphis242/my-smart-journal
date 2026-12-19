@@ -13,12 +13,13 @@ import type { EntryDetail, EntrySummary, Extraction, Job } from '../api/types';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Dialog } from '../components/Dialog';
 import { ErrorNotice } from '../components/ErrorNotice';
-import { Icon } from '../components/Icon';
-import { StatusMarker, entryMarker, jobMarker } from '../components/StatusMarker';
+import { Icon, type IconName } from '../components/Icon';
+import { StatusMarker, entryMarker } from '../components/StatusMarker';
 import { WIDE, useMediaQuery } from '../hooks/useMediaQuery';
 import { copyText } from '../lib/clipboard';
 import { formatDateTime, formatTime, weekday } from '../lib/dates';
 import { ENTRY_STATUS_HINTS, ENTRY_STATUS_LABELS, JOB_STATUS_LABELS, paragraphs, stageLabel } from '../lib/format';
+import { stepWarnings } from '../lib/stepWarnings';
 import { copyEntry } from '../pages/entries/EntryRows';
 import { api, bumpData, dataVersion } from '../state/app';
 import { cachedDetail, closeEntry, markDeleted, moveEntry, openEntry, peekDetail, storeDetail, type NavContext, type OpenEntry } from '../state/entry-modal';
@@ -94,52 +95,73 @@ function originalText(detail: EntryDetail | null): { readonly label: string; rea
   return typed === undefined ? null : { label: 'As written', text: typed.content };
 }
 
-function JobLine({ job, onRetried }: { readonly job: Job; readonly onRetried: () => void }): JSX.Element {
+const STEP_ICONS = new Map<string, IconName>([
+  ['transcribe', 'audio'], ['cleanup', 'cleanup'], ['review', 'review'], ['revise', 'edit'],
+  ['summarize', 'summaries'], ['extract', 'extract'], ['embed', 'search'], ['compile', 'compile'],
+]);
+
+function JobLine({ job, warnings, onRetried }: { readonly job: Job; readonly warnings: readonly string[]; readonly onRetried: () => void }): JSX.Element {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<AppError | null>(null);
   const blocked = job.blocked_by.length > 0;
   const status = blocked && job.status === 'queued' ? JOB_STATUS_LABELS.blocked : JOB_STATUS_LABELS[job.status];
   const label = stageLabel(job.kind, job.target, job.turn);
   return (
-    <li class={`job-row job-${job.status}`} data-testid="entry-job" data-status={job.status}>
+    <li class={`job-row job-${job.status}`} data-testid="entry-job" data-status={job.status} data-warning={warnings.length > 0 ? 'true' : undefined}>
       <div class="job-line">
-        <StatusMarker kind={jobMarker(job.status, blocked)} label={status} decorative />
-        <span class="job-stage">{label}</span>
+        <span class="job-stage"><Icon name={STEP_ICONS.get(job.kind) ?? 'queue'} size={18} />{label}</span>
+        <span
+          class="step-meter"
+          role="progressbar"
+          aria-label={label}
+          aria-valuetext={warnings.length > 0 ? `${status} with warnings` : status}
+          aria-valuenow={job.status === 'done' ? 100 : job.status === 'queued' ? 0 : undefined}
+        />
         <span class="job-status" title={blocked ? `Waiting on failed ${job.blocked_by.map((b) => stageLabel(b.kind, null, null).toLowerCase()).join(', ')}` : undefined}>
           {status}
         </span>
-        {job.finished_at !== null && job.status === 'done' && <span class="job-wait mono">{formatTime(job.finished_at)}</span>}
-        {job.attempts > 1 && <span class="job-wait mono" title="Attempts used">x{job.attempts}</span>}
-        {job.status === 'failed' && (
-          <button
-            type="button"
-            class="button button-small job-retry"
-            disabled={pending}
-            title="Reset this job's attempts and queue it for the next batch"
-            data-testid="entry-retry-job"
-            onClick={() => {
-              setPending(true);
-              setError(null);
-              api()
-                .retryJob(job.id)
-                .then(() => {
-                  toast(`${label} queued again`);
-                  onRetried();
-                })
-                .catch((caught: unknown) => {
-                  setError(toAppError(caught, 'Retry job'));
-                })
-                .finally(() => {
-                  setPending(false);
-                });
-            }}
-          >
-            <Icon name="retry" size={14} />
-            <span>{pending ? 'Retrying' : 'Retry'}</span>
-          </button>
-        )}
+        <span class="job-meta">
+          {job.finished_at !== null && job.status === 'done' && <span class="job-wait mono">{formatTime(job.finished_at)}</span>}
+          {job.attempts > 1 && <span class="job-wait mono" title="Attempts used">x{job.attempts}</span>}
+          {job.status === 'failed' && (
+            <button
+              type="button"
+              class="button button-small job-retry"
+              disabled={pending}
+              title="Reset this job's attempts and queue it for the next batch"
+              data-testid="entry-retry-job"
+              onClick={() => {
+                setPending(true);
+                setError(null);
+                api()
+                  .retryJob(job.id)
+                  .then(() => {
+                    toast(`${label} queued again`);
+                    onRetried();
+                  })
+                  .catch((caught: unknown) => {
+                    setError(toAppError(caught, 'Retry job'));
+                  })
+                  .finally(() => {
+                    setPending(false);
+                  });
+              }}
+            >
+              <Icon name="retry" size={14} />
+              <span>{pending ? 'Retrying' : 'Retry'}</span>
+            </button>
+          )}
+        </span>
       </div>
-      {job.last_error !== null && (
+      {warnings.length > 0 && (
+        <details class="step-warnings" data-testid="step-warnings">
+          <summary>Warnings ({warnings.length})</summary>
+          <ul>
+            {warnings.map((warning, index) => <li key={index}>{warning}</li>)}
+          </ul>
+        </details>
+      )}
+      {job.last_error !== null && warnings.length === 0 && (
         <details class="job-error" open={job.status === 'failed'}>
           <summary>{job.status === 'failed' ? 'Error' : 'Last error'}</summary>
           <p class="job-error-text">{job.last_error}</p>
@@ -150,11 +172,18 @@ function JobLine({ job, onRetried }: { readonly job: Job; readonly onRetried: ()
   );
 }
 
-function Section({ title, children, tools }: { readonly title: string; readonly children: JSX.Element | JSX.Element[]; readonly tools?: JSX.Element | undefined }): JSX.Element {
+const SECTION_ICONS = {
+  Summary: 'summaries',
+  Transcript: 'audio',
+  Entry: 'book',
+  Accomplishments: 'check',
+} as const satisfies Record<string, IconName>;
+
+function Section({ title, children, tools }: { readonly title: keyof typeof SECTION_ICONS; readonly children: JSX.Element | JSX.Element[]; readonly tools?: JSX.Element | undefined }): JSX.Element {
   return (
     <section class="entry-section">
       <header class="entry-section-head">
-        <h3 class="section-label">{title}</h3>
+        <h3 class="section-label"><Icon name={SECTION_ICONS[title]} size={16} />{title}</h3>
         {tools}
       </header>
       {children}
@@ -201,6 +230,7 @@ function EntryBody({
   const extraction = parseExtraction(detail);
   const original = originalText(detail);
   const jobs = detail?.jobs ?? [];
+  const warnings = stepWarnings(detail);
   const failed = jobs.filter((job) => job.status === 'failed');
   const sessions = detail === null ? [] : Object.entries(detail.review_sessions).filter(([, s]) => s.status === 'needs_attention');
   const textParagraphs = paragraphs(entry.text);
@@ -379,11 +409,12 @@ function EntryBody({
               <span class="mono">{jobs.filter((j) => j.status === 'done').length}</span> of <span class="mono">{jobs.length}</span> steps done
             </span>
           </summary>
-          <ul class="job-list">
+          <ul class="job-list processing-steps">
             {jobs.map((job) => (
               <JobLine
                 key={job.id}
                 job={job}
+                warnings={warnings.get(job.id) ?? []}
                 onRetried={() => {
                   onChanged();
                   pokeQueue();
@@ -595,12 +626,14 @@ function EntryModalInner({ open }: { readonly open: OpenEntry }): JSX.Element {
               )}
               {entry !== null && (
                 <span class="mono entry-when" title={`Written ${formatDateTime(entry.created_at, true)}`}>
+                  <Icon name="calendar" size={14} />
                   {entry.entry_date} {weekday(entry.entry_date)}
                   <span class="muted"> {formatTime(entry.created_at)}</span>
                 </span>
               )}
               {entry !== null && (
                 <span class="entry-source muted" title={entry.source === 'audio' ? 'Recorded as audio and transcribed' : 'Typed'}>
+                  <Icon name={entry.source === 'audio' ? 'audio' : 'edit'} size={14} />
                   {entry.source === 'audio' ? 'Recorded' : 'Typed'}
                 </span>
               )}

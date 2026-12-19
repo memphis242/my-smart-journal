@@ -1,6 +1,40 @@
 import { chooseRange, expect, isPhone, openApp, rows, test } from './fixtures';
 
 test.describe('entry list and detail modal', () => {
+  test('processing steps retain warnings after completion and support retry after failure', async ({ page }) => {
+    await openApp(page, { params: 'range=all' });
+    const processing = page.getByTestId('processing-details');
+    await page.locator('[data-testid="entry-row"][data-status="needs_attention"]').first().click();
+    await processing.locator('summary').first().click();
+    const warned = processing.locator('[data-status="done"][data-warning="true"]').first();
+    await expect(warned.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
+    const warnings = warned.getByTestId('step-warnings');
+    await warnings.locator('summary').click();
+    await expect(warnings.getByRole('listitem').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await page.locator('[data-testid="entry-row"][data-status="failed"]').first().click();
+    const failed = processing.locator('[data-status="failed"]');
+    await expect(failed.getByRole('progressbar')).toBeVisible();
+    await expect(processing.locator('[data-status="queued"]').first().getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+    await failed.getByTestId('entry-retry-job').click();
+    await expect(failed).toHaveCount(0);
+    await expect(processing.getByTestId('entry-job').first()).toHaveAttribute('data-status', 'queued');
+  });
+
+  test('running steps expose indeterminate progress', async ({ page }) => {
+    await openApp(page, { params: 'range=all&mock-job-ms=6000' });
+    await page.getByTestId('queue-indicator').click();
+    await page.getByTestId('sheet-run-batch').click();
+    await page.keyboard.press('Escape');
+    await page.locator('[data-testid="entry-row"][data-status="processing"]').first().click({ timeout: 10000 });
+    const processing = page.getByTestId('processing-details');
+    await processing.locator('summary').first().click();
+    const running = processing.locator('[data-status="running"]').getByRole('progressbar');
+    await expect(running).toBeVisible();
+    await expect(running).not.toHaveAttribute('aria-valuenow', /.+/);
+  });
+
   test('ranges narrow the list', async ({ page }) => {
     await openApp(page, { params: 'range=all' });
     await expect(rows(page).first()).toBeVisible();
@@ -96,6 +130,7 @@ test.describe('entry list and detail modal', () => {
 
   test('deletes an entry after its own confirmation', async ({ page }) => {
     await openApp(page, { params: 'range=all' });
+    await expect(rows(page).first()).toBeVisible();
     const before = await rows(page).count();
     await rows(page).nth(2).click();
     await page.getByTestId('modal-delete').click();
@@ -107,6 +142,7 @@ test.describe('entry list and detail modal', () => {
 
   test('filters by a project facet', async ({ page }) => {
     await openApp(page, { params: 'range=all' });
+    await expect(rows(page).first()).toBeVisible();
     const all = await rows(page).count();
     if (isPhone(page)) {
       await page.getByTestId('filter-all').click();
@@ -120,4 +156,19 @@ test.describe('entry list and detail modal', () => {
     await page.getByTestId('clear-filters').click();
     await expect.poll(() => rows(page).count()).toBe(all);
   });
+});
+
+test('the chosen entry density survives reloads and keeps selection available', async ({ page }) => {
+  await openApp(page);
+  for (const mode of ['lines', 'summaries']) {
+    const toggle = page.getByTestId(`density-${mode}`);
+    await toggle.click();
+    await page.reload();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    const first = rows(page).first();
+    await first.getByTestId('row-select').click();
+    await expect(first).toHaveAttribute('aria-selected', 'true');
+    await page.getByTestId('clear-selection').click();
+    await expect(first).toHaveAttribute('aria-selected', 'false');
+  }
 });

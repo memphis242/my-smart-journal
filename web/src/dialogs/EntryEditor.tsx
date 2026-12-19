@@ -13,6 +13,7 @@ import { ApiError, toAppError, type AppError } from '../api/errors';
 import type { EntryDetail, EntryPatch } from '../api/types';
 import { AudioRecorder, type AudioTake } from '../components/AudioRecorder';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { Icon } from '../components/Icon';
 import { Dialog, DialogHeader } from '../components/Dialog';
 import { ErrorNotice } from '../components/ErrorNotice';
 import { StatusMarker } from '../components/StatusMarker';
@@ -233,7 +234,7 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
   return (
     <Dialog label={heading} onClose={close} class="dialog-editor" initialFocus={mode === 'write' ? textRef : undefined} testId="entry-editor">
       <form class="dialog-panel" onSubmit={(event) => void submit(event)}>
-        <DialogHeader title={heading} onClose={close}>
+        <DialogHeader icon="feather" title={heading} onClose={close}>
           {editing === null && (
             <div class="segmented segmented-small" role="group" aria-label="Entry type">
               <button
@@ -247,7 +248,7 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
                   setMode('write');
                 }}
               >
-                Write
+                <Icon name="edit" size={14} /> Write
               </button>
               <button
                 type="button"
@@ -259,7 +260,7 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
                   setMode('record');
                 }}
               >
-                Record
+                <Icon name="mic" size={14} /> Record
               </button>
             </div>
           )}
@@ -383,7 +384,7 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
                 class="textarea"
                 value={text}
                 rows={12}
-                placeholder="What happened, what you did, what is still open."
+                placeholder="What happened today?"
                 data-testid="entry-text-input"
                 onInput={(event) => {
                   setText(event.currentTarget.value);
@@ -420,6 +421,7 @@ export function EntryEditor(props: EntryEditorProps): JSX.Element {
             Cancel
           </button>
           <button type="submit" class="button button-primary" disabled={!canSubmit} data-testid="entry-submit">
+            <Icon name={editing !== null ? 'check' : mode === 'write' ? 'plus' : 'upload'} />
             {pending
               ? editing !== null
                 ? 'Saving'

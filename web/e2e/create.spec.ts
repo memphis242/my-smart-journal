@@ -3,6 +3,7 @@ import { expect, openApp, rows, test } from './fixtures';
 test.describe('new entries', () => {
   test('adds a written entry, which appears queued', async ({ page }) => {
     await openApp(page);
+    await expect(rows(page).first()).toBeVisible();
     const before = await rows(page).count();
     await page.getByTestId('new-entry').click();
     const editor = page.getByTestId('entry-editor');
@@ -27,6 +28,7 @@ test.describe('new entries', () => {
 
   test('uploads an audio file instead of recording', async ({ page }) => {
     await openApp(page);
+    await expect(rows(page).first()).toBeVisible();
     const before = await rows(page).count();
     await page.getByTestId('new-entry').click();
     await page.getByTestId('mode-record').click();

@@ -7,6 +7,7 @@
  */
 
 import type { ComponentChildren, JSX, RefObject } from 'preact';
+import { Icon, type IconName } from './Icon';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
 export interface DialogProps {
@@ -82,20 +83,20 @@ export function Dialog(props: DialogProps): JSX.Element {
 
 export interface DialogHeaderProps {
   readonly title: string;
+  readonly icon: IconName;
   readonly onClose: () => void;
   readonly children?: ComponentChildren;
 }
 
-export function DialogHeader({ title, onClose, children }: DialogHeaderProps): JSX.Element {
+export function DialogHeader({ icon, title, onClose, children }: DialogHeaderProps): JSX.Element {
   return (
     <header class="dialog-head">
+      <Icon class="dialog-symbol" name={icon} size={24} />
       <h2 class="dialog-title">{title}</h2>
       <div class="dialog-head-tools">
         {children}
         <button type="button" class="icon-button" title="Close (Esc)" aria-label="Close" onClick={onClose}>
-          <svg class="icon icon-16" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-            <path d="m5.5 5.5 9 9m0-9-9 9" />
-          </svg>
+          <Icon name="close" size={18} />
         </button>
       </div>
     </header>

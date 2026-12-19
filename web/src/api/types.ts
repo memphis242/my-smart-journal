@@ -97,6 +97,7 @@ export interface ReviewSession {
   readonly status: ReviewSessionStatus;
   readonly turns_used: number;
   readonly remaining_claims: readonly string[];
+  readonly history: readonly Artifact[];
 }
 
 export interface EntryDetail extends EntrySummary {

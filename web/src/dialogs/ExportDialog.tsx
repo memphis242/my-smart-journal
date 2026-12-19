@@ -148,7 +148,7 @@ export function ExportDialog({ entries, onClose }: ExportDialogProps): JSX.Eleme
   return (
     <Dialog label={title} onClose={onClose} class="dialog-export" closeOnBackdrop initialFocus={copyRef} testId="export-dialog">
       <div class="dialog-panel">
-        <DialogHeader title={title} onClose={onClose} />
+        <DialogHeader icon="export" title={title} onClose={onClose} />
         <div class="dialog-body export-body">
           <div class="export-options">
             <fieldset class="fieldset">

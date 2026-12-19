@@ -22,6 +22,8 @@ import { selectRange, selection, toggleSelected } from '../../state/selection';
 import { toast } from '../../state/toasts';
 import { density } from '../../state/view';
 
+const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+
 export interface RowsContext {
   /** Rows in display order, for Shift-click ranges and arrow-key movement. */
   readonly visible: readonly EntrySummary[];
@@ -63,11 +65,11 @@ function Labels({ entry }: { readonly entry: EntrySummary }): JSX.Element | null
     <span class="row-labels" title={allText}>
       {shownProjects.map((project) => (
         <span class="chip chip-project" key={project} title={project}>
-          {project}
+          <Icon name="projects" size={14} /> {project}
         </span>
       ))}
       {hiddenProjects > 0 && <span class="chip chip-more">+{hiddenProjects}</span>}
-      {tags.length > 0 && <span class="row-tags">{tags.join(' ')}</span>}
+      {tags.length > 0 && <span class="row-tags">{tags.map((tag) => `#${tag}`).join('  ')}</span>}
     </span>
   );
 }
@@ -82,7 +84,7 @@ function focusRow(container: HTMLElement | null, from: HTMLElement, step: 1 | -1
   // Keep the row visible by moving this list's own scroller only, never the window.
   const scroller = target.closest<HTMLElement>('.list-scroll');
   if (scroller === null) return;
-  const head = scroller.querySelector<HTMLElement>('.list-header');
+  const head = scroller.querySelector<HTMLElement>('.list-header, .reading-head');
   const top = target.offsetTop - (head?.offsetHeight ?? 0);
   const bottom = target.offsetTop + target.offsetHeight;
   if (top < scroller.scrollTop) scroller.scrollTop = top;
@@ -92,6 +94,7 @@ function focusRow(container: HTMLElement | null, from: HTMLElement, step: 1 | -1
 export interface EntryRowProps {
   readonly entry: EntrySummary;
   readonly context: RowsContext;
+  readonly reading?: boolean;
   /** Hide the date when the previous row has the same day. */
   readonly continuesDay?: boolean;
   /** Extra line under the headline: a snippet or passage. */
@@ -104,7 +107,7 @@ export interface EntryRowProps {
   readonly onActive: (id: string) => void;
 }
 
-export function EntryRow({ entry, context, continuesDay = false, hit, figure = null, figureTitle, active, onActive }: EntryRowProps): JSX.Element {
+export function EntryRow({ entry, context, reading = false, continuesDay = false, hit, figure = null, figureTitle, active, onActive }: EntryRowProps): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   const selected = selection.value.has(entry.id);
   const statusLabel = ENTRY_STATUS_LABELS[entry.status];
@@ -202,9 +205,15 @@ export function EntryRow({ entry, context, continuesDay = false, hit, figure = n
       </span>
       <span class="cell cell-status" role="gridcell">
         <StatusMarker kind={entryMarker(entry.status)} label={`${statusLabel}: ${ENTRY_STATUS_HINTS[entry.status]}`} />
+        {reading && entry.status !== 'done' && <span class="row-state" aria-hidden="true">{statusLabel}</span>}
       </span>
       <span class={continuesDay ? 'cell cell-date is-continued' : 'cell cell-date'} role="gridcell">
-        <span class="date mono">{entry.entry_date}</span>
+        {reading ? (
+          <time class="folio" dateTime={entry.entry_date} title={entry.entry_date}>
+            <span>{entry.entry_date.slice(-2)}</span>
+            <span>{month.format(new Date(entry.entry_date))} {entry.entry_date.slice(0, 4)}</span>
+          </time>
+        ) : <span class="date mono">{entry.entry_date}</span>}
         <span class="weekday mono">{weekday(entry.entry_date)}</span>
       </span>
       <span class="cell cell-main" role="gridcell">
@@ -222,9 +231,12 @@ export function EntryRow({ entry, context, continuesDay = false, hit, figure = n
         {figure}
       </span>
       <span class="cell cell-source" role="gridcell">
+        {reading && entry.source !== 'audio' && (
+          <span title="Written entry" aria-label="Written entry" role="img"><Icon name="edit" size={20} /></span>
+        )}
         {entry.source === 'audio' && (
           <span class="source-audio" title="Recorded as audio" aria-label="Recorded as audio" role="img">
-            <Icon name="audio" size={14} />
+            <Icon name="audio" size={reading ? 20 : 14} />
           </span>
         )}
       </span>

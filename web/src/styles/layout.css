@@ -29,16 +29,16 @@
 
 .wordmark {
   margin-right: 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: 1.3rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
   font-optical-sizing: auto;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .nav {
+  flex: none;
   display: flex;
   align-items: stretch;
   gap: 2px;
@@ -392,7 +392,7 @@
 
 .empty-text {
   color: var(--ink-2);
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: var(--fs-prose);
   line-height: var(--lh-prose);
 }
@@ -451,4 +451,184 @@
   .list-head.is-selecting .button-small {
     padding: 0 8px;
   }
+}
+
+/* A field journal cover and the tools along its lower edge. */
+.wordmark, .nav-link, .density-toggle .segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wordmark {
+  font-size: 25px;
+  letter-spacing: 0.005em;
+}
+
+.nav-current {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.page-entries .toolbar {
+  padding: 0;
+  gap: 0;
+}
+
+.journal-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  flex: none;
+  height: clamp(88px, 14vh, 128px);
+  background: var(--sky);
+  overflow: hidden;
+}
+
+.journal-cover h1 {
+  font: 550 clamp(32px, 3.6vw, 52px)/1.1 var(--font-reading);
+  letter-spacing: 0.005em;
+}
+
+.journal-cover .button {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 15px;
+  box-shadow: 0 0 0 1px var(--sky);
+}
+
+.journal-landscape {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  max-width: 74%;
+}
+
+[data-theme='dark'] .day-only,
+[data-theme='light'] .night-only {
+  display: none;
+}
+
+.journal-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px var(--gutter);
+}
+
+.journal-tools .search-box {
+  margin-left: auto;
+}
+
+.journal-tools .filter-button {
+  gap: 5px;
+  padding: 0 9px;
+}
+
+.journal-tools .segment {
+  padding: 0 10px;
+}
+
+.journal-tools .search-mode .segment {
+  height: calc(var(--control-h) - 2px);
+}
+
+.journal-tools .range-menu-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --gutter: clamp(32px, 5vw, 112px);
+  }
+}
+
+@media (max-width: 1199px) {
+  .journal-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .journal-tools .search-box {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: 0;
+  }
+
+  .journal-tools .segmented {
+    justify-self: start;
+  }
+
+  .journal-tools .segment {
+    padding: 0 8px;
+  }
+
+  .journal-tools .mono-when-on {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 102px;
+  }
+
+  .chip-mock {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  :root { --bar-h: 50px; --gutter: 12px; }
+  .journal-cover { height: 90px; align-items: flex-start; padding-top: 13px; }
+  .journal-cover h1 { font-size: clamp(18px, 5.5vw, 32px); }
+  .journal-cover .button { height: 34px; padding: 0 10px; font-size: 14px; }
+  .journal-landscape { max-width: 100%; height: 44%; }
+  .range-description { display: none; }
+  .journal-tools { padding-block: 10px; gap: 8px; }
+  .range-menu-button { justify-self: start; max-width: 100%; }
+  .density-toggle span { display: none; }
+  .nav-link { padding-inline: 5px; gap: 4px; }
+  .topbar-inner { gap: 3px; }
+  .journal-tools .search-mode .segment { padding-inline: 6px; }
+  .search-input:placeholder-shown { padding-right: 4px; }
+}
+
+@media (max-width: 375px) {
+  .nav-link .icon { display: none; }
+  .nav-link { padding-inline: 3px; font-size: 13px; }
+  .queue-indicator { padding-inline: 5px; gap: 3px; }
+  .list-head.is-selecting .button .icon { display: none; }
+}
+
+@media (max-height: 580px) {
+  .journal-landscape { display: none; }
+  .journal-cover { height: 48px; align-items: center; padding-top: 0; }
+  .journal-cover h1 { font-size: 22px; }
+  .journal-tools { padding-block: 5px; gap: 4px; }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .journal-tools .mono-when-on {
+    max-width: 112px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 450px) {
+  .nav-link .icon { display: none; }
+  .nav-link { font-size: 13px; padding-inline: 3px; }
+  .topbar-inner { padding-inline: 8px; }
+  .queue-indicator { padding-inline: 4px; gap: 3px; }
+}
+
+@media (max-width: 359px) {
+  .queue-indicator .queue-text { display: none; }
+  .journal-cover .button { padding-inline: 7px; font-size: 13px; }
 }

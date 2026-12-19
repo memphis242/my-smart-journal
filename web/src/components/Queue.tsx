@@ -9,7 +9,7 @@ import { toAppError, type AppError } from '../api/errors';
 import type { QueueItem, QueueSnapshot } from '../api/types';
 import { formatDateTime, formatDistance, formatTime, formatWhen } from '../lib/dates';
 import { JOB_STATUS_LABELS, plural, stageLabel } from '../lib/format';
-import { WIDE, useMediaQuery } from '../hooks/useMediaQuery';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useNow } from '../hooks/useNow';
 import { api } from '../state/app';
 import { showEntry } from '../state/entry-modal';
@@ -75,7 +75,7 @@ function summarize(snapshot: QueueSnapshot, now: number, skewMs: number, fetched
 }
 
 export function QueueIndicator(): JSX.Element {
-  const wide = useMediaQuery(WIDE);
+  const wide = useMediaQuery('(min-width: 1024px)');
   const now = useNow();
   const { snapshot, error, skewMs, fetchedAt } = queueState.value;
   const request = batchRequest.value;
@@ -329,7 +329,7 @@ export function QueueSheet(): JSX.Element | null {
   return (
     <Dialog label="Processing queue" onClose={close} class="dialog-sheet" closeOnBackdrop testId="queue-sheet">
       <div class="dialog-panel sheet-panel">
-        <DialogHeader title="Processing queue" onClose={close}>
+        <DialogHeader icon="queue" title="Processing queue" onClose={close}>
           {snapshot !== null && (
             <button
               type="button"
@@ -374,6 +374,7 @@ export function QueueSheet(): JSX.Element | null {
                   {groups.map((group) => (
                     <li class="queue-group" key={group.key}>
                       <div class="queue-group-head">
+                        <Icon name={group.entryId === null ? 'compile' : 'book'} size={18} />
                         {group.entryId === null ? (
                           <span class="queue-group-title">Compilations</span>
                         ) : (

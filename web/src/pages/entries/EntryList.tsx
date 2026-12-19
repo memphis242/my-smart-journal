@@ -10,7 +10,7 @@ import { plural } from '../../lib/format';
 import { api, dataVersion } from '../../state/app';
 import { contextFor, showEntry } from '../../state/entry-modal';
 import { refreshSelected } from '../../state/selection';
-import { bounds, facetFilterCount, filters, savedScroll, updateView, view } from '../../state/view';
+import { density, bounds, facetFilterCount, filters, savedScroll, updateView, view } from '../../state/view';
 import { EntryRow, useRovingRow, type RowsContext } from './EntryRows';
 import { ListNotice } from './SearchResults';
 import { EmptyState, ListHead, TableHeader, clearFacetFilters, describeCount, useLabelsWidth, type DialogRequest } from './ListParts';
@@ -171,31 +171,36 @@ export function EntryList({ onAction, onNewEntry }: EntryListProps): JSX.Element
     ) : filterCount > 0 && state.rangeTotal !== null ? (
       <>
         <span class="mono">{state.total}</span> of {plural(state.rangeTotal, 'entry', 'entries')} match {plural(filterCount, 'filter')}
-        <span class="muted"> · {rangeText}</span>
+        <span class="muted range-description"> · {rangeText}</span>
       </>
     ) : (
       <>
         <span class="mono">{describeCount(items.length, state.total)}</span>
-        <span class="muted"> · {rangeText}</span>
+        <span class="muted range-description"> · {rangeText}</span>
       </>
     );
 
+  const reading = density.value === 'summaries';
+  const controls = (
+    <ListHead
+      visible={items}
+      onAction={onAction}
+      busy={state.loading && items.length > 0}
+      actions={
+        filterCount > 0 ? (
+          <button type="button" class="link-button list-head-action" onClick={clearFacetFilters} data-testid="clear-filters">
+            Clear filters
+          </button>
+        ) : undefined
+      }
+    >
+      {headText}
+    </ListHead>
+  );
+
   return (
     <section class="list-area" aria-label="Entries">
-      <ListHead
-        visible={items}
-        onAction={onAction}
-        busy={state.loading && items.length > 0}
-        actions={
-          filterCount > 0 ? (
-            <button type="button" class="link-button list-head-action" onClick={clearFacetFilters} data-testid="clear-filters">
-              Clear filters
-            </button>
-          ) : undefined
-        }
-      >
-        {headText}
-      </ListHead>
+      {!reading && controls}
       <ListNotice />
       {state.error !== null && (
         <div class="list-error">
@@ -208,8 +213,9 @@ export function EntryList({ onAction, onNewEntry }: EntryListProps): JSX.Element
         </div>
       )}
       <div class="list-scroll" ref={scroller} data-testid="list-scroll">
-        <div class="entry-table" role="grid" aria-label="Entries" aria-rowcount={state.total} aria-multiselectable="true">
-          {items.length > 0 && (
+        {reading && <div class="reading-head" data-testid="list-header">{controls}</div>}
+        <div class={reading ? 'entry-table reading' : 'entry-table'} role="grid" aria-label="Entries" aria-rowcount={state.total} aria-multiselectable="true">
+          {!reading && items.length > 0 && (
             <TableHeader
               visible={items}
               labelsWidth={labels.width}
@@ -223,6 +229,7 @@ export function EntryList({ onAction, onNewEntry }: EntryListProps): JSX.Element
               key={entry.id}
               entry={entry}
               context={context}
+              reading={reading}
               continuesDay={index > 0 && items[index - 1]?.entry_date === entry.entry_date}
               active={entry.id === roving.activeId}
               onActive={roving.setActive}

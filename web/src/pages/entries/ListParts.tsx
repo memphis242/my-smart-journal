@@ -85,43 +85,86 @@ export function ListHead({ children, visible, onAction, busy = false, density: s
   }
   return (
     <div class="list-head">
+      {showDensity && density.value === 'summaries' && wide && visible.length > 0 && <SelectShown visible={visible} />}
       <span class="list-head-text" data-testid="list-head-text">
         {children}
       </span>
       {actions}
       {busy && <span class="busy-dot" title="Loading" aria-label="Loading" role="img" />}
       <span class="list-head-spacer" />
+      {showDensity && (density.value === 'summaries' || !wide) && (
+        <button
+          type="button"
+          class="head-sort"
+          data-testid="sort-date"
+          title={view.value.order === 'desc' ? 'Newest first. Switch to oldest first' : 'Oldest first. Switch to newest first'}
+          onClick={() => { updateView({ order: view.value.order === 'desc' ? 'asc' : 'desc' }); }}
+        >
+          <Icon name={view.value.order === 'desc' ? 'sort-desc' : 'sort-asc'} />
+          {wide && (view.value.order === 'desc' ? 'Newest first' : 'Oldest first')}
+        </button>
+      )}
       {showDensity && <DensityToggle />}
     </div>
+  );
+}
+
+function SelectShown({ visible }: Pick<ListHeadProps, 'visible'>): JSX.Element {
+  const allSelected = visible.length > 0 && visible.every((entry) => selection.value.has(entry.id));
+  return (
+    <button
+      type="button"
+      class={allSelected ? 'select-box is-on' : 'select-box'}
+      aria-pressed={allSelected}
+      aria-label={allSelected ? 'Deselect all shown' : 'Select all shown'}
+      title={allSelected ? 'Deselect all shown entries' : 'Select all shown entries'}
+      onClick={() => {
+        if (allSelected) {
+          const next = new Map(selection.value);
+          for (const entry of visible) next.delete(entry.id);
+          selection.value = next;
+        } else {
+          selectAll(visible);
+        }
+      }}
+    >
+      <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+        <rect class="select-frame" x="1.5" y="1.5" width="11" height="11" rx="1.5" />
+        {allSelected && <path class="select-check" d="m4 7.25 2 2 4-4.5" />}
+      </svg>
+    </button>
   );
 }
 
 function DensityToggle(): JSX.Element {
   const current = density.value;
   return (
-    <div class="segmented segmented-small" role="group" aria-label="Row density">
+    <div class="segmented segmented-small density-toggle" role="group" aria-label="Row density">
       <button
         type="button"
         class={current === 'lines' ? 'segment is-on' : 'segment'}
         aria-pressed={current === 'lines'}
+        aria-label="Lines"
         title="One line per entry"
+        data-testid="density-lines"
         onClick={() => {
           setDensity('lines');
         }}
       >
-        Lines
+        <Icon name="lines" /> <span>Lines</span>
       </button>
       <button
         type="button"
         class={current === 'summaries' ? 'segment is-on' : 'segment'}
         aria-pressed={current === 'summaries'}
+        aria-label="Summaries"
         title="Show each entry's summary under its title"
         data-testid="density-summaries"
         onClick={() => {
           setDensity('summaries');
         }}
       >
-        Summaries
+        <Icon name="summaries" /> <span>Summaries</span>
       </button>
     </div>
   );
@@ -171,7 +214,6 @@ export interface TableHeaderProps {
 
 export function TableHeader({ visible, labelsWidth, onLabelsWidth, onResetWidth, sortable, figureLabel }: TableHeaderProps): JSX.Element {
   const order = view.value.order;
-  const allSelected = visible.length > 0 && visible.every((entry) => selection.value.has(entry.id));
   const drag = useRef<{ readonly x: number; readonly width: number } | null>(null);
 
   const onPointerDown = (event: PointerEvent): void => {
@@ -191,27 +233,7 @@ export function TableHeader({ visible, labelsWidth, onLabelsWidth, onResetWidth,
   return (
     <div class="list-header" role="row" data-testid="list-header">
       <span class="cell cell-select" role="columnheader">
-        <button
-          type="button"
-          class={allSelected ? 'select-box is-on' : 'select-box'}
-          aria-pressed={allSelected}
-          aria-label={allSelected ? 'Deselect all shown' : 'Select all shown'}
-          title={allSelected ? 'Deselect all shown entries' : 'Select all shown entries'}
-          onClick={() => {
-            if (allSelected) {
-              const next = new Map(selection.value);
-              for (const entry of visible) next.delete(entry.id);
-              selection.value = next;
-            } else {
-              selectAll(visible);
-            }
-          }}
-        >
-          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
-            <rect class="select-frame" x="1.5" y="1.5" width="11" height="11" rx="1.5" />
-            {allSelected && <path class="select-check" d="m4 7.25 2 2 4-4.5" />}
-          </svg>
-        </button>
+        <SelectShown visible={visible} />
       </span>
       <span class="cell cell-status" role="columnheader" title="Processing status: ring queued, half ring processing, disc done, triangle needs attention, cross failed">
         <span class="visually-hidden">Status</span>
@@ -283,6 +305,7 @@ export function TableHeader({ visible, labelsWidth, onLabelsWidth, onResetWidth,
 export function EmptyState({ children, action }: { readonly children: ComponentChildren; readonly action?: ComponentChildren }): JSX.Element {
   return (
     <div class="empty-state" data-testid="empty-state">
+      <Icon name={view.value.q ? 'search' : 'book'} size={28} />
       <p class="empty-text">{children}</p>
       {action !== undefined && <div class="empty-action">{action}</div>}
     </div>

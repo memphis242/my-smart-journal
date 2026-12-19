@@ -19,6 +19,7 @@ test.describe('navigation and session', () => {
 
   test('Back and Forward restore the entries view, not just the page', async ({ page }) => {
     await openApp(page, { params: 'range=week' });
+    await expect(rows(page).first()).toBeVisible();
     const week = await rows(page).count();
     await page.getByTestId('nav-compilations').click();
     await expect(page.getByTestId('compilations-page')).toBeVisible();

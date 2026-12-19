@@ -1,16 +1,14 @@
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-500.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-sans/latin-400-italic.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/lexend/wght.css';
+import '@fontsource-variable/red-hat-mono/wght.css';
+import '@fontsource-variable/red-hat-mono/wght-italic.css';
+import '@fontsource-variable/nunito-sans/wght.css';
+import '@fontsource-variable/nunito-sans/wght-italic.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/list.css';
 import './styles/dialogs.css';
+import './styles/entry-reading.css';
 
 import { render } from 'preact';
 import type { FetchLike } from './api/client';

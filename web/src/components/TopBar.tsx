@@ -34,6 +34,7 @@ function NavLink({ target, label, hint }: { readonly target: Page; readonly labe
         navigate(target);
       }}
     >
+      <Icon name={target === 'entries' ? 'book' : 'compile'} size={18} />
       {label}
     </a>
   );
@@ -109,7 +110,7 @@ export function TopBar(): JSX.Element {
       <div class="topbar-inner">
         {(wide || !signedIn) && (
           <span class="wordmark" title="my-smart-journal">
-            Journal
+            <Icon name="feather" size={28} />Journal
           </span>
         )}
         {signedIn && (

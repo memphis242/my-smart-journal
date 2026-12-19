@@ -393,7 +393,7 @@ code {
 .textarea {
   padding: 10px 12px;
   resize: vertical;
-  font-family: var(--font-serif);
+  font-family: var(--font-reading);
   font-size: var(--fs-lg);
   line-height: var(--lh-prose);
   font-optical-sizing: auto;

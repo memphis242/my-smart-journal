@@ -6,6 +6,18 @@
 import type { JSX } from 'preact';
 
 export type IconName =
+  | 'cleanup'
+  | 'extract'
+  | 'review'
+  | 'queue'
+  | 'book'
+  | 'calendar'
+  | 'tags'
+  | 'projects'
+  | 'skills'
+  | 'lines'
+  | 'summaries'
+  | 'feather'
   | 'audio'
   | 'check'
   | 'chevron-down'
@@ -35,6 +47,18 @@ export type IconName =
   | 'width-reset';
 
 const PATHS: Readonly<Record<IconName, JSX.Element>> = {
+  cleanup: <path d="m3 11 8-8q1-1 2 0l4 4q1 1 0 2l-8 8H6l-3-3q-1.5-1.5 0-3ZM7 7l7 7M9 17h8" />,
+  extract: <path d="M9 16H4q-1 0-1-1V4q0-1 1-1h10q1 0 1 1v5M6 7h6M6 10h3m2 4h7m-3-3 3 3-3 3" />,
+  review: <path d="M15 8a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Zm-2 5 5 5M5.5 8l2 2 4-4" />,
+  queue: <path d="M8 4h9M8 10h9M8 16h9M2 4l1 1 2-2m-3 7 1 1 2-2m-3 7h3" />,
+  book: <path d="M10 5Q6 2 2 3.5v12Q6 14 10 17q4-3 8-1.5v-12Q14 2 10 5v12" />,
+  calendar: <path d="M5.5 2v4m9-4v4M2.5 8.5h15M4 4h12q1.5 0 1.5 1.5V16q0 1.5-1.5 1.5H4q-1.5 0-1.5-1.5V5.5Q2.5 4 4 4Z" />,
+  tags: <path d="M3 3h7l8 8-7 7-8-8ZM7 7h.1" />,
+  projects: <path d="M2 5q0-1.5 1.5-1.5H8l2 2h6.5Q18 5.5 18 7v8q0 1.5-1.5 1.5h-13Q2 16.5 2 15ZM2 8h16" />,
+  skills: <path d="m2 7 8-4 8 4-8 4ZM5 9v5q5 4 10 0V9m3-2v6" />,
+  lines: <path d="M3 5h14M3 10h14M3 15h14" />,
+  summaries: <path d="M3 4h14M3 7h9m-9 5h14m-14 3h9" />,
+  feather: <path d="M2 18 13 7M5 15l1-6 6-6a3.54 3.54 0 0 1 5 5l-2 2h-3l1.5 1.5L11 14Z" />,
   audio: <path d="M4 9v2M7 6.5v7M10 4v12M13 6.5v7M16 9v2" />,
   check: <path d="M4.5 10.5 8 14l7.5-8" />,
   'chevron-down': <path d="m5.5 8 4.5 4.5L14.5 8" />,

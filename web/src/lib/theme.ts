@@ -7,7 +7,7 @@ export type Theme = 'light' | 'dark';
 
 /** Same key as public/theme-init.js, which applies it before the first paint. */
 const THEME_KEY = 'theme';
-const THEME_COLORS: Readonly<Record<Theme, string>> = { light: '#f4f2ec', dark: '#151618' };
+const THEME_COLORS: Readonly<Record<Theme, string>> = { light: '#fbfaf5', dark: '#111c2a' };
 
 function systemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

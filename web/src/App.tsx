@@ -58,7 +58,7 @@ export function App(): JSX.Element {
   const state = auth.value;
   return (
     <div class="app">
-      <TopBar />
+      {state !== 'signed-out' && <TopBar />}
       {state === 'signed-in' ? (
         page.value === 'compilations' ? (
           <CompilationsPage />

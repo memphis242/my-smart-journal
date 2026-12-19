@@ -7,7 +7,8 @@ import type { Compilation, CompileResult } from '../api/types';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Dialog, DialogHeader } from '../components/Dialog';
 import { ErrorNotice } from '../components/ErrorNotice';
-import { Icon } from '../components/Icon';
+import { Icon, type IconName } from '../components/Icon';
+import { JournalLandscape } from '../components/JournalLandscape';
 import { StatusMarker, compilationMarker } from '../components/StatusMarker';
 import { WIDE, useMediaQuery } from '../hooks/useMediaQuery';
 import { copyText } from '../lib/clipboard';
@@ -21,12 +22,19 @@ import { updateView } from '../state/view';
 
 type Tab = 'bullets' | 'stories' | 'topics' | 'threads';
 
-const TABS: readonly { readonly tab: Tab; readonly label: string; readonly short: string }[] = [
-  { tab: 'bullets', label: 'Resume bullets', short: 'Bullets' },
-  { tab: 'stories', label: 'STAR stories', short: 'STAR' },
-  { tab: 'topics', label: 'Technical topics', short: 'Topics' },
-  { tab: 'threads', label: 'Open threads', short: 'Threads' },
-];
+const TABS = [
+  { tab: 'bullets', label: 'Resume bullets', short: 'Bullets', icon: 'lines', singular: 'resume bullet', plural: 'resume bullets' },
+  { tab: 'stories', label: 'STAR stories', short: 'STAR', icon: 'book', singular: 'STAR story', plural: 'STAR stories' },
+  { tab: 'topics', label: 'Technical topics', short: 'Topics', icon: 'skills', singular: 'technical topic', plural: 'technical topics' },
+  { tab: 'threads', label: 'Open threads', short: 'Threads', icon: 'summaries', singular: 'open thread', plural: 'open threads' },
+] as const satisfies readonly {
+  tab: Tab;
+  label: string;
+  short: string;
+  icon: IconName;
+  singular: string;
+  plural: string;
+}[];
 
 function count(result: CompileResult, tab: Tab): number {
   switch (tab) {
@@ -199,7 +207,7 @@ function CompilationDialog({ compilation, onClose }: { readonly compilation: Com
   return (
     <Dialog label={title} onClose={onClose} class="dialog-compilation" closeOnBackdrop testId="compilation-dialog">
       <div class="dialog-panel">
-        <DialogHeader title={title} onClose={onClose}>
+        <DialogHeader icon="compile" title={title} onClose={onClose}>
           <button
             type="button"
             class="icon-button"
@@ -238,6 +246,7 @@ function CompilationDialog({ compilation, onClose }: { readonly compilation: Com
                   setTab(item.tab);
                 }}
               >
+                <Icon name={item.icon} size={16} />
                 <span>{wide ? item.label : item.short}</span>
                 <span class="tab-count mono">{count(result, item.tab)}</span>
               </button>
@@ -347,14 +356,56 @@ function CompilationDialog({ compilation, onClose }: { readonly compilation: Com
   );
 }
 
-function summaryOf(compilation: Compilation): string {
+function previewOf(compilation: Compilation): string {
   const result = compilation.result;
-  if (result === null) return compilation.status === 'failed' ? 'Failed; open for the error' : COMPILATION_STATUS_LABELS[compilation.status];
-  return [
-    plural(result.resume_bullets.length, 'bullet'),
-    plural(result.star_stories.length, 'story', 'stories'),
-    plural(result.open_threads.length, 'open thread'),
-  ].join(', ');
+  if (result !== null) return result.resume_bullets[0]?.text ?? result.star_stories[0]?.situation ?? result.technical_topics[0]?.depth_notes ?? result.open_threads[0] ?? 'Open this compilation to read its sections.';
+  switch (compilation.status) {
+    case 'failed': return 'Compilation failed. Open for details and recovery steps.';
+    case 'running': return 'Your entries are being compiled. This collection updates when they are ready.';
+    case 'queued': return 'Waiting for the next batch. Open this compilation to run it now.';
+    case 'done': return 'Open this compilation to review its result.';
+  }
+}
+
+function CompilationCard({ item, onOpen }: { readonly item: Compilation; readonly onOpen: () => void }): JSX.Element {
+  const result = item.result;
+  return (
+    <li>
+      <button
+        type="button"
+        class="compilation-card"
+        data-testid="compilation-row"
+        data-status={item.status}
+        onClick={onOpen}
+      >
+        <span class="compilation-emblem"><Icon name="compile" size={28} /></span>
+        <span class="compilation-content">
+          <span class="compilation-topline">
+            <span class="compilation-period"><Icon name="calendar" size={14} />{item.period || 'Selected entries'}</span>
+            <span class="compilation-status">
+              <StatusMarker kind={compilationMarker(item.status)} label={COMPILATION_STATUS_LABELS[item.status]} decorative />
+              {COMPILATION_STATUS_LABELS[item.status]}
+            </span>
+          </span>
+          <span class="compilation-title">{item.purpose || 'Compilation'}</span>
+          <span class="compilation-preview">{previewOf(item)}</span>
+          <span class="compilation-foot">
+            <span class="compilation-source" title="Journal entries used in this compilation"><Icon name="book" size={14} />{plural(item.entry_ids.length, 'entry', 'entries')}</span>
+            {result !== null && TABS.filter(({ tab }) => count(result, tab) > 0).map(({ tab, label, icon, singular, plural: many }) => (
+              <span class="compilation-section" key={tab} title={label}>
+                <Icon name={icon} size={14} />
+                {plural(count(result, tab), singular, many)}
+              </span>
+            ))}
+          </span>
+        </span>
+        <span class="compilation-edge">
+          <time class="mono" dateTime={item.created_at} title="Created">{formatDateTime(item.created_at)}</time>
+          <span class="compilation-open">{result === null ? 'View details' : 'Read compilation'} <Icon name="chevron-right" size={18} /></span>
+        </span>
+      </button>
+    </li>
+  );
 }
 
 export function CompilationsPage(): JSX.Element {
@@ -390,15 +441,13 @@ export function CompilationsPage(): JSX.Element {
 
   return (
     <main class="page page-compilations" data-testid="compilations-page">
-      <div class="toolbar">
-        <div class="toolbar-row">
-          <p class="toolbar-note">Resume bullets, STAR stories and open threads compiled from entries you select.</p>
-          <span class="toolbar-spacer" />
-          <button type="button" class="button button-primary" onClick={chooseEntries} title="Go to Entries and select the entries to compile">
-            <Icon name="compile" size={16} />
-            <span>Compile entries</span>
-          </button>
-        </div>
+      <div class="journal-cover">
+        <JournalLandscape />
+        <h1>Compilations</h1>
+        <button type="button" class="button button-primary" onClick={chooseEntries} title="Go to Entries and select the entries to compile">
+          <Icon name="compile" size={18} />
+          <span>Compile entries</span>
+        </button>
       </div>
       {error !== null && (
         <div class="list-error">
@@ -413,60 +462,17 @@ export function CompilationsPage(): JSX.Element {
       <div class="list-head">
         <span class="list-head-text">{items === null ? 'Loading compilations' : <span class="mono">{plural(items.length, 'compilation')}</span>}</span>
       </div>
-      <div class="list-scroll" ref={scroller}>
+      <div class="list-scroll compilation-scroll" ref={scroller}>
         {items !== null && items.length > 0 && (
-          <div class="compile-table" role="table" aria-label="Compilations">
-            <div class="compile-row compile-header" role="row">
-              <span role="columnheader" title="Status: ring queued, half ring running, disc done, cross failed">
-                <span class="visually-hidden">Status</span>
-              </span>
-              <span role="columnheader">Created</span>
-              <span role="columnheader">Purpose</span>
-              <span role="columnheader">Period</span>
-              <span role="columnheader" title="Entries compiled">
-                Entries
-              </span>
-              <span role="columnheader">Result</span>
-            </div>
+          <ul class="compilation-collection" aria-label="Compilations">
             {items.map((item) => (
-              <div
-                key={item.id}
-                class="compile-row"
-                role="row"
-                tabIndex={0}
-                data-testid="compilation-row"
-                data-status={item.status}
-                onClick={() => {
-                  setOpenId(item.id);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') setOpenId(item.id);
-                }}
-              >
-                <span role="cell">
-                  <StatusMarker kind={compilationMarker(item.status)} label={COMPILATION_STATUS_LABELS[item.status]} />
-                </span>
-                <span role="cell" class="mono cell-created">
-                  {formatDateTime(item.created_at)}
-                </span>
-                <span role="cell" class="cell-purpose">
-                  {item.purpose}
-                </span>
-                <span role="cell" class="cell-period">
-                  {item.period}
-                </span>
-                <span role="cell" class="mono cell-count">
-                  {item.entry_ids.length}
-                </span>
-                <span role="cell" class="muted cell-result">
-                  {summaryOf(item)}
-                </span>
-              </div>
+              <CompilationCard key={item.id} item={item} onOpen={() => { setOpenId(item.id); }} />
             ))}
-          </div>
+          </ul>
         )}
         {items !== null && items.length === 0 && (
-          <div class="empty-state">
+          <div class="empty-state compilation-empty">
+            <Icon name="compile" size={28} />
             <p class="empty-text">Compilations you start from a selection of entries appear here.</p>
             <div class="empty-action">
               <button type="button" class="button button-primary" onClick={chooseEntries}>
