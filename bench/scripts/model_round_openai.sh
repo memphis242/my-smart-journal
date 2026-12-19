@@ -8,6 +8,8 @@
 #   expected  substring of the model id the server lists at /v1/models, e.g. Q8_0 (checked before any generation)
 #   base-url  server URL including /v1, e.g. https://<pod-id>-8080.proxy.runpod.net/v1
 # Environment: MSJ_BENCH_STREAM=1 streams responses (use it if the proxy returns HTTP 524 on long generations);
+#   REASONING_EFFORT=low|medium|high|xhigh sends that effort level instead of enable_thinking=false (for models
+#   that cannot disable thinking); raise MSJ_BENCH_MAX_TOKENS since reasoning consumes the output budget.
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
 if [[ $# -ne 3 ]]; then
@@ -25,6 +27,8 @@ bench="$(cd "$(dirname "$0")/.." && pwd)"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$bench${PYTHONPATH:+:$PYTHONPATH}"
 extra=()
 if [[ "${MSJ_BENCH_STREAM:-0}" == "1" ]]; then extra+=(--stream); fi
+if [[ -n "${REASONING_EFFORT:-}" ]]; then extra+=(--reasoning-effort "$REASONING_EFFORT"); fi
+if [[ -n "${MSJ_BENCH_MAX_TOKENS:-}" ]]; then extra+=(--max-tokens "$MSJ_BENCH_MAX_TOKENS"); fi
 
 run() {
   "$py" -m msj_bench llm --backend openai --base-url "$base_url" --expect-model "$expect" \

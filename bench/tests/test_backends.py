@@ -153,3 +153,19 @@ def test_served_model_paths_are_reduced_to_file_names():
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
         listed = [row["id"] for row in OpenAIBackend(http, base_url="http://pod.test/v1").served_models()]
     assert listed == ["gemma-Q8_0.gguf", "qwen-BF16.gguf", "x.gguf", "unsloth/gemma-4-26B-A4B-it-GGUF:Q8_0", "local"]
+
+
+def test_reasoning_effort_replaces_the_thinking_switch_and_is_parsed_from_usage():
+    from msj_bench.backends import chat_body, visible_answer
+    messages = [{"role": "user", "content": "x"}]
+    body = chat_body(messages, "m", 10, None, passthrough=False, reasoning_effort="low")
+    assert body["chat_template_kwargs"] == {"reasoning_effort": "low"} and body["reasoning_effort"] == "low"
+    wrapped = chat_body(messages, "m", 10, None, passthrough=True, reasoning_effort="xhigh")
+    assert wrapped["extra_body"]["chat_template_kwargs"] == {"reasoning_effort": "xhigh"}
+    generation = parse_chat({"choices": [{"message": {"content": "A", "reasoning_content": "abc"}, "finish_reason": "length"}],
+                             "usage": {"completion_tokens": 50, "completion_tokens_details": {"reasoning_tokens": 40}}}, 1)
+    assert generation.reasoning_tokens == 40 and generation.reasoning_chars == 3 and generation.text == "A"
+    assert visible_answer("<think>plan</think>\nAnswer") == "Answer"
+    assert visible_answer("plan</think>Answer") == "Answer"
+    assert visible_answer("<|channel>thought\nplan<channel|>Answer") == "Answer"
+    assert visible_answer("Plain answer") == "Plain answer"

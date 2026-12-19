@@ -20,6 +20,25 @@ THINKING_TAG_RE: Final = re.compile(
     re.IGNORECASE)
 
 
+# Reasoning blocks that precede or surround the answer in content; a lone closing tag means the
+# chat template opened the block itself, so everything before it is reasoning.
+_THINKING_BLOCK_RES: Final = (
+    re.compile(r"<think(?:ing)?>.*?</think(?:ing)?>", re.IGNORECASE | re.DOTALL),
+    re.compile(r"<\|?channel\|?>\s*thought.*?<\|?channel\|?>", re.IGNORECASE | re.DOTALL),
+    re.compile(r"\A.*?</think(?:ing)?>", re.IGNORECASE | re.DOTALL),
+)
+REASONING_EFFORTS: Final = ("low", "medium", "high", "xhigh")
+
+
+def visible_answer(text: str) -> str:
+    """The answer with any reasoning markup that leaked into content removed; metrics score only this."""
+    cleaned = text
+    for block in _THINKING_BLOCK_RES:
+        cleaned = block.sub("", cleaned)
+    cleaned = THINKING_TAG_RE.sub("", cleaned)
+    return cleaned if cleaned == text else cleaned.strip()
+
+
 class Message(TypedDict):
     role: str
     content: str
@@ -39,6 +58,8 @@ class Generation:
     finish_reason: str | None = None
     # Characters of separate reasoning output (message.reasoning_content); nonzero means thinking ran.
     reasoning_chars: int = 0
+    # Reasoning tokens when the server reports them (usage.completion_tokens_details.reasoning_tokens).
+    reasoning_tokens: int | None = None
     # Server-measured rates (llama.cpp "timings"), free of network and queue time.
     decode_tokens_per_s: float | None = None
     prompt_tokens_per_s: float | None = None
@@ -68,7 +89,8 @@ class LLMBackend(Protocol):
 
 
 def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
-              schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False) -> dict[str, Any]:
+              schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False,
+              reasoning_effort: str | None = None) -> dict[str, Any]:
     if max_tokens <= 0:
         raise BenchmarkError("max_tokens must be positive")
     assert not (passthrough and stream), "the RunPod passthrough worker returns one complete response"
@@ -76,7 +98,13 @@ def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
                             "max_tokens": max_tokens, "temperature": 0, "stream": stream}
     if stream:
         body["stream_options"] = {"include_usage": True}
-    template = {"chat_template_kwargs": {"enable_thinking": False}}
+    if reasoning_effort is None:
+        template: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": False}}
+    else:
+        assert reasoning_effort in REASONING_EFFORTS, reasoning_effort
+        # Models that cannot disable thinking take an effort level through the template, and some servers
+        # read the top-level field instead.
+        template = {"chat_template_kwargs": {"reasoning_effort": reasoning_effort}, "reasoning_effort": reasoning_effort}
     if passthrough:
         body["extra_body"] = template
     else:
@@ -116,6 +144,8 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
         usage = data.get("usage") or {}
         prompt_tokens = usage.get("prompt_tokens")
         completion_tokens = usage.get("completion_tokens")
+        details = usage.get("completion_tokens_details")
+        reasoning_tokens = details.get("reasoning_tokens") if isinstance(details, dict) else None
         finish_reason = choice.get("finish_reason")
     except (KeyError, IndexError, TypeError, AttributeError):
         raise BenchmarkError("LLM response lacks choices[0].message.content") from None
@@ -127,24 +157,25 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
         raise BenchmarkError("LLM response has a non-text reasoning_content")
     if finish_reason is not None and not isinstance(finish_reason, str):
         raise BenchmarkError("LLM response has an invalid finish_reason")
-    for value in (prompt_tokens, completion_tokens):
+    for value in (prompt_tokens, completion_tokens, reasoning_tokens):
         if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
             raise BenchmarkError("LLM response has invalid token usage")
     return Generation(text, model, wall_time_s, prompt_tokens, completion_tokens,
                       job.delay_time_ms if job else None, job.execution_time_ms if job else None,
                       job.worker_id if job else None, job.job_id if job else None, finish_reason,
-                      len(reasoning), _rate(timings, "predicted_per_second"), _rate(timings, "prompt_per_second"),
-                      first_token_s)
+                      len(reasoning), reasoning_tokens, _rate(timings, "predicted_per_second"),
+                      _rate(timings, "prompt_per_second"), first_token_s)
 
 
 class RunPodLLM:
-    def __init__(self, client: RunPodClient, model: str = "any") -> None:
+    def __init__(self, client: RunPodClient, model: str = "any", reasoning_effort: str | None = None) -> None:
         self._client = client
         self._model = model
+        self._effort = reasoning_effort
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
-        body = chat_body(messages, self._model, max_tokens, schema, passthrough=True)
+        body = chat_body(messages, self._model, max_tokens, schema, passthrough=True, reasoning_effort=self._effort)
         job = self._client.run({"openai_route": "/v1/chat/completions", "openai_input": body})
         return parse_chat(job.output, job.wall_time_s, job)
 
@@ -168,7 +199,8 @@ def _model_id(model: str) -> str:
 
 class OpenAIBackend:
     def __init__(self, http: httpx.Client, *, base_url: str, model: str = "local",
-                 api_key: str | None = None, timeout_s: float = 300, stream: bool = False) -> None:
+                 api_key: str | None = None, timeout_s: float = 300, stream: bool = False,
+                 reasoning_effort: str | None = None) -> None:
         self._http = http
         self._base = base_url.rstrip("/")
         self._url = f"{self._base}/chat/completions"
@@ -176,11 +208,13 @@ class OpenAIBackend:
         self._headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self._timeout_s = timeout_s
         self._stream = stream
+        self._effort = reasoning_effort
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
         started = time.monotonic()
-        body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream)
+        body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream,
+                         reasoning_effort=self._effort)
         if self._stream:
             data, first_token_s = self._streamed(body, started)
             return parse_chat(data, time.monotonic() - started, first_token_s=first_token_s)

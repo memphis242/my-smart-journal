@@ -586,7 +586,7 @@ def performance_metrics(generation: Generation, hourly_usd: float | None) -> dic
             "completion_tokens": generation.completion_tokens, "tokens_per_s": tokens_per_s,
             "estimated_cost_usd": cost, "finish_reason": generation.finish_reason,
             "truncated": generation.finish_reason == "length",
-            "reasoning_chars": generation.reasoning_chars,
+            "reasoning_chars": generation.reasoning_chars, "reasoning_tokens": generation.reasoning_tokens,
             "decode_tokens_per_s": generation.decode_tokens_per_s,
             "prompt_tokens_per_s": generation.prompt_tokens_per_s, "first_token_s": generation.first_token_s,
             "chars_per_completion_token": len(generation.text) / generation.completion_tokens if generation.completion_tokens else None}
