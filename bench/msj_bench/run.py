@@ -49,7 +49,7 @@ def parser() -> argparse.ArgumentParser:
                              help="Record reasoning output as a metric instead of failing the item")
             sub.add_argument("--reasoning-effort", choices=REASONING_EFFORTS,
                              help="For models that cannot disable thinking: send this effort level instead of "
-                                  "enable_thinking=false (implies --allow-thinking). Reasoning consumes --max-tokens, "
+                                  "enable_thinking=false; \"on\" sends enable_thinking=true for templates without effort levels (implies --allow-thinking). Reasoning consumes --max-tokens, "
                                   "so raise it; items cut off by the cap are counted as truncated")
     report = commands.add_parser("report", help="Compare runs and create blind rating sheets")
     report.add_argument("results_dirs", nargs="+", type=Path)

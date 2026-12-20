@@ -27,7 +27,8 @@ _THINKING_BLOCK_RES: Final = (
     re.compile(r"<\|?channel\|?>\s*thought.*?<\|?channel\|?>", re.IGNORECASE | re.DOTALL),
     re.compile(r"\A.*?</think(?:ing)?>", re.IGNORECASE | re.DOTALL),
 )
-REASONING_EFFORTS: Final = ("low", "medium", "high", "xhigh")
+# "on" is for templates with only an on/off switch (enable_thinking=true, no effort levels).
+REASONING_EFFORTS: Final = ("on", "low", "medium", "high", "xhigh")
 
 
 def visible_answer(text: str) -> str:
@@ -100,6 +101,8 @@ def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
         body["stream_options"] = {"include_usage": True}
     if reasoning_effort is None:
         template: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": False}}
+    elif reasoning_effort == "on":
+        template = {"chat_template_kwargs": {"enable_thinking": True}}
     else:
         assert reasoning_effort in REASONING_EFFORTS, reasoning_effort
         # Models that cannot disable thinking take an effort level through the template, and some servers

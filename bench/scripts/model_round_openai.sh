@@ -8,7 +8,7 @@
 #   expected  substring of the model id the server lists at /v1/models, e.g. Q8_0 (checked before any generation)
 #   base-url  server URL including /v1, e.g. https://<pod-id>-8080.proxy.runpod.net/v1
 # Environment: MSJ_BENCH_STREAM=1 streams responses (use it if the proxy returns HTTP 524 on long generations);
-#   REASONING_EFFORT=low|medium|high|xhigh sends that effort level instead of enable_thinking=false (for models
+#   REASONING_EFFORT=on|low|medium|high|xhigh (on = enable_thinking=true) sends that effort level instead of enable_thinking=false (for models
 #   that cannot disable thinking); raise MSJ_BENCH_MAX_TOKENS since reasoning consumes the output budget.
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
