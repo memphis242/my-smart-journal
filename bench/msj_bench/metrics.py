@@ -52,7 +52,7 @@ def content_terms(text: str) -> frozenset[str]:
     return frozenset(word for word in normalize(text).split() if word not in STOPWORDS)
 
 
-METRICS_VERSION: Final = 4
+METRICS_VERSION: Final = 5
 
 NUMBER_WORDS: Final = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -385,6 +385,326 @@ def string_fields(value: Any, path: str = "$") -> Iterator[tuple[str, str]]:
             yield from string_fields(entry, f"{path}.{key}")
 
 
+# ---- Grounding of extracted string fields ----------------------------------------------------------------
+# A field is ungrounded when it states something the source does not support: a number, date word, version,
+# identifier or name the source lacks, or wording with no tie to the source at all. Restating the source in
+# other forms of its own words is grounded: an inflection or derivation ("merged" for "merge", "failures" for
+# "fail"), a clipped or expanded term ("oscilloscope" for "scope", "pull request" for "PR"), a joined compound,
+# a value worked out from stated ones (a difference, a percentage change, a unit conversion), a date worked out
+# from "tomorrow". A field that mixes source words with words of its own ("BigQuery cost" for "BigQuery bill",
+# or an invented "improved reliability of the export") is reported as reworded, not as ungrounded: no lexical
+# rule can tell a synonym from an invention there.
+
+# Joining, framing and ordering words that state nothing on their own, beyond STOPWORDS.
+GROUNDING_FUNCTION_WORDS: Final = STOPWORDS | frozenset("""
+above after ago ahead already although among apart around away back because before behind below beside between
+beyond despite down during earlier either else etc except including inside instead later near neither nor off once
+outside past per plus rather since soon still though throughout together toward towards twice unless until upon
+versus via vs whether while within without yet pm
+self myself yourself himself herself itself ourselves themselves
+first second third fourth fifth sixth seventh eighth ninth tenth
+""".split())
+WEEKDAYS: Final = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+WEEKDAY_ABBREVIATIONS: Final = {"mon": "monday", "tue": "tuesday", "tues": "tuesday", "wed": "wednesday", "thu": "thursday",
+                                "thur": "thursday", "thurs": "thursday", "fri": "friday", "sat": "saturday", "sun": "sunday"}
+# Two source numbers this close (in canonical tokens) belong to one statement ("from 80 seconds to 60 seconds"),
+# so their sum, difference and ratio are values the source implies.
+DERIVATION_WINDOW: Final = 6
+# Irregular forms and the base word whose family they belong to.
+_IRREGULAR_FORMS: Final = {form: base for base, *forms in (group.split() for group in """
+tell told; say said; run ran rerun reran; write wrote written rewrote rewritten; build built rebuilt;
+find found; do did done; redo redid redone; undo undid undone; go went gone; get got gotten; make made;
+take took taken; give gave given; see saw seen; know knew known; come came; send sent; spend spent;
+keep kept; leave left; lose lost; meet met; pay paid; sell sold; buy bought; bring brought;
+think thought; teach taught; catch caught; hold held; feel felt; choose chose chosen; break broke broken;
+draw drew drawn; grow grew grown; fall fell fallen; lead led; show shown; prove proven; speak spoke spoken;
+begin began begun; hear heard; mean meant; understand understood; stand stood; win won; sit sat;
+eat ate eaten; drive drove driven; ride rode ridden; rise rose risen; throw threw thrown; fly flew flown;
+forget forgot forgotten; hide hid hidden; freeze froze frozen; wear wore worn; sleep slept; lay laid;
+lend lent; deal dealt; dig dug; hang hung; stick stuck; strike struck; shoot shot; seek sought;
+fight fought; use used using uses; explain explanation explanations; fail failure failures;
+person people; man men; woman women; child children; analysis analyses; leaf leaves; half halves;
+life lives; shelf shelves; knife knives
+""".split(";")) for form in forms}
+# Clipped or colloquial words and their full forms; either stands for the other.
+_CLIPPINGS: Final = dict(pair.split(":") for pair in """
+repro:reproduction prod:production repo:repository spec:specification config:configuration demo:demonstration
+info:information auth:authentication init:initialization sync:synchronization exam:examination math:mathematics
+stats:statistics param:parameter dev:development doc:document docs:documentation app:application sim:simulation
+lab:laboratory temp:temperature env:environment perf:performance dedup:deduplication scope:oscilloscope
+cap:capacitor db:database max:maximum avg:average approx:approximately admin:administrator ops:operations
+lib:library msg:message prof:professor dept:department mgr:manager ref:reference calc:calculation
+eval:evaluation impl:implementation func:function arg:argument var:variable num:number qty:quantity
+photo:photograph phone:telephone fridge:refrigerator gym:gymnasium vet:veterinarian convo:conversation
+intro:introduction physio:physiotherapy meds:medication appt:appointment dad:father mom:mother mum:mother
+grandma:grandmother grandpa:grandfather
+""".split())
+# Suffix and the shortest stem it may leave, longest suffixes first.
+_SUFFIXES: Final = (("ibility", 4), ("ability", 4), ("ment", 4), ("ness", 4), ("ence", 4), ("ance", 4), ("ency", 4),
+                    ("ancy", 4), ("able", 4), ("ible", 4), ("ion", 4), ("ity", 4), ("ive", 4), ("ent", 4), ("ing", 3),
+                    ("ed", 3), ("es", 3), ("er", 4), ("or", 4), ("al", 4), ("ly", 4), ("s", 3), ("e", 3))
+# Prefixes that negate a word; the rest of the word must be at least this long to count as its base. Lexical
+# grounding does not judge polarity either way ("tested" and "not tested" share every content word). Prefixes that
+# often start unrelated words stay out ("re": "remember" is not "member"; "im": "improved" is not "proved").
+_PREFIXES: Final = ("un", "in", "non")
+_PREFIX_BASE_LENGTH: Final = 5
+# One word that begins with another is a form of it when the shorter has at least this many letters.
+_SHARED_PREFIX_LENGTH: Final = 5
+# Units of one quantity and their size in its base unit, for recognising a converted value ("48 hours" as "2 days").
+_UNIT_SCALES: Final[dict[str, tuple[str, float]]] = {
+    "μs": ("time", 1e-6), "ms": ("time", 1e-3), "s": ("time", 1), "min": ("time", 60), "h": ("time", 3600),
+    "day": ("time", 86400), "week": ("time", 604800),
+    "hz": ("frequency", 1), "khz": ("frequency", 1e3), "mhz": ("frequency", 1e6),
+    "mm": ("length", 1e-3), "cm": ("length", 1e-2), "m": ("length", 1), "km": ("length", 1e3),
+    "mg": ("mass", 1e-3), "g": ("mass", 1), "kg": ("mass", 1e3), "ml": ("volume", 1e-3), "l": ("volume", 1),
+    "mv": ("voltage", 1e-3), "v": ("voltage", 1), "μa": ("current", 1e-6), "ma": ("current", 1e-3), "a": ("current", 1),
+    "mw": ("power", 1e-3), "w": ("power", 1), "ω": ("resistance", 1), "kω": ("resistance", 1e3),
+    "pf": ("capacitance", 1e-12), "nf": ("capacitance", 1e-9), "μf": ("capacitance", 1e-6),
+    "kb": ("data", 1e3), "mb": ("data", 1e6), "gb": ("data", 1e9), "tb": ("data", 1e12),
+}
+assert set(_UNIT_SCALES) <= CANONICAL_UNITS, "every convertible unit must be a canonical unit token"
+RELATIVE_MARK_RE: Final = re.compile(r"\s*(?:%|percent\b|pct\b|x\b|×|times\b|fold\b)", re.IGNORECASE)
+IDENTIFIER_RE: Final = re.compile(r"(?<![\w.-])\w+(?:_\w+)+(?![\w-])")
+ORDINAL_DAY_RE: Final = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)\b", re.IGNORECASE)
+FIELD_WORD_RE: Final = re.compile(r"[^\W\d_]+")
+ACRONYM_RE: Final = re.compile(r"\b[A-Z]{2,6}\b")
+NO_QUANTITY_WORDS: Final = frozenset({"0", "no", "none", "nothing", "never", "without"})
+
+
+def _stem(word: str) -> str:
+    """A conflation key shared by the inflections and common derivations of one word ("merged", "merging" and
+    "merge" all give "merg"). It is not a linguistic stem and is only ever compared with other keys."""
+    word = _IRREGULAR_FORMS.get(word, word)
+    stripped = True
+    while stripped:
+        stripped = False
+        for suffix, shortest in _SUFFIXES:
+            if not word.endswith(suffix) or len(word) - len(suffix) < shortest:
+                continue
+            if suffix == "s" and word[-2] in "sui" or suffix == "ed" and word[-3] == "e":
+                continue  # "pass", "status", "analysis", "speed"
+            if suffix == "es" and not word.endswith(("ses", "xes", "zes", "ches", "shes", "ies")):
+                continue  # "failures" loses its "s" only
+            word, stripped = word[: -len(suffix)], True
+            break
+    if word.endswith("ificat"):
+        word = word[:-3]  # "verification" ~ "verify"
+    if len(word) > 3 and word[-1] == word[-2] and word[-1] not in "aeioulsz":
+        word = word[:-1]  # "stopp" ~ "stop"
+    return word[:-1] + "i" if len(word) > 3 and word[-1] == "y" else word  # "study" ~ "studies"
+
+
+def _family_keys(word: str) -> frozenset[str]:
+    """Keys under which a word may meet a relative: its stem, the stem of its full or clipped form, and the stem
+    of its base when it carries a negating prefix ("untested" ~ "tested")."""
+    forms = {word, _CLIPPINGS.get(word, word)}
+    forms |= {form[len(prefix):] for form in tuple(forms) for prefix in _PREFIXES
+              if form.startswith(prefix) and len(form) - len(prefix) >= _PREFIX_BASE_LENGTH}
+    stems = {_stem(form) for form in forms}
+    return frozenset(stems | {_stem(clip) for clip, full in _CLIPPINGS.items() if _stem(full) in stems})
+
+
+def _close_stems(first: str, second: str) -> bool:
+    """Stems of one word family that end differently ("resolv" and "resolut", "connect" and "connectiv")."""
+    shared = 0
+    for a, b in zip(first, second):
+        if a != b:
+            break
+        shared += 1
+    rest = (len(first) - shared, len(second) - shared)
+    return shared >= 5 and max(rest) <= 2 and sum(rest) <= 3
+
+
+def _quantities(tokens: tuple[str, ...]) -> list[tuple[str, str]]:
+    """(number, unit) for each plain number directly followed by a convertible unit, as canonical tokens."""
+    return [(number, unit) for number, unit in zip(tokens, tokens[1:])
+            if PLAIN_NUMBER_RE.fullmatch(number) and unit in _UNIT_SCALES]
+
+
+def _tolerance(shown: str) -> float:
+    """Half a unit of the last digit shown: "1.3" stands for anything from 1.25 to 1.35."""
+    return 0.5 * 10 ** -len(shown.partition(".")[2]) + 1e-9
+
+
+@dataclass(frozen=True)
+class _GroundingSource:
+    """What a source supports, computed once per item.
+
+    text: the source with number forms rewritten, casefolded. words: its words as written, casefolded. tokens: its
+    canonical tokens. stems: family keys of its words. acronyms: its all-capital words. initialisms: the initials
+    of each run of three to five of its words. sums_differences: the sum and the difference of every two numbers
+    stated within DERIVATION_WINDOW tokens of each other. relative: their percentage change, percentage share and
+    ratio, which support an output number only when it is marked as relative ("12%", "3x"). quantities: its
+    numbers with a convertible unit, as (dimension, size in the base unit). dates: its weekday and month words.
+    versions: its version strings. shifted_weekdays and shifted_days: the weekdays and days of the month one day
+    from its own, when it says tomorrow or yesterday.
+    """
+    text: str
+    words: frozenset[str]
+    tokens: frozenset[str]
+    stems: frozenset[str]
+    acronyms: frozenset[str]
+    initialisms: frozenset[str]
+    numbers: _SourceNumbers
+    sums_differences: frozenset[float]
+    relative: frozenset[float]
+    quantities: frozenset[tuple[str, float]]
+    dates: frozenset[str]
+    versions: frozenset[str]
+    shifted_weekdays: frozenset[str]
+    shifted_days: frozenset[str]
+
+    def supports(self, word: str) -> bool:
+        """True when the source has the word, another spelling of it, a relative of it, its two halves, or a
+        word that begins with it or that it begins with."""
+        unit = UNIT_ALIASES.get(word, "")
+        if word in self.words or word in self.tokens or unit in self.tokens:
+            return True
+        if unit in _UNIT_SCALES and any(kind == _UNIT_SCALES[unit][0] for kind, _ in self.quantities):
+            return True  # the unit of a converted quantity ("minute" where the source counts seconds)
+        if MONTH_ABBREVIATIONS.get(word, "") in self.tokens or WEEKDAY_ABBREVIATIONS.get(word, "") in self.dates | self.shifted_weekdays:
+            return True
+        keys = _family_keys(word)
+        if keys & self.stems or any(_close_stems(key, stem) for key in keys for stem in self.stems):
+            return True
+        if any(word[:cut] in self.words and word[cut:] in self.words for cut in range(3, len(word) - 2)):
+            return True
+        # A shortened or lengthened form of a source word ("Postgres" for "PostgreSQL", "checklist" for "check").
+        return any(min(len(word), len(other)) >= _SHARED_PREFIX_LENGTH and (word.startswith(other) or other.startswith(word))
+                   for other in self.words - GROUNDING_FUNCTION_WORDS)
+
+    def derives(self, core: str, *, relative_mark: bool) -> bool:
+        """True when a number absent from the source follows from two of its numbers, to the precision shown."""
+        if not PLAIN_NUMBER_RE.fullmatch(core):
+            return False
+        if core == "0":
+            return bool(NO_QUANTITY_WORDS & self.tokens)  # "zero duplicates" for "no duplicates"
+        candidates = self.sums_differences | self.relative if relative_mark else self.sums_differences
+        return any(abs(candidate - float(core)) <= _tolerance(core) for candidate in candidates)
+
+    def converts(self, number: str, unit: str) -> bool:
+        """True when the quantity is a source quantity in another unit ("2 days" for "48 hours")."""
+        dimension, scale = _UNIT_SCALES[unit]
+        return any(abs(size / scale - float(number)) <= _tolerance(number) for kind, size in self.quantities if kind == dimension)
+
+
+def _plain_text(text: str) -> str:
+    """Text with contractions and possessives folded as canonical_tokens folds them, case kept."""
+    text = unicodedata.normalize("NFKC", text)
+    return APOSTROPHE_RE.sub("", POSSESSIVE_S_RE.sub("", NOT_CONTRACTION_RE.sub(" not", text)))
+
+
+def _grounding_source(source: str) -> _GroundingSource:
+    presubstituted = _presubstitute(source)
+    numbers = _source_numbers(presubstituted)
+    plain_source = _plain_text(source)
+    ordered = [match.group().casefold() for match in FIELD_WORD_RE.finditer(plain_source)]
+    words = frozenset(ordered)
+    tokens = canonical_tokens(source)
+    dates = frozenset({word.casefold() for word in _date_words(presubstituted)} | {MONTHS[month - 1] for month in numbers.months})
+    shifts = [shift for cue, shift in (("tomorrow", 1), ("yesterday", -1)) if cue in words]
+    sums_differences: set[float] = set()
+    relative: set[float] = set()
+    stated = [(index, float(token)) for index, token in enumerate(tokens) if PLAIN_NUMBER_RE.fullmatch(token)]
+    for position, (index, first) in enumerate(stated):
+        for other, second in stated[position + 1:]:
+            if other - index > DERIVATION_WINDOW:
+                break
+            low, high = sorted((first, second))
+            sums_differences |= {high - low, high + low}
+            relative |= {100 * (high - low) / base for base in (low, high) if base}
+            relative |= {high / low, 100 * low / high} if low else set()
+    return _GroundingSource(
+        text=presubstituted.casefold(), words=words, tokens=frozenset(tokens),
+        # A short function word is no relative of a content word ("not" and "noted").
+        stems=frozenset(key for word in words for key in _family_keys(word)
+                        if word not in GROUNDING_FUNCTION_WORDS or len(key) >= 4),
+        acronyms=frozenset(match.group().casefold() for match in ACRONYM_RE.finditer(plain_source)),
+        initialisms=frozenset("".join(word[0] for word in ordered[start: start + size])
+                              for size in (3, 4, 5) for start in range(len(ordered) - size + 1)),
+        numbers=numbers, sums_differences=frozenset(sums_differences), relative=frozenset(relative),
+        quantities=frozenset((_UNIT_SCALES[unit][0], float(number) * _UNIT_SCALES[unit][1]) for number, unit in _quantities(tokens)),
+        dates=dates, versions=frozenset(match.group().casefold() for match in VERSION_RE.finditer(presubstituted)),
+        shifted_weekdays=frozenset(WEEKDAYS[(WEEKDAYS.index(day) + shift) % 7] for day in dates & set(WEEKDAYS) for shift in shifts),
+        shifted_days=frozenset(str(int(match.group(1)) + shift) for match in ORDINAL_DAY_RE.finditer(presubstituted) for shift in shifts))
+
+
+def _unsupported_specifics(field: str, source: _GroundingSource) -> list[tuple[str, str]]:
+    """(kind, text) for each number, date word, version and identifier in a field that the source does not support."""
+    text = _presubstitute(field)
+    tokens = canonical_tokens(field)
+    converted = {number for number, unit in _quantities(tokens) if source.converts(number, unit)}
+    found: list[tuple[str, str]] = []
+    for match in NUMBER_RE.finditer(text):
+        core = _number_core(match.group())
+        relative_mark = match.group().endswith("%") or RELATIVE_MARK_RE.match(text, match.end()) is not None
+        dated = bool(DATE_BEFORE_RE.search(text[: match.start()]) or DATE_AFTER_RE.match(text[match.end():])
+                     or ORDINAL_DAY_RE.match(text, match.start()))
+        if not (_number_supported(text, match, source.numbers) or core in converted
+                or source.derives(core, relative_mark=relative_mark) or core in source.shifted_days and dated):
+            found.append(("number", match.group()))
+    digits = {_plain_number(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
+    for token in tokens:
+        # A number written as a word ("seven"); "one" is as often a pronoun as a count.
+        written_as_word = token[-1].isdigit() and token.lstrip("-") not in digits and token != "1"
+        if written_as_word and token not in source.numbers.values and token not in converted \
+                and not source.derives(token, relative_mark=False):
+            found.append(("number", token))
+    found += [("date", word) for word in sorted(_date_words(text))
+              if word.casefold() not in source.dates | source.shifted_weekdays]
+    found += [("version", match.group()) for match in VERSION_RE.finditer(text) if match.group().casefold() not in source.versions]
+    found += [("identifier", match.group()) for match in IDENTIFIER_RE.finditer(text)
+              if re.search(rf"(?<![\w-]){re.escape(match.group().casefold())}(?![\w-])", source.text) is None]
+    return list(dict.fromkeys(found))
+
+
+def field_grounding(field: str, source: _GroundingSource) -> dict[str, Any]:
+    """How one extracted string stands against the source.
+
+    unsupported: its numbers, date words, versions, identifiers and names that the source lacks. novel_terms: its
+    other content words with no relative in the source. ungrounded: it has an unsupported specific, or none of its
+    content words has a relative in the source.
+    """
+    specifics = _unsupported_specifics(field, source)
+    text = _plain_text(field)
+    matches = list(FIELD_WORD_RE.finditer(text))
+    words = [match.group().casefold() for match in matches]
+    judged: dict[int, bool] = {}
+    for index, (match, word) in enumerate(zip(matches, words)):
+        glued = match.start() > 0 and text[match.start() - 1].isdigit()
+        if glued and (len(word) <= 2 or word in UNIT_ALIASES):
+            continue  # an ordinal ending, unit or multiplier written against its number ("21st", "250mL", "10k")
+        if word in GROUNDING_FUNCTION_WORDS or word in NUMBER_WORDS or word in WEEKDAYS or word in MONTHS:
+            continue  # numbers and date words are judged as specifics
+        raw = match.group()
+        initialism = raw.isupper() and len(raw) >= 3 and word in source.initialisms  # "DLQ" for "dead letter queue"
+        neighbours = (words[index - 1] + word if index else "", word + words[index + 1] if index + 1 < len(words) else "")
+        joined = any(pair in source.words for pair in neighbours)  # "run time" for "runtime"
+        judged[index] = initialism or joined or source.supports(word)
+    # Consecutive content words that spell out a source acronym ("pull request" for "PR").
+    for size in (2, 3, 4, 5):
+        for start in range(len(words) - size + 1):
+            run = range(start, start + size)
+            if all(index in judged for index in run) and "".join(words[index][0] for index in run) in source.acronyms:
+                judged.update(dict.fromkeys(run, True))
+    novel: list[str] = []
+    for index, supported in judged.items():
+        if supported:
+            continue
+        match, raw = matches[index], matches[index].group()
+        starts_sentence = SENTENCE_START_RE.search(text[: match.start()]) is not None
+        # A capital that sentence case does not explain marks a name; a leading capital alone does not
+        # ("Maintain the routine").
+        if raw.isupper() and len(raw) >= 2 or any(c.isupper() for c in raw[1:]) or raw[0].isupper() and not starts_sentence:
+            specifics.append(("name", raw))
+        else:
+            novel.append(words[index])
+    foreign = bool(judged) and not any(judged.values())
+    assert not foreign or specifics or novel, "a field with no supported content word has a novel word or an unsupported name"
+    return {"unsupported": [{"kind": kind, "text": shown} for kind, shown in dict.fromkeys(specifics)],
+            "novel_terms": sorted(set(novel)), "ungrounded": bool(specifics) or foreign}
+
+
 def json_checks(output: str, schema: Mapping[str, Any], source: str | None = None) -> dict[str, Any]:
     def reject_constant(_value: str) -> Never:
         raise ValueError("Non-finite constants are not valid JSON")
@@ -393,21 +713,27 @@ def json_checks(output: str, schema: Mapping[str, Any], source: str | None = Non
         value = json.loads(output, parse_constant=reject_constant)
     except (ValueError, RecursionError):
         return {"json_parses": False, "schema_valid": False, "schema_errors": ["Output is not valid JSON"],
-                "ungrounded_fields": [], "ungrounded_field_count": None, "all_strings_grounded": None}
+                "ungrounded_fields": [], "ungrounded_field_count": None, "all_strings_grounded": None,
+                "reworded_fields": [], "reworded_field_count": None}
     errors = sorted(Draft202012Validator(schema).iter_errors(value), key=lambda e: str(list(e.path)))
     # Report paths and constraint names, avoiding giant dumps of an invalid response.
     details = [f"{'.'.join(map(str, e.path)) or '$'}: {e.validator}" for e in errors]
     ungrounded: list[dict[str, Any]] = []
+    reworded: list[dict[str, Any]] = []
     if source is not None:
-        terms = set(canonical_tokens(source))
+        support = _grounding_source(source)
         for path, field in string_fields(value):
-            missing = sorted(set(canonical_tokens(field)) - terms - STOPWORDS)
-            if missing:
-                ungrounded.append({"path": path, "missing_terms": missing})
+            grounding = field_grounding(field, support)
+            if grounding["ungrounded"]:
+                ungrounded.append({"path": path, "unsupported": grounding["unsupported"], "novel_terms": grounding["novel_terms"]})
+            elif grounding["novel_terms"]:
+                reworded.append({"path": path, "novel_terms": grounding["novel_terms"]})
     return {"json_parses": True, "schema_valid": not errors, "schema_errors": details,
             "ungrounded_fields": ungrounded,
             "ungrounded_field_count": len(ungrounded) if source is not None else None,
-            "all_strings_grounded": not ungrounded if source is not None else None}
+            "all_strings_grounded": not ungrounded if source is not None else None,
+            "reworded_fields": reworded,
+            "reworded_field_count": len(reworded) if source is not None else None}
 
 
 def key_fact_metrics(key_facts: Sequence[str], output: str) -> dict[str, Any]:

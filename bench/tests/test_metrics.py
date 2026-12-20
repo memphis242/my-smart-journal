@@ -4,7 +4,7 @@ import pytest
 
 from msj_bench.backends import Generation
 from msj_bench.metrics import faithfulness_guard, json_checks, llm_metrics, normalize, performance_metrics, stt_metrics
-from msj_bench.tasks import extraction_schema
+from msj_bench.tasks import extraction_schema, REVIEW_SCHEMA
 
 
 def test_normalization_unicode_numbers_versions():
@@ -223,3 +223,124 @@ def test_unicode_minus_sign_is_a_sign():
     source = "Rolloff was about minus 34, expected minus 40 dB per decade."
     assert faithfulness_guard(source, "Measured \u221234 dB/decade vs expected \u221240 dB/decade.")["hallucination_flags"] == []
     assert key_fact_metrics(("minus 40 dB per decade",), "expected \u221240 dB/decade")["missing_key_facts"] == []
+
+
+# A fictional entry in the style of the benchmark sources, for the grounding rules below.
+GROUNDING_SOURCE = (
+    "Um, Wednesday the 3rd of March. Today on the Juniper billing service I paired with Odile Farrow, our release lead. "
+    "The nightly export job fails when the ledger has more than 40,000 rows; we thought it was the memory limit but have "
+    "not proved that. I wrote a repro, ran it 12 times and got 5 failures. I changed the batch size from 500 to 200 rows "
+    "and the median run time went from 80 seconds to 60 seconds. I did not merge it; PR 311 is open and still needs a "
+    "review. The scope showed a clean 3.3 V rail, and the soak test is booked for 48 hours. I should check the retry path "
+    "tomorrow, and I'll ask Odile if her team has a dedup script. The cloud bill for the test cluster was 45 dollars. "
+    "Dad called at lunch. The flag will be called export_small_batches. We do not know the cause yet.")
+
+
+def grounding(field: str, source: str = GROUNDING_SOURCE) -> dict:
+    """Grounding of one string field against the source."""
+    result = json_checks(json.dumps({"unsupported_claims": [field]}), REVIEW_SCHEMA, source)
+    assert result["schema_valid"]
+    assert result["ungrounded_field_count"] + result["reworded_field_count"] <= 1
+    return result
+
+
+@pytest.mark.parametrize("field", [
+    # Inflections and derivations of source words.
+    "PR 311 is open but not merged",
+    "export job failures above 40,000 rows",
+    "checked the retry path",
+    "12 runs, 5 failures",
+    "memory limit unproven, cause unknown",
+    "changing the batch size",
+    # Clipped, expanded, colloquial and joined forms.
+    "wrote a reproduction of the failing export",
+    "oscilloscope showed a clean 3.3 volt rail",
+    "pull request 311 needs a review",
+    "deduplication script",
+    "father called at lunch",
+    "median runtime went from 80 s to 60 s",
+    # Other renderings of stated quantities and dates.
+    "forty thousand rows",
+    "3.3V rail",
+    "Wed 3 Mar",
+    "45 USD cloud bill",
+    # Values and dates worked out from stated ones.
+    "20 seconds off the median run time",
+    "median run time down 25%",
+    "7 of the 12 runs had no failures",
+    "soak test booked for 2 days",
+    "median run time of 1 minute",
+    "check the retry path on Thursday",
+    "check the retry path on March 4th",
+    # Joining words the source does not use.
+    "200 rows vs 500 rows before the change",
+])
+def test_grounding_accepts_restatements_of_the_source(field):
+    result = grounding(field)
+    assert result["all_strings_grounded"], result["ungrounded_fields"]
+    assert result["reworded_field_count"] == 0, result["reworded_fields"]
+
+
+@pytest.mark.parametrize(("field", "novel"), [
+    ("Investigate the nightly export failure", ["investigate"]),  # a task framed in the model's words
+    ("cloud cost for the test cluster", ["cost"]),  # a synonym
+    ("memory limit hypothesis", ["hypothesis"]),  # a label for a stated doubt
+    ("median run time fell to 60 seconds", ["fell"]),
+    # An invented impact built around source words is lexically the same thing as the synonyms above.
+    ("improved export reliability for the finance team", ["finance", "improved", "reliability"]),
+])
+def test_grounding_reports_partly_novel_wording_as_reworded_not_ungrounded(field, novel):
+    result = grounding(field)
+    assert result["all_strings_grounded"] and result["ungrounded_field_count"] == 0
+    assert result["reworded_fields"] == [{"path": "$.unsupported_claims[0]", "novel_terms": novel}]
+
+
+@pytest.mark.parametrize(("field", "kind", "text"), [
+    ("ran it 15 times and got 5 failures", "number", "15"),
+    ("nine failures", "number", "9"),
+    ("median run time down 35%", "number", "35%"),
+    ("batch size cut by 16%", "number", "16%"),  # 80 is 16% of 500, but the source does not relate those two numbers
+    ("soak test booked for 4 days", "number", "4"),
+    ("median run time of 6 minutes", "number", "6"),
+    ("review booked for Friday", "date", "Friday"),
+    ("check the retry path on March 9th", "number", "9"),
+    ("paired with Odile Farrow and Marcus Bell", "name", "Marcus"),
+    ("the Juniper service runs on Kubernetes", "name", "Kubernetes"),
+    ("exposed through the API", "name", "API"),
+    ("v2 export job", "version", "v2"),
+    ("flag export_tiny_batches", "identifier", "export_tiny_batches"),
+])
+def test_grounding_flags_specifics_the_source_lacks(field, kind, text):
+    result = grounding(field)
+    assert result["ungrounded_field_count"] == 1 and not result["all_strings_grounded"]
+    assert {"kind": kind, "text": text} in result["ungrounded_fields"][0]["unsupported"]
+
+
+@pytest.mark.parametrize("field", [
+    "leadership", "stakeholder communication", "Unnamed individual", "quantity", "Kubernetes", "customers praised it",
+    "improved",  # no relative of "proved"
+    "remembered",  # nor is there a "member" to lean on
+])
+def test_grounding_flags_wording_with_no_tie_to_the_source(field):
+    source = GROUNDING_SOURCE + " Every member of the team was there."
+    result = grounding(field, source)
+    assert result["ungrounded_field_count"] == 1
+    assert result["ungrounded_fields"][0]["novel_terms"] or result["ungrounded_fields"][0]["unsupported"]
+
+
+def test_grounding_is_unknown_without_a_source_and_skips_empty_strings():
+    unsourced = json_checks('{"unsupported_claims": ["anything"]}', REVIEW_SCHEMA)
+    assert unsourced["ungrounded_field_count"] is None and unsourced["reworded_field_count"] is None
+    assert unsourced["all_strings_grounded"] is None
+    assert grounding("")["all_strings_grounded"]
+    assert grounding("14:30, 20 ms", "The review is at 14:30 and the timer is 20 ms.")["all_strings_grounded"]
+
+
+def test_grounding_of_shortened_names_acronyms_and_zero():
+    source = "The ledger tables live in PostgreSQL. Failed rows go to the dead letter queue. After the fix there were no duplicates."
+    for field in ("ledger tables in Postgres", "DLQ for failed rows", "zero duplicates after the fix", "0 duplicates"):
+        result = grounding(field, source)
+        assert result["all_strings_grounded"] and result["reworded_field_count"] == 0, (field, result)
+    # Two letters match the initials of too many word pairs to vouch for an acronym.
+    assert grounding("ML for failed rows", source + " Most ledgers are small.")["ungrounded_field_count"] == 1
+    assert grounding("3 duplicates", source)["ungrounded_fields"][0]["unsupported"] == [{"kind": "number", "text": "3"}]
