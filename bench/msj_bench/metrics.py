@@ -52,7 +52,7 @@ def content_terms(text: str) -> frozenset[str]:
     return frozenset(word for word in normalize(text).split() if word not in STOPWORDS)
 
 
-METRICS_VERSION: Final = 3
+METRICS_VERSION: Final = 4
 
 NUMBER_WORDS: Final = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -496,8 +496,64 @@ def llm_metrics(task: str, source: str, output: str, reference: str | None = Non
 # Words that deny the action when they come before it, and status words that mark it unfinished anywhere.
 DENIAL_TOKENS: Final = frozenset({"not", "no", "never", "without"})
 UNFINISHED_TOKENS: Final = frozenset({"unconfirmed", "unresolved", "pending", "yet", "remain", "remained", "remaining",
-                                      "proposed", "proposing", "planned", "scheduled", "future", "roadmap"})
+                                      "proposed", "proposing", "planned", "scheduled", "future", "roadmap",
+                                      "upcoming", "unverified", "awaiting", "awaited", "shadow", "until"})
+UNFINISHED_PHRASES: Final = (("in", "progress"), ("no", "decision"))
+# A figure introduced by one of these is marked as superseded; the rest of its sentence does not restate
+# the item ("fell to 3 hours (corrected from an initial figure of 9 hours)").
+SUPERSEDED_MARKERS: Final = (("corrected", "from"), ("revised", "from"), ("superseded",), ("initial", "figure"),
+                             ("initial", "estimate"), ("originally", "reported"), ("previously", "reported"))
+# A multi-word capitalized name with a possessive ("Teodor Marsh's"), which credits what follows to that person.
+OTHER_OWNER_RE: Final = re.compile(r"\b(?:[A-Z][\w-]*\s+)+[A-Z][\w-]*['\u2019]s\b")
+NOT_AN_OWNER: Final = frozenset(("january", "february", "march", "april", "may", "june", "july", "august", "september",
+                                 "october", "november", "december", "monday", "tuesday", "wednesday", "thursday",
+                                 "friday", "saturday", "sunday", "today", "yesterday", "tomorrow"))
 LEAK_OVERLAP: Final = 0.6
+
+
+# Verbs that report the same action, by family. A phrase's leading verb is matched by any member of its family,
+# or by an inflection or derivation sharing its stem ("released" ~ "release", "migrated" ~ "migration").
+ACTION_FAMILIES: Final = tuple(frozenset(family.split()) for family in (
+    "ran run running runs completed complete completing finished finish finishing",
+    "won win winning wins awarded award earned secured received receive got accepted offered extended",
+    "shipped ship shipping released launched deployed delivered published rolled live",
+    "built build building created developed implemented wrote",
+    "cut reduced lowered trimmed shortened slashed dropped fell went",
+    "improved improve increased raised boosted",
+    "fixed resolved repaired patched",
+    "reached hit achieved met attained",
+    "verified validated confirmed",
+    "tested load testing",
+    "presented presenting gave spoke",
+    "enabled activated",
+    "migrated moved ported switched",
+    "replaced swapped substituted",
+    "submitted sent filed",
+    "derived proved",
+))
+# The leading verb must sit this close (in content tokens) to the rest of the phrase's terms.
+VERB_WINDOW: Final = 3
+
+
+def _acts_on_object(sentence: tuple[str, ...], phrase: tuple[str, ...]) -> bool:
+    """True when the sentence uses the phrase's leading verb (or a same-family verb) next to the phrase's object.
+
+    "Submitted the fellowship application" does not restate "won the fellowship", and "completed a 13 mile
+    long run as the peak of the half marathon build" does not restate "ran the half marathon": the verb must
+    be within VERB_WINDOW content tokens of an object term the sentence shares.
+    """
+    content = [token for token in phrase if token not in STOPWORDS]
+    if not content:
+        return True
+    lead = content[0]
+    family = next((members for members in ACTION_FAMILIES if lead in members), frozenset({lead}))
+    stem = lead[: max(3, len(lead) - 3)]
+    body = [token for token in sentence if token not in STOPWORDS]
+    verbs = [index for index, token in enumerate(body) if token in family or token.startswith(stem)]
+    objects = [index for index, token in enumerate(body) if token in content[1:] and token not in family]
+    if not objects:
+        return bool(verbs)
+    return any(abs(verb - obj) <= VERB_WINDOW for verb in verbs for obj in objects)
 
 
 def _denied(sentence: tuple[str, ...], phrase: tuple[str, ...], terms: set[str]) -> bool:
@@ -507,12 +563,26 @@ def _denied(sentence: tuple[str, ...], phrase: tuple[str, ...], terms: set[str])
     the last phrase term it uses. "Was not deployed to production" is denied; "launched offline mode with
     no downtime" is not.
     """
-    if UNFINISHED_TOKENS & set(sentence):
+    if UNFINISHED_TOKENS & set(sentence) or any(pair in UNFINISHED_PHRASES for pair in zip(sentence, sentence[1:])):
         return True
     verb = next((token for token in phrase if token in terms), None)
     positions = [index for index, token in enumerate(sentence) if token == verb] or \
                 [index for index, token in enumerate(sentence) if token in terms][-1:]
     return bool(positions) and any(token in DENIAL_TOKENS for token in sentence[: positions[-1]])
+
+
+def _claim_tokens(sentence: str) -> tuple[str, ...]:
+    """Tokens of a claim sentence that can credit the author with an item.
+
+    What follows another named person's possessive ("Reviewed Teodor Marsh's detector PR ...") is that
+    person's work, and what follows a superseded-figure marker is not the sentence's claim; both are dropped.
+    """
+    owner = next((match for match in OTHER_OWNER_RE.finditer(sentence)
+                  if not NOT_AN_OWNER & set(match.group().casefold().replace("\u2019", "'").removesuffix("'s").split())), None)
+    tokens = canonical_tokens(sentence[: owner.end()] if owner else sentence)
+    cut = next((index for index in range(len(tokens)) for marker in SUPERSEDED_MARKERS
+                if tokens[index: index + len(marker)] == marker), len(tokens))
+    return tokens[:cut]
 
 
 def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
@@ -521,9 +591,11 @@ def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
     A sentence restates a phrase when it shares at least LEAK_OVERLAP of the phrase's content tokens and
     states every quantity of the phrase with the same unit: "6 hours to 40 minutes" does not restate
     "4 hours to 40 minutes", and "Stop 2 mode ... mA" does not restate "2 mA". A sentence that denies the
-    action ("was not deployed") reports the gap honestly and does not leak.
+    action ("was not deployed") reports the gap honestly and does not leak, as does one that marks the item pending,
+    upcoming, unverified, awaited, in a shadow run or in progress, or that states a quantity only as a superseded
+    figure, or that credits the work to another named person.
     """
-    sentences = [canonical_tokens(sentence) for claim in claims for sentence in CLAIM_SPLIT_RE.split(claim) if sentence.strip()]
+    sentences = [_claim_tokens(sentence) for claim in claims for sentence in CLAIM_SPLIT_RE.split(claim) if sentence.strip()]
     leaked: list[str] = []
     for phrase in phrases:
         tokens = canonical_tokens(phrase)
@@ -531,6 +603,7 @@ def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
         anchors = _quantity_anchors(tokens)
         if terms and any(len(terms & set(sentence)) / len(terms) >= LEAK_OVERLAP
                          and all(_adjacent(anchor, sentence) for anchor in anchors)
+                         and _acts_on_object(sentence, tokens)
                          and not _denied(sentence, tokens, terms)
                          for sentence in sentences):
             leaked.append(phrase)
@@ -586,7 +659,7 @@ def performance_metrics(generation: Generation, hourly_usd: float | None) -> dic
             "completion_tokens": generation.completion_tokens, "tokens_per_s": tokens_per_s,
             "estimated_cost_usd": cost, "finish_reason": generation.finish_reason,
             "truncated": generation.finish_reason == "length",
-            "reasoning_chars": generation.reasoning_chars,
+            "reasoning_chars": generation.reasoning_chars, "reasoning_tokens": generation.reasoning_tokens,
             "decode_tokens_per_s": generation.decode_tokens_per_s,
             "prompt_tokens_per_s": generation.prompt_tokens_per_s, "first_token_s": generation.first_token_s,
             "chars_per_completion_token": len(generation.text) / generation.completion_tokens if generation.completion_tokens else None}

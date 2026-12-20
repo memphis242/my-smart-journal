@@ -167,3 +167,15 @@ def test_rescore_keeps_stored_review_metrics_when_the_candidate_changed(tmp_path
     failed[1][0].update(status="error")
     rescored, _ = rescore_run(*failed)
     assert rescored[0]["failure_metrics"]["seeded_error_recall"] == 0
+
+
+def test_sampling_is_shown_per_series_and_differences_are_flagged():
+    from msj_bench.report import side_by_side
+    rows = {"i1": ("same", _facts(8))}
+    greedy = _run("a", "synthetic", "summarize", rows)
+    explicit_greedy = _run("b", "synthetic", "summarize", rows, sampling={"temperature": 0.0})
+    assert "different sampling" not in side_by_side([greedy, explicit_greedy])
+    sampled = _run("c", "synthetic", "summarize", rows, sampling={"temperature": 1.0, "top_p": 0.95, "top_k": 64})
+    text = side_by_side([greedy, sampled])
+    assert "| greedy |" in text and "temperature=1, top_k=64, top_p=0.95" in text
+    assert "different sampling settings (a: greedy, c: temperature=1, top_k=64, top_p=0.95)" in text

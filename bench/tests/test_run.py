@@ -177,3 +177,22 @@ def test_review_traps_run_scores_seeded_errors(tmp_path, monkeypatch):
     clean, seeded = [json.loads(line)["metrics"] for line in (directory / "results.jsonl").read_text().splitlines()]
     assert clean["clean_false_alarms"] == 0 and clean["seeded_error_recall"] is None
     assert seeded["seeded_errors_detected"] == 1 and seeded["seeded_errors_total"] == 2
+
+
+def test_reasoning_effort_is_sent_recorded_and_only_the_visible_answer_is_scored(tmp_path, monkeypatch):
+    bodies = _serve(monkeypatch, lambda request: _reply("<think>Hmm, um.</think>Mira tested v2 at 3.5 V.", reasoning_content="long plan"))
+    assert main([*_one_item(tmp_path), "--reasoning-effort", "low"]) == 0
+    assert bodies[-1]["chat_template_kwargs"] == {"reasoning_effort": "low"} and bodies[-1]["reasoning_effort"] == "low"
+    directory, = (tmp_path / "out").iterdir()
+    assert json.loads((directory / "run.json").read_text())["reasoning_effort"] == "low"
+    record = json.loads((directory / "results.jsonl").read_text())
+    assert record["output"] == "Mira tested v2 at 3.5 V." and record["performance"]["reasoning_chars"] == 9
+
+
+def test_sampling_flags_are_sent_and_recorded(tmp_path, monkeypatch):
+    bodies = _serve(monkeypatch, lambda request: _reply("Mira tested v2 at 3.5 V."))
+    assert main([*_one_item(tmp_path), "--temperature", "1.0", "--top-p", "0.95", "--top-k", "64"]) == 0
+    assert (bodies[-1]["temperature"], bodies[-1]["top_p"], bodies[-1]["top_k"]) == (1.0, 0.95, 64)
+    assert "min_p" not in bodies[-1]
+    directory, = (tmp_path / "out").iterdir()
+    assert json.loads((directory / "run.json").read_text())["sampling"] == {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
