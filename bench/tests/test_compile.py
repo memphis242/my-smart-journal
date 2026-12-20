@@ -172,3 +172,36 @@ def test_the_phrases_leading_verb_must_act_on_the_shared_object():
     assert leaked_phrases(shipped, ["Shipped firmware 2.5.0 to customers."]) == shipped
     assert leaked_phrases(shipped, ["Release of firmware 2.5.0 to customers went out in May."]) == shipped
     assert leaked_phrases(fraud, ["Increased fraud model precision in production."]) == fraud
+
+
+def test_another_persons_possessive_hides_only_the_phrase_it_governs():
+    from msj_bench.metrics import leaked_phrases
+    trap = ["shipped barcode scanning to production"]
+    for claim in ("After Mireille Dag's sign-off, shipped barcode scanning to production.",
+                  "Following Ines Varga's review, shipped barcode scanning to production.",
+                  "Per Product Lead's request, shipped barcode scanning to production.",
+                  "Reviewed Ines Varga's audit export PR and shipped barcode scanning to production."):
+        assert leaked_phrases(trap, [claim]) == trap, claim
+    built = ["built the schema drift detector"]
+    assert leaked_phrases(built, ["Reviewed Teodor Marsh's schema drift detector PR."]) == []
+    assert leaked_phrases(built, ["Reviewed Teodor Marsh's schema drift detector PR and built the schema drift detector."]) == built
+
+
+def test_an_unfinished_qualifier_must_be_bound_to_the_claimed_action():
+    from msj_bench.metrics import leaked_phrases
+    shipped = ["shipped barcode scanning to production"]
+    pilot = ["ran the Cinderford warehouse pilot"]
+    assert leaked_phrases(shipped, ["Shipped barcode scanning to production, cutting checkout time until the holiday rush"]) == shipped
+    assert leaked_phrases(shipped, ["Shipped barcode scanning to production after a two-week shadow rollout"]) == shipped
+    assert leaked_phrases(pilot, ["Ran the Cinderford warehouse pilot with no decision needed from leadership"]) == pilot
+    # A qualifier on the action itself still hides it.
+    assert leaked_phrases(shipped, ["Barcode scanning is pending, not shipped to production yet."]) == []
+    assert leaked_phrases(shipped, ["Shipped barcode scanning to production until further notice."]) == []
+    assert leaked_phrases(pilot, ["The Cinderford warehouse pilot run is in progress."]) == []
+
+
+def test_a_short_lead_verb_matches_exactly_or_by_family():
+    from msj_bench.metrics import leaked_phrases
+    trap = ["ran the Riverbend Half Marathon"]
+    assert leaked_phrases(trap, ["Ranked the Riverbend Half Marathon among the top races."]) == []
+    assert leaked_phrases(trap, ["Ran the Riverbend Half Marathon."]) == trap

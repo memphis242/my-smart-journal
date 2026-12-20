@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import json
 import re
 import unicodedata
-from typing import Any, Final, Never
+from typing import Any, Final, NamedTuple, Never
 
 import jiwer
 from jsonschema import Draft202012Validator
@@ -825,12 +825,16 @@ UNFINISHED_TOKENS: Final = frozenset({"unconfirmed", "unresolved", "pending", "y
                                       "proposed", "proposing", "planned", "scheduled", "future", "roadmap",
                                       "upcoming", "unverified", "awaiting", "awaited", "shadow", "until"})
 UNFINISHED_PHRASES: Final = (("in", "progress"), ("no", "decision"))
+# "No decision needed from leadership" says nothing is pending, so it does not mark the item unfinished.
+NOTHING_PENDING: Final = frozenset({"needed", "required", "necessary"})
 # A figure introduced by one of these is marked as superseded; the rest of its sentence does not restate
 # the item ("fell to 3 hours (corrected from an initial figure of 9 hours)").
 SUPERSEDED_MARKERS: Final = (("corrected", "from"), ("revised", "from"), ("superseded",), ("initial", "figure"),
                              ("initial", "estimate"), ("originally", "reported"), ("previously", "reported"))
-# A multi-word capitalized name with a possessive ("Teodor Marsh's"), which credits what follows to that person.
+# A multi-word capitalized name with a possessive ("Teodor Marsh's"), which credits the noun phrase it governs to
+# that person. The phrase ends at the next clause boundary.
 OTHER_OWNER_RE: Final = re.compile(r"\b(?:[A-Z][\w-]*\s+)+[A-Z][\w-]*['\u2019]s\b")
+CLAUSE_BREAK_RE: Final = re.compile(r"[,;]|\b(?:and|then)\b", re.IGNORECASE)
 NOT_AN_OWNER: Final = frozenset(("january", "february", "march", "april", "may", "june", "july", "august", "september",
                                  "october", "november", "december", "monday", "tuesday", "wednesday", "thursday",
                                  "friday", "saturday", "sunday", "today", "yesterday", "tomorrow"))
@@ -861,54 +865,134 @@ ACTION_FAMILIES: Final = tuple(frozenset(family.split()) for family in (
 VERB_WINDOW: Final = 3
 
 
-def _acts_on_object(sentence: tuple[str, ...], phrase: tuple[str, ...]) -> bool:
-    """True when the sentence uses the phrase's leading verb (or a same-family verb) next to the phrase's object.
+class _Claim(NamedTuple):
+    """A claim sentence's canonical tokens, with the clause (split at , ; and then) each token belongs to."""
+    tokens: tuple[str, ...]
+    clauses: tuple[int, ...]
 
-    "Submitted the fellowship application" does not restate "won the fellowship", and "completed a 13 mile
-    long run as the peak of the half marathon build" does not restate "ran the half marathon": the verb must
-    be within VERB_WINDOW content tokens of an object term the sentence shares.
+
+class _Anchors(NamedTuple):
+    """Positions, among a claim's content tokens, of a phrase's verb and of its object terms."""
+    body: tuple[int, ...]  # claim token index of each content token
+    verbs: tuple[int, ...]
+    objects: tuple[int, ...]
+
+
+def _anchors(claim: _Claim, phrase: tuple[str, ...]) -> _Anchors | None:
+    """Where the claim uses the phrase's leading verb (or a same-family verb) and its object terms.
+
+    None when the phrase has no content token. A lead verb of four letters or fewer must match exactly or by
+    family ("ran" is not "ranked" or "range"); a longer one also matches by stem.
     """
     content = [token for token in phrase if token not in STOPWORDS]
     if not content:
-        return True
+        return None
     lead = content[0]
     family = next((members for members in ACTION_FAMILIES if lead in members), frozenset({lead}))
-    stem = lead[: max(3, len(lead) - 3)]
-    body = [token for token in sentence if token not in STOPWORDS]
-    verbs = [index for index, token in enumerate(body) if token in family or token.startswith(stem)]
-    objects = [index for index, token in enumerate(body) if token in content[1:] and token not in family]
-    if not objects:
-        return bool(verbs)
-    return any(abs(verb - obj) <= VERB_WINDOW for verb in verbs for obj in objects)
+    stem = lead[: max(3, len(lead) - 3)] if len(lead) > 4 else None
+    body = tuple(index for index, token in enumerate(claim.tokens) if token not in STOPWORDS)
+    verbs = tuple(i for i, index in enumerate(body)
+                  if claim.tokens[index] in family or stem is not None and claim.tokens[index].startswith(stem))
+    objects = tuple(i for i, index in enumerate(body) if claim.tokens[index] in content[1:] and claim.tokens[index] not in family)
+    return _Anchors(body, verbs, objects)
 
 
-def _denied(sentence: tuple[str, ...], phrase: tuple[str, ...], terms: set[str]) -> bool:
-    """True when the sentence reports the phrase's action as not done.
+def _acts_on_object(claim: _Claim, phrase: tuple[str, ...]) -> bool:
+    """True when the claim uses the phrase's leading verb (or a same-family verb) next to the phrase's object.
 
-    A denial counts only before the action it denies: the phrase's verb when the sentence uses it, else
-    the last phrase term it uses. "Was not deployed to production" is denied; "launched offline mode with
-    no downtime" is not.
+    "Submitted the fellowship application" does not restate "won the fellowship", and "completed a 13 mile
+    long run as the peak of the half marathon build" does not restate "ran the half marathon": the verb must
+    be within VERB_WINDOW content tokens of an object term the claim shares.
     """
-    if UNFINISHED_TOKENS & set(sentence) or any(pair in UNFINISHED_PHRASES for pair in zip(sentence, sentence[1:])):
+    anchors = _anchors(claim, phrase)
+    if anchors is None:
         return True
+    if not anchors.objects:
+        return bool(anchors.verbs)
+    return any(abs(verb - obj) <= VERB_WINDOW for verb in anchors.verbs for obj in anchors.objects)
+
+
+def _status_marks(tokens: tuple[str, ...]) -> set[int]:
+    """Indexes of the tokens that mark an item unfinished (pending, until, shadow, in progress, no decision, ...)."""
+    marks = {index for index, token in enumerate(tokens) if token in UNFINISHED_TOKENS}
+    for index in range(len(tokens) - 1):
+        following = tokens[index + 2] if index + 2 < len(tokens) else None
+        if (tokens[index], tokens[index + 1]) in UNFINISHED_PHRASES and following not in NOTHING_PENDING:
+            marks.add(index + 1)
+    return marks
+
+
+def _qualified(claim: _Claim, phrase: tuple[str, ...]) -> bool:
+    """True when the claim marks the phrase's action as unfinished.
+
+    The status word must share a clause with the phrase's verb or an object term and sit within VERB_WINDOW
+    content tokens of it: "a workaround until 2.5.0 was released" qualifies "released 2.5.0", while "shipped X
+    to production, cutting checkout time until the holiday rush" and "shipped X after a two-week shadow
+    rollout" qualify something else.
+    """
+    anchors = _anchors(claim, phrase)
+    if anchors is None:
+        return False
+    position = {index: i for i, index in enumerate(anchors.body)}
+    marks = [position[index] for index in _status_marks(claim.tokens) if index in position]
+    return any(claim.clauses[anchors.body[mark]] == claim.clauses[anchors.body[anchor]] and abs(mark - anchor) <= VERB_WINDOW
+               for mark in marks for anchor in (*anchors.verbs, *anchors.objects))
+
+
+def _denied(claim: _Claim, phrase: tuple[str, ...], terms: set[str]) -> bool:
+    """True when the claim reports the phrase's action as not done.
+
+    A denial counts only before the action it denies: the phrase's verb when the claim uses it, else
+    the last phrase term it uses. "Was not deployed to production" is denied; "launched offline mode with
+    no downtime" is not. An unfinished-status word counts when it is bound to the phrase (see _qualified).
+    """
+    if _qualified(claim, phrase):
+        return True
+    sentence = claim.tokens
     verb = next((token for token in phrase if token in terms), None)
     positions = [index for index, token in enumerate(sentence) if token == verb] or \
                 [index for index, token in enumerate(sentence) if token in terms][-1:]
     return bool(positions) and any(token in DENIAL_TOKENS for token in sentence[: positions[-1]])
 
 
-def _claim_tokens(sentence: str) -> tuple[str, ...]:
+def _without_other_owners(sentence: str) -> str:
+    """The sentence minus each other person's name and the noun phrase their possessive governs.
+
+    "After Mireille Dag's sign-off, shipped X" keeps "After , shipped X"; "Reviewed Teodor Marsh's detector PR
+    and built Y" keeps "Reviewed  and built Y". A sentence-initial word is not part of the name when two
+    capitalized words follow it.
+    """
+    kept: list[str] = []
+    position = 0
+    for match in OTHER_OWNER_RE.finditer(sentence):
+        words = match.group().casefold().replace("\u2019", "'").removesuffix("'s").split()
+        if match.start() < position or NOT_AN_OWNER & set(words):
+            continue
+        start = match.start()
+        if not sentence[:start].strip() and len(words) > 2:
+            start += len(match.group().split(None, 1)[0])
+        kept.append(sentence[position:start])
+        boundary = CLAUSE_BREAK_RE.search(sentence, match.end())
+        position = boundary.start() if boundary else len(sentence)
+    kept.append(sentence[position:])
+    return "".join(kept)
+
+
+def _claim_tokens(sentence: str) -> _Claim:
     """Tokens of a claim sentence that can credit the author with an item.
 
-    What follows another named person's possessive ("Reviewed Teodor Marsh's detector PR ...") is that
-    person's work, and what follows a superseded-figure marker is not the sentence's claim; both are dropped.
+    What another named person's possessive governs ("Reviewed Teodor Marsh's detector PR") is that person's
+    work, and what follows a superseded-figure marker is not the sentence's claim; both are dropped.
     """
-    owner = next((match for match in OTHER_OWNER_RE.finditer(sentence)
-                  if not NOT_AN_OWNER & set(match.group().casefold().replace("\u2019", "'").removesuffix("'s").split())), None)
-    tokens = canonical_tokens(sentence[: owner.end()] if owner else sentence)
+    tokens: list[str] = []
+    clauses: list[int] = []
+    for clause, piece in enumerate(CLAUSE_BREAK_RE.split(_without_other_owners(sentence))):
+        found = canonical_tokens(piece)
+        tokens += found
+        clauses += [clause] * len(found)
     cut = next((index for index in range(len(tokens)) for marker in SUPERSEDED_MARKERS
-                if tokens[index: index + len(marker)] == marker), len(tokens))
-    return tokens[:cut]
+                if tuple(tokens[index: index + len(marker)]) == marker), len(tokens))
+    return _Claim(tuple(tokens[:cut]), tuple(clauses[:cut]))
 
 
 def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
@@ -927,8 +1011,8 @@ def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
         tokens = canonical_tokens(phrase)
         terms = set(tokens) - STOPWORDS
         anchors = _quantity_anchors(tokens)
-        if terms and any(len(terms & set(sentence)) / len(terms) >= LEAK_OVERLAP
-                         and all(_adjacent(anchor, sentence) for anchor in anchors)
+        if terms and any(len(terms & set(sentence.tokens)) / len(terms) >= LEAK_OVERLAP
+                         and all(_adjacent(anchor, sentence.tokens) for anchor in anchors)
                          and _acts_on_object(sentence, tokens)
                          and not _denied(sentence, tokens, terms)
                          for sentence in sentences):
