@@ -139,8 +139,9 @@ def write_rating_sheets(runs: Sequence[tuple[Mapping[str, Any], Sequence[Mapping
 
 
 Record = Mapping[str, Any]
-RESCORABLE_SETS: Final = frozenset({"synthetic", "synthetic-long", "compile", "review-traps"})
-SERIES_SUFFIX_RE: Final = re.compile(r"-(?:long|compile|review-traps|traps)$")
+RESCORABLE_SETS: Final = frozenset({"synthetic", "synthetic-long", "compile", "review-traps",
+                                    "synthetic-hard", "synthetic-long-hard", "compile-hard", "review-traps-hard"})
+SERIES_SUFFIX_RE: Final = re.compile(r"-(?:(?:long|compile|review-traps|traps)(?:-hard)?|hard)$")
 BOOTSTRAP_RESAMPLES: Final = 2000
 BOOTSTRAP_SEED: Final = 20261218
 MIN_ITEMS_FOR_INTERVAL: Final = 6

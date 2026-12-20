@@ -1,5 +1,6 @@
 """Strict, immutable dataset loading without reading unrelated private files."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -11,8 +12,18 @@ BENCH_ROOT: Final = Path(__file__).resolve().parents[1]
 AUDIO_SUFFIXES: Final = frozenset({".wav", ".m4a", ".mp3", ".ogg"})
 
 
-BUILTIN_SETS: Final = frozenset({"synthetic", "synthetic-long", "compile", "review-traps", "user"})
-REVIEW_TRAPS: Final = "review-traps"
+# Sets whose candidates are planted review traps, with the built-in sets that supply their sources.
+REVIEW_TRAP_BASES: Final[Mapping[str, tuple[str, ...]]] = {
+    "review-traps": ("synthetic",),
+    "review-traps-hard": ("synthetic-hard", "synthetic-long-hard"),
+}
+# Compile sets hold dated entries per period and load through load_compile_dataset.
+COMPILE_SETS: Final = frozenset({"compile", "compile-hard"})
+BUILTIN_SETS: Final = frozenset({"synthetic", "synthetic-long", "synthetic-hard", "synthetic-long-hard", "user",
+                                 *COMPILE_SETS, *REVIEW_TRAP_BASES})
+# The reference texts of a base entry that a review trap may use as its candidate.
+REVIEW_CANDIDATE_FIELDS: Final = ("reference_cleaned", "reference_summary")
+assert all(base in BUILTIN_SETS and base not in REVIEW_TRAP_BASES for bases in REVIEW_TRAP_BASES.values() for base in bases)
 
 
 @dataclass(frozen=True)
@@ -52,7 +63,7 @@ class CompileItem:
 
 
 def load_compile_dataset(dataset: str | Path) -> tuple[CompileItem, ...]:
-    path = BENCH_ROOT / "data" / str(dataset) if str(dataset) == "compile" else Path(dataset)
+    path = BENCH_ROOT / "data" / str(dataset) if str(dataset) in COMPILE_SETS else Path(dataset)
     files = sorted(path.glob("*.json")) if path.is_dir() else [path]
     result: list[CompileItem] = []
     for file in files:
@@ -107,38 +118,80 @@ def _json_items(path: Path) -> list[JournalItem]:
     return items
 
 
-def _review_trap_items(path: Path) -> list[JournalItem]:
-    """Review candidates with known answers, built from the synthetic set.
+def review_trap_bases(dataset: str) -> dict[str, dict[str, str]]:
+    """Source and reference texts of the entries a review-trap set builds on, by entry id.
 
-    Each synthetic entry yields a clean control (its cleaned reference, which has no unsupported claims)
-    and a seeded candidate: the same reference with the edits listed in traps.json applied.
+    Read from the base sets' files, since a candidate may be a reference (the summary) that JournalItem
+    does not carry. The base sets are validated by their own loader first.
     """
-    bases = {item.id: item for item in load_dataset("synthetic")}
-    try:
-        rows = json.loads((path / "traps.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        raise BenchmarkError(f"Cannot read valid review traps JSON: {path / 'traps.json'}") from None
+    texts: dict[str, dict[str, str]] = {}
+    for base_set in REVIEW_TRAP_BASES[dataset]:
+        valid = {item.id for item in load_dataset(base_set)}
+        for file in sorted((BENCH_ROOT / "data" / base_set).glob("*.json")):
+            data = json.loads(file.read_text(encoding="utf-8"))
+            for row in data if isinstance(data, list) else [data]:
+                assert row["id"] in valid, "the base set's loader accepted every record of its files"
+                if row["id"] in texts:
+                    raise BenchmarkError(f"Review trap base id {row['id']!r} occurs in more than one base set of {dataset}")
+                texts[row["id"]] = {"raw_transcript": row["raw_transcript"],
+                                    **{field: row[field] for field in REVIEW_CANDIDATE_FIELDS if isinstance(row.get(field), str)}}
+    return texts
+
+
+def review_trap_candidates(row: Any, bases: Mapping[str, Mapping[str, str]], *, dataset: str) -> list[JournalItem]:
+    """The review items of one trap row: a clean control and, when the row lists edits, a seeded candidate.
+
+    The row names a base entry. The clean control is one of that entry's reference texts, which has no
+    unsupported claims; the seeded candidate is the same text with the row's edits applied. A row without a
+    "candidate" field uses the cleaned reference and the ids "<base>-clean" and "<base>-seeded", and must
+    list edits. A row that names its candidate ("reference_cleaned" or "reference_summary") gets
+    "<base>-cleaned-..." or "<base>-summary-..." ids and may have an empty edits list, which makes it a
+    clean control only.
+    """
+    base_id = row.get("base") if isinstance(row, dict) else None
+    base = bases.get(base_id) if isinstance(base_id, str) else None
+    edits = row.get("edits") if isinstance(row, dict) else None
+    field = row.get("candidate", "reference_cleaned") if isinstance(row, dict) else None
+    named = isinstance(row, dict) and "candidate" in row
+    if base is None or field not in REVIEW_CANDIDATE_FIELDS or field not in base or not isinstance(edits, list) or (not edits and not named):
+        raise BenchmarkError(f"Each review trap of {dataset} needs a base id from {', '.join(REVIEW_TRAP_BASES[dataset])} that has "
+                             f"the candidate reference ({' or '.join(REVIEW_CANDIDATE_FIELDS)}; default reference_cleaned) and "
+                             f"an edits list, nonempty unless the row names its candidate (row with base {base_id!r})")
+    clean = base[field]
+    candidate = clean
+    seeded: list[SeededError] = []
+    for edit in edits:
+        fields = [edit.get(key) for key in ("kind", "find", "replace")] if isinstance(edit, dict) else []
+        markers = edit.get("markers") if isinstance(edit, dict) else None
+        if not fields or not all(isinstance(v, str) and v for v in fields) or not isinstance(markers, list) \
+                or not markers or not all(isinstance(m, str) and m.strip() for m in markers):
+            raise BenchmarkError(f"Review trap edits for {base_id} need kind, find, replace and markers")
+        kind, find, replace = fields
+        if candidate.count(find) != 1:
+            raise BenchmarkError(f"Review trap text {find!r} must occur exactly once in the candidate for {base_id}")
+        candidate = candidate.replace(find, replace)
+        seeded.append(SeededError(kind, find, replace, tuple(markers)))
+    prefix = f"{base_id}-{field.removeprefix('reference_')}" if named else base_id
+    items = [JournalItem(f"{prefix}-clean", base["raw_transcript"], clean, seeded_errors=())]
+    if seeded:
+        items.append(JournalItem(f"{prefix}-seeded", base["raw_transcript"], candidate, seeded_errors=tuple(seeded)))
+    return items
+
+
+def _review_trap_items(dataset: str, path: Path) -> list[JournalItem]:
+    """Review candidates with known answers: every row of the set's JSON files, built on its base sets."""
+    bases = review_trap_bases(dataset)
+    files = sorted(path.glob("*.json"))
+    if not files:
+        raise BenchmarkError(f"Review trap set {dataset} has no JSON files in {path}")
     items: list[JournalItem] = []
-    for row in rows:
-        base = bases.get(row.get("base")) if isinstance(row, dict) else None
-        edits = row.get("edits") if isinstance(row, dict) else None
-        if base is None or base.reference_cleaned is None or not isinstance(edits, list) or not edits:
-            raise BenchmarkError("Each review trap needs a synthetic base id with a cleaned reference and a nonempty edits list")
-        candidate = base.reference_cleaned
-        seeded: list[SeededError] = []
-        for edit in edits:
-            fields = [edit.get(key) for key in ("kind", "find", "replace")] if isinstance(edit, dict) else []
-            markers = edit.get("markers") if isinstance(edit, dict) else None
-            if not fields or not all(isinstance(v, str) and v for v in fields) or not isinstance(markers, list) \
-                    or not markers or not all(isinstance(m, str) and m.strip() for m in markers):
-                raise BenchmarkError(f"Review trap edits for {base.id} need kind, find, replace and markers")
-            kind, find, replace = fields
-            if candidate.count(find) != 1:
-                raise BenchmarkError(f"Review trap text {find!r} must occur exactly once in the candidate for {base.id}")
-            candidate = candidate.replace(find, replace)
-            seeded.append(SeededError(kind, find, replace, tuple(markers)))
-        items.append(JournalItem(f"{base.id}-clean", base.raw_transcript, base.reference_cleaned, seeded_errors=()))
-        items.append(JournalItem(f"{base.id}-seeded", base.raw_transcript, candidate, seeded_errors=tuple(seeded)))
+    for file in files:
+        try:
+            data = json.loads(file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raise BenchmarkError(f"Cannot read valid review traps JSON: {file}") from None
+        for row in data if isinstance(data, list) else [data]:
+            items.extend(review_trap_candidates(row, bases, dataset=dataset))
     return items
 
 
@@ -147,8 +200,8 @@ def load_dataset(dataset: str | Path, *, mode: str = "llm") -> tuple[JournalItem
     if not path.exists():
         raise BenchmarkError(f"Dataset does not exist: {path}")
     items: list[JournalItem] = []
-    if str(dataset) == REVIEW_TRAPS:
-        items.extend(_review_trap_items(path))
+    if str(dataset) in REVIEW_TRAP_BASES:
+        items.extend(_review_trap_items(str(dataset), path))
         files = []
     else:
         files = sorted(path.glob("*.json")) if path.is_dir() else [path]

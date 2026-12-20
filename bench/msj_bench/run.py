@@ -18,7 +18,7 @@ import httpx
 from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence,
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
-from .datasets import BENCH_ROOT, REVIEW_TRAPS, JournalItem, load_dataset, load_compile_dataset
+from .datasets import BENCH_ROOT, REVIEW_TRAP_BASES, JournalItem, load_dataset, load_compile_dataset
 from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_EFFORTS, JUDGE_MODEL, JUDGE_MODELS, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
 from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
@@ -31,7 +31,9 @@ def parser() -> argparse.ArgumentParser:
     commands = cli.add_subparsers(dest="command", required=True)
     for command in ("stt", "llm"):
         sub = commands.add_parser(command, help=f"Benchmark {command} on a dataset")
-        sub.add_argument("--set", dest="dataset", required=True, help="synthetic, user, or a dataset JSON/directory")
+        sub.add_argument("--set", dest="dataset", required=True,
+                         help="A built-in set (synthetic, synthetic-long, compile, review-traps, their -hard variants, "
+                              "user) or a dataset JSON/directory")
         sub.add_argument("--label", required=True, help="User-supplied model/run label")
         sub.add_argument("--config", type=Path, default=BENCH_ROOT / "config.toml")
         sub.add_argument("--out-dir", type=Path, help="Results root outside the source tree")
@@ -186,8 +188,8 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError("--max-tokens must be positive")
         if "review" in tasks and "cleanup" not in tasks and any(item.reference_cleaned is None for item in items):
             raise BenchmarkError("Review without cleanup requires a reference_cleaned candidate for every item")
-        if str(args.dataset) == REVIEW_TRAPS and tasks != ("review",):
-            raise BenchmarkError(f"--set {REVIEW_TRAPS} holds prepared review candidates; run it with --tasks review only")
+        if str(args.dataset) in REVIEW_TRAP_BASES and tasks != ("review",):
+            raise BenchmarkError(f"--set {args.dataset} holds prepared review candidates; run it with --tasks review only")
         if args.stream and args.backend == "runpod":
             raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
     # A missing .env is valid when credentials are supplied through the environment.

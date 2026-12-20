@@ -53,7 +53,7 @@ CACHE_MAX_AGE_S: Final = 180 * 24 * 3600
 CACHE_CORRUPT_KEPT: Final = 50
 # The judge is a hosted API, so only these committed, fictional sets are ever sent to it. A run on any
 # other dataset (which may hold private journal text) is skipped with a note.
-JUDGEABLE_DATASETS: Final = frozenset({"compile"})
+JUDGEABLE_DATASETS: Final = frozenset({"compile", "compile-hard"})
 VERDICTS_FILE: Final = "leak-judge-verdicts.jsonl"
 SUMMARY_FILE: Final = "leak-judge-summary.json"
 ERROR_DETAIL_CHARS: Final = 300

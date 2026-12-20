@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One model configuration against an OpenAI-compatible server (llama-server on a Pod): smoke-test one
-# item, then run every synthetic set. The API key is read from OPENAI_API_KEY and is never printed or
-# written to results.
+# item, then run every synthetic set (and the hard sets on request). The API key is read from
+# OPENAI_API_KEY and is never printed or written to results.
 #
 # Usage: OPENAI_API_KEY=... bench/scripts/model_round_openai.sh <series> <expected-model-substring> <base-url>
 #   series    name of this configuration in the comparison report, e.g. gemma-4-26b-a4b-q8_0
@@ -11,6 +11,10 @@
 #   REASONING_EFFORT=on|low|medium|high|xhigh (on = enable_thinking=true) sends that effort level instead of enable_thinking=false (for models
 #   that cannot disable thinking); raise MSJ_BENCH_MAX_TOKENS since reasoning consumes the output budget.
 #   MSJ_BENCH_SAMPLING is passed verbatim as extra arguments, e.g. "--temperature 1.0 --top-p 0.95 --top-k 64" (default: greedy).
+#   MSJ_BENCH_HARD=1 also runs the hard sets (synthetic-hard, synthetic-long-hard, compile-hard, review-traps-hard);
+#   MSJ_BENCH_HARD=only runs the smoke test and then only the hard sets. Their entries and periods are several times
+#   longer, so they take their own output cap from MSJ_BENCH_HARD_MAX_TOKENS when it is set (else the cap of the
+#   standard sets); the server context must hold the longest prompt plus that cap (see "Hard sets" in the README).
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
 if [[ $# -ne 3 ]]; then
@@ -18,6 +22,12 @@ if [[ $# -ne 3 ]]; then
   exit 2
 fi
 series="$1"; expect="$2"; base_url="$3"
+hard="${MSJ_BENCH_HARD:-0}"
+case "$hard" in
+  0|1|only) ;;
+  *) echo "Error: MSJ_BENCH_HARD is '$hard'; set it to 1 (standard and hard sets), only (hard sets), or 0 (standard sets)." >&2
+     exit 2 ;;
+esac
 if [[ -z "${OPENAI_API_KEY:-}" ]]; then
   echo "Error: OPENAI_API_KEY is not set; export the key llama-server was started with (--api-key)." >&2
   exit 2
@@ -46,10 +56,21 @@ run --set synthetic --limit 1 --tasks cleanup,extract --label "smoke-$series" --
 echo "smoke ok: $series"
 
 failed=()
-run --set synthetic --tasks cleanup,summarize,extract,review --label "$series" --series "$series" || failed+=("synthetic")
-run --set synthetic-long --tasks summarize,extract --label "$series-long" --series "$series" || failed+=("synthetic-long")
-run --set compile --tasks compile --label "$series-compile" --series "$series" || failed+=("compile")
-run --set review-traps --tasks review --label "$series-review-traps" --series "$series" || failed+=("review-traps")
+if [[ "$hard" != "only" ]]; then
+  run --set synthetic --tasks cleanup,summarize,extract,review --label "$series" --series "$series" || failed+=("synthetic")
+  run --set synthetic-long --tasks summarize,extract --label "$series-long" --series "$series" || failed+=("synthetic-long")
+  run --set compile --tasks compile --label "$series-compile" --series "$series" || failed+=("compile")
+  run --set review-traps --tasks review --label "$series-review-traps" --series "$series" || failed+=("review-traps")
+fi
+if [[ "$hard" != "0" ]]; then
+  # A later --max-tokens replaces the one in "extra".
+  hard_extra=()
+  if [[ -n "${MSJ_BENCH_HARD_MAX_TOKENS:-}" ]]; then hard_extra+=(--max-tokens "$MSJ_BENCH_HARD_MAX_TOKENS"); fi
+  run --set synthetic-hard --tasks cleanup,summarize,extract,review --label "$series-hard" --series "$series" "${hard_extra[@]}" || failed+=("synthetic-hard")
+  run --set synthetic-long-hard --tasks summarize,extract --label "$series-long-hard" --series "$series" "${hard_extra[@]}" || failed+=("synthetic-long-hard")
+  run --set compile-hard --tasks compile --label "$series-compile-hard" --series "$series" "${hard_extra[@]}" || failed+=("compile-hard")
+  run --set review-traps-hard --tasks review --label "$series-review-traps-hard" --series "$series" "${hard_extra[@]}" || failed+=("review-traps-hard")
+fi
 if [[ ${#failed[@]} -gt 0 ]]; then
   echo "Error: runs with failed items or requests: ${failed[*]}. See the messages above and each run's results.jsonl under $out." >&2
   exit 1

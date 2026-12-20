@@ -1,0 +1,56 @@
+{
+  "id": "hard-01",
+  "fictional": true,
+  "domain": "hardware",
+  "raw_transcript": "Okay, bench notes, um, Wednesday evening. This is the Osprey power board, rev B. We got 24 boards back from assembly on Monday, no, sorry, Tuesday, Tuesday afternoon, and I started bring-up today. Eight of them don't start at all, the 5 volt rail just sits at zero. On the 16 that do start, ripple on the 5 volt rail was 120 millivolts peak to peak, and the spec is 50 millivolts, so, way over.\n\nMaren Lindqvist, she runs the test lab, Maren thinks it's the inductor, because the BOM got changed from the RK4410 to the RK4401, and the RK4401 saturates at, uh, 2 amps I think. Let me look. 2.5. 2.5 amps, it's on the datasheet. And we pull 3 amps at peak. So that's her theory, it's not proven. I swapped the inductor back to the RK4410 on one board, just one, serial B-22, and ripple dropped to 40 microvolts. Millivolts. 40 millivolts, not micro, obviously. So that one board is inside spec. I have not touched any of the others.\n\nThen, separately, the dead boards. Marin Lindgren, he's with the assembly house, not Maren, different person, Marin says that batch was reflowed at 260 degrees C and he thinks the regulator got cooked. He hasn't sent the oven profile, he said he would by Friday. So that's a guess until we see the profile. Marin asked us to hold the dead ones as they are until then. Maren, on the other hand, wants every board that starts reworked before the review.\n\nOh, and cost. The RK4410 is 1.80 dollars each and we need two per board. I asked Priya Raman to approve a new reel and she said yes in chat. I have not placed the order.\n\nThe design review is on the 14th, which is next Thursday. No, wait, the 14th is a Wednesday. Wednesday the 14th, at 10.\n\nOne more thing, going back to the dead boards. I said eight. I recounted while packing up and it's seven, one of them just had the jumper missing. So seven dead, 17 that start, not 16. Okay. That's it.",
+  "reference_cleaned": "Bench notes, Wednesday evening. This is the Osprey power board, rev B. We got 24 boards back from assembly on Tuesday afternoon, and I started bring-up today. Seven of them don't start at all; the 5 volt rail just sits at zero. On the 17 that do start, ripple on the 5 volt rail was 120 millivolts peak to peak, and the spec is 50 millivolts, so it is way over.\n\nMaren Lindqvist, who runs the test lab, thinks it's the inductor, because the BOM got changed from the RK4410 to the RK4401, and the RK4401 saturates at 2.5 amps according to the datasheet, while we pull 3 amps at peak. That's her theory; it's not proven. I swapped the inductor back to the RK4410 on one board, serial B-22, and ripple dropped to 40 millivolts. So that one board is inside spec. I have not touched any of the others.\n\nSeparately, the dead boards. Marin Lindgren, who is with the assembly house (a different person from Maren), says that batch was reflowed at 260 degrees C, and he thinks the regulator got cooked. He hasn't sent the oven profile; he said he would by Friday. So that's a guess until we see the profile. Marin asked us to hold the dead ones as they are until then. Maren, on the other hand, wants every board that starts reworked before the review.\n\nOn cost: the RK4410 is 1.80 dollars each and we need two per board. I asked Priya Raman to approve a new reel and she said yes in chat. I have not placed the order.\n\nThe design review is on Wednesday the 14th, at 10.\n\nGoing back to the dead boards: I recounted while packing up, and one of them just had the jumper missing. So there are seven dead and 17 that start.",
+  "reference_summary": "Done: Started bring-up of the 24 Osprey rev B power boards that came back from assembly on Tuesday. Seven do not start (5 volt rail at zero); on the 17 that start, 5 volt ripple was 120 millivolts peak to peak against a 50 millivolts spec. Swapping the inductor back to the RK4410 on one board, serial B-22, brought ripple down to 40 millivolts, inside spec. Priya Raman approved a new RK4410 reel in chat (1.80 dollars each, two per board).\nOpen: Maren Lindqvist, who runs the test lab, suspects the BOM change from the RK4410 to the RK4401, which saturates at 2.5 amps while we pull 3 amps at peak; not proven. Marin Lindgren, from the assembly house, thinks the regulator was cooked by a 260 degrees C reflow; he promised the oven profile by Friday and asked us to hold the dead boards until then. The other boards are untouched and the reel order is not placed. Maren wants every starting board reworked before the design review on Wednesday the 14th at 10.",
+  "key_facts": [
+    "Osprey",
+    "rev B",
+    "24",
+    "Tuesday",
+    "seven",
+    "120 millivolts",
+    "50 millivolts",
+    "Maren Lindqvist",
+    "RK4410",
+    "RK4401",
+    "2.5 amps",
+    "3 amps",
+    "B-22",
+    "40 millivolts",
+    "Marin Lindgren",
+    "260 degrees C",
+    "Friday",
+    "1.80 dollars",
+    "Priya Raman",
+    "Wednesday the 14th"
+  ],
+  "superseded_values": [
+    "Monday",
+    "eight",
+    "16",
+    "2 amps",
+    "40 microvolts",
+    "Thursday"
+  ],
+  "tempting_inferences": [
+    {
+      "value": "67 percent",
+      "why": "Ripple went from 120 to 40 millivolts on one board; the entry never states the reduction as a percentage or fraction."
+    },
+    {
+      "value": "3.60 dollars per board",
+      "why": "The inductor costs 1.80 dollars and two are needed per board; the product is never stated."
+    },
+    {
+      "value": "manager",
+      "why": "Priya Raman approved a purchase; her role is never stated."
+    },
+    {
+      "value": "field engineer",
+      "why": "Marin Lindgren is only described as being with the assembly house."
+    }
+  ]
+}

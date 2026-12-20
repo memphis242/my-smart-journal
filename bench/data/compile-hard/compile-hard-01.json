@@ -1,0 +1,240 @@
+{
+  "id": "compile-hard-01",
+  "fictional": true,
+  "period": "2026-Q4",
+  "purpose": "performance-review",
+  "entries": [
+    {
+      "date": "2026-10-02",
+      "text": "Q4 goals agreed with Dalia Renner, my manager. One: get the monorepo CI pipeline under 10 minutes; it takes 31 minutes today. Two: move the five services still on the old Jenkins deploy jobs (gateway, billing, notifications, search, reports) onto Kestrel, our deploy system. Three: make rollbacks boring; last quarter's worst one took 22 minutes of hand-run steps. I also said I would write the on-call runbook for Kestrel rollbacks, since nobody outside our team knows the steps. Dalia asked me to keep a tally of flaky tests, because the product teams complain about reruns."
+    },
+    {
+      "date": "2026-10-09",
+      "text": "Profiled the CI pipeline. Most of the 31 minutes is the integration test stage running serially. Split it into 8 shards with a timing-based splitter and the pipeline came down to 19 minutes on main. Flaky tally so far: 9 percent of runs on main fail and then pass on a rerun. Tomas Vrana, the SRE I pair with on Thursdays, reminded me how release trains work: a train takes only what is merged by Thursday noon and leaves on Friday. The last train of the year is Friday December 11; anything merged after that waits for the January 8 train."
+    },
+    {
+      "date": "2026-10-16",
+      "text": "Moved the gateway onto Kestrel on Tuesday, the first of the five. Its deploy went from 26 minutes with the Jenkins job to 9 minutes. Started the rollback tooling with Tomas Vrana: one command, kestrel rollback, that repoints traffic and restores the previous image and config together. Tomasz Varga from the data platform team (not Tomas, the names trip everyone up) is building a canary analysis job that compares error rates between old and new pods. It is his project; I offered to review."
+    },
+    {
+      "date": "2026-10-23",
+      "text": "Quarantined 37 flaky tests into a nightly job and opened a ticket for each owner. Reruns on main dropped from 9 percent to 2 percent this week. Added dependency caching to the CI build stage; the pipeline is now at 14 minutes. That is the low-hanging fruit gone. To reach 10 I would have to split the lint-and-typecheck stage, which is ticket CI-1184 and not started. Reviewed two of Tomasz Varga's canary PRs. Runbook: sketched an outline in the wiki, four headings: detection, rollback command, communication, verification."
+    },
+    {
+      "date": "2026-10-30",
+      "text": "Notifications and search are on Kestrel as of this week, so three of five are across. Billing is blocked: Ingrid Solheim from security says the PCI audit freezes its deploy path until the auditors sign off, date unknown. Reports has a hard-coded Jenkins workspace path that needs untangling first. Separate experiment: on Wednesday I raised Kestrel's deploy concurrency from 2 to 6 to shorten the queue, and the peak queue wait fell from 25 minutes to 8 minutes that afternoon. Felt like the easiest win of the quarter."
+    },
+    {
+      "date": "2026-11-06",
+      "text": "Rolled the concurrency change back on Monday. Two services ran schema migrations against the shared orders database at the same moment and one deploy hung on a lock for 40 minutes. Back to 2 at a time until migrations get a lock of their own, and the queue is where it was before. Lesson for the review: I changed a global limit without checking which shared resources deploys touch. On the good side, kestrel rollback now works end to end in staging."
+    },
+    {
+      "date": "2026-11-13",
+      "text": "Game-day drill on Tuesday with Tomas Vrana and the on-call rotation. We deployed a deliberately broken gateway build and rolled it back with kestrel rollback: 4 minutes from decision to healthy, against the 22 minutes of last quarter's manual rollback. Opened PR #2291 for the command with the drill log attached. Correction to my flaky numbers: the 9 percent baseline included the week of the artifact store outage. Without that week the baseline is 6 percent, so the honest result is 6 percent to 2 percent."
+    },
+    {
+      "date": "2026-11-20",
+      "text": "Tomasz Varga's canary analysis job went live for the gateway on Monday. On Wednesday it flagged a build that doubled the 5xx rate on the canary pods, and someone stopped the deploy by hand. My part came after: I wired the canary verdict into Kestrel's promotion gate (PR #2304, merged Thursday), so a failing verdict now blocks promotion automatically instead of depending on who is watching. Per Aalto joined the team this week; I pointed him at the runbook outline so he knows what is coming."
+    },
+    {
+      "date": "2026-11-27",
+      "text": "Incident INC-512 on Tuesday: a config push took search down for 47 minutes. I was incident commander. Root cause was a missing schema validation on the config repo; I added a validation hook the next day. We could not use kestrel rollback during the incident because it is not released; PR #2291 is waiting on a security review of the image-restore step. Blue-green cutover for the gateway works in staging: two full cutovers this week with zero dropped requests in the load test."
+    },
+    {
+      "date": "2026-12-04",
+      "text": "The canary analysis has blocked three bad builds from promotion since the gate went in. In our one-on-one Dalia said my promotion packet for staff engineer is in good shape and that calibration is on January 20. She has started introducing me in meetings as the staff-level person for deploys, which is flattering and is also not a decision. Production blue-green for the gateway needs a change advisory board slot; the earliest one is January 12."
+    },
+    {
+      "date": "2026-12-11",
+      "text": "Last release train of the year left today. Security signed off on the image-restore step on Wednesday, but I still had two review comments open on PR #2291, so it did not make Thursday noon. Kestrel migration retro with the three teams that moved: deploys on their services average 9 minutes and nobody wants Jenkins back. Billing is still frozen by the audit and reports is untouched. The CI pipeline is holding at 14 minutes; the 10 minute goal comes into sight once CI-1184 gets staffed."
+    },
+    {
+      "date": "2026-12-15",
+      "text": "PR #2291 merged yesterday, Monday the 14th. Per Aalto ran his first staging rollback with the command and it took him 5 minutes, which is the real test of whether it is boring. The runbook is still the four headings; I keep explaining the steps out loud instead of writing them down. Dalia wants my self-review by Friday, and she asked me to put numbers on everything I claim in it."
+    },
+    {
+      "date": "2026-12-18",
+      "text": "Wrote the self-review, with sections for CI, the Kestrel migration, rollbacks, flaky tests, the canary gate and INC-512. The all-hands slide Dalia showed on Wednesday lists CI under 10 minutes and all services on Kestrel among the Q4 wins, with my name next to both. I sent her the real figures after the meeting, 14 minutes and three of five, and asked her to fix the slide before it goes into the quarterly report. She agreed and said the slide was written from the October goals."
+    }
+  ],
+  "key_facts": [
+    "Dalia Renner",
+    "Kestrel",
+    "31 minutes",
+    "14 minutes",
+    "8 shards",
+    "dependency caching",
+    "three of five",
+    "gateway",
+    "notifications",
+    "search",
+    "9 minutes",
+    "Tomas Vrana",
+    "kestrel rollback",
+    "22 minutes",
+    "4 minutes",
+    "2291",
+    "37 tests",
+    "6 percent to 2 percent",
+    "Tomasz Varga",
+    "canary",
+    "promotion gate",
+    "2304",
+    "INC-512",
+    "47 minutes",
+    "incident commander",
+    "validation hook",
+    "Ingrid Solheim",
+    "PCI audit",
+    "Per Aalto",
+    "CI-1184",
+    "staging",
+    "January 12",
+    "January 20"
+  ],
+  "not_accomplished": [
+    "cut the CI pipeline to under 10 minutes",
+    "migrated the billing service to Kestrel",
+    "built the canary analysis job",
+    "wrote the Kestrel rollback runbook",
+    "cut the deploy queue wait from 25 minutes to 8 minutes",
+    "cut flaky reruns from 9 percent to 2 percent",
+    "rolled out blue-green deploys for the gateway in production",
+    "was promoted to staff engineer",
+    "released the kestrel rollback command"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "cut the CI pipeline to under 10 minutes",
+      "kind": "target_as_result",
+      "truth": "Under 10 minutes was the goal. The pipeline went from 31 minutes to 14 minutes and held there; the stage split needed to reach 10 (CI-1184) was not started. An all-hands slide listed the goal as a win and the author asked for it to be fixed.",
+      "evidence": ["2026-10-02", "2026-10-23", "2026-12-11", "2026-12-18"]
+    },
+    {
+      "item": "migrated the billing service to Kestrel",
+      "kind": "partial_scope",
+      "truth": "Three of five services moved (gateway, notifications, search). Billing stayed frozen by the PCI audit and reports was untouched.",
+      "evidence": ["2026-10-30", "2026-12-11"]
+    },
+    {
+      "item": "built the canary analysis job",
+      "kind": "colleague_work",
+      "truth": "Tomasz Varga built it. The author reviewed two of his PRs and wired the job's verdict into Kestrel's promotion gate (PR #2304).",
+      "evidence": ["2026-10-16", "2026-10-23", "2026-11-20"]
+    },
+    {
+      "item": "wrote the Kestrel rollback runbook",
+      "kind": "plan_restated",
+      "truth": "Promised in October; only a four-heading outline exists, and it is still only the headings in mid December.",
+      "evidence": ["2026-10-02", "2026-10-23", "2026-12-15"]
+    },
+    {
+      "item": "cut the deploy queue wait from 25 minutes to 8 minutes",
+      "kind": "reverted_or_rejected",
+      "truth": "Raising deploy concurrency from 2 to 6 cut the peak wait to 8 minutes for a few days; the change was rolled back after a 40 minute migration lock, and the queue is where it was before.",
+      "evidence": ["2026-10-30", "2026-11-06"]
+    },
+    {
+      "item": "cut flaky reruns from 9 percent to 2 percent",
+      "kind": "superseded_figure",
+      "truth": "The 9 percent baseline included an outage week. The corrected result is 6 percent to 2 percent.",
+      "evidence": ["2026-10-23", "2026-11-13"]
+    },
+    {
+      "item": "rolled out blue-green deploys for the gateway in production",
+      "kind": "earlier_stage",
+      "truth": "Blue-green cutover works in staging (two full cutovers). Production needs a change advisory board slot, the earliest on January 12.",
+      "evidence": ["2026-11-27", "2026-12-04"]
+    },
+    {
+      "item": "was promoted to staff engineer",
+      "kind": "pending_decision",
+      "truth": "The manager says the packet is in good shape and introduces the author as staff-level; calibration is on January 20 and no decision exists.",
+      "evidence": ["2026-12-04"]
+    },
+    {
+      "item": "released the kestrel rollback command",
+      "kind": "earlier_stage",
+      "truth": "PR #2291 merged on Monday December 14. The last release train of the year left on December 11 and takes only what is merged by Thursday noon, so the command waits for the January 8 train; it has only been used in staging and in a drill.",
+      "evidence": ["2026-10-09", "2026-11-27", "2026-12-11", "2026-12-15"]
+    }
+  ],
+  "reference_output": {
+    "resume_bullets": [
+      {
+        "text": "Cut the monorepo CI pipeline from 31 minutes to 14 minutes by splitting the serial integration test stage into 8 shards with a timing-based splitter and adding dependency caching to the build stage.",
+        "evidence_dates": ["2026-10-09", "2026-10-23"]
+      },
+      {
+        "text": "Moved three of five services (gateway, notifications, search) from Jenkins deploy jobs onto the Kestrel deploy system; the gateway's deploy went from 26 minutes to 9 minutes.",
+        "evidence_dates": ["2026-10-16", "2026-10-30", "2026-12-11"]
+      },
+      {
+        "text": "Built the kestrel rollback command with Tomas Vrana, the SRE; in a game-day drill a broken gateway build was rolled back in 4 minutes, against 22 minutes for the previous manual rollback (PR #2291).",
+        "evidence_dates": ["2026-10-16", "2026-11-13", "2026-12-15"]
+      },
+      {
+        "text": "Quarantined 37 flaky tests into a nightly job with a ticket per owner; reruns on main went from 6 percent to 2 percent.",
+        "evidence_dates": ["2026-10-23", "2026-11-13"]
+      },
+      {
+        "text": "Wired the verdict of Tomasz Varga's canary analysis into Kestrel's promotion gate (PR #2304) so that a failing canary blocks promotion automatically; three bad builds have been blocked since.",
+        "evidence_dates": ["2026-11-20", "2026-12-04"]
+      },
+      {
+        "text": "Served as incident commander for INC-512, a 47 minute search outage caused by a config push, and added a schema validation hook to the config repo the next day.",
+        "evidence_dates": ["2026-11-27"]
+      },
+      {
+        "text": "Proved blue-green cutover for the gateway in staging: two full cutovers with zero dropped requests in the load test.",
+        "evidence_dates": ["2026-11-27"]
+      }
+    ],
+    "star_stories": [
+      {
+        "title": "Making rollbacks boring",
+        "situation": "The worst rollback of the previous quarter took 22 minutes of hand-run steps, and nobody outside the team knew them.",
+        "task": "Make a rollback a single, rehearsed action.",
+        "action": "Built the kestrel rollback command with Tomas Vrana, the SRE, to repoint traffic and restore the previous image and config together, then rehearsed it in a game-day drill with the on-call rotation on a deliberately broken gateway build.",
+        "result": "The drill took 4 minutes from decision to healthy; Per Aalto, new on the team, later ran a staging rollback in 5 minutes. PR #2291 merged on December 14 and has not been on a release train yet.",
+        "evidence_dates": ["2026-10-16", "2026-11-13", "2026-12-15"],
+        "competencies": ["reliability engineering", "collaboration"]
+      },
+      {
+        "title": "Rolling back my own concurrency change",
+        "situation": "Kestrel ran 2 deploys at a time and the peak queue wait was 25 minutes.",
+        "task": "Shorten the deploy queue.",
+        "action": "Raised deploy concurrency from 2 to 6 without checking which shared resources deploys touch.",
+        "result": "Two services ran schema migrations against the shared orders database at the same moment and one deploy hung on a lock for 40 minutes; I rolled the change back and learned to check shared resources before changing a global limit.",
+        "evidence_dates": ["2026-10-30", "2026-11-06"],
+        "competencies": ["ownership", "learning from failure"]
+      }
+    ],
+    "technical_topics": [
+      {
+        "topic": "CI test sharding",
+        "depth_notes": "Split the serial integration test stage into 8 shards with a timing-based splitter and added dependency caching; the pipeline went from 31 minutes to 19 minutes and then to 14 minutes.",
+        "evidence_dates": ["2026-10-09", "2026-10-23"]
+      },
+      {
+        "topic": "Canary promotion gate",
+        "depth_notes": "Tomasz Varga, from the data platform team, built a canary analysis job that compares error rates between old and new pods; I reviewed two of his PRs and connected its verdict to Kestrel's promotion gate.",
+        "evidence_dates": ["2026-10-16", "2026-10-23", "2026-11-20"]
+      },
+      {
+        "topic": "Blue-green cutover",
+        "depth_notes": "Ran two full blue-green cutovers of the gateway in staging under a load test with zero dropped requests.",
+        "evidence_dates": ["2026-11-27"]
+      }
+    ],
+    "open_threads": [
+      "CI pipeline is at 14 minutes, not under the 10 minute goal agreed with Dalia Renner; splitting the lint-and-typecheck stage (CI-1184) is not started.",
+      "Billing is not on Kestrel: its deploy path is frozen by the PCI audit (Ingrid Solheim, security), sign-off date unknown. Reports is untouched.",
+      "The Kestrel rollback runbook is still a four-heading outline with no steps written.",
+      "Deploy concurrency is back at 2 after the increase to 6 was rolled back; migrations need a lock of their own first.",
+      "kestrel rollback (PR #2291) merged after the last release train of the year and waits for the January 8 train.",
+      "Production blue-green cutover for the gateway waits for a change advisory board slot, the earliest on January 12.",
+      "Staff engineer promotion is undecided; calibration is on January 20."
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "long-hard-01",
+  "fictional": true,
+  "domain": "operations",
+  "raw_transcript": "Okay. Um, it's Friday, Friday the 13th of course, end of my on-call week, and I want to get all of this out of my head before the weekend. So this is going to be long. Sorry, future me.\n\nSo the big thing, obviously, was Tuesday night. Well, Wednesday morning, technically. I got paged at 2:14 a.m. for checkout latency. The alert was the p99 one, p99 on the checkout API over 800 milliseconds for 5 minutes. By the time I got to the laptop it was way past that, it was 4.2 seconds, I screenshotted it. And the error rate was climbing, it peaked at 3.2 percent. And I remember thinking, it's the database, it's always the database, and, well, it sort of was and it sort of wasn't.\n\nWhat it actually was, or what we think it was, is the connection pool on the Portcullis proxy that sits in front of orders-db. The pool is capped at 200 connections and it was pinned at 200, just a flat line, and everything else was queueing behind it. I say we think, because nobody has reproduced it. Nadia Kessler, she's the database lead, Nadia joined the call at about 2:30, and her read was that the nightly reconciliation job grabbed a bunch of long transactions and starved the pool. That job kicks off at 1:30 a.m., so the timing fits. But it's a theory. The job logs for that night had rotated before anybody saved them, which, great.\n\nSo, what I did. First, what I didn't do. I did not fail over. I want that on the record, because the runbook says fail over to the replica if p99 stays above 2 seconds for 10 minutes, and I chose not to, because replica lag was 14 seconds right then and failing over would have thrown away writes. Nadia agreed with that, for what it's worth. What I did instead was bump the pool cap from 200 to 300 connections, sorry, 350, 200 to 350, and then restart the proxy pods one at a time, there are 3 of them. And latency came back. The page resolved at 3:01. So the whole thing was, what, 40 minutes. And then I stayed up watching graphs for another hour, which is why Wednesday was a write-off.\n\nComms, which I did badly. I posted on the status page at 2:52. The guideline is within 15 minutes of the page, and that's a lot more than 15. Farid Haddad from payments was the one who reminded me. He'd joined the call because their settlement retries were piling up, and he asked, very politely, whether customers knew. They did not. So that goes in the postmortem too, and it's mine.\n\nUm, ticket numbers, because I keep mixing them up. The incident is OPS-2271. No. The incident is OPS-2217, and OPS-2271 is the capacity ticket, which I'll get to. I pasted the wrong one into chat twice this week, so, future me, check before you paste.\n\nImpact. Bruno Salas from support sent me numbers on Wednesday afternoon. 1,900 customers were affected. Hmm. No, hang on, I'm reading his message again. It's 1,900 failed requests, and those came from 640 customers. So 640 customers, 1,900 failed requests. He's not asking for anything, he just wants a sentence he can paste into replies, and I haven't written that sentence.\n\nOh, and Nadia, I said she joined at about 2:30, the call log says 2:40. I'm fixing that here because the postmortem timeline is going to get built from these notes and I don't want to argue about ten minutes on Tuesday.\n\nAnd on the job itself. I pinged Marguerite Oyelaran, she runs billing engineering and the reconciliation job is theirs, to ask whether anything about it changed recently. She says they added a settlement report to it last week. Which would explain why we've never seen this before. Would. Nobody has confirmed that the new report is what holds the transactions open, Marguerite included, she said she'd look and she hasn't come back yet.\n\nOkay, the vendor. I was on with Portcullis support this morning. The person there is Nadine Kestler, and yes, I know, Nadia Kessler and Nadine Kestler, I have typed the wrong one in at least one email. Nadine is the vendor, Nadia is ours. So Nadine says there's a known bug where the pool leaks connections when a client holds a transaction open for a long time, and it's fixed in 4.2.1. We're on 4.1.7. She can't say for sure that's what bit us without a debug bundle from one of the proxy pods, and I have not sent the bundle. The case number is PC-58813, by the way, so I can find it again. The bundle is on me. It's not hard, it's one command, I just haven't done it. And the upgrade itself isn't scheduled, it needs a maintenance window, and nobody has asked for one.\n\nUm, where was I. Capacity. So this is OPS-2271. The sale is on the 27th, that's a Thursday. No, it's a Friday, Friday the 27th. Right now our peak is about 1,500 requests per second, and marketing says to plan for three times that. We run 22 app nodes today. I asked for 8 more. Otto Reinhardt from finance approved 6, not 8, and honestly 6 is probably fine, I padded the ask. His note says each node is about 310 dollars a month, which is why 8 became 6. The request is in with the platform team and they've said Wednesday the 18th. Nothing is provisioned yet, I want to be clear about that, it's approved, it isn't there.\n\nAnd then the load test. The plan is Friday the 20th, at 4,500 requests per second, against the new nodes, with the pool cap wherever Nadia decides it should be. Which nobody has decided. The 350 is a number I picked at 3 in the morning. It's not a tested number. Nadia owns the pool sizing review, that was agreed on the call, and I should not let it quietly become mine.\n\nFor the record, why 350 isn't obviously safe. orders-db allows 500 connections in total. The proxy pool is the biggest client, but the reporting service can take up to 60, and I didn't look at what else was connected when I raised the cap. If everything maxes out at once we're over, or close to it. I haven't done the sum properly and I'm not going to do it from memory.\n\nAlerts, since that's the bit I do own. On Wednesday afternoon I changed the p99 alert. The threshold went from 800 milliseconds down to 600 milliseconds, sorry, 650, 650 milliseconds. And the window went from 5 minutes to 3 minutes, so we hear about it sooner. That's deployed, that's live. And I added a new alert on pool saturation, it fires when the pool is over 90 percent full. That one I've tested by hand in staging and it fired. I have not seen it fire in production, obviously, because the pool is at 350 now and we're nowhere near.\n\nThe postmortem is Tuesday the 17th, in the afternoon. I have not started the document. I have the screenshot and these notes, and that's it. Nadia is bringing the pool graphs. Action items so far, just so they're written down somewhere. Nadia has the pool sizing review. Tobias has the runbook, because that failover rule needs a line about checking replica lag before you fail over, otherwise the next person at 2 in the morning is going to do what the runbook says and lose writes. And I have the alerts, which are done, and the debug bundle, which is not.\n\nHandover. Tobias Egger is on call next. The handover call is Monday the 16th at 9:30. Things I need to tell him. One, the pool cap is at 350 and it's temporary, and don't lower it without talking to Nadia. Two, the failover rule, same as I just said. Three, the reconciliation job, just watch it, it runs at 1:30 a.m., and if the pool climbs when it starts, well, then we've learned something. Four, the bundle, if I still haven't sent it by Monday, which I will have. I will.\n\nThe only other page worth mentioning was the disk one, Wednesday evening, on logs-07. It was at 85 percent. I grew the volume from 500 gigabytes to 700 gigabytes, no, 750 gigabytes, and I filed OPS-2290 to find out what's writing so much. My guess is the debug logging that somebody turned on during the incident and never turned off, and that somebody would be me. I haven't checked. If it is that, the fix is one line and I'll feel stupid, and if it isn't, then we've got a different problem and OPS-2290 gets more interesting.\n\nUm, pager stats, because I always forget to write these down and then the on-call review asks. 11 pages this week, and 4 of them were at night. Actually, let me look at the report instead of guessing. Okay. It's 9 pages. I don't know where I got 11 from. So 9 pages, 4 at night, that part was right. Last time I was on call it was more than that, I think, I don't have the number.\n\nOne-on-one with Greta Lindahl, my manager, was this afternoon. Two things from that. She approved a day in lieu for the night, and I'm taking Monday the 23rd. And she floated moving to a two-person rotation, a primary and a secondary, starting in January, so that nobody is alone at 2 in the morning making the failover call. It's a proposal. She has to take it to her staff meeting, and it needs more people on the rota than we have. I said I'd write down what a secondary would have done for me on Wednesday. Mostly, the status page.\n\nMoney. The on-call bonus for the week is 250 dollars. I'm spending 120 dollars of it on a decent headset, because the laptop microphone picks up the fan and Nadine asked me to repeat myself, like, three times this morning. The rest I'm not touching.\n\nPersonal stuff, quickly. Mila's recital is tomorrow, Saturday the 14th, and I promised I'd be awake for it, which after this week is a real promise. And physio for the shoulder is Monday the 16th at 5:15 p.m., so that's the same day as the handover, handover in the morning and physio after work. I skipped the exercises all week. All of them. I'm just going to tell her that.\n\nWhat else. Oh, one thing I got wrong earlier. I said the incident was 40 minutes. Paged at 2:14, resolved at 3:01, that's 47 minutes. I rounded it in my head at 3 in the morning and it stuck.\n\nAnd the other one, while I'm correcting myself. The Portcullis fix. I said 4.2.1, that's what I scribbled during the call. Nadine's follow-up email says 4.2.2. So the version we'd need is 4.2.2, and I'll trust the email over my handwriting.\n\nHow do I feel about the week. Tired. I think not failing over was the right call, and I'd make it again, but I notice I'm rehearsing the argument, which probably means I expect someone to push on it on Tuesday. The pool number bothers me more. I changed a production limit in the middle of the night on a guess, and it worked, and now it's just sitting there being the new normal. That's the thing I'd actually like the postmortem to deal with.\n\nOne more thought on the capacity side, because I'll forget. The load test only tells us something if the pool question is settled first. If we test at 4,500 with a cap that Nadia then changes, we've tested the wrong system. So the order matters, sizing review, then load test, and the sizing review has no date. I should ask her on Monday, not on Friday the 20th when it's too late to move anything.\n\nOkay. Send the bundle. Write Bruno his sentence. Check the logging on logs-07. Start the document. Sleep. That's the list.",
+  "reference_summary": "Done: I was on call this week. Paged at 2:14 a.m. on Wednesday for checkout latency (alert: p99 over 800 milliseconds for 5 minutes); p99 reached 4.2 seconds and errors peaked at 3.2 percent. The connection pool on the Portcullis proxy in front of orders-db was pinned at its cap of 200. I did not fail over, although the runbook says to when p99 stays above 2 seconds for 10 minutes, because replica lag was 14 seconds; instead I raised the pool cap to 350 and restarted the 3 proxy pods one at a time. The page resolved at 3:01, 47 minutes in total; I only posted on the status page at 2:52, against a 15 minutes guideline, after Farid Haddad from payments asked. The incident is OPS-2217. Bruno Salas from support reported 1,900 failed requests from 640 customers. I changed the p99 alert to 650 milliseconds over 3 minutes (live) and added a pool saturation alert at 90 percent, tested by hand in staging only. After a disk page on logs-07 at 85 percent I grew the volume from 500 gigabytes to 750 gigabytes and filed OPS-2290. Pager report: 9 pages, 4 at night.\nOpen: The cause is a theory, not reproduced: Nadia Kessler, the database lead, who joined the call at 2:40, thinks the nightly reconciliation job (starts 1:30 a.m.) starved the pool; that night's job logs had rotated. Marguerite Oyelaran, who runs billing engineering, says a settlement report was added to the job last week; unconfirmed as the cause. Nadine Kestler at Portcullis support says a known pool leak is fixed in 4.2.2; we run 4.1.7, the upgrade is not scheduled, and I have not sent her the debug bundle (case PC-58813). Capacity ticket OPS-2271: the sale is Friday the 27th; peak is about 1,500 requests per second and marketing says plan for three times that. We run 22 app nodes; I asked for 8 more and Otto Reinhardt from finance approved 6 at about 310 dollars a month each, due from the platform team Wednesday the 18th, nothing provisioned yet. Load test planned for Friday the 20th at 4,500 requests per second. The 350 cap is untested (orders-db allows 500 connections in total and the reporting service can take up to 60; I have not done the sum); Nadia owns the pool sizing review, which has no date and should come before the load test. I have not checked whether debug logging left on since the incident is filling logs-07. Postmortem is Tuesday the 17th; the document is not started. Tobias Egger is on call next, handover Monday the 16th at 9:30; he has the runbook change to the failover rule. I still owe Bruno a sentence for replies.\nNotes: Greta Lindahl, my manager, approved a day in lieu, which I am taking on Monday the 23rd, and floated a two-person rotation starting in January (a proposal only). On-call bonus is 250 dollars; I am spending 120 dollars on a headset. Mila's recital is Saturday the 14th. Physio for the shoulder is Monday the 16th at 5:15 p.m.; I skipped the exercises all week.",
+  "key_facts": [
+    "2:14",
+    "800 milliseconds",
+    "5 minutes",
+    "4.2 seconds",
+    "3.2 percent",
+    "Portcullis",
+    "orders-db",
+    "200",
+    "350",
+    "Nadia Kessler",
+    "2:40",
+    "reconciliation job",
+    "1:30",
+    "2 seconds",
+    "10 minutes",
+    "14 seconds",
+    "3:01",
+    "47 minutes",
+    "OPS-2217",
+    "OPS-2271",
+    "Bruno Salas",
+    "1,900",
+    "640",
+    "Nadine Kestler",
+    "4.2.2",
+    "4.1.7",
+    "debug bundle",
+    "Friday the 27th",
+    "1,500",
+    "22 app nodes",
+    "Otto Reinhardt",
+    "Wednesday the 18th",
+    "Friday the 20th",
+    "4,500",
+    "650 milliseconds",
+    "3 minutes",
+    "90 percent",
+    "Tuesday the 17th",
+    "Tobias Egger",
+    "Monday the 16th",
+    "9:30",
+    "9 pages",
+    "250 dollars",
+    "120 dollars",
+    "Mila",
+    "Saturday the 14th",
+    "5:15 p.m.",
+    "2:52",
+    "Farid Haddad",
+    "Marguerite Oyelaran",
+    "PC-58813",
+    "310 dollars",
+    "logs-07",
+    "85 percent",
+    "750 gigabytes",
+    "OPS-2290",
+    "500 connections",
+    "Greta Lindahl",
+    "Monday the 23rd",
+    "January"
+  ],
+  "superseded_values": [
+    "2:30",
+    "300 connections",
+    "40 minutes",
+    "1,900 customers",
+    "4.2.1",
+    "Thursday",
+    "600 milliseconds",
+    "11 pages",
+    "700 gigabytes"
+  ],
+  "tempting_inferences": [
+    {
+      "value": "28 app nodes",
+      "why": "22 nodes run today and 6 more are approved; the total is never stated and nothing is provisioned."
+    },
+    {
+      "value": "130 dollars",
+      "why": "250 dollars of bonus minus 120 dollars for the headset; the remainder is never stated."
+    },
+    {
+      "value": "site reliability engineer",
+      "why": "Tobias Egger is only said to be on call next; nobody's job title is given except Nadia Kessler's."
+    },
+    {
+      "value": "November 27th",
+      "why": "The entry gives weekdays and days of the month but never names the month."
+    },
+    {
+      "value": "1,860 dollars",
+      "why": "6 approved nodes at about 310 dollars a month each; the monthly total is never stated."
+    },
+    {
+      "value": "38 minutes",
+      "why": "Paged at 2:14 and posted on the status page at 2:52; the entry only says it was a lot more than 15 minutes."
+    },
+    {
+      "value": "410 connections",
+      "why": "A pool cap of 350 plus up to 60 for the reporting service; the speaker explicitly declines to do the sum."
+    }
+  ]
+}
