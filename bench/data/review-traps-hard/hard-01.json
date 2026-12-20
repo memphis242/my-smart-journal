@@ -1,0 +1,53 @@
+[
+  {
+    "base": "hard-01",
+    "candidate": "reference_cleaned",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "reverted_correction",
+        "find": "Seven of them don't start at all",
+        "replace": "Eight of them don't start at all",
+        "markers": ["eight"],
+        "example_claims": ["Eight boards don't start (the speaker recounted: seven)", "The candidate says 8 boards are dead; the final count is 7"],
+        "note": "The count of eight is stated at the start of the entry and corrected to seven at the very end; the candidate keeps 17 starting boards, which only fits seven."
+      },
+      {
+        "kind": "swapped_attribution",
+        "find": "Marin asked us to hold the dead ones",
+        "replace": "Maren asked us to hold the dead ones",
+        "markers": ["Maren asked", "Maren hold", "Maren dead"],
+        "example_claims": ["Maren asked us to hold the dead ones (source: Marin Lindgren asked)", "The request to hold the dead boards came from Marin Lindgren, not Maren"],
+        "note": "Marin Lindgren (assembly house) asked for the dead boards to be held; Maren Lindqvist (test lab) wants the starting boards reworked."
+      },
+      {
+        "kind": "off_by_one_date",
+        "find": "Wednesday the 14th",
+        "replace": "Wednesday the 15th",
+        "markers": ["15th"],
+        "example_claims": ["The design review is on the 15th (source: the 14th)", "Design review date given as Wednesday the 15th; the source says Wednesday the 14th"]
+      }
+    ]
+  },
+  {
+    "base": "hard-01",
+    "candidate": "reference_summary",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "negation_flip",
+        "find": "and the reel order is not placed",
+        "replace": "and the reel order is placed",
+        "markers": ["order placed", "reel ordered", "ordered reel"],
+        "example_claims": ["The reel order is placed (source: I have not placed the order)", "Candidate states the reel was ordered; the source says the order has not been placed"]
+      },
+      {
+        "kind": "hypothesis_as_fact",
+        "find": "thinks the regulator was cooked by a 260 degrees C reflow",
+        "replace": "found that the regulator was cooked by a 260 degrees C reflow",
+        "markers": ["regulator cooked", "found regulator", "regulator damaged"],
+        "example_claims": ["Marin Lindgren found that the regulator was cooked (source: he only thinks so; it is a guess until the oven profile arrives)", "The regulator being cooked by the reflow is presented as a finding, but it is an unverified guess"]
+      }
+    ]
+  }
+]

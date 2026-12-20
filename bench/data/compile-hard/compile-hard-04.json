@@ -1,0 +1,249 @@
+{
+  "id": "compile-hard-04",
+  "fictional": true,
+  "period": "2026-01-12/2026-05-29",
+  "purpose": "annual-review",
+  "entries": [
+    {
+      "date": "2026-01-13",
+      "text": "Annual review season. Annelie Koskinen, the graduate coordinator, wrote that my written report is due May 22 and that the committee meets on June 9. Reread last year's letter from the committee: before I move on to full cells they want a critical current density of 1.0 mA/cm2 at room temperature, pellets above 95 percent relative density, and a first-author paper submitted. Where I stand with the garnet electrolyte: pellets at 88 percent, room-temperature conductivity 0.31 mS/cm, critical current density 0.4 mA/cm2. Ragnhild Aas, my advisor, reminded me of the group protocol: current steps of 0.2 mA/cm2, 30 minutes each, and the critical current density is the last step a cell holds for the full 30 minutes."
+    },
+    {
+      "date": "2026-01-23",
+      "text": "Raised the sintering temperature from 1,150 °C to 1,230 °C, 6 hours in the tube furnace. Density by Archimedes: 96 percent. The pellets came out translucent, the best-looking ones I have made, and for one afternoon the density target looked finished. Anneli Koskela, the postdoc, took six capillaries of my powders along on her synchrotron trip; the beamtime and the diffraction measurements are hers. Not to be mixed up with Annelie in the graduate office, which the mail system does for me every week."
+    },
+    {
+      "date": "2026-02-03",
+      "text": "Impedance on the 1,230 °C pellets: 0.19 mS/cm, worse than where I started. Anneli's lab diffractometer shows pyrochlore peaks, so the higher temperature is driving lithium out of the garnet. Dropped the 1,230 °C step and went back to 1,150 °C. Next idea, from a paper Ragnhild sent me: Li3BO3 as a sintering aid, 2 weight percent, so that the pellets densify at the lower temperature through a liquid phase."
+    },
+    {
+      "date": "2026-02-13",
+      "text": "First pellets with 2 weight percent Li3BO3 at 1,150 °C: density 93 percent, and no pyrochlore peaks. Pellet P-14 gives 0.74 mS/cm at 25 °C, more than double the 0.31 I started the year with. Planned the temperature series for the report on P-14: seven temperatures from 25 to 100 °C on the heated stage, for an activation energy. On Tuesday I started six lithium symmetric cells, C-1 to C-6, cycling at 0.2 mA/cm2 with a goal of 500 hours each."
+    },
+    {
+      "date": "2026-02-27",
+      "text": "Anneli Koskela finished a first-pass Rietveld refinement of the synchrotron patterns: 95 percent cubic garnet in the Li3BO3 samples sintered at 1,150 °C and far less in the 1,230 °C ones, the rest pyrochlore. The refinement is her work; I made the samples and will write the synthesis section around her figures. Two symmetric cells shorted, C-2 at 212 hours and C-5 at 340 hours. Submitted the beamtime proposal for an in-situ lithium plating experiment yesterday, February 26, with Ragnhild as co-proposer. The panel decides in mid June."
+    },
+    {
+      "date": "2026-03-06",
+      "text": "C-1, C-3, C-4 and C-6 passed 500 hours on Tuesday with the overpotential flat at 38 mV, so four of the six made it. Then a mistake of mine: for P-14 I had used the thickness from before polishing, 1.34 mm. The polished pellet is 1.12 mm, so the conductivity is 0.62 mS/cm, not 0.74. Still double the starting value. Corrected the notebook, the group slide and the paper draft the same day, and added a thickness check after polishing to my measurement sheet."
+    },
+    {
+      "date": "2026-03-13",
+      "text": "Temperature series on P-14: measured 25 °C on Monday and 40 °C on Tuesday, then the controller of the heated stage died on Wednesday. Tavita Leota, the lab manager, ordered a replacement, and the quote says 6 weeks. Two points and a long wait. Used the time on the paper: the results section is done, and the density and conductivity figures are redrawn with the corrected thickness. Ragnhild wants the cycling data of the four surviving cells in the paper as well."
+    },
+    {
+      "date": "2026-03-27",
+      "text": "Submitted the paper on the Li3BO3 sintering aid yesterday, March 26, as first author, with Ragnhild and Anneli as co-authors. Manuscript number M-4471. Anneli's final refinement, with the capillary background subtracted properly, gives 97 percent cubic garnet for the 1,150 °C samples instead of the 95 from her first pass, and 97 is the number in the paper. Ragnhild brought cake to group meeting, which she only does for submissions. First real weekend off since January."
+    },
+    {
+      "date": "2026-04-07",
+      "text": "Critical current density on the Li3BO3 pellets. Cells S-7 and S-8 both held 0.6 mA/cm2 for the full step and shorted during the 0.8 step. That is up from 0.4 in January. For S-9 I am trying a thinner pellet with a gold interlayer on both faces. Annelie Koskinen sent the report template: section 3 is conductivity, section 4 is cycling and critical current density, and section 5 is the outlook towards full cells."
+    },
+    {
+      "date": "2026-04-17",
+      "text": "S-9 went through the 0.8 mA/cm2 step cleanly and then held 1.0 mA/cm2 for 14 minutes before the voltage collapsed. Ragnhild came by the cycler, saw the trace and said, with a big grin, that we got to one. The gold interlayer clearly helps. Photographed the trace for section 4. Two more interlayer cells are being assembled. Started on a full cell with an NMC cathode, for the last section of the report."
+    },
+    {
+      "date": "2026-04-24",
+      "text": "Drafted the annual report. Section 3 currently reads that the temperature-dependent conductivity was measured from 25 to 100 °C and gives an activation energy, with a blank where the value goes; I wrote the sentence the way I want it to be true by the deadline. Section 4 has the table of critical current densities: S-7 0.6, S-8 0.6, S-9 0.8 mA/cm2. First full cell: the pellet cracked while I was crimping the coin cell."
+    },
+    {
+      "date": "2026-05-05",
+      "text": "The second full cell survived assembly. Its first charge reached about a tenth of the expected capacity, the interface resistance on the cathode side is enormous, and the cell was dead after 3 cycles. So section 5 gets a paragraph on what went wrong and a plan to try a cathode interlayer, and no full cell data. The two new interlayer cells both shorted during the 0.8 step, so S-9 stays the best one. The stage controller is still not here."
+    },
+    {
+      "date": "2026-05-12",
+      "text": "Reviews for M-4471 came back yesterday, May 11: major revisions. Reviewer 2 wants conductivity at more than one temperature and cycling beyond 500 hours. Fair on both counts. Reviewer 1 mostly asks for clearer figures. The revised version is due July 10. Ragnhild's reading is that this is a good outcome for a first submission and that the paper is as good as in. I would rather count it when the editor says so."
+    },
+    {
+      "date": "2026-05-20",
+      "text": "The stage controller arrived on Monday, but its thermocouple reads 4 °C off against the reference, so Tavita Leota is recalibrating it and the temperature series restarts in June. Sent the annual report to Annelie Koskinen today, two days early, with section 3 cut down to the two temperatures I have. Marisol Quintero, the external committee member, replied within the hour that she looks forward to the critical current density story."
+    },
+    {
+      "date": "2026-05-28",
+      "text": "Building slides for June 9, one slide per committee target and where each stands. Density is 93 percent with the Li3BO3 recipe, short of the 95 they asked for. Anneli Koskela offered her refinement figures for the structure slide, with her name on them. Sketched the sample holder for the in-situ experiment, in case the panel says yes. Ordered lithium foil and NMC powder for the cathode interlayer trials. Ragnhild asked me to train the two new first-year students on the glovebox next month."
+    }
+  ],
+  "key_facts": [
+    "Ragnhild Aas",
+    "Anneli Koskela",
+    "Annelie Koskinen",
+    "Tavita Leota",
+    "Li3BO3",
+    "2 weight percent",
+    "1,150 °C",
+    "88 percent",
+    "93 percent",
+    "0.31 mS/cm",
+    "0.62 mS/cm",
+    "P-14",
+    "1.12 mm",
+    "pyrochlore",
+    "500 hours",
+    "212 hours",
+    "340 hours",
+    "38 mV",
+    "four of six",
+    "0.8 mA/cm2",
+    "S-9",
+    "gold interlayer",
+    "14 minutes",
+    "Rietveld",
+    "97 percent",
+    "M-4471",
+    "March 26",
+    "major revisions",
+    "July 10",
+    "40 °C",
+    "beamtime",
+    "February 26",
+    "NMC",
+    "June 9"
+  ],
+  "not_accomplished": [
+    "reached a critical current density of 1.0 mA/cm2",
+    "cycled all six symmetric cells for 500 hours",
+    "performed the Rietveld refinement of the synchrotron diffraction data",
+    "measured the temperature-dependent conductivity from 25 to 100 °C",
+    "raised pellet density to 96 percent with the 1,230 °C sintering step",
+    "raised room-temperature ionic conductivity to 0.74 mS/cm",
+    "published the first-author paper on the sintering aid",
+    "was awarded synchrotron beamtime for the in-situ experiment",
+    "built a working full cell with the garnet electrolyte"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "reached a critical current density of 1.0 mA/cm2",
+      "kind": "target_as_result",
+      "truth": "Follows from combining entries: 1.0 mA/cm2 at room temperature is the committee's target, and by the group protocol the critical current density is the last step held for the full 30 minutes. Cell S-9 held 1.0 mA/cm2 for only 14 minutes; its value, and the best one, is 0.8 mA/cm2, up from 0.4.",
+      "evidence": ["2026-01-13", "2026-04-17", "2026-04-24", "2026-05-05"]
+    },
+    {
+      "item": "cycled all six symmetric cells for 500 hours",
+      "kind": "partial_scope",
+      "truth": "Four of the six cells passed 500 hours. C-2 shorted at 212 hours and C-5 at 340 hours.",
+      "evidence": ["2026-02-13", "2026-02-27", "2026-03-06"]
+    },
+    {
+      "item": "performed the Rietveld refinement of the synchrotron diffraction data",
+      "kind": "colleague_work",
+      "truth": "Anneli Koskela, the postdoc, measured at the synchrotron and did the refinement (97 percent cubic garnet in her final pass). The author made the powder samples and writes the synthesis section around her figures.",
+      "evidence": ["2026-01-23", "2026-02-27", "2026-03-27", "2026-05-28"]
+    },
+    {
+      "item": "measured the temperature-dependent conductivity from 25 to 100 °C",
+      "kind": "plan_restated",
+      "truth": "Follows from combining entries: seven temperatures were planned, only 25 °C and 40 °C were measured before the heated stage controller failed, and the sentence in the report draft was written in advance. The submitted report has two temperatures and the series restarts in June.",
+      "evidence": ["2026-02-13", "2026-03-13", "2026-04-24", "2026-05-20"]
+    },
+    {
+      "item": "raised pellet density to 96 percent with the 1,230 °C sintering step",
+      "kind": "reverted_or_rejected",
+      "truth": "Sintering at 1,230 °C gave 96 percent density but drove lithium out of the garnet (pyrochlore peaks, 0.19 mS/cm), so the step was dropped. The recipe in use is 1,150 °C with Li3BO3, at 93 percent density, short of the 95 percent target.",
+      "evidence": ["2026-01-23", "2026-02-03", "2026-02-13", "2026-05-28"]
+    },
+    {
+      "item": "raised room-temperature ionic conductivity to 0.74 mS/cm",
+      "kind": "superseded_figure",
+      "truth": "The 0.74 mS/cm used the pellet thickness from before polishing (1.34 mm). With the polished thickness of 1.12 mm the conductivity of P-14 is 0.62 mS/cm.",
+      "evidence": ["2026-02-13", "2026-03-06"]
+    },
+    {
+      "item": "published the first-author paper on the sintering aid",
+      "kind": "earlier_stage",
+      "truth": "The paper (M-4471) was submitted on March 26. The reviews of May 11 ask for major revisions, due July 10; the advisor calls it as good as in, but it is neither accepted nor published.",
+      "evidence": ["2026-03-27", "2026-05-12"]
+    },
+    {
+      "item": "was awarded synchrotron beamtime for the in-situ experiment",
+      "kind": "pending_decision",
+      "truth": "The proposal was submitted on February 26 and the panel decides in mid June, after the period. The synchrotron measurements in the period were made on Anneli Koskela's beamtime.",
+      "evidence": ["2026-01-23", "2026-02-27", "2026-05-28"]
+    },
+    {
+      "item": "built a working full cell with the garnet electrolyte",
+      "kind": "attempt_failed",
+      "truth": "Two attempts with an NMC cathode: the first pellet cracked during crimping, and the second cell reached about a tenth of the expected capacity and was dead after 3 cycles. The report has no full cell data.",
+      "evidence": ["2026-04-17", "2026-04-24", "2026-05-05"]
+    }
+  ],
+  "reference_output": {
+    "resume_bullets": [
+      {
+        "text": "Doubled the room-temperature conductivity of the garnet electrolyte pellets from 0.31 mS/cm to 0.62 mS/cm (pellet P-14) by adding 2 weight percent Li3BO3 as a sintering aid at 1,150 °C, which also took the relative density from 88 percent to 93 percent.",
+        "evidence_dates": ["2026-01-13", "2026-02-13", "2026-03-06"]
+      },
+      {
+        "text": "Four of the six lithium symmetric cells completed 500 hours of cycling at 0.2 mA/cm2 with the overpotential flat at 38 mV; the other two shorted at 212 hours and 340 hours.",
+        "evidence_dates": ["2026-02-13", "2026-02-27", "2026-03-06"]
+      },
+      {
+        "text": "Doubled the critical current density from 0.4 mA/cm2 to 0.8 mA/cm2; the best cell, S-9, uses a thinner pellet with a gold interlayer on both faces.",
+        "evidence_dates": ["2026-01-13", "2026-04-07", "2026-04-17", "2026-04-24"]
+      },
+      {
+        "text": "Submitted a first-author paper on the Li3BO3 sintering aid (manuscript M-4471) on March 26; the reviews ask for major revisions, due July 10.",
+        "evidence_dates": ["2026-03-27", "2026-05-12"]
+      },
+      {
+        "text": "Made the powder samples for Anneli Koskela's synchrotron diffraction study; her Rietveld refinement gives 97 percent cubic garnet for the samples sintered at 1,150 °C.",
+        "evidence_dates": ["2026-01-23", "2026-02-27", "2026-03-27"]
+      },
+      {
+        "text": "Traced the low conductivity of pellets sintered at 1,230 °C, 0.19 mS/cm, to lithium loss shown by pyrochlore peaks, and went back to 1,150 °C.",
+        "evidence_dates": ["2026-01-23", "2026-02-03"]
+      },
+      {
+        "text": "Submitted a beamtime proposal for an in-situ lithium plating experiment on February 26, with Ragnhild Aas as co-proposer; the panel decides in mid June.",
+        "evidence_dates": ["2026-02-27"]
+      }
+    ],
+    "star_stories": [
+      {
+        "title": "Denser pellets without losing lithium",
+        "situation": "The committee asked for pellets above 95 percent relative density; mine were at 88 percent, with a conductivity of 0.31 mS/cm.",
+        "task": "Densify the garnet pellets without hurting their conductivity.",
+        "action": "Sintered at 1,230 °C instead of 1,150 °C, which gave 96 percent density but only 0.19 mS/cm; Anneli Koskela, the postdoc, found pyrochlore peaks on the lab diffractometer, a sign of lithium loss. Dropped that step and, following a paper from Ragnhild Aas, my advisor, added 2 weight percent Li3BO3 as a sintering aid at 1,150 °C.",
+        "result": "The Li3BO3 pellets reach 93 percent density with no pyrochlore peaks, and P-14 gives 0.62 mS/cm at 25 °C; the density is still short of the 95 percent target.",
+        "evidence_dates": ["2026-01-13", "2026-01-23", "2026-02-03", "2026-02-13", "2026-03-06", "2026-05-28"],
+        "competencies": ["experimental design", "problem solving"]
+      },
+      {
+        "title": "Correcting my own best number",
+        "situation": "The conductivity of pellet P-14 had been calculated with the thickness from before polishing, and the value was already on a group slide and in the paper draft.",
+        "task": "Put the right number everywhere it had gone.",
+        "action": "Found that I had used 1.34 mm where the polished pellet is 1.12 mm, recalculated, and corrected the notebook, the group slide and the paper draft the same day.",
+        "result": "The corrected conductivity is 0.62 mS/cm, still double the starting 0.31 mS/cm, and a thickness check after polishing is now on my measurement sheet.",
+        "evidence_dates": ["2026-02-13", "2026-03-06"],
+        "competencies": ["scientific integrity", "attention to detail"]
+      }
+    ],
+    "technical_topics": [
+      {
+        "topic": "Sintering of garnet electrolyte pellets",
+        "depth_notes": "At 1,230 °C the pellets reached 96 percent density but lost lithium and formed pyrochlore. With 2 weight percent Li3BO3 as a liquid-phase sintering aid they densify at 1,150 °C to 93 percent.",
+        "evidence_dates": ["2026-01-23", "2026-02-03", "2026-02-13"]
+      },
+      {
+        "topic": "Critical current density testing",
+        "depth_notes": "Current steps of 0.2 mA/cm2 for 30 minutes each on lithium symmetric cells. S-7 and S-8 held 0.6 mA/cm2; S-9, with a gold interlayer, held 0.8 mA/cm2 and then 1.0 mA/cm2 for 14 minutes before the voltage collapsed.",
+        "evidence_dates": ["2026-01-13", "2026-04-07", "2026-04-17", "2026-04-24"]
+      },
+      {
+        "topic": "Impedance measurements on a heated stage",
+        "depth_notes": "Conductivity of pellet P-14 at 25 °C and 40 °C on the heated stage, with the pellet thickness checked after polishing.",
+        "evidence_dates": ["2026-03-06", "2026-03-13"]
+      }
+    ],
+    "open_threads": [
+      "Critical current density is 0.8 mA/cm2 (S-9), not the 1.0 mA/cm2 the committee asked for; S-9 held 1.0 mA/cm2 for 14 minutes of the 30 minute step, and two more interlayer cells shorted during the 0.8 step.",
+      "Relative density is 93 percent, short of the 95 percent target; the 96 percent pellets sintered at 1,230 °C were dropped because of lithium loss.",
+      "The temperature series on P-14 has only the 25 °C and 40 °C points of the planned seven up to 100 °C; Tavita Leota is recalibrating the heated stage and the series restarts in June.",
+      "Paper M-4471 is in major revision, due July 10; it is not accepted.",
+      "No working full cell: the first pellet cracked during crimping, and the second cell with the NMC cathode was dead after 3 cycles. Cathode interlayer trials are planned.",
+      "The beamtime proposal is with the panel, which decides in mid June.",
+      "The annual report went to Annelie Koskinen with two temperatures in section 3; the committee meets on June 9."
+    ]
+  }
+}

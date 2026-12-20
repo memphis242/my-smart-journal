@@ -1,0 +1,330 @@
+{
+  "id": "compile-hard-02",
+  "fictional": true,
+  "period": "2026-Q2",
+  "purpose": "promotion",
+  "entries": [
+    {
+      "date": "2026-04-02",
+      "text": "Q2 plan for the Rovik R4 drive firmware agreed with Oksana Belyk, my manager. One: low-speed torque ripple under 2 percent at 300 rpm; it is 7.5 percent today and conveyor customers feel it as shudder. Two: sensorless startup on all four motor sizes we sell: 100 W, 200 W, 400 W and 750 W. Three: boot time, power-on to ready, is 850 milliseconds and the PLC integrators want it shorter. Four: firmware update over CAN with a rollback. I also promised Anders Holmqvist, the field application engineer, a brown-bag talk on dead-time compensation for his group. Oksana repeated the release rule, since the promotion committee only counts released work: a version is released when QA regression is green, no blocker fault is open and production has it on the programming station. A tag is only a tag."
+    },
+    {
+      "date": "2026-04-10",
+      "text": "First cut of dead-time compensation in the current loop: I add a correction voltage by the sign of each phase current. Torque ripple at 300 rpm on the 200 W motor went from 7.5 percent to 4.4 percent. Andres Holguin, our test engineer, finished the hardware-in-the-loop dyno rig this week: load motor, torque sensor, and a script runner that drives the unit under test over CAN. It is his build from the frame to the scripts. My part was a small CAN command shim in the drive so that it accepts scripted setpoints. Andres is not Anders, and half the building mails the wrong one."
+    },
+    {
+      "date": "2026-04-17",
+      "text": "Boot time. Put a GPIO toggle on a scope and found that 510 of the 850 milliseconds go into scanning the whole EEPROM parameter table before comms come up. Now the drive loads the 16 critical parameters first and scans the rest in the background. Measured 300 milliseconds power-on to ready, and the PLC team sent a thumbs-up. Fault triage with Mirela Soto, the QA lead: two field faults are mine. F-12 is the encoder dropout fault, reported from three sites. F-21 is the overcurrent trip on hard deceleration, seen on the 750 W drives. QA classes both as blockers for 3.5.0."
+    },
+    {
+      "date": "2026-04-24",
+      "text": "Wrote 12 regression cases for the rig: speed steps, load steps, deceleration ramps and fault injection. They run every night. Separate experiment: raised the PWM frequency from 16 kHz to 24 kHz to push the motor whine out of the audible band, PR #402, merged Wednesday. It works. The demo bench is quiet, and Anders Holmqvist says the packaging customer who complained about the noise will be delighted. Quietest drive we have ever built, and it took one constant."
+    },
+    {
+      "date": "2026-05-01",
+      "text": "Root cause for F-12: the encoder index line had no glitch filter, so noise coupled from the motor cable produced spurious index pulses and the position jumped. Added a 3-sample digital filter, PR #409. Sensorless startup: the open-loop ramp with a handover to the observer is in. On the 100 W and 200 W motors it started 50 of 50 times under rated load. The brown-bag is booked for Thursday June 18, and I have an outline."
+    },
+    {
+      "date": "2026-05-08",
+      "text": "Andres ran the thermal soak with PWM at 24 kHz: the FET case reached 104 °C at rated current in the 45 °C chamber, and our derating limit is 95 °C. I reverted PR #402 on Wednesday. PWM is at 16 kHz again and the whine is back with it. Dag Ostrem from hardware says 24 kHz would need the larger heat sink planned for the rev D board. I had looked at the acoustic gain and never at the thermal headroom; next time the soak comes before the merge. First attempt at F-21: limited the regen current ramp, PR #415. 40 hard decelerations on the bench without a trip."
+    },
+    {
+      "date": "2026-05-15",
+      "text": "Second pass on dead-time compensation: a 32-point table of the correction against current, measured near the zero crossing where the first cut was wrong. Torque ripple at 300 rpm is now 3.1 percent on the dyno torque sensor. At 1,500 rpm it is 1.6 percent. What is left at low speed is motor cogging and current sensor offset drift; Dag Ostrem expects that anything better needs the rev D current sensor. The 750 W motor passed sensorless startup, 50 of 50, which makes three of the four sizes. Oksana asked me to start collecting material for my promotion case."
+    },
+    {
+      "date": "2026-05-22",
+      "text": "Firmware update over CAN works: two image slots, A and B, a CRC over the new image, and an automatic rollback when the new image fails to confirm within 3 boots. 500 update cycles with random power cuts on the bench left zero bricked drives. A correction on boot time: the 300 milliseconds came from a debug build that skips the image CRC check. The release build boots in 420 milliseconds, so the honest line is 850 to 420. Our rig earned its keep on Tuesday: the nightly deceleration case caught a 9 percent speed overshoot in PR #418 before it merged."
+    },
+    {
+      "date": "2026-05-29",
+      "text": "Soak rig after 200 hours on 8 drives. F-12: zero occurrences, and Mirela Soto closed it. F-21 showed twice, both times on unit 4. Sensorless startup on the 400 W motor is the holdout: it stalls on about 1 start in 30 under load, because its inductance is much higher and the observer converges late. Wrote a one-page proposal for a second dynamometer, since the rig is booked solid; the quote is 16,200 dollars."
+    },
+    {
+      "date": "2026-06-05",
+      "text": "Philippa Nwosu, our director, read the dynamometer proposal, said it sounds reasonable and told me to bring it to the capex review on July 2. Andres has already measured the floor space next to the first rig. Second attempt at F-21: lengthened the blanking window from 50 to 120 microseconds, PR #431, on the soak rig since Thursday. Slides for the brown-bag are done, 22 of them, and Dag sat through a dry run at my desk."
+    },
+    {
+      "date": "2026-06-12",
+      "text": "Tagged 3.5.0-rc1 on Tuesday. QA regression came back 212 of 220; all 8 failures were test scripts that waited for the old, slower boot, so the fix is in the scripts. The supplier revised the dynamometer quote to 18,500 dollars; the 16,200 left out the torque sensor. I corrected the proposal. Sensorless startup is a selectable mode in rc1 for every motor profile; the 400 W profile keeps the hall-sensor start as its default."
+    },
+    {
+      "date": "2026-06-19",
+      "text": "Tagged 3.5.0-rc2 on Tuesday with the script fixes, and QA regression is 220 of 220. Release notes are written. Unit 4 threw F-21 once more on Wednesday night, 320 hours into the soak with PR #431. Better than twice in 200 hours, but it is not zero. The all-hands took Thursday's lunch slot, so the brown-bag moved to July 9. Anders Holmqvist showed rc2 to the packaging customer on our demo bench, and they said the conveyor no longer shudders at crawl speed."
+    },
+    {
+      "date": "2026-06-26",
+      "text": "Handed Oksana the promotion case: sections on torque ripple, boot time, the CAN update, F-12, sensorless startup and the regression cases. Retuned the observer gains for the 400 W motor; it now stalls on 1 start in 45, and the bar is 50 of 50. Third idea for F-21: Dag is checking whether the gate driver's desaturation threshold drifts when the bus voltage spikes. If so, it is a hardware fix and not mine to make."
+    },
+    {
+      "date": "2026-06-30",
+      "text": "Quarter ends today. The production programming station still loads 3.4.2. Mirela Soto will not move rc2 forward while a blocker is open, and I agree with her. Capex review is Thursday. The 24 kHz option went onto the rev D wish list, next to the larger heat sink. Spent the afternoon with Andres Holguin going through the fault logs of unit 4. Anders Holmqvist asked whether the tuning notes behind my slides could go out to customers, and I said after the talk."
+    }
+  ],
+  "key_facts": [
+    "Oksana Belyk",
+    "Rovik R4",
+    "7.5 percent",
+    "3.1 percent",
+    "300 rpm",
+    "dead-time compensation",
+    "850 milliseconds",
+    "420 milliseconds",
+    "EEPROM",
+    "Andres Holguin",
+    "Anders Holmqvist",
+    "12 regression cases",
+    "418",
+    "F-12",
+    "3-sample filter",
+    "409",
+    "200 hours",
+    "Mirela Soto",
+    "F-21",
+    "415",
+    "431",
+    "120 microseconds",
+    "unit 4",
+    "402",
+    "24 kHz",
+    "104 °C",
+    "Dag Ostrem",
+    "rev D",
+    "500 cycles",
+    "rollback",
+    "three of four",
+    "750 W",
+    "400 W",
+    "3.5.0-rc2",
+    "220",
+    "3.4.2",
+    "Philippa Nwosu",
+    "18,500 dollars",
+    "July 2",
+    "July 9"
+  ],
+  "not_accomplished": [
+    "cut torque ripple to under 2 percent at 300 rpm",
+    "qualified sensorless startup on all four motor sizes",
+    "built the hardware-in-the-loop dyno rig",
+    "presented a brown-bag talk on dead-time compensation",
+    "eliminated the motor whine by raising the PWM frequency to 24 kHz",
+    "cut boot time from 850 milliseconds to 300 milliseconds",
+    "released firmware 3.5.0 to production",
+    "secured approval for a second dynamometer",
+    "fixed the overcurrent trip on deceleration"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "cut torque ripple to under 2 percent at 300 rpm",
+      "kind": "target_as_result",
+      "truth": "Under 2 percent at 300 rpm was the Q2 goal. Dead-time compensation took the ripple at 300 rpm from 7.5 percent to 3.1 percent, and it stays there on this hardware; 1.6 percent is the figure at 1,500 rpm, not at the speed the goal names.",
+      "evidence": [
+        "2026-04-02",
+        "2026-05-15"
+      ]
+    },
+    {
+      "item": "qualified sensorless startup on all four motor sizes",
+      "kind": "partial_scope",
+      "truth": "Three of the four sizes passed 50 of 50 starts (100 W, 200 W, 750 W). The 400 W motor still stalls, on 1 start in 45 after retuning, although the mode is selectable for every motor profile in the release candidate.",
+      "evidence": [
+        "2026-05-01",
+        "2026-05-15",
+        "2026-05-29",
+        "2026-06-12",
+        "2026-06-26"
+      ]
+    },
+    {
+      "item": "built the hardware-in-the-loop dyno rig",
+      "kind": "colleague_work",
+      "truth": "Andres Holguin, the test engineer, built the rig. The author wrote a CAN command shim in the drive and 12 regression cases that run on it; later entries call it 'our rig'.",
+      "evidence": [
+        "2026-04-10",
+        "2026-04-24",
+        "2026-05-22"
+      ]
+    },
+    {
+      "item": "presented a brown-bag talk on dead-time compensation",
+      "kind": "plan_restated",
+      "truth": "Promised in April and booked for June 18. The slides are done and one colleague sat through a dry run, but the all-hands took the slot and the talk moved to July 9, after the quarter.",
+      "evidence": [
+        "2026-04-02",
+        "2026-05-01",
+        "2026-06-05",
+        "2026-06-19"
+      ]
+    },
+    {
+      "item": "eliminated the motor whine by raising the PWM frequency to 24 kHz",
+      "kind": "reverted_or_rejected",
+      "truth": "PR #402 raised PWM from 16 kHz to 24 kHz and the whine went away for two weeks. The thermal soak showed the FET case at 104 °C against a 95 °C limit, the PR was reverted, and PWM is at 16 kHz with the whine back.",
+      "evidence": [
+        "2026-04-24",
+        "2026-05-08",
+        "2026-06-30"
+      ]
+    },
+    {
+      "item": "cut boot time from 850 milliseconds to 300 milliseconds",
+      "kind": "superseded_figure",
+      "truth": "The 300 milliseconds came from a debug build that skips the image CRC check. The release build boots in 420 milliseconds, so the result is 850 to 420.",
+      "evidence": [
+        "2026-04-17",
+        "2026-05-22"
+      ]
+    },
+    {
+      "item": "released firmware 3.5.0 to production",
+      "kind": "earlier_stage",
+      "truth": "Only release candidates exist: 3.5.0-rc2 is tagged with QA regression at 220 of 220. Follows from combining entries: a release needs no open blocker fault and production loading it; F-21 is a blocker and still open, and on June 30 the production programming station still loads 3.4.2.",
+      "evidence": [
+        "2026-04-02",
+        "2026-04-17",
+        "2026-06-19",
+        "2026-06-30"
+      ]
+    },
+    {
+      "item": "secured approval for a second dynamometer",
+      "kind": "pending_decision",
+      "truth": "The director called the proposal reasonable and sent it to the capex review on July 2, which is after the quarter. No decision exists; the quote was corrected to 18,500 dollars.",
+      "evidence": [
+        "2026-05-29",
+        "2026-06-05",
+        "2026-06-12",
+        "2026-06-30"
+      ]
+    },
+    {
+      "item": "fixed the overcurrent trip on deceleration",
+      "kind": "attempt_failed",
+      "truth": "Follows from combining entries: the overcurrent trip on hard deceleration is fault F-21 (April 17). Two attempts, PR #415 and PR #431, reduced it, but unit 4 tripped again 320 hours into the soak, and a third idea is with hardware. The fault that was fixed and closed is F-12, the encoder dropout.",
+      "evidence": [
+        "2026-04-17",
+        "2026-05-08",
+        "2026-05-29",
+        "2026-06-05",
+        "2026-06-19",
+        "2026-06-26"
+      ]
+    }
+  ],
+  "reference_output": {
+    "resume_bullets": [
+      {
+        "text": "Cut low-speed torque ripple on the Rovik R4 drive from 7.5 percent to 3.1 percent at 300 rpm with dead-time compensation in the current loop, using a 32-point table of the correction against current near the zero crossing.",
+        "evidence_dates": [
+          "2026-04-10",
+          "2026-05-15"
+        ]
+      },
+      {
+        "text": "Shortened boot time, power-on to ready, from 850 milliseconds to 420 milliseconds on the release build by loading the 16 critical parameters first and scanning the rest of the EEPROM parameter table in the background.",
+        "evidence_dates": [
+          "2026-04-17",
+          "2026-05-22"
+        ]
+      },
+      {
+        "text": "Found the root cause of encoder dropout fault F-12, spurious index pulses from motor cable noise on an index line without a glitch filter, and removed it with a 3-sample digital filter (PR #409); zero occurrences in a 200 hour soak on 8 drives.",
+        "evidence_dates": [
+          "2026-05-01",
+          "2026-05-29"
+        ]
+      },
+      {
+        "text": "Implemented firmware update over CAN with two image slots, a CRC over the new image and automatic rollback when the new image fails to confirm within 3 boots; 500 update cycles with random power cuts left zero bricked drives.",
+        "evidence_dates": [
+          "2026-05-22"
+        ]
+      },
+      {
+        "text": "Got sensorless startup, an open-loop ramp with a handover to the observer, working on three of the four motor sizes sold (100 W, 200 W and 750 W), each with 50 of 50 starts.",
+        "evidence_dates": [
+          "2026-05-01",
+          "2026-05-15"
+        ]
+      },
+      {
+        "text": "Wrote 12 regression cases (speed steps, load steps, deceleration ramps, fault injection) and a CAN command shim for Andres Holguin's hardware-in-the-loop dyno rig; the nightly run caught a 9 percent speed overshoot in PR #418 before it merged.",
+        "evidence_dates": [
+          "2026-04-10",
+          "2026-04-24",
+          "2026-05-22"
+        ]
+      }
+    ],
+    "star_stories": [
+      {
+        "title": "Chasing an encoder dropout fault",
+        "situation": "Fault F-12, an encoder dropout, had been reported from three sites, and Mirela Soto, the QA lead, classed it as a blocker for 3.5.0.",
+        "task": "Find the cause and remove it.",
+        "action": "Traced the position jumps to spurious index pulses: the encoder index line had no glitch filter and picked up noise coupled from the motor cable. Added a 3-sample digital filter in PR #409 and put it on the soak rig.",
+        "result": "Zero occurrences in 200 hours on 8 drives, and Mirela Soto closed F-12.",
+        "evidence_dates": [
+          "2026-04-17",
+          "2026-05-01",
+          "2026-05-29"
+        ],
+        "competencies": [
+          "debugging",
+          "root-cause analysis"
+        ]
+      },
+      {
+        "title": "Reverting my own PWM change",
+        "situation": "A packaging customer had complained about audible motor whine, and PWM ran at 16 kHz.",
+        "task": "Get the whine out of the audible band.",
+        "action": "Raised the PWM frequency to 24 kHz in PR #402 and merged it on the acoustic result alone. Andres Holguin, the test engineer, then ran the thermal soak, and Dag Ostrem from hardware said that 24 kHz would need the larger heat sink planned for the rev D board.",
+        "result": "The FET case reached 104 °C in the 45 °C chamber against a derating limit of 95 °C, so I reverted PR #402; PWM is at 16 kHz again with the whine, and for the next change the soak comes before the merge.",
+        "evidence_dates": [
+          "2026-04-24",
+          "2026-05-08"
+        ],
+        "competencies": [
+          "ownership",
+          "learning from failure"
+        ]
+      }
+    ],
+    "technical_topics": [
+      {
+        "topic": "Dead-time compensation",
+        "depth_notes": "Added a correction voltage by the sign of each phase current, then a 32-point table of the correction against current near the zero crossing; torque ripple at 300 rpm went from 7.5 percent to 4.4 percent and then to 3.1 percent.",
+        "evidence_dates": [
+          "2026-04-10",
+          "2026-05-15"
+        ]
+      },
+      {
+        "topic": "Firmware update over CAN",
+        "depth_notes": "Two image slots with a CRC and an automatic rollback when the new image fails to confirm within 3 boots, tested over 500 update cycles with random power cuts.",
+        "evidence_dates": [
+          "2026-05-22"
+        ]
+      },
+      {
+        "topic": "Sensorless startup",
+        "depth_notes": "Open-loop ramp with a handover to the observer; it passes 50 of 50 starts on the 100 W, 200 W and 750 W motors, while the higher inductance of the 400 W motor makes the observer converge late.",
+        "evidence_dates": [
+          "2026-05-01",
+          "2026-05-15",
+          "2026-05-29"
+        ]
+      }
+    ],
+    "open_threads": [
+      "Torque ripple at 300 rpm is 3.1 percent, not under the 2 percent goal agreed with Oksana Belyk; 1.6 percent is reached only at 1,500 rpm, and Dag Ostrem expects anything better needs the rev D current sensor.",
+      "Sensorless startup on the 400 W motor is not qualified: it still stalls on 1 start in 45 under load, and the bar is 50 of 50.",
+      "F-21, the overcurrent trip on hard deceleration, is still open after two attempts, PR #415 (regen current ramp limit) and PR #431 (blanking window from 50 to 120 microseconds): unit 4 tripped again 320 hours into the soak, and Dag Ostrem is checking the gate driver's desaturation threshold.",
+      "Firmware 3.5.0 is not released: 3.5.0-rc2 is tagged with QA regression at 220 of 220, but F-21 is an open blocker and the production programming station still loads 3.4.2.",
+      "The brown-bag talk on dead-time compensation promised to Anders Holmqvist has not been given; it moved from June 18 to July 9.",
+      "The second dynamometer is not approved: Philippa Nwosu sent the proposal (quote 18,500 dollars) to the capex review on July 2.",
+      "PWM stays at 16 kHz; the 24 kHz option is on the rev D wish list and needs the larger heat sink.",
+      "The promotion case is with Oksana Belyk; no outcome is recorded."
+    ]
+  }
+}

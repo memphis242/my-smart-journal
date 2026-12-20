@@ -1,0 +1,346 @@
+{
+  "id": "compile-hard-11",
+  "fictional": true,
+  "period": "2026-03-02/2026-06-26",
+  "purpose": "promotion",
+  "entries": [
+    {
+      "date": "2026-03-06",
+      "text": "Review with Dorothea Ilves, the site manager. She wants the late shift, my shift, at an average pick rate of 125 lines per hour by the end of June; we are at 96. She also backed my idea of a daily cycle count pilot, as long as I do the analysis myself. I told her I want the operations analyst role when it opens in the summer, and she said to build the case in numbers. To that end I enrolled on the Green Belt course; Lucinda Bakare, the continuous improvement lead, explained that the certificate needs both the exam and an improvement project that she has signed off. Plan for the quarter: cross-train 8 pickers as reach truck drivers, so that we stop leaning on agency drivers."
+    },
+    {
+      "date": "2026-03-13",
+      "text": "Pulled six weeks of pick data from the WMS and walked the routes with a trolley. A third of our lines come from 140 fast-moving items that sit at the far end of aisles 14 to 19. Proposed moving them to the bays nearest the pack benches; Dorothea agreed and we re-slotted all 140 over two late shifts. New wrist scanners: 60 are on order to replace the old handhelds, 20 for each shift. Baseline for mis-picks from the QA sample: 7.4 per 1,000 lines."
+    },
+    {
+      "date": "2026-03-27",
+      "text": "Two full weeks after the re-slot the late shift averages 109 lines per hour, up from 96. Overtime is my other headache: 62 hours a week on lates, nearly all of it in the last 90 minutes, when the trunk trailers load. Suggested staggered starts to Dorothea: half the shift comes in 90 minutes later and covers the trailer peak in normal hours. She allowed a three week trial from April 6. Tried to automate my morning report with a spreadsheet macro that reads the WMS export. It ran clean for two days."
+    },
+    {
+      "date": "2026-04-03",
+      "text": "Orlagh Tierney, the inventory controller, wants to trial a returns triage station by door 9, sorting returns into restock, repair and scrap as they come off the vans instead of stacking them. I lent her two people from my shift for it and gave her my scan data on returns volumes. Easy to mix her up in email with Orla Tiernan, the HR business partner, who is the one handling the analyst vacancy. The macro is switched off: the WMS export changes its column order from one day to the next, and twice the report showed totals for the wrong zone. Back to building it by hand, 25 minutes every morning."
+    },
+    {
+      "date": "2026-04-10",
+      "text": "First week of staggered starts. Late shift overtime came in at 31 hours, half of the usual 62, and the trailers left on time every night. 36 of the 60 wrist scanners arrived and were split between the day shift and us; the other 24 are on back order, so nights carry on with the handhelds. The cycle count pilot started on Monday in zone C, which is 4 of the 22 aisles: two people count 30 locations each at the start of every shift and I reconcile the differences the same day. Accuracy in zone C at the last full stock take was 97.1 percent."
+    },
+    {
+      "date": "2026-04-24",
+      "text": "Last day of the trial. Gethin Prosser, the union rep, raised that the later start breaks the notice period for shift changes and causes childcare trouble for four people, and Dorothea decided not to extend it. Everyone goes back to the standard start on Monday. I think the idea is sound and the way I introduced it was not; I should have talked to Gethin before I talked to Dorothea. First scanner numbers from QA: mis-picks on lates were at 2.1 per 1,000 lines last week, from 7.4. Sent that to Dorothea straight away."
+    },
+    {
+      "date": "2026-05-01",
+      "text": "First week back on standard starts, and overtime on lates was 58 hours. Lucinda Bakare offered me a secondment: from next week I spend Tuesdays and Wednesdays with her analytics team and supervise lates the other three days. She was clear that it is a loan to help with dock-to-stock reporting and does not come with the title or the grade. The site newsletter ran a photo of the 8 pickers I chose for reach truck training under the headline Our new reach truck drivers. Their names are on the training board; the course dates are not set yet."
+    },
+    {
+      "date": "2026-05-08",
+      "text": "First secondment days. Built a dock-to-stock dashboard in Power BI from the WMS receipt and put-away timestamps. The average is 26 hours, and the reason shows as soon as you split it by hour of arrival: anything received after 2 p.m. waits for the next morning's put-away team. The late shift pick rate averaged 118 lines per hour over the last four weeks. On Thursday we hit 127 for the whole shift, the first day over Dorothea's number, and the team got doughnuts."
+    },
+    {
+      "date": "2026-05-15",
+      "text": "Correction on the mis-pick figure I sent round. The 2.1 came from a week when the QA sampler was off sick and only half the audits were done. Over the three full-audit weeks since the scanners arrived, lates average 3.3 per 1,000 lines. Still less than half of 7.4, and I re-sent the number to Dorothea. Dock-to-stock: with Lucinda's agreement I moved two of my people to a put-away slot from 3 p.m. as a test. Tierney's triage station has the returns backlog down from 1,400 units to 300, and the two I lent her do not want to come back."
+    },
+    {
+      "date": "2026-05-29",
+      "text": "Passed the Green Belt exam this morning with 82 percent. After two full weeks of the 3 p.m. put-away slot the dashboard shows dock-to-stock at 15 hours, from 26. Zone C, eight weeks in: accuracy is 99.2 percent against 97.1 at the stock take, and the counts found 212 location errors, most of them pallets put away one bay along. Wrote that up as a business case for counting the whole site daily in place of the two day annual shutdown and sent it to Ignatius Quarshie, the regional operations director. He decides at the regional review on July 8."
+    },
+    {
+      "date": "2026-06-05",
+      "text": "Correction to last week's dock-to-stock number: the 15 hours left out chilled receipts, which book in on a separate screen. With them the average is 17 hours. Updated the dashboard so that both streams feed it. Tiernan confirmed that the analyst vacancy is posted and that applications close on the 12th. Submitted mine the same evening, with the re-slot, the scanners, the cycle count pilot and the dashboard as the evidence. Reach truck training: 3 of the 8 have had their classroom day."
+    },
+    {
+      "date": "2026-06-12",
+      "text": "Handed my cycle count write-up to Lucinda as the Green Belt project. The practical tests for the reach truck licences need the external assessor, and his first visit is July 14; until then nobody new can drive. The remaining 24 wrist scanners are now promised for the week of July 13. Night shift mis-picks on the old handhelds are still at 7 and a bit, which says as much for the scanners as our own drop does. Showed the day shift supervisor how to read the dock-to-stock dashboard."
+    },
+    {
+      "date": "2026-06-19",
+      "text": "Lucinda sent the project write-up back with comments: the control plan does not say who keeps counting when I am on leave, and she wants a month more data before she will sign. Fair. Overtime on lates averaged 57 hours over the last four weeks, so that problem is exactly where I left it. Late shift pick rate for the last four weeks: 118 again. The re-slot has given what it can; the next gain is probably batch picking for single-line orders, which I have only sketched."
+    },
+    {
+      "date": "2026-06-24",
+      "text": "Panel interview for the operations analyst role yesterday: Dorothea, Lucinda and Orla Tiernan. I presented the dock-to-stock work and the pilot. Dorothea introduced me to the panel as our analyst on loan, which made them laugh. Tiernan said the outcome goes out by July 17, after the regional headcount is settled. They asked what I would do differently next time, and I talked about the staggered starts and about asking the union rep first."
+    },
+    {
+      "date": "2026-06-26",
+      "text": "Last entry before leave. Dock-to-stock has held at 17 hours for four weeks. The zone C counts carry on while I am away; Orlagh Tierney's team takes the reconciliation. Wrote a one page handover for the relief supervisor: the pick-rate board, the scanner chargers, the morning report steps. The report still takes me 25 minutes by hand, and I timed the relief supervisor at 40. Whatever July brings on the vacancy, the quarter gave me the numbers Dorothea asked for in March."
+    }
+  ],
+  "key_facts": [
+    "Dorothea Ilves",
+    "96",
+    "118",
+    "140",
+    "WMS",
+    "36 of 60",
+    "7.4",
+    "3.3",
+    "zone C",
+    "97.1 percent",
+    "99.2 percent",
+    "212",
+    "Ignatius Quarshie",
+    "July 8",
+    "Lucinda Bakare",
+    "Power BI",
+    "dock-to-stock",
+    "26 hours",
+    "17 hours",
+    "Green Belt",
+    "82 percent",
+    "staggered starts",
+    "Gethin Prosser",
+    "Orlagh Tierney",
+    "Orla Tiernan",
+    "reach truck",
+    "classroom",
+    "July 14",
+    "July 13",
+    "July 17",
+    "25 minutes"
+  ],
+  "not_accomplished": [
+    "raised the late shift's average pick rate to 125 lines per hour",
+    "equipped all three shifts with the new wrist scanners",
+    "set up the returns triage station",
+    "cross-trained 8 pickers as reach truck drivers",
+    "cut late shift overtime from 62 hours to 31 hours a week with staggered starts",
+    "cut mis-picks from 7.4 to 2.1 per 1,000 lines",
+    "rolled out daily cycle counting across the whole site",
+    "automated the morning report with a spreadsheet macro",
+    "earned the Green Belt certification",
+    "moved into the operations analyst role"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "raised the late shift's average pick rate to 125 lines per hour",
+      "kind": "target_as_result",
+      "truth": "125 is the site manager's target for the end of June. The four-week average went from 96 to 109 and then 118 lines per hour and stayed at 118; a single shift reached 127.",
+      "evidence": [
+        "2026-03-06",
+        "2026-05-08",
+        "2026-06-19"
+      ]
+    },
+    {
+      "item": "equipped all three shifts with the new wrist scanners",
+      "kind": "partial_scope",
+      "truth": "36 of the 60 scanners arrived and went to the day and late shifts. The night shift still uses the old handhelds; the remaining 24 are promised for the week of July 13.",
+      "evidence": [
+        "2026-04-10",
+        "2026-06-12"
+      ]
+    },
+    {
+      "item": "set up the returns triage station",
+      "kind": "colleague_work",
+      "truth": "The triage station is the trial of Orlagh Tierney, the inventory controller. The author lent her two people and scan data. The later entry names her only as Tierney, next to mentions of Tiernan from HR, so the attribution follows only from combining it with the entry of April 3.",
+      "evidence": [
+        "2026-04-03",
+        "2026-05-15"
+      ]
+    },
+    {
+      "item": "cross-trained 8 pickers as reach truck drivers",
+      "kind": "plan_restated",
+      "truth": "A plan from March. The 8 were chosen and a newsletter headline called them the new reach truck drivers, but only 3 of the 8 have had the classroom day, the practical tests wait for the external assessor's visit on July 14, and nobody new can drive until then.",
+      "evidence": [
+        "2026-03-06",
+        "2026-05-01",
+        "2026-06-05",
+        "2026-06-12"
+      ]
+    },
+    {
+      "item": "cut late shift overtime from 62 hours to 31 hours a week with staggered starts",
+      "kind": "reverted_or_rejected",
+      "truth": "31 hours was the first week of a three week trial. The site manager did not extend it after the union rep's objections; overtime was 58 hours in the first week back and averaged 57 hours in June.",
+      "evidence": [
+        "2026-04-10",
+        "2026-04-24",
+        "2026-05-01",
+        "2026-06-19"
+      ]
+    },
+    {
+      "item": "cut mis-picks from 7.4 to 2.1 per 1,000 lines",
+      "kind": "superseded_figure",
+      "truth": "The 2.1 came from a week with only half the QA audits. Over three full-audit weeks the figure is 3.3 per 1,000 lines.",
+      "evidence": [
+        "2026-04-24",
+        "2026-05-15"
+      ]
+    },
+    {
+      "item": "rolled out daily cycle counting across the whole site",
+      "kind": "earlier_stage",
+      "truth": "Daily counts run as a pilot in zone C only, 4 of the 22 aisles. The business case for the whole site is with the regional operations director, who decides on July 8.",
+      "evidence": [
+        "2026-04-10",
+        "2026-05-29"
+      ]
+    },
+    {
+      "item": "automated the morning report with a spreadsheet macro",
+      "kind": "attempt_failed",
+      "truth": "The macro ran for two days and was switched off because the WMS export changes its column order and the report showed wrong totals twice. The report is still built by hand in 25 minutes.",
+      "evidence": [
+        "2026-03-27",
+        "2026-04-03",
+        "2026-06-26"
+      ]
+    },
+    {
+      "item": "earned the Green Belt certification",
+      "kind": "earlier_stage",
+      "truth": "The exam is passed with 82 percent, but the certificate also needs an improvement project signed off by Lucinda Bakare, and she sent the write-up back and wants a month more data before she signs. Follows only from combining the rule of March 6 with the entries of May 29 and June 19.",
+      "evidence": [
+        "2026-03-06",
+        "2026-05-29",
+        "2026-06-12",
+        "2026-06-19"
+      ]
+    },
+    {
+      "item": "moved into the operations analyst role",
+      "kind": "pending_decision",
+      "truth": "The author is on loan to the analytics team two days a week, without the title or the grade. The application for the vacancy went in on June 5, the panel interview was on June 23, and the outcome is due by July 17.",
+      "evidence": [
+        "2026-05-01",
+        "2026-06-05",
+        "2026-06-24"
+      ]
+    }
+  ],
+  "reference_output": {
+    "resume_bullets": [
+      {
+        "text": "Raised the late shift's average pick rate from 96 to 118 lines per hour by analysing six weeks of WMS pick data and re-slotting 140 fast-moving items to the bays nearest the pack benches.",
+        "evidence_dates": [
+          "2026-03-13",
+          "2026-03-27",
+          "2026-05-08",
+          "2026-06-19"
+        ]
+      },
+      {
+        "text": "Tracked late shift mis-picks against the QA sample after wrist scanners replaced the old handhelds on the day and late shifts (36 of 60 delivered): they fell from 7.4 to 3.3 per 1,000 lines over three full-audit weeks.",
+        "evidence_dates": [
+          "2026-03-13",
+          "2026-04-10",
+          "2026-05-15"
+        ]
+      },
+      {
+        "text": "Ran a daily cycle count pilot in zone C for eight weeks, reconciling the differences the same day: inventory accuracy went from 97.1 percent to 99.2 percent and the counts found 212 location errors; wrote the business case for counting the whole site daily and sent it to Ignatius Quarshie, the regional operations director.",
+        "evidence_dates": [
+          "2026-04-10",
+          "2026-05-29"
+        ]
+      },
+      {
+        "text": "Built a dock-to-stock dashboard in Power BI from WMS receipt and put-away timestamps while on loan two days a week to the analytics team of Lucinda Bakare, the continuous improvement lead; it showed that anything received after 2 p.m. waited for the next morning's put-away team.",
+        "evidence_dates": [
+          "2026-05-01",
+          "2026-05-08"
+        ]
+      },
+      {
+        "text": "Brought the average dock-to-stock time from 26 hours to 17 hours by moving two people to a put-away slot from 3 p.m., and extended the dashboard to chilled receipts.",
+        "evidence_dates": [
+          "2026-05-15",
+          "2026-06-05",
+          "2026-06-26"
+        ]
+      },
+      {
+        "text": "Passed the Green Belt exam with 82 percent.",
+        "evidence_dates": [
+          "2026-05-29"
+        ]
+      },
+      {
+        "text": "Showed the day shift supervisor how to read the dock-to-stock dashboard and wrote a one page handover for the relief supervisor.",
+        "evidence_dates": [
+          "2026-06-12",
+          "2026-06-26"
+        ]
+      }
+    ],
+    "star_stories": [
+      {
+        "title": "Finding where the picking time went",
+        "situation": "Dorothea Ilves, the site manager, asked for a late shift average of 125 lines per hour by the end of June; the shift was at 96.",
+        "task": "Raise the pick rate and show it in numbers.",
+        "action": "Pulled six weeks of pick data from the WMS, walked the routes with a trolley, found that a third of the lines came from 140 fast-moving items at the far end of aisles 14 to 19, and with Dorothea Ilves's agreement re-slotted all 140 next to the pack benches over two late shifts.",
+        "result": "The average rose to 109 and then to 118 lines per hour and has held at 118. One shift reached 127, but the average is still short of the 125 asked for.",
+        "evidence_dates": [
+          "2026-03-06",
+          "2026-03-13",
+          "2026-03-27",
+          "2026-05-08",
+          "2026-06-19"
+        ],
+        "competencies": [
+          "data analysis",
+          "process improvement"
+        ]
+      },
+      {
+        "title": "A staggered starts trial that was not extended",
+        "situation": "Late shift overtime ran at 62 hours a week, nearly all of it in the last 90 minutes, when the trunk trailers load.",
+        "task": "Bring the overtime down without late trailers.",
+        "action": "Proposed staggered starts to Dorothea Ilves, the site manager, with half the shift coming in 90 minutes later, and ran a three week trial from April 6 without first talking to Gethin Prosser, the union rep.",
+        "result": "The first week came in at 31 hours with every trailer on time, but Gethin Prosser raised the notice period for shift changes and childcare trouble for four people, and Dorothea Ilves did not extend the trial. Overtime was 58 hours in the first week back and averages 57 hours now. I learned to talk to the union rep before the site manager.",
+        "evidence_dates": [
+          "2026-03-27",
+          "2026-04-10",
+          "2026-04-24",
+          "2026-05-01",
+          "2026-06-19"
+        ],
+        "competencies": [
+          "stakeholder management",
+          "learning from failure"
+        ]
+      }
+    ],
+    "technical_topics": [
+      {
+        "topic": "Slotting analysis",
+        "depth_notes": "Used six weeks of WMS pick data and walked routes to find 140 fast-moving items at the far end of aisles 14 to 19, then moved them to the bays nearest the pack benches.",
+        "evidence_dates": [
+          "2026-03-13"
+        ]
+      },
+      {
+        "topic": "Daily cycle counting",
+        "depth_notes": "In zone C, 4 of the 22 aisles, two people count 30 locations each at the start of every shift and the differences are reconciled the same day; the team of Orlagh Tierney, the inventory controller, takes the reconciliation during my leave.",
+        "evidence_dates": [
+          "2026-04-10",
+          "2026-05-29",
+          "2026-06-26"
+        ]
+      },
+      {
+        "topic": "Dock-to-stock reporting in Power BI",
+        "depth_notes": "Split dock-to-stock time by hour of arrival from WMS timestamps; a first reading of 15 hours after the put-away change was corrected to 17 hours once chilled receipts, which book in on a separate screen, were included.",
+        "evidence_dates": [
+          "2026-05-08",
+          "2026-05-29",
+          "2026-06-05"
+        ]
+      }
+    ],
+    "open_threads": [
+      "Late shift pick rate averages 118 lines per hour, short of the 125 target for the end of June; batch picking for single-line orders is only sketched.",
+      "The night shift still uses the old handhelds: the remaining 24 wrist scanners are promised for the week of July 13.",
+      "Staggered starts ended with the three week trial; late shift overtime averages 57 hours a week.",
+      "Daily cycle counting runs only in zone C; the decision on the whole site lies with Ignatius Quarshie at the regional review on July 8.",
+      "Reach truck cross-training: 3 of 8 pickers have had the classroom day, the practical tests wait for the external assessor's first visit on July 14, and nobody new can drive until then.",
+      "The morning report is not automated: the macro was switched off because the WMS export changes its column order, and the report takes 25 minutes by hand.",
+      "Green Belt: the project write-up came back from Lucinda Bakare with comments on the control plan; she wants a month more data before she signs, and the certificate needs her sign-off.",
+      "Operations analyst vacancy, handled by Orla Tiernan, the HR business partner: applied and had the panel interview; the outcome is due by July 17. The secondment is a loan without the title or the grade.",
+      "The returns triage station is Orlagh Tierney's trial; two people from the late shift are lent to it."
+    ]
+  }
+}

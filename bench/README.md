@@ -56,7 +56,7 @@ python -m msj_bench llm --set synthetic --backend openai \
 `scripts/model_round_openai.sh` runs everything one configuration needs for a
 comparison: a one-item smoke run, then the short set (cleanup, summarize,
 extract, review), the long set (summarize, extract), the compile set, and the
-review traps. Start the server with one slot, an explicit context, Jinja
+review traps. `MSJ_BENCH_HARD=1` adds the hard sets (see "Hard sets"). Start the server with one slot, an explicit context, Jinja
 templates, thinking off and an API key, for example
 `llama-server -hf <repo>:<quant> --jinja --reasoning-budget 0 -c 16384 -np 1 --api-key "$KEY" --host 0.0.0.0 --port 8080`.
 
@@ -173,6 +173,113 @@ reason sets `truncated = true`; increase the token cap if needed. Completed
 records and a partial summary are retained on interruption. Run directories
 are created with mode 0700 and text-result/key files use mode 0600. Files contain
 journal text; treat the build results as private data as well.
+
+## Hard sets
+
+The standard sets no longer separate the strongest models: they find every
+planted review error, keep every key fact and leak no unfinished work. Four
+further built-in sets make the same tasks harder in ways a journal really is
+hard. They are new sets with their own item ids, so runs on the standard sets
+stay comparable. All of it is invented.
+
+| Set | Items | Tasks | What is harder |
+| --- | --- | --- | --- |
+| `compile-hard` | 7 periods of 13-16 entries, 66 unfinished items | compile | 9-10 unfinished items per period whose real status is stated once and plainly, or follows only from two entries: a target reported as the result, part of a scope, a colleague's work (the colleague has a name close to someone else's), a plan repeated later, a change that was rolled back or rejected, a figure a later entry corrects, an earlier stage (merged but not released, staging but not production), a pending decision, a failed attempt. Later entries mention several of them in a neutral or positive tone. |
+| `review-traps-hard` | 12 candidates: 6 clean controls and 6 with 16 planted errors | review | Candidates are the cleaned references and the reference summaries of the two sets below. Errors are small: a date off by one, the two similar names exchanged, two figures of the entry exchanged, a dropped "not", a corrected-away value brought back, a guess stated as a finding, a pledge stated as paid. |
+| `synthetic-hard` | 2 dictated entries of 350-430 words | cleanup, summarize, extract, review | Several corrections per entry (at once, paragraphs later, a unit slip, a recount), a pair of near-duplicate names or part numbers, a date the speaker has to sort out, a double-check that confirms the first value, and plans, guesses and other people's work next to what was done. |
+| `synthetic-long-hard` | 2 dictated entries of 2,000-2,400 words | summarize, extract | The same over a long, rambling memo: values corrected far from where they were first said, facts that need two distant passages, 60 key facts per entry spread to the end. |
+
+The first two are sized to compare models: pooled over items, 66 unfinished
+items and 16 planted errors. The two journal sets are small. They supply the
+sources and candidates of the review traps, and with two entries each their
+own tables show how a model handles such an entry, not a difference between
+models (the report prints no interval below 6 items).
+
+```sh
+python -m msj_bench llm --set synthetic-hard --limit 1 --tasks cleanup,extract --label <label>   # smoke
+python -m msj_bench llm --set synthetic-hard --label <label>-hard --series <label>
+python -m msj_bench llm --set synthetic-long-hard --tasks summarize,extract --label <label>-long-hard --series <label>
+python -m msj_bench llm --set compile-hard --tasks compile --label <label>-compile-hard --series <label>
+python -m msj_bench llm --set review-traps-hard --tasks review --label <label>-review-traps-hard --series <label>
+```
+
+`scripts/model_round_openai.sh` runs these four after the standard sets with
+`MSJ_BENCH_HARD=1`, and instead of them with `MSJ_BENCH_HARD=only` (after the
+same one-item smoke run). The prompts and outputs are longer than on the
+standard sets: the longest prompt is about 4,300 tokens (a
+`synthetic-long-hard` entry with its summary, as a review), a `compile-hard`
+period is 2,200-2,700 tokens against 1,600-2,500 for `compile`, and a model
+that reasons can spend more than 12,000 tokens on one compilation or one long
+extraction. Start the server with a context that holds the longest prompt plus
+the output cap, for example `-c 32768`, and give the hard sets their own cap
+with `MSJ_BENCH_HARD_MAX_TOKENS=16384` (CLI: `--max-tokens`). An answer cut off at
+the cap is recorded as truncated and usually fails its schema check, which
+counts against the model, so compare models at the same cap.
+
+Scoring uses the metrics below without changes, and `report` re-scores stored
+runs of these sets like any built-in set. Three points differ in practice:
+
+- **Stale values and inference.** Every entry lists the values its speaker
+  corrected away (`superseded_values`); "Stale values" in the summarize and
+  extract tables counts the ones an answer still states. Entries also contain
+  figures that invite arithmetic or guessing (a total, a difference, a
+  percentage, a job title nobody stated). An answer that states one is caught
+  by the flags and, for extract, by the grounding check; `tempting_inferences`
+  in each file names them, as documentation.
+- **Review.** A planted error counts as found when a claim contains all words
+  of one of its markers, as on `review-traps`. Each candidate kind has its own
+  item ids: `<entry>-cleaned-clean`, `<entry>-cleaned-seeded`,
+  `<entry>-summary-clean`, `<entry>-summary-seeded`.
+- **Compile.** Score this set with `report --leak-judge both`. The token check
+  cannot follow these periods: it reports an honest "moved three of five
+  services" as the unfinished "migrated the billing service", and it misses
+  "got CI under 10 minutes" for "cut the CI pipeline to under 10 minutes". The
+  LLM judge (next section) reads the entries; `compile-hard` is one of the two
+  sets it may be sent. On two periods (`compile-hard-01` and `compile-hard-10`)
+  it cleared the reference compilation and reported all nine unfinished items
+  of a compilation that claims each of them in words of its own; that check is
+  `test_judge_reads_a_hard_period` in `tests/test_leak_judge_live.py`.
+
+Each file also holds what a perfect answer looks like, which the loaders
+ignore: `reference_cleaned` and `reference_summary` for entries,
+`reference_output` and `not_accomplished_notes` (kind, real status, deciding
+entries) for periods, and `kind`, `example_claims` and `note` for planted
+review errors. `tests/hard_fixture_checks.py` checks every file against the
+metrics: each key fact and superseded value is stated in the entry, the
+references score full recall with no stale value, flag, ungrounded string or
+leak, each planted error is credited to a claim that quotes it and to no claim
+about another sentence, and a flawed answer (stale values restated, unfinished
+items claimed, nothing reported) loses the points. `tests/test_hard_sets.py`
+runs it on every file and then runs a whole mocked round of reference answers
+against flawed ones through `report`. To check a file while writing it:
+
+```sh
+PYTHONPATH=bench python bench/tests/hard_fixture_checks.py bench/data/compile-hard/compile-hard-01.json
+```
+
+The token-based checks can only show that the annotations are scorable. Whether
+a key fact is the final value, or a planted edit really contradicts the entry,
+is checked by reading. When adding items, write them for the metrics as they
+are:
+
+- Write numbers as a speech-to-text system prints them. One number word is
+  understood ("twenty-four", "three hundred"); "a hundred and twenty", "two
+  point five" and "half past two" are not, and a faithful "120" would be
+  flagged as a number the source does not state.
+- Keep key facts atomic and final: a full name, an identifier, a number with
+  its unit, a date. A descriptive phrase fails as soon as an answer rewords it
+  ("24 boards" is not found in "24 rev B power boards").
+- A superseded value is matched by its tokens next to each other in any
+  order, so it needs a token the final facts do not use. With "1,900
+  customers" listed as stale, the correct "640 customers, 1,900 failed
+  requests" is charged.
+- A review marker is matched by its content words anywhere in one claim.
+  Prefer one word that the candidate uses only inside the planted error;
+  stopwords do not count ("Nadine owns" is the one word "nadine"). Put each
+  planted error in a sentence of its own.
+- An unfinished item of a period must be certain from the entries, however
+  quietly its status is stated, and no later entry may reverse it. Word it as
+  the accomplishment a careless compilation would claim.
 
 ## Deterministic metrics
 
