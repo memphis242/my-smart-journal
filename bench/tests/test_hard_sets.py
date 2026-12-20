@@ -126,7 +126,7 @@ def test_a_round_over_the_hard_sets_separates_the_reference_answers_from_flawed_
                          "--series", series, "--out-dir", str(out)]) == 0
             runs.append(str(next(out.iterdir())))
     _printed = capsys.readouterr()
-    assert main(["report", *runs, "--baseline", "reference", "--out-dir", str(tmp_path / "comparison")]) == 0
+    assert main(["report", *runs, "--baseline", "reference", "--leak-judge", "procedural", "--out-dir", str(tmp_path / "comparison")]) == 0
     report = capsys.readouterr().out
     assert "stored metrics kept" not in report
 

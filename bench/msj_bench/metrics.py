@@ -875,7 +875,8 @@ SUPERSEDED_MARKERS: Final = (("corrected", "from"), ("revised", "from"), ("super
 # A multi-word capitalized name with a possessive ("Teodor Marsh's"), which credits the noun phrase it governs to
 # that person. The phrase ends at the next clause boundary.
 OTHER_OWNER_RE: Final = re.compile(r"\b(?:[A-Z][\w-]*\s+)+[A-Z][\w-]*['\u2019]s\b")
-CLAUSE_BREAK_RE: Final = re.compile(r"[,;]|\b(?:and|then)\b", re.IGNORECASE)
+# A comma between digits is a thousands separator ("40,000"), not a clause break.
+CLAUSE_BREAK_RE: Final = re.compile(r"(?<!\d),|,(?!\d)|;|\b(?:and|then)\b", re.IGNORECASE)
 NOT_AN_OWNER: Final = frozenset(("january", "february", "march", "april", "may", "june", "july", "august", "september",
                                  "october", "november", "december", "monday", "tuesday", "wednesday", "thursday",
                                  "friday", "saturday", "sunday", "today", "yesterday", "tomorrow"))
