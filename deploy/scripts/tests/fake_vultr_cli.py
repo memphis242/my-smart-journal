@@ -19,6 +19,11 @@ State keys, all optional:
   "create_dup"      list of resource kinds ("instance", "ssh-key", "firewall-group", "block")
                     whose create adds a second record with the same name.
   "create_then_fail" true: `instance create` records the instance, then exits 1.
+  "pending_polls"   N: an instance or volume created by this fake reports "pending" (instance
+                    also main_ip 0.0.0.0) for its first N `get` calls, then "active".
+  "paged"           list of `listing` keys whose `meta.links.next` is non-empty.
+  "config_error"    true: every call except `version` first prints "Error Reading in file: ..."
+                    on stdout, as vultr-cli 3.8.0 does without ~/.vultr-cli.yaml.
 `version` is not logged: the script runs it before any account call.
 """
 
@@ -74,12 +79,24 @@ def new_id(prefix: str) -> str:
 
 def listing(key: str, items: list[Any]) -> dict[str, Any]:
     meta_key = "Meta" if key == "ssh_keys" else "meta"
-    return {key: items or None, meta_key: {"total": len(items), "links": {"next": "", "prev": ""}}}
+    nxt = "cursor-2" if key in st.get("paged", []) else ""
+    return {key: items or None, meta_key: {"total": len(items), "links": {"next": nxt, "prev": ""}}}
+
+
+def pending(ident: str) -> bool:
+    """True while <ident> is still in its pending phase; each call uses up one poll."""
+    left = st.setdefault("pending", {}).get(ident, 0)
+    if left > 0:
+        st["pending"][ident] = left - 1
+        return True
+    return False
 
 
 def out(doc: Any) -> None:
     with open(state_path, "w", encoding="utf-8") as fh:
         json.dump(st, fh)
+    if st.get("config_error"):
+        sys.stdout.write("Error Reading in file: /home/fake/.vultr-cli.yaml\n")
     for prefix, key in st.get("drop_key", {}).items():
         if line.startswith(prefix) and isinstance(doc, dict):
             doc.pop(key, None)
@@ -160,6 +177,7 @@ elif cmd == "instance" and sub == "create":
         "user_data": base64.b64encode((opt("--userdata") or "").encode()).decode(),
     }
     st["instances"].append(inst)
+    st.setdefault("pending", {})[inst["id"]] = st.get("pending_polls", 0)
     if "instance" in st.get("create_dup", []):
         st["instances"].append({**inst, "id": new_id("inst")})
     if st.get("create_then_fail"):
@@ -169,7 +187,10 @@ elif cmd == "instance" and sub == "create":
         sys.exit(1)
     out({"instance": {**inst, "default_password": "FAKE-ROOT-PASSWORD-0000"}})
 elif cmd == "instance" and sub == "get":
-    out({"instance": find(st["instances"], argv[2])})
+    found = find(st["instances"], argv[2])
+    if pending(found["id"]):
+        found = {**found, "status": "pending", "main_ip": "0.0.0.0"}
+    out({"instance": found})
 elif cmd == "instance" and sub == "user-data":
     out({"user_data": {"data": find(st["instances"], argv[3])["user_data"]}})
 elif cmd == "block-storage" and sub == "list":
@@ -185,11 +206,15 @@ elif cmd == "block-storage" and sub == "create":
         "attached_to_instance": "",
     }
     st["blocks"].append(blk)
+    st.setdefault("pending", {})[blk["id"]] = st.get("pending_polls", 0)
     if "block" in st.get("create_dup", []):
         st["blocks"].append({**blk, "id": new_id("blk")})
     out({"block": blk})
 elif cmd == "block-storage" and sub == "get":
-    out({"block": find(st["blocks"], argv[2])})
+    found = find(st["blocks"], argv[2])
+    if pending(found["id"]):
+        found = {**found, "status": "pending"}
+    out({"block": found})
 elif cmd == "block-storage" and sub == "attach":
     find(st["blocks"], pos[0])["attached_to_instance"] = opt("--instance")
     out({})

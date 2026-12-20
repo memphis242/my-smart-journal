@@ -55,7 +55,7 @@ its message. The usual suspects for each step:
 
 | Step | Usual cause |
 |---|---|
-| 2, 6 | `vultr-provision.sh` fails: read its message (it passes on `vultr-cli`'s own error). An authorization error usually means the API key's Access Control does not list this PC's current IPv4 `/32` or home IPv6 `/64`. `apply` refusing because a volume `msj-data` exists is deliberate: see runbook section 7, Restore C. |
+| 2, 6 | `vultr-provision.sh` fails: read its message (it passes on `vultr-cli`'s own error). An authorization error usually means the API key's Access Control does not list this PC's current IPv4 `/32` or home IPv6 `/64`. `apply` refusing because a volume `msj-data` exists is deliberate: see runbook section 7, Restore C. If an `apply` was interrupted after it created the volume, rerun it with `--reuse-volume` (and `--allow-existing-instance` once the instance exists). The script needs `vultr-cli` 3.8 or newer but below 4. |
 | 6 | No peer appears: the setup key was used or expired. Fix it from the Vultr console. |
 | 7 | `nc` says "refused": a firewall layer is missing. Recheck step 3 and `firewall-cmd --get-active-zones`. |
 | 12 | No certificate: the token is on the wrong zone, the record is proxied, or `MSJ_HOSTNAME` has a typo. |

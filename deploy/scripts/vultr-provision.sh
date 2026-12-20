@@ -46,7 +46,7 @@
 #     the metadata service for the life of the instance. The runbook makes it
 #     single-use, one-day and revoked after first boot.
 #
-# Requires: vultr-cli 3.x (tested with v3.8.0), jq, flock (for apply).
+# Requires: vultr-cli >= 3.8 and < 4 (only 3.8.0 is verified), jq, flock (for apply).
 # jq programs use $name variables inside single quotes on purpose.
 # shellcheck disable=SC2016
 set -Eeuo pipefail
@@ -73,11 +73,30 @@ readonly RULE_SUBNET=192.0.2.1
 readonly RULE_SIZE=32
 readonly RULE_ACTION=accept
 readonly PLACEHOLDER=REPLACE_WITH_ONE_OFF_SETUP_KEY
-readonly WAIT_INSTANCE_S=600
-readonly WAIT_VOLUME_S=300
-readonly POLL_S=10
+WAIT_INSTANCE_S=600
+WAIT_VOLUME_S=300
+POLL_S=10
+# The test suite shortens the waits with VULTR_PROVISION_TEST_MODE=1 plus
+# VULTR_PROVISION_POLL_S, VULTR_PROVISION_WAIT_INSTANCE_S and
+# VULTR_PROVISION_WAIT_VOLUME_S (whole seconds, 1 to 600). Without the mode
+# variable those are ignored.
+if [[ ${VULTR_PROVISION_TEST_MODE:-} == 1 ]]; then
+  for _v in POLL_S WAIT_INSTANCE_S WAIT_VOLUME_S; do
+    _o=VULTR_PROVISION_$_v
+    if [[ -n ${!_o:-} ]]; then
+      if [[ ! ${!_o} =~ ^[1-9][0-9]{0,2}$ ]] || (( ${!_o} > 600 )); then
+        printf 'vultr-provision: %s must be a whole number of seconds from 1 to 600, got "%s"\n' "$_o" "${!_o}" >&2
+        exit 64
+      fi
+      printf -v "$_v" '%s' "${!_o}"
+    fi
+  done
+  unset _v _o
+fi
+readonly WAIT_INSTANCE_S WAIT_VOLUME_S POLL_S
 readonly MAX_USERDATA_BYTES=65536
 readonly REQUIRED_CLI_MAJOR=3
+readonly REQUIRED_CLI_MIN_MINOR=8
 
 # ---- Messages and plumbing -----------------------------------------------
 die() { printf 'vultr-provision: %s\n' "$*" >&2; exit 1; }
@@ -105,16 +124,29 @@ trap 'on_err "$LINENO" "$?"' ERR
 
 usage() { awk 'NR >= 3 { if (/^#/) { sub(/^# ?/, ""); print } else exit }' "${BASH_SOURCE[0]}"; }
 
+# redact <text>: the text with the API key replaced.
+redact() {
+  local s=$1
+  if [[ -n ${VULTR_API_KEY:-} ]]; then s=${s//"$VULTR_API_KEY"/'[redacted]'}; fi
+  printf '%s' "$s"
+}
+
 # vultr-cli's stderr, printable, redacted of the API key, bounded.
 safe_err() {
   local s
   s=$(head -c 2000 "$errfile" | tr -d '\000-\010\013-\037')
-  if [[ -n ${VULTR_API_KEY:-} ]]; then s=${s//"$VULTR_API_KEY"/'[redacted]'}; fi
+  s=$(redact "$s")
   printf '%s' "${s:0:700}"
 }
 
+# vultr-cli 3.8.0 reads ~/.vultr-cli.yaml and, when that file is absent, prints
+# this line on stdout before any JSON, which breaks every parse.
+readonly CONFIG_READ_ERROR='Error Reading in file:'
+readonly CONFIG_FIX='Create an empty config file with: (umask 077; : > ~/.vultr-cli.yaml) and rerun. Do not put the API key in it.'
+
 VOUT=""        # stdout of the last vultr-cli call
 VERR=""        # failure description of the last failed vultr-cli call
+VERR_UPSTREAM="" # vultr-cli's own (redacted) stderr for that failure
 CUR_OP=""      # operation name of the last vultr-cli call
 CUR_SECRET=0   # 1 when the last call's output may carry a secret
 
@@ -129,8 +161,15 @@ vcli_try() {
   CUR_OP=$what
   CUR_SECRET=${VCLI_SECRET:-0}
   VOUT=$(vultr-cli --output json "$@" 2>"$errfile") || rc=$?
+  VERR_UPSTREAM=""
   if (( rc != 0 )); then
-    VERR="$what: vultr-cli exited with status $rc. vultr-cli said: \"$(safe_err)\""
+    VERR_UPSTREAM=$(safe_err)
+    VERR="$what: vultr-cli exited with status $rc. vultr-cli said: \"$VERR_UPSTREAM\""
+    VOUT=""
+    return 1
+  fi
+  if [[ $VOUT == "$CONFIG_READ_ERROR"* ]]; then
+    VERR="$what: vultr-cli printed \"$CONFIG_READ_ERROR\" on stdout, which corrupts its JSON. It could not read its config file. $CONFIG_FIX"
     VOUT=""
     return 1
   fi
@@ -138,30 +177,36 @@ vcli_try() {
     if (( CUR_SECRET )); then
       VERR="$what: vultr-cli exited 0 but its output (${#VOUT} characters, not shown because it may hold a secret) is not JSON. The vultr-cli output format may differ from what this script expects."
     else
-      VERR="$what: vultr-cli exited 0 but its output is not JSON (first 200 characters: \"${VOUT:0:200}\"). The vultr-cli output format may differ from what this script expects."
+      local shown
+      shown=$(redact "$(printf '%s' "$VOUT" | tr -d '\000-\010\013-\037')")
+      VERR="$what: vultr-cli exited 0 but its output is not JSON (first 200 characters: \"${shown:0:200}\"). The vultr-cli output format may differ from what this script expects."
     fi
     VOUT=""
     return 1
   fi
 }
 
-# auth_hint <error text>: the Access Control advice, only for an authorization failure.
+# auth_hint: the Access Control advice, only when vultr-cli's own error text
+# (VERR_UPSTREAM) looks like an authorization failure: an HTTP status 401 or 403
+# named as a status, or the words unauthorized, forbidden or invalid API token.
+# Identifiers elsewhere in the message never count.
+readonly AUTH_ERR_RE='(http|status|code|error)[^[:alnum:]]{0,3}(401|403)([^[:alnum:]]|$)|(^|[^[:alnum:]])(401|403)[[:space:]]+(unauthorized|forbidden)|unauthorized|forbidden|invalid api (token|key)'
 auth_hint() {
-  local lower=${1,,}
-  if [[ $lower =~ (^|[^0-9])(401|403)([^0-9]|$)|unauthorized|forbidden ]]; then
+  local lower=${VERR_UPSTREAM,,}
+  if [[ $lower =~ $AUTH_ERR_RE ]]; then
     printf '\n  Next: check VULTR_API_KEY is valid and that its Access Control (Vultr console > Account > API) allows this PC'"'"'s current public IP (v4 or v6): its IPv4 /32 and the home IPv6 /64, then rerun.'
   fi
 }
 
 # vcli <what> <args...>: as vcli_try, but a failure ends the script.
 vcli() {
-  vcli_try "$@" || die "$VERR$(auth_hint "$VERR")"
+  vcli_try "$@" || die "$VERR$(auth_hint)"
 }
 
 # vcli_create <what> <args...>: as vcli for a call that creates a billable or
 # lasting resource; a failure may still have created it.
 vcli_create() {
-  vcli_try "$@" || die "$VERR$(auth_hint "$VERR")
+  vcli_try "$@" || die "$VERR$(auth_hint)
   The request may have been accepted despite this error: run '$0 inventory' and delete any stray resource before rerunning."
 }
 
@@ -225,27 +270,34 @@ confirm() {
 
 # ---- Input validation ----------------------------------------------------
 check_tools() {
-  local vout major cfg
+  local vout major minor cfg
   command -v vultr-cli >/dev/null || die "vultr-cli is not on PATH. Install it (https://github.com/vultr/vultr-cli/releases) and rerun."
   command -v jq >/dev/null || die "jq is not on PATH. Install it with your package manager and rerun."
   if [[ $CMD == apply ]]; then
     command -v flock >/dev/null || die "flock is not on PATH (util-linux). Install it and rerun."
   fi
 
-  # The JSON shapes this script reads are those of vultr-cli 3.x.
+  # The JSON shapes this script reads are those of vultr-cli 3.8.x (only 3.8.0
+  # is verified); a 3.x release below 3.8 or any 4.x is refused.
   vout=$(vultr-cli version 2>&1) || die "vultr-cli version failed: ${vout:0:300}"
-  [[ $vout =~ [Vv]ultr-[Cc][Ll][Ii][[:space:]]+v?([0-9]+)\.[0-9]+\.[0-9]+ ]] \
-    || die "could not read a version number from \"vultr-cli version\" (first 200 characters: \"${vout:0:200}\"). This script supports vultr-cli ${REQUIRED_CLI_MAJOR}.x."
+  [[ $vout =~ [Vv]ultr-[Cc][Ll][Ii][[:space:]]+v?([0-9]+)\.([0-9]+)\.[0-9]+ ]] \
+    || die "could not read a version number from \"vultr-cli version\" (first 200 characters: \"${vout:0:200}\"). This script supports vultr-cli ${REQUIRED_CLI_MAJOR}.${REQUIRED_CLI_MIN_MINOR} up to (not including) $((REQUIRED_CLI_MAJOR + 1)), with only 3.8.0 verified."
   major=${BASH_REMATCH[1]}
-  (( major == REQUIRED_CLI_MAJOR )) \
-    || die "vultr-cli major version $major is not supported (this script reads the JSON of ${REQUIRED_CLI_MAJOR}.x, tested with 3.8.0). Install a ${REQUIRED_CLI_MAJOR}.x release (https://github.com/vultr/vultr-cli/releases) and rerun."
+  minor=${BASH_REMATCH[2]}
+  (( major == REQUIRED_CLI_MAJOR && minor >= REQUIRED_CLI_MIN_MINOR )) \
+    || die "vultr-cli $major.$minor is not supported: this script needs >= ${REQUIRED_CLI_MAJOR}.${REQUIRED_CLI_MIN_MINOR} and < $((REQUIRED_CLI_MAJOR + 1)) (it reads the JSON of that series; only 3.8.0 is verified). Install a supported release (https://github.com/vultr/vultr-cli/releases) and rerun."
 
   # A config-file api-key silently overrides the environment variable.
   for cfg in "$HOME/.vultr-cli.yaml" "${XDG_CONFIG_HOME:-$HOME/.config}/vultr-cli.yaml"; do
-    if [[ -f $cfg ]] && grep -Eq '^[[:space:]]*["'"'"']?api-key["'"'"']?[[:space:]]*:' -- "$cfg"; then
+    if [[ -f $cfg ]] && grep -Eiq '^[[:space:]]*["'"'"']?api-key["'"'"']?[[:space:]]*:' -- "$cfg"; then
       die "$cfg holds an api-key entry, which would override VULTR_API_KEY and keep a standing key in a file. Remove that line (keep the key in your password manager) and rerun."
     fi
   done
+  # With ~/.vultr-cli.yaml absent, vultr-cli 3.8.0 does not read the XDG file
+  # and prints \"$CONFIG_READ_ERROR\" on stdout, which corrupts its JSON.
+  if [[ ! -e $HOME/.vultr-cli.yaml && -e ${XDG_CONFIG_HOME:-$HOME/.config}/vultr-cli.yaml ]]; then
+    die "$HOME/.vultr-cli.yaml does not exist but ${XDG_CONFIG_HOME:-$HOME/.config}/vultr-cli.yaml does; vultr-cli $major.$minor then prints \"$CONFIG_READ_ERROR\" on stdout and corrupts its JSON. $CONFIG_FIX"
+  fi
 
   if [[ -z ${VULTR_API_KEY:-} ]]; then
     if [[ -t 0 && -t 2 ]]; then
@@ -298,6 +350,9 @@ acquire_lock() {
   local lockfile=${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/vultr-provision-$UID.lock
   # Append mode never truncates a file someone else planted at this path.
   exec {LOCK_FD}>>"$lockfile" || die "cannot open the lock file $lockfile."
+  # Judge the opened file itself, so a swap of the path cannot slip past.
+  [[ -f /dev/fd/$LOCK_FD && $(stat -L -c %u "/dev/fd/$LOCK_FD") == "$UID" ]] \
+    || die "the lock file $lockfile is not a regular file owned by you (uid $UID). Remove it, or point XDG_RUNTIME_DIR at a directory you own, and rerun."
   flock -n "$LOCK_FD" || die "another vultr-provision.sh apply holds the lock $lockfile. Wait for it to finish (or check '$0 inventory' if one was killed), then rerun."
 }
 
@@ -344,15 +399,15 @@ preflight() {
   if [[ -n $region && -n $plan ]]; then
     vcli "list plan availability in $REGION" regions availability "$REGION"
     # vultr-cli prints {"available_plans":{"available_plans":[...]}}; a flat
-    # {"available_plans":[...]} or {"plans":[...]} is read as well.
-    avail=$(J "$VOUT" '[(if (.available_plans | type) == "object" then .available_plans.available_plans
-                         elif (.available_plans | type) == "array" then .available_plans
-                         else .plans end // [])[] | if type=="string" then . else .id end] | join(" ")')
-    n=$(J "$plan" --arg r "$REGION" '[(.locations // [])[] | select(. == $r)] | length')
-    if [[ " $avail " == *" $PLAN_ID "* ]]; then
+    # {"available_plans":[...]} is read as well. Any other shape, and an empty
+    # list, is a failure: the plan's own location list is not a substitute.
+    avail=$(J "$VOUT" '(.available_plans? // null)
+                       | (if type == "object" then .available_plans else . end)
+                       | if type == "array" then map(if type == "string" then . else .id end) | join(" ") else empty end // ""')
+    if [[ -z $avail ]]; then
+      pf fail "the regional availability reply for $REGION is empty or not in a recognised shape, so plan $PLAN_ID cannot be confirmed. Check the plan in the console (RUNBOOK section 3)."
+    elif [[ " $avail " == *" $PLAN_ID "* ]]; then
       pf ok "plan $PLAN_ID is available in $REGION (regional availability list)"
-    elif [[ -z $avail && $n -gt 0 ]]; then
-      pf ok "plan $PLAN_ID lists $REGION among its locations (the regional availability list was empty)"
     else
       pf fail "plan $PLAN_ID is not available in $REGION right now. Try another region or check again later."
     fi
@@ -458,11 +513,12 @@ instance_ready() {
   printf '%s' "$VOUT" | jq -e '.instance | (.status=="active") and (.power_status=="running") and ((.main_ip // "0.0.0.0") != "0.0.0.0")' >/dev/null
 }
 
+# wait_for <what> <timeout s> <extra advice or empty> <poll function>
 wait_for() {
-  local what=$1 timeout=$2 waited=0
-  shift 2
+  local what=$1 timeout=$2 advice=$3 waited=0
+  shift 3
   until "$@"; do
-    (( waited < timeout )) || die "timed out after ${timeout}s waiting for $what. The resource may still become ready: check it in the console or with '$0 inventory', then rerun apply (with --allow-existing-instance if the instance exists)."
+    (( waited < timeout )) || die "timed out after ${timeout}s waiting for $what. The resource may still become ready: check it in the console or with '$0 inventory', then rerun apply (with --allow-existing-instance if the instance exists).${advice:+ $advice}"
     sleep "$POLL_S"
     waited=$((waited + POLL_S))
   done
@@ -495,7 +551,7 @@ adopt_instance() {
   [[ $inst_fw == "$FW_ID" ]] || die "instance $HOST_LABEL ($EXISTING_INSTANCE) is attached to firewall group \"$inst_fw\", not $FW_GROUP ($FW_ID). Attach it first: vultr-cli instance update-firewall-group $EXISTING_INSTANCE --firewall-group-id $FW_ID"
   INSTANCE_ID=$EXISTING_INSTANCE
   log "Instance: adopting existing $HOST_LABEL ($INSTANCE_ID); not creating one."
-  wait_for "instance $INSTANCE_ID to be active" "$WAIT_INSTANCE_S" instance_ready
+  wait_for "instance $INSTANCE_ID to be active" "$WAIT_INSTANCE_S" "" instance_ready
 }
 
 create_instance() {
@@ -520,7 +576,7 @@ create_instance() {
   CUR_SECRET=0
   recheck_one "instance" "$INSTANCE_ID" '.label==$v' "$HOST_LABEL" instances instance list --per-page 500
   log "Instance: created $HOST_LABEL ($INSTANCE_ID); waiting for it to run (up to ${WAIT_INSTANCE_S}s)."
-  wait_for "instance $INSTANCE_ID to be active" "$WAIT_INSTANCE_S" instance_ready
+  wait_for "instance $INSTANCE_ID to be active" "$WAIT_INSTANCE_S" "" instance_ready
 }
 
 ensure_instance() {
@@ -528,6 +584,7 @@ ensure_instance() {
 }
 
 VOLUME_ID=""
+readonly RESUME_VOLUME_ADVICE="A volume this apply just created is still empty and can be resumed: rerun with --reuse-volume (together with --allow-existing-instance when the instance exists)."
 volume_active() {
   vcli "poll volume $VOLUME_ID" block-storage get "$VOLUME_ID"
   printf '%s' "$VOUT" | jq -e '.block.status=="active"' >/dev/null
@@ -556,7 +613,7 @@ gate_volume() {
   vol_region=$(J "$VOUT" '.block.region // ""')
   vol_attached=$(J "$VOUT" '.block.attached_to_instance // ""')
   if (( ! REUSE_VOLUME )) && [[ -z $EXISTING_INSTANCE || $vol_attached != "$EXISTING_INSTANCE" ]]; then
-    die "a volume labelled $VOL_LABEL ($EXISTING_VOLUME) already exists and may hold the ENCRYPTED JOURNAL. apply will not reuse it unless you say so. If the instance was lost and this volume is intact, rerun with --reuse-volume, then unlock it on the new box WITHOUT running luksFormat (RUNBOOK section 7, Restore C: instance gone, volume intact). If the volume is not wanted, delete it yourself first (this script never deletes)."
+    die "a volume labelled $VOL_LABEL ($EXISTING_VOLUME) already exists and may hold the ENCRYPTED JOURNAL. apply will not reuse it unless you say so. If the instance was lost and this volume is intact, or a volume created by an interrupted apply is being resumed, rerun with --reuse-volume, then unlock it on the new box WITHOUT running luksFormat (RUNBOOK section 7, Restore C: instance gone, volume intact). If the volume is not wanted, delete it yourself first (this script never deletes)."
   fi
   [[ $vol_region == "$REGION" ]] || die "volume $VOL_LABEL ($EXISTING_VOLUME) is in region \"$vol_region\", not $REGION; a volume attaches only within its region. Use the volume's region."
   [[ -z $vol_attached || $vol_attached == "$EXISTING_INSTANCE" ]] || die "volume $VOL_LABEL ($EXISTING_VOLUME) is attached to a different instance ($vol_attached); detach it in the console first."
@@ -580,14 +637,14 @@ ensure_volume() {
     (( vol_size == VOL_GB )) || warn "volume $VOL_LABEL is $vol_size GB, not the runbook's $VOL_GB GB."
     log "Volume: reusing existing $VOL_LABEL ($VOLUME_ID)."
   fi
-  wait_for "volume $VOLUME_ID to be active" "$WAIT_VOLUME_S" volume_active
+  wait_for "volume $VOLUME_ID to be active" "$WAIT_VOLUME_S" "$RESUME_VOLUME_ADVICE" volume_active
   vcli "get volume $VOLUME_ID" block-storage get "$VOLUME_ID"
   if [[ $(J "$VOUT" '.block.attached_to_instance // ""') == "$INSTANCE_ID" ]]; then
     log "Volume: already attached to $HOST_LABEL."
     return
   fi
   vcli "attach volume $VOLUME_ID live to instance $INSTANCE_ID" block-storage attach "$VOLUME_ID" --instance "$INSTANCE_ID" --live
-  wait_for "volume $VOLUME_ID to show as attached" "$WAIT_VOLUME_S" volume_attached
+  wait_for "volume $VOLUME_ID to show as attached" "$WAIT_VOLUME_S" "$RESUME_VOLUME_ADVICE" volume_attached
   log "Volume: attached live to $HOST_LABEL."
 }
 

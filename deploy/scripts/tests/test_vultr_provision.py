@@ -13,6 +13,7 @@ import fcntl
 import json
 import os
 import pty
+import select
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -41,7 +42,12 @@ INERT_RULE: dict[str, Any] = {
     "action": "accept",
 }
 
-pytestmark = pytest.mark.skipif(shutil.which("jq") is None, reason="jq is required by the script")
+
+@pytest.fixture(autouse=True)
+def require_jq() -> None:
+    """The script needs jq; its absence fails the suite instead of skipping it."""
+    if shutil.which("jq") is None:
+        pytest.fail("jq is not installed, so none of the vultr-provision tests can run; install jq")
 
 
 def base_state() -> dict[str, Any]:
@@ -139,6 +145,7 @@ class Env:
         self.work.mkdir()
         self.run_dir = root / "run"
         self.run_dir.mkdir()
+        self.extra_env: dict[str, str] = {}
         self.userdata = self.userdata_file()
         self.pubkey = self.pubkey_file()
 
@@ -183,6 +190,7 @@ class Env:
         }
         if api_key is not None:
             env["VULTR_API_KEY"] = api_key
+        env.update(self.extra_env)
         return env
 
     def result(self, rc: int, out: str) -> Result:
@@ -675,6 +683,20 @@ def test_config_file_without_api_key_is_fine(env: Env) -> None:
     assert env.run(base_state(), "inventory").rc == 0
 
 
+def drain(fd: int) -> str:
+    """Everything currently readable from a pty master."""
+    chunks: list[bytes] = []
+    while select.select([fd], [], [], 0.2)[0]:
+        try:
+            data = os.read(fd, 4096)
+        except OSError:
+            break
+        if not data:
+            break
+        chunks.append(data)
+    return b"".join(chunks).decode(errors="replace")
+
+
 def test_api_key_is_prompted_for_on_a_terminal(env: Env) -> None:
     master, slave = pty.openpty()
     try:
@@ -687,11 +709,18 @@ def test_api_key_is_prompted_for_on_a_terminal(env: Env) -> None:
             text=True,
         )
         os.close(slave)
+        # Type the key only once the prompt is up, so echo is already off.
+        tty_text = ""
+        while "input hidden" not in tty_text:
+            assert select.select([master], [], [], 30)[0], f"no prompt appeared: {tty_text!r}"
+            tty_text += os.read(master, 4096).decode(errors="replace")
         os.write(master, (API_KEY + "\n").encode())
         out, _ = proc.communicate(timeout=60)
+        tty_text += drain(master)
     finally:
         os.close(master)
     res = env.result(proc.returncode, out)
+    assert API_KEY not in tty_text  # neither echoed back nor written to stderr
     assert res.rc == 0, res.out
     assert res.calls
     assert all(c["key_in_env"] for c in res.calls)
@@ -782,11 +811,13 @@ def test_access_control_hint_only_on_authorization_errors(env: Env, stderr: str,
 
 
 def test_unexpected_failure_is_reported_once(env: Env) -> None:
-    st = base_state()
-    st["nonjson"] = {"regions list": "[1,2"}
-    res = env.run(st, "plan", "--region", "ewr")
+    # An unguarded command substitution (stat) fails inside user-data validation.
+    stub = env.bin / "stat"
+    stub.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    stub.chmod(0o755)
+    res = env.run(base_state(), "verify", "--user-data", env.userdata)
     assert res.rc != 0
-    assert res.out.count("unexpected failure") <= 1
+    assert res.out.count("unexpected failure") == 1
 
 
 # ---- apply: adopting an instance -------------------------------------------------------
@@ -825,7 +856,7 @@ def test_adoption_refuses_when_the_firewall_group_is_missing(env: Env) -> None:
 
 
 def orphan_volume_state(**volume: Any) -> dict[str, Any]:
-    """Instance lost, volume intact (and still listed as attached to the dead instance's id)."""
+    """Instance lost, volume intact and detached; keyword arguments override volume fields."""
     st = deployed_state()
     st["instances"] = []
     st["blocks"][0]["attached_to_instance"] = ""
@@ -890,3 +921,170 @@ def test_reuse_volume_flag_is_apply_only(env: Env) -> None:
     res = env.run(base_state(), "plan", "--region", "ewr", "--reuse-volume")
     assert res.rc == 64
     assert res.calls == []
+
+
+# ---- plan availability shapes ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("shape", ["empty", "plans_key"])
+def test_plan_fails_on_an_empty_or_unrecognised_availability_reply(env: Env, shape: str) -> None:
+    st = base_state()  # the plan lists ewr among its locations, which must not rescue the check
+    if shape == "empty":
+        st["availability"]["ewr"] = []
+    else:
+        st["nonjson"] = {"regions availability": json.dumps({"plans": [PLAN]})}
+    res = env.run(st, "plan", "--region", "ewr")
+    assert res.rc != 0, res.out
+    assert "not in a recognised shape" in res.out
+
+
+# ---- authorization hint ------------------------------------------------------------------
+
+
+def test_access_control_hint_ignores_ids_containing_401(env: Env) -> None:
+    st = deployed_state()
+    st["instances"][0]["id"] = "inst-401-abc"
+    st["fail"] = {"instance get inst-401-abc": "502 bad gateway"}
+    res = env.run(st, "apply", "--region", "ewr", "--user-data", env.userdata, "--ssh-pubkey", env.pubkey,
+                  "--yes", "--allow-existing-instance")
+    assert res.rc != 0
+    assert "inst-401-abc" in res.out
+    assert "Access Control" not in res.out
+
+
+def test_access_control_hint_on_a_status_shaped_403(env: Env) -> None:
+    st = base_state()
+    st["fail"] = {"regions list": '{"error":"IP not allowed","status":403}'}
+    assert "Access Control" in env.run(st, "plan", "--region", "ewr").out
+
+
+# ---- vultr-cli config file ---------------------------------------------------------------
+
+
+def test_api_key_entry_is_detected_case_insensitively(env: Env) -> None:
+    (env.root / ".vultr-cli.yaml").write_text("API-KEY: NOT-THE-ENV-KEY\n", encoding="utf-8")
+    res = env.run(base_state(), "inventory")
+    assert res.rc != 0
+    assert res.calls == []
+
+
+def test_xdg_config_without_the_home_config_is_refused_with_the_fix(env: Env) -> None:
+    cfg = env.root / ".config" / "vultr-cli.yaml"
+    cfg.parent.mkdir(parents=True)
+    cfg.write_text("output: json\n", encoding="utf-8")
+    res = env.run(base_state(), "inventory")
+    assert res.rc != 0
+    assert res.calls == []
+    assert "Error Reading in file:" in res.out
+    assert ".vultr-cli.yaml" in res.out
+
+
+def test_config_read_error_on_stdout_is_named(env: Env) -> None:
+    st = base_state()
+    st["config_error"] = True
+    res = env.run(st, "inventory")
+    assert res.rc != 0
+    assert "Error Reading in file:" in res.out
+    assert "empty config file" in res.out
+
+
+# ---- version window ----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("version", ["Vultr-CLI v3.7.9", "Vultr-CLI v3.0.0"])
+def test_cli_older_than_3_8_is_refused(env: Env, version: str) -> None:
+    st = base_state()
+    st["cli_version"] = version
+    res = env.run(st, "inventory")
+    assert res.rc != 0
+    assert res.calls == []
+    assert "3.8" in res.out
+
+
+# ---- redaction of a non-JSON reply -----------------------------------------------------
+
+
+def test_api_key_in_a_non_json_reply_is_redacted(env: Env) -> None:
+    st = base_state()
+    st["nonjson"] = {"snapshot list": f"oops key={API_KEY} not json"}
+    res = env.run(st, "inventory")
+    assert "oops" in res.out
+    assert API_KEY not in res.out
+
+
+# ---- lock file ownership -----------------------------------------------------------------
+
+
+def test_a_lock_path_that_is_not_a_regular_file_is_refused(env: Env) -> None:
+    (env.run_dir / f"vultr-provision-{os.getuid()}.lock").mkdir()
+    res = env.run(base_state(), *env.apply_args("--yes"))
+    assert res.rc != 0
+    assert res.calls == []
+
+
+# ---- waiting and paging -------------------------------------------------------------------
+
+FAST_WAITS = {
+    "VULTR_PROVISION_TEST_MODE": "1",
+    "VULTR_PROVISION_POLL_S": "1",
+    "VULTR_PROVISION_WAIT_INSTANCE_S": "4",
+    "VULTR_PROVISION_WAIT_VOLUME_S": "4",
+}
+
+
+def test_apply_waits_through_pending_instance_and_volume(env: Env) -> None:
+    env.extra_env = FAST_WAITS
+    st = base_state()
+    st["pending_polls"] = 2
+    res = env.run(st, *env.apply_args("--yes"))
+    assert res.rc == 0, res.out
+    assert sum(a.startswith("instance get") for a in res.argvs()) >= 3
+    assert sum(a.startswith("block-storage get") for a in res.argvs()) >= 3
+
+
+def test_instance_wait_times_out_with_guidance(env: Env) -> None:
+    env.extra_env = FAST_WAITS
+    st = base_state()
+    st["pending_polls"] = 1000
+    res = env.run(st, *env.apply_args("--yes"))
+    assert res.rc != 0
+    assert "timed out after 4s waiting for instance" in res.out
+    assert "--allow-existing-instance" in res.out
+    assert not res.called("block-storage create")
+
+
+def test_volume_wait_times_out_and_says_it_can_be_resumed(env: Env) -> None:
+    env.extra_env = FAST_WAITS
+    st = deployed_state()
+    st["blocks"][0]["attached_to_instance"] = ""
+    st["blocks"][0]["status"] = "pending"
+    st["pending"] = {"blk-1": 1000}
+    res = env.run(st, *env.apply_args("--yes", "--allow-existing-instance", "--reuse-volume"))
+    assert res.rc != 0
+    assert "timed out after 4s waiting for volume" in res.out
+    assert "--reuse-volume" in res.out
+
+
+def test_wait_overrides_are_ignored_outside_test_mode(env: Env) -> None:
+    env.extra_env = {"VULTR_PROVISION_POLL_S": "1", "VULTR_PROVISION_WAIT_INSTANCE_S": "1"}
+    st = base_state()
+    st["pending_polls"] = 1
+    res = env.run(st, *env.apply_args("--yes"))  # a 1 s timeout would fail; 10 s polls pass
+    assert res.rc == 0, res.out
+
+
+def test_wait_override_must_be_a_bounded_whole_number(env: Env) -> None:
+    env.extra_env = {"VULTR_PROVISION_TEST_MODE": "1", "VULTR_PROVISION_POLL_S": "0"}
+    res = env.run(base_state(), "inventory")
+    assert res.rc == 64
+    assert res.calls == []
+
+
+@pytest.mark.parametrize("key", ["regions", "instances"])
+def test_more_than_one_page_aborts(env: Env, key: str) -> None:
+    st = base_state()
+    st["paged"] = [key]
+    args = ["plan", "--region", "ewr"] if key == "regions" else ["inventory"]
+    res = env.run(st, *args)
+    assert res.rc != 0
+    assert ("more than 500 entries" if key == "regions" else "more than one page") in res.out
