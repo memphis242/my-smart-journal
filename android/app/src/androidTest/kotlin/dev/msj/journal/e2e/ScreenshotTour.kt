@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -80,14 +81,26 @@ class ScreenshotTour {
             if (mode == "dark") {
                 compose.onNodeWithTag(TestTags.THEME_SWITCH).performClick()
             }
-            compose.waitForTag(TestTags.QUEUE_COUNT_PREFIX + "queued", 30_000)
+            compose.waitForTag(TestTags.QUEUE_STRIP, 30_000)
             shot("02-home-$mode")
+            compose.onNodeWithTag(TestTags.QUEUE_STRIP).performClick()
+            compose.waitForTag(TestTags.QUEUE_COUNT_PREFIX + "queued")
+            shot("02-queue-$mode")
+            instrumentation.uiAutomation.performGlobalAction(
+                android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK,
+            )
+            compose.waitForNoTag(TestTags.QUEUE_RUN_NOW)
             val firstRow = compose.onAllNodes(hasTagPrefix(TestTags.ENTRY_ROW_PREFIX)).onFirst()
             firstRow.performClick()
             compose.waitForTag(TestTags.DETAIL_SCREEN)
             Thread.sleep(1_500)
             shot("03-detail-$mode")
-            compose.onNodeWithTag(TestTags.DETAIL_RAW_TOGGLE).performClick()
+            val processing = compose.onNodeWithTag(TestTags.DETAIL_PROCESSING)
+            processing.performScrollTo().performClick()
+            compose.onAllNodes(hasTagPrefix(TestTags.DETAIL_STEP_PREFIX)).onFirst().performScrollTo()
+            shot("03-processing-$mode")
+            processing.performScrollTo().performClick()
+            compose.onNodeWithTag(TestTags.DETAIL_RAW_TOGGLE).performScrollTo().performClick()
             shot("04-detail-raw-$mode")
             instrumentation.uiAutomation.performGlobalAction(
                 android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK,

@@ -25,32 +25,19 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.msj.journal.R
 
-private fun plexSans(weight: Int): Font =
-    Font(
-        R.font.ibm_plex_sans_variable,
-        FontWeight(weight),
-        variationSettings = FontVariation.Settings(FontVariation.weight(weight), FontVariation.width(100f)),
-    )
-
-private fun sourceSerif(weight: Int): Font =
-    Font(
-        R.font.source_serif_4_variable,
-        FontWeight(weight),
-        variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
-    )
-
-/** IBM Plex Sans: interface text. */
-val PlexSans = FontFamily(plexSans(400), plexSans(500), plexSans(600))
-
-/** IBM Plex Mono: dates, times, counts, codes and identifiers. */
-val PlexMono =
+private fun variableFamily(
+    resource: Int,
+    vararg weights: Int,
+): FontFamily =
     FontFamily(
-        Font(R.font.ibm_plex_mono_regular, FontWeight.Normal),
-        Font(R.font.ibm_plex_mono_medium, FontWeight.Medium),
+        weights.map { weight ->
+            Font(resource, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+        },
     )
 
-/** Source Serif 4: the journal's own words (titles, summaries, entry text). */
-val SourceSerif = FontFamily(sourceSerif(400), sourceSerif(600))
+private val NunitoSans = variableFamily(R.font.nunitosans, 400, 500, 600, 700)
+private val RedHatMono = variableFamily(R.font.redhatmono, 400, 500)
+private val Lexend = variableFamily(R.font.lexend, 400, 500, 600)
 
 private val Trim =
     LineHeightStyle(alignment = LineHeightStyle.Alignment.Center, trim = LineHeightStyle.Trim.None)
@@ -65,6 +52,7 @@ data class JournalType(
     /** Small section label above a block ("Summary", "Text"). */
     val label: TextStyle,
     val barTitle: TextStyle,
+    val wordmark: TextStyle,
     /** Tabular figures: dates, counts, codes. */
     val mono: TextStyle,
     val monoSmall: TextStyle,
@@ -72,27 +60,46 @@ data class JournalType(
     /** Entry text and summaries. */
     val prose: TextStyle,
     val proseTitle: TextStyle,
-    /** One-line entry preview in lists. */
+    /** Entry headline in lists. */
     val rowText: TextStyle,
 )
 
 private val BaseTypes =
     JournalType(
-        ui = TextStyle(fontFamily = PlexSans, fontWeight = FontWeight(400), fontSize = 15.sp, lineHeight = 21.sp),
-        uiStrong = TextStyle(fontFamily = PlexSans, fontWeight = FontWeight(600), fontSize = 15.sp, lineHeight = 21.sp),
-        uiSmall = TextStyle(fontFamily = PlexSans, fontWeight = FontWeight(400), fontSize = 13.sp, lineHeight = 18.sp),
+        ui = TextStyle(fontFamily = NunitoSans, fontWeight = FontWeight(400), fontSize = 15.sp, lineHeight = 21.sp),
+        uiStrong =
+            TextStyle(
+                fontFamily = NunitoSans,
+                fontWeight = FontWeight(700),
+                fontSize = 15.sp,
+                lineHeight = 21.sp,
+            ),
+        uiSmall =
+            TextStyle(
+                fontFamily = NunitoSans,
+                fontWeight = FontWeight(400),
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+            ),
         label =
             TextStyle(
-                fontFamily = PlexSans,
+                fontFamily = NunitoSans,
                 fontWeight = FontWeight(500),
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 letterSpacing = 0.06.em,
             ),
-        barTitle = TextStyle(fontFamily = PlexSans, fontWeight = FontWeight(600), fontSize = 18.sp, lineHeight = 24.sp),
+        wordmark = TextStyle(fontFamily = Lexend, fontWeight = FontWeight(600), fontSize = 25.sp, lineHeight = 32.sp),
+        barTitle =
+            TextStyle(
+                fontFamily = NunitoSans,
+                fontWeight = FontWeight(700),
+                fontSize = 18.sp,
+                lineHeight = 24.sp,
+            ),
         mono =
             TextStyle(
-                fontFamily = PlexMono,
+                fontFamily = RedHatMono,
                 fontWeight = FontWeight.Normal,
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
@@ -100,7 +107,7 @@ private val BaseTypes =
             ),
         monoSmall =
             TextStyle(
-                fontFamily = PlexMono,
+                fontFamily = RedHatMono,
                 fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
@@ -108,7 +115,7 @@ private val BaseTypes =
             ),
         monoLarge =
             TextStyle(
-                fontFamily = PlexMono,
+                fontFamily = RedHatMono,
                 fontWeight = FontWeight.Medium,
                 fontSize = 40.sp,
                 lineHeight = 48.sp,
@@ -116,7 +123,7 @@ private val BaseTypes =
             ),
         prose =
             TextStyle(
-                fontFamily = SourceSerif,
+                fontFamily = Lexend,
                 fontWeight = FontWeight(400),
                 fontSize = 17.sp,
                 lineHeight = 27.sp,
@@ -124,16 +131,16 @@ private val BaseTypes =
             ),
         proseTitle =
             TextStyle(
-                fontFamily = SourceSerif,
+                fontFamily = Lexend,
                 fontWeight = FontWeight(600),
                 fontSize = 22.sp,
                 lineHeight = 28.sp,
             ),
         rowText =
             TextStyle(
-                fontFamily = SourceSerif,
-                fontWeight = FontWeight(400),
-                fontSize = 16.sp,
+                fontFamily = Lexend,
+                fontWeight = FontWeight(500),
+                fontSize = 17.sp,
                 lineHeight = 22.sp,
             ),
     )
@@ -143,8 +150,8 @@ val LocalJournalType = staticCompositionLocalOf { BaseTypes }
 /** Corners are set deliberately small: a drawing sheet, not a pill-shaped app. */
 object JournalShapes {
     val small = RoundedCornerShape(2.dp)
-    val control = RoundedCornerShape(4.dp)
-    val sheet = RoundedCornerShape(6.dp)
+    val control = RoundedCornerShape(8.dp)
+    val sheet = RoundedCornerShape(18.dp)
 }
 
 /** Spacing and size scale (dp), mirroring the web's 4-px grid. */

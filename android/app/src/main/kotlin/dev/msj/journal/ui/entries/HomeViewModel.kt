@@ -31,6 +31,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 
 /** Which facet values the list is narrowed to; values of one kind are ORed, kinds are ANDed (as on the server). */
@@ -103,6 +105,8 @@ data class QueueState(
     val error: UserError? = null,
     val runPending: Boolean = false,
     val runError: UserError? = null,
+    val retryingJobId: String? = null,
+    val retryError: UserError? = null,
     /** The last Run now was accepted, but no worker is running to pick it up. */
     val requestedWithStaleWorker: Boolean = false,
 )
@@ -153,6 +157,7 @@ class HomeViewModel(
     private var loadJob: Job? = null
     private var fastUntilMs = 0L
     private var lastSignature: String? = null
+    private val queueRead = Mutex()
     private val pokes = Channel<Unit>(Channel.CONFLATED)
 
     init {
@@ -319,7 +324,65 @@ class HomeViewModel(
 
     fun dismissRunError() = mutableQueue.update { it.copy(runError = null, requestedWithStaleWorker = false) }
 
+    /** Queues one failed step without starting a batch or replaying an in-flight request. */
+    fun retryJob(jobId: String) {
+        val state = mutableQueue.value
+        if (state.retryingJobId != null) return
+        val failed = state.snapshot?.items?.any { it.jobId == jobId && it.status == "failed" } == true
+        if (!failed) return
+        if (!mutableQueue.compareAndSet(state, state.copy(retryingJobId = jobId, retryError = null))) return
+        viewModelScope.launch {
+            try {
+                val api = services.session.current()
+                if (api == null) {
+                    mutableQueue.update {
+                        it.copy(
+                            retryError =
+                                UserError(
+                                    code = "NOT_SIGNED_IN",
+                                    message = "Retry step failed because you are signed out.",
+                                    hint = "Sign in again, then retry the failed step.",
+                                    details = emptyList(),
+                                ),
+                        )
+                    }
+                    return@launch
+                }
+                val retried = api.retryJob(jobId)
+                if (retried.id != jobId || retried.status != "queued") {
+                    mutableQueue.update {
+                        it.copy(
+                            retryError =
+                                UserError(
+                                    code = "RESPONSE_INVALID",
+                                    message = "The server did not confirm the requested step was queued.",
+                                    hint = "Check the updated queue before retrying.",
+                                    details = emptyList(),
+                                ),
+                        )
+                    }
+                }
+                fastUntilMs = QueueLogic.fastUntilAfterRequest(services.clock())
+                refreshQueue()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: ApiException) {
+                mutableQueue.update { it.copy(retryError = UserError.of(error.error)) }
+            } catch (error: Exception) {
+                mutableQueue.update { it.copy(retryError = UserError.unexpected("Retry step", error)) }
+            } finally {
+                mutableQueue.update { it.copy(retryingJobId = null) }
+            }
+        }
+    }
+
+    fun dismissRetryError() = mutableQueue.update { it.copy(retryError = null) }
+
     private suspend fun refreshQueue() {
+        queueRead.withLock { readQueue() }
+    }
+
+    private suspend fun readQueue() {
         val api = services.session.current() ?: return
         try {
             val status = api.queue()

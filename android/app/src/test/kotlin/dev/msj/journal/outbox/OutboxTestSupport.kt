@@ -15,6 +15,7 @@ import dev.msj.journal.core.api.EntrySource
 import dev.msj.journal.core.api.ErrorKind
 import dev.msj.journal.core.api.Facets
 import dev.msj.journal.core.api.FullEntryPage
+import dev.msj.journal.core.api.Job
 import dev.msj.journal.core.api.JournalApi
 import dev.msj.journal.core.api.Neighbors
 import dev.msj.journal.core.api.NewAudioEntry
@@ -175,6 +176,8 @@ internal class FakeJournalApi(
     override suspend fun queue(): QueueStatus = unused()
 
     override suspend fun runBatch(): BatchRequested = unused()
+
+    override suspend fun retryJob(jobId: String): Job = unused()
 
     private fun unused(): Nothing = throw UnsupportedOperationException("not used by the outbox")
 }

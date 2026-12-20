@@ -2,6 +2,10 @@
 
 A native thin client for the journal API v1 (`docs/api-v1-contract.md`). It does the phone's jobs: write or record an entry anywhere, keep it safe on the phone until the server has it, browse entries by Today, Week, Month or All, open an entry with its summary, cleaned text and raw transcript, step through entries, run the processing queue, search, and edit with the version check. It runs no models: transcription, cleanup, summaries and extraction stay on the server.
 
+## Entries on a phone
+
+Tap the status beside Entries to see queued, running, failed and blocked steps, check the worker, retry a failed step or request a batch. Tap an entry in the queue to open it. In the reader, expand Processing to inspect individual steps and refresh their status. The server address appears under Settings in the menu. Write and Record stay within reach while the list scrolls.
+
 ## How it reaches the server
 
 The backend runs on a VPS that is reachable only over the NetBird mesh VPN, at an HTTPS hostname such as `https://journal.<domain>` with a normal Let's Encrypt certificate.
@@ -26,7 +30,7 @@ The backend runs on a VPS that is reachable only over the NetBird mesh VPN, at a
 | compileSdk, targetSdk / minSdk | 37 / 28 | AGP 9.5 supports API 37, so the app targets Android 17 |
 | UI | Jetpack Compose (BOM 2026.09.00), Material 3 | Custom light and dark themes |
 | Data | OkHttp 5.5.1, kotlinx.serialization 1.13.0, Room 2.8.5, WorkManager 2.12.0 | |
-| Fonts | IBM Plex Sans, IBM Plex Mono, Source Serif 4 | SIL OFL 1.1, from google/fonts at commit `c30b221b`; the license texts ship in `app/src/main/assets/licenses/` |
+| Fonts | Nunito Sans, Red Hat Mono, Lexend | SIL OFL 1.1, from google/fonts at commit `c30b221b`; the license texts ship in `app/src/main/assets/licenses/` |
 
 All versions are pinned in `gradle/libs.versions.toml`.
 
@@ -100,7 +104,7 @@ scripts/e2e.sh -- -Pandroid.testInstrumentationRunnerArguments.msjScreenshots=1 
                   -Pandroid.testInstrumentationRunnerArguments.class=dev.msj.journal.e2e.ScreenshotTour
 ```
 
-Reports, logcat and the backend and emulator logs are copied to `<build root>/e2e-results/<timestamp>`. The screenshot tour writes its PNGs on the device under `/sdcard/Android/data/dev.msj.journal.debug/files/shots/`; pull them with `adb pull` while the emulator is still up (`--keep`).
+Reports, logcat and the backend and emulator logs are copied to `<build root>/e2e-results/<timestamp>`. The screenshot tour writes its PNGs on the device under `/data/local/tmp/msj-shots/`; pull them with `adb pull` while the emulator is still up (`--keep`).
 
 These are the parts it uses:
 

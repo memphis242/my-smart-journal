@@ -1,19 +1,33 @@
 package dev.msj.journal.ui.entries
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,14 +40,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -41,9 +58,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import dev.msj.journal.core.api.Hints
 import dev.msj.journal.core.dates.RangeKey
-import dev.msj.journal.core.queue.QueueLogic
 import dev.msj.journal.ui.UserError
 import dev.msj.journal.ui.components.Band
 import dev.msj.journal.ui.components.ErrorNotice
@@ -52,15 +67,12 @@ import dev.msj.journal.ui.components.InlineAction
 import dev.msj.journal.ui.components.JournalIcons
 import dev.msj.journal.ui.components.MarkerKind
 import dev.msj.journal.ui.components.NoticeTone
-import dev.msj.journal.ui.components.PrimaryButton
-import dev.msj.journal.ui.components.SecondaryButton
-import dev.msj.journal.ui.components.SegmentedChoice
+import dev.msj.journal.ui.components.Rule
 import dev.msj.journal.ui.components.StatusMarker
 import dev.msj.journal.ui.components.TestTags
-import dev.msj.journal.ui.components.TopBar
 import dev.msj.journal.ui.components.count
-import dev.msj.journal.ui.components.topRule
 import dev.msj.journal.ui.theme.Journal
+import dev.msj.journal.ui.theme.JournalShapes
 import dev.msj.journal.ui.theme.Space
 
 /** Errors that mean the saved token no longer works; the notice offers to sign in again. */
@@ -95,30 +107,44 @@ fun HomeScreen(
         }
     }
     LaunchedEffect(viewModel) { viewModel.messages.collect { snackbar.showSnackbar(it) } }
+    var queueOpen by rememberSaveable { mutableStateOf(false) }
     var menuOpen by rememberSaveable { mutableStateOf(false) }
     var filterOpen by rememberSaveable { mutableStateOf(false) }
     val facets by viewModel.facets.collectAsStateWithLifecycle()
 
-    Box(modifier.fillMaxSize().testTag(TestTags.HOME_SCREEN)) {
+    BoxWithConstraints(
+        modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+            .testTag(TestTags.HOME_SCREEN),
+    ) {
+        val compact = maxHeight < 540.dp || maxHeight < 400.dp * LocalDensity.current.fontScale
         Column(Modifier.fillMaxSize()) {
-            TopBar(
-                title = "Journal",
-                subtitle = host,
-                actions = {
+            Box(Modifier.fillMaxWidth()) {
+                if (!compact) JournalLandscape(Modifier.matchParentSize())
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .windowInsetsPadding(WindowInsets.statusBars)
+                        .padding(start = Space.gutter, end = Space.s1, bottom = if (compact) 0.dp else 56.dp)
+                        .heightIn(min = 56.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(JournalIcons.Feather, null, Modifier.size(28.dp), tint = Journal.colors.ink)
+                    Text(
+                        "Journal",
+                        Modifier.weight(1f).padding(start = Space.s2),
+                        style = Journal.type.wordmark,
+                        color = Journal.colors.ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                     IconAction(
                         JournalIcons.Search,
                         "Search entries",
                         onSearch,
                         modifier = Modifier.testTag(TestTags.SEARCH_OPEN),
                     )
-                    FilterAction(
-                        selected = list.selection.size,
-                        onOpen = {
-                            filterOpen = true
-                            viewModel.loadFacets()
-                        },
-                    )
-                    themeSwitch()
                     Box {
                         IconAction(
                             JournalIcons.More,
@@ -137,7 +163,12 @@ fun HomeScreen(
                                 modifier = Modifier.testTag(TestTags.MENU_OUTBOX),
                             )
                             DropdownMenuItem(
-                                text = { Text("Settings and sign-out", style = Journal.type.ui) },
+                                text = {
+                                    Column {
+                                        Text("Settings and sign-out", style = Journal.type.ui)
+                                        Text(host, style = Journal.type.monoSmall, color = Journal.colors.ink3)
+                                    }
+                                },
                                 leadingIcon = { Icon(JournalIcons.Settings, contentDescription = null) },
                                 onClick = {
                                     menuOpen = false
@@ -147,71 +178,105 @@ fun HomeScreen(
                             )
                         }
                     }
-                },
-            )
-            SegmentedChoice(
-                options = RangeKey.entries,
-                selected = list.range,
-                label = ::rangeLabel,
-                onSelect = viewModel::selectRange,
-                tag = { TestTags.RANGE_PREFIX + it.name },
-                modifier = Modifier.padding(horizontal = Space.gutter, vertical = Space.s3),
-            )
-            if (list.selection.size > 0) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = Space.gutter)
-                        .testTag(TestTags.FILTER_ACTIVE),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        (list.selection.tags + list.selection.projects + list.selection.skills).sorted().joinToString(
-                            ", ",
-                        ),
-                        style = Journal.type.monoSmall,
-                        color = Journal.colors.accent,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
-                    )
-                    InlineAction(
-                        "Clear filters",
-                        onClick = viewModel::clearFacets,
-                        modifier = Modifier.testTag(TestTags.FILTER_CLEAR),
-                    )
+                    themeSwitch()
                 }
             }
-            QueueBand(queue, stale = viewModel.isWorkerStale(queue), onRunNow = viewModel::runNow)
-            QueueNotices(queue, onDismiss = viewModel::dismissRunError, onSignInAgain = onSignInAgain)
-            if (unsent.total > 0) UnsentBand(unsent, onOutbox)
-            if (localNetworkBlocked) {
-                ErrorNotice(
-                    error =
-                        UserError(
-                            code = "LOCAL_NETWORK_PERMISSION",
-                            message =
-                                "Local network access is off, so Android blocks the connection to the journal server.",
-                            hint = "The server has a private-network address. Allow local network access to reach it.",
-                            details = emptyList(),
-                        ),
-                    tone = NoticeTone.WARNING,
-                    modifier =
-                        Modifier
-                            .padding(
-                                horizontal = Space.gutter,
-                                vertical = Space.s2,
-                            ).testTag(TestTags.LOCAL_NETWORK_NOTICE),
-                ) { InlineAction("Allow", onClick = onAllowLocalNetwork) }
+            val stale = viewModel.isWorkerStale(queue)
+            val browsingControls: @Composable () -> Unit = {
+                Row(
+                    Modifier.fillMaxWidth().padding(start = Space.gutter, end = Space.s2, top = Space.s2),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RangeTabs(list.range, viewModel::selectRange, Modifier.weight(1f))
+                    FilterAction(
+                        selected = list.selection.size,
+                        onOpen = {
+                            filterOpen = true
+                            viewModel.loadFacets()
+                        },
+                    )
+                }
+                EntriesHeading(list, queue, stale) { queueOpen = true }
+            }
+            if (!compact) browsingControls()
+            if (queueOpen) {
+                QueueSheet(
+                    queue,
+                    stale,
+                    onRunNow = viewModel::runNow,
+                    onRetryJob = viewModel::retryJob,
+                    onDismissRunError = viewModel::dismissRunError,
+                    onDismissRetryError = viewModel::dismissRetryError,
+                    onDismiss = { queueOpen = false },
+                    onSignInAgain = {
+                        queueOpen = false
+                        onSignInAgain()
+                    },
+                    onOpenEntry = { id ->
+                        queueOpen = false
+                        onOpenEntry(id, NavContext.single(id))
+                    },
+                )
             }
             PullToRefreshBox(
                 isRefreshing = list.loading && list.loaded,
                 onRefresh = viewModel::refresh,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             ) {
-                EntryList(list, viewModel::loadMore, onOpenEntry, onSignInAgain, onRetry = viewModel::refresh)
+                EntryList(list, viewModel::loadMore, onOpenEntry, onSignInAgain, onRetry = viewModel::refresh) {
+                    Column {
+                        if (compact) browsingControls()
+                        if (list.selection.size > 0) {
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = Space.gutter)
+                                    .testTag(TestTags.FILTER_ACTIVE),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    (list.selection.tags + list.selection.projects + list.selection.skills)
+                                        .sorted()
+                                        .joinToString(
+                                            ", ",
+                                        ),
+                                    style = Journal.type.monoSmall,
+                                    color = Journal.colors.accent,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                InlineAction(
+                                    "Clear filters",
+                                    onClick = viewModel::clearFacets,
+                                    modifier = Modifier.testTag(TestTags.FILTER_CLEAR),
+                                )
+                            }
+                        }
+                        if (unsent.total > 0) UnsentBand(unsent, onOutbox)
+                        if (localNetworkBlocked) {
+                            ErrorNotice(
+                                error =
+                                    UserError(
+                                        code = "LOCAL_NETWORK_PERMISSION",
+                                        message =
+                                            "Android blocks access to the local journal server.",
+                                        hint = "Allow local network access to connect.",
+                                        details = emptyList(),
+                                    ),
+                                tone = NoticeTone.WARNING,
+                                modifier =
+                                    Modifier
+                                        .padding(
+                                            horizontal = Space.gutter,
+                                            vertical = Space.s2,
+                                        ).testTag(TestTags.LOCAL_NETWORK_NOTICE),
+                            ) { InlineAction("Allow", onClick = onAllowLocalNetwork) }
+                        }
+                    }
+                }
             }
-            CaptureBar(onWrite = onWrite, onRecord = onRecord)
+            CaptureBar(onWrite = onWrite, onRecord = onRecord, compact = compact)
         }
         if (filterOpen) {
             FilterSheet(
@@ -228,7 +293,7 @@ fun HomeScreen(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(bottom = 76.dp)
+                    .padding(bottom = 112.dp)
                     .testTag(TestTags.SNACKBAR),
         )
     }
@@ -249,6 +314,7 @@ private fun EntryList(
     onOpenEntry: (String, NavContext) -> Unit,
     onSignInAgain: () -> Unit,
     onRetry: () -> Unit,
+    header: @Composable () -> Unit,
 ) {
     val c = Journal.colors
     val state = rememberLazyListState()
@@ -269,6 +335,7 @@ private fun EntryList(
         if (newestId != null && state.firstVisibleItemIndex <= 1) state.animateScrollToItem(0)
     }
     LazyColumn(Modifier.fillMaxSize().testTag(TestTags.ENTRY_LIST), state = state) {
+        item(key = "list-controls") { header() }
         list.error?.let { error ->
             item(key = "error") {
                 ErrorNotice(error, modifier = Modifier.padding(Space.gutter).testTag(TestTags.ENTRIES_ERROR)) {
@@ -301,131 +368,15 @@ private fun EntryList(
                 modifier = Modifier.animateItem(),
             )
         }
-        if (list.entries.isNotEmpty()) {
+        if (list.entries.isNotEmpty() && !list.complete) {
             item(key = "footer") {
                 Text(
-                    if (list.complete) {
-                        "${list.total} ${if (list.total == 1) "entry" else "entries"}"
-                    } else {
-                        "${list.entries.size} of ${list.total} loaded"
-                    },
+                    "${list.entries.size} of ${list.total} loaded",
                     style = Journal.type.monoSmall,
                     color = c.ink3,
                     modifier = Modifier.fillMaxWidth().padding(Space.gutter),
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun QueueBand(
-    queue: QueueState,
-    stale: Boolean,
-    onRunNow: () -> Unit,
-) {
-    val c = Journal.colors
-    val snapshot = queue.snapshot
-    Band(Modifier.testTag(TestTags.QUEUE_STRIP)) {
-        Row(
-            Modifier.weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Space.s3),
-        ) {
-            when {
-                snapshot == null && queue.error != null -> {
-                    StatusMarker(MarkerKind.FAILED, label = null)
-                    Text("Queue unavailable", style = Journal.type.uiSmall, color = c.ink2)
-                    Text(queue.error.code, style = Journal.type.monoSmall, color = c.stFailed)
-                }
-
-                snapshot == null -> {
-                    Text("Queue", style = Journal.type.uiSmall, color = c.ink3)
-                }
-
-                else -> {
-                    QueueCount("queued", snapshot.counts.queued, MarkerKind.QUEUED)
-                    QueueCount("running", snapshot.counts.running, MarkerKind.PROGRESS)
-                    QueueCount("failed", snapshot.counts.failed, MarkerKind.FAILED)
-                    if (stale) {
-                        Row(
-                            Modifier.testTag(TestTags.QUEUE_STALE),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(Space.s1),
-                        ) {
-                            StatusMarker(MarkerKind.ATTENTION, label = null)
-                            Text("Worker stopped", style = Journal.type.uiSmall, color = c.stAttention)
-                        }
-                    }
-                }
-            }
-        }
-        SecondaryButton(
-            text = if (queue.runPending) "Requesting" else "Run now",
-            onClick = onRunNow,
-            enabled = !queue.runPending && snapshot != null,
-            modifier = Modifier.padding(vertical = Space.s1).testTag(TestTags.QUEUE_RUN_NOW),
-        )
-    }
-}
-
-@Composable
-private fun QueueCount(
-    name: String,
-    value: Int,
-    marker: MarkerKind,
-) {
-    val c = Journal.colors
-    Row(
-        Modifier
-            .testTag(TestTags.QUEUE_COUNT_PREFIX + name)
-            .semantics(mergeDescendants = true) { count = value },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Space.s1),
-    ) {
-        StatusMarker(if (value == 0) MarkerKind.MUTED else marker, label = null, size = 10.dp)
-        Text("$value", style = Journal.type.mono, color = c.ink)
-        Text(name, style = Journal.type.uiSmall, color = c.ink3)
-    }
-}
-
-@Composable
-private fun QueueNotices(
-    queue: QueueState,
-    onDismiss: () -> Unit,
-    onSignInAgain: () -> Unit,
-) {
-    Column(Modifier.fillMaxWidth()) {
-        val padded = Modifier.padding(horizontal = Space.gutter, vertical = Space.s2)
-        val runError = queue.runError
-        when {
-            runError != null -> {
-                ErrorNotice(runError, modifier = padded.testTag(TestTags.QUEUE_ERROR)) {
-                    if (runError.code in SIGN_IN_AGAIN_CODES) InlineAction("Sign in again", onClick = onSignInAgain)
-                    InlineAction("Dismiss", onClick = onDismiss)
-                }
-            }
-
-            queue.requestedWithStaleWorker -> {
-                ErrorNotice(
-                    UserError(
-                        code = "WORKER_NOT_RUNNING",
-                        message = "The batch is requested, but no worker is running to pick it up.",
-                        hint = Hints.forCode("WORKER_NOT_RUNNING", null),
-                        details = emptyList(),
-                    ),
-                    tone = NoticeTone.WARNING,
-                    modifier = padded.testTag(TestTags.QUEUE_ERROR),
-                ) { InlineAction("Dismiss", onClick = onDismiss) }
-            }
-        }
-        val lastBatch = queue.snapshot?.let(QueueLogic::lastBatchError)
-        if (lastBatch != null && runError == null) {
-            ErrorNotice(
-                UserError.of(lastBatch),
-                tone = NoticeTone.WARNING,
-                modifier = padded.testTag(TestTags.QUEUE_LAST_BATCH_ERROR),
-            )
         }
     }
 }
@@ -465,33 +416,95 @@ private fun UnsentBand(
     }
 }
 
-/** Capture is the phone's main job: Record (primary) and Write, pinned at the bottom within thumb reach. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun RangeTabs(
+    range: RangeKey,
+    onSelect: (RangeKey) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = Journal.colors
+    val padding = if (LocalDensity.current.fontScale > 1.15f) Space.s2 else Space.s3
+    FlowRow(
+        modifier.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(Space.s1),
+    ) {
+        RangeKey.entries.forEach { option ->
+            val active = option == range
+            Box(
+                Modifier
+                    .heightIn(min = Space.control)
+                    .clip(JournalShapes.control)
+                    .selectable(active, role = Role.Tab, onClick = { onSelect(option) })
+                    .testTag(TestTags.RANGE_PREFIX + option.name),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    rangeLabel(option),
+                    style = Journal.type.uiStrong,
+                    color = if (active) c.accentInk else c.ink2,
+                    modifier =
+                        Modifier
+                            .clip(JournalShapes.control)
+                            .then(if (active) Modifier.background(c.accent) else Modifier)
+                            .padding(horizontal = padding, vertical = Space.s2),
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun CaptureBar(
     onWrite: () -> Unit,
     onRecord: () -> Unit,
+    compact: Boolean,
 ) {
-    val c = Journal.colors
     Row(
         Modifier
             .fillMaxWidth()
-            .topRule(c.rule)
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(horizontal = Space.gutter, vertical = Space.s3),
-        horizontalArrangement = Arrangement.spacedBy(Space.s3),
+            .padding(horizontal = Space.s6, vertical = if (compact) Space.s1 else Space.s3),
+        horizontalArrangement = Arrangement.spacedBy(Space.s4),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        SecondaryButton(
-            "Write",
-            onWrite,
-            icon = JournalIcons.Edit,
-            modifier = Modifier.weight(1f).testTag(TestTags.CAPTURE_WRITE),
-        )
-        PrimaryButton(
-            "Record",
-            onRecord,
-            icon = JournalIcons.Mic,
-            modifier = Modifier.weight(1f).testTag(TestTags.CAPTURE_RECORD),
-        )
+        Rule(Modifier.weight(1f))
+        CaptureAction("Write", JournalIcons.Edit, TestTags.CAPTURE_WRITE, onWrite, compact, primary = false)
+        CaptureAction("Record", JournalIcons.Mic, TestTags.CAPTURE_RECORD, onRecord, compact, primary = true)
+        Rule(Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun CaptureAction(
+    label: String,
+    icon: ImageVector,
+    tag: String,
+    onClick: () -> Unit,
+    compact: Boolean,
+    primary: Boolean,
+) {
+    val c = Journal.colors
+    Column(
+        Modifier.clip(JournalShapes.control).clickable(role = Role.Button, onClick = onClick).testTag(tag),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Space.s1),
+    ) {
+        Box(
+            Modifier
+                .size(if (compact) 48.dp else 64.dp)
+                .background(if (primary) c.accent else c.surface, CircleShape)
+                .border(1.5.dp, c.accent, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                icon,
+                if (compact) label else null,
+                Modifier.size(32.dp),
+                tint = if (primary) c.accentInk else c.accent,
+            )
+        }
+        if (!compact) Text(label, style = Journal.type.uiStrong, color = c.ink)
     }
 }
 

@@ -208,7 +208,7 @@ fun SettingsScreen(
             Column(verticalArrangement = Arrangement.spacedBy(Space.s2)) {
                 SectionLabel("Fonts")
                 Text(
-                    "IBM Plex Sans, IBM Plex Mono and Source Serif 4, under the SIL Open Font License 1.1.",
+                    "Nunito Sans, Red Hat Mono and Lexend, under the SIL Open Font License 1.1.",
                     style = Journal.type.ui,
                     color = c.ink2,
                 )

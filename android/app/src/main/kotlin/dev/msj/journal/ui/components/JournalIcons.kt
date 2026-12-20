@@ -27,6 +27,7 @@ object JournalIcons {
             "M13 7V5.25C13 4.56 12.44 4 11.75 4h-6.5C4.56 4 4 4.56 4 5.25v6.5c0 .69.56 1.25 1.25 1.25H7",
         )
     val Edit: ImageVector = icon("edit", "M12.75 4.25 15.75 7.25 7.5 15.5 4 16l.5-3.5z", "m11 6 3 3")
+    val Feather: ImageVector = icon("feather", "M2 18 13 7M5 15l1-6 6-6a3.54 3.54 0 0 1 5 5l-2 2h-3l1.5 1.5L11 14Z")
     val Filter: ImageVector = icon("filter", "M3.5 4.5h13l-5 6.25v4.5l-3 1.5v-6z")
     val Mic: ImageVector = icon("mic", rect(7.5f, 3f, 5f, 9f, 2.5f), "M5 9.75a5 5 0 0 0 10 0M10 14.75v2.5")
     val Moon: ImageVector = icon("moon", "M15.75 12.25A6.25 6.25 0 0 1 7.75 4.25a6.25 6.25 0 1 0 8 8z")

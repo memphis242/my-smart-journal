@@ -206,6 +206,7 @@ class JourneyTest {
     fun runNowProcessesTheQueueAndTheCountsMove() {
         val id = seed("Queue e2e entry $run: something for the worker to process.")
         launch()
+        compose.onNodeWithTag(TestTags.QUEUE_STRIP).performClick()
         compose.waitForTag(TestTags.QUEUE_COUNT_PREFIX + "queued", 30_000)
         compose.waitUntil(30_000) { compose.countOf(TestTags.QUEUE_COUNT_PREFIX + "queued") > 0 }
         assertTrue(

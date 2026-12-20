@@ -8,8 +8,8 @@ import androidx.compose.ui.graphics.Color
  * Design tokens, ported from web/src/styles/tokens.css. Components use only
  * these names; nothing carries a literal color that works in one theme only.
  *
- * Light: ruled notebook paper with fountain-pen blue-black ink as the accent.
- * Dark: a graphite desk at night, paper-white text, a cooler and brighter ink.
+ * Light: warm paper and evergreen ink.
+ * Dark: midnight blue and lamplight.
  * The state colors (queued, progress, done, attention, failed) carry state only.
  */
 @Immutable
@@ -52,9 +52,9 @@ data class JournalColors(
 val LightColors =
     JournalColors(
         isDark = false,
-        bg = Color(0xFFF4F2EC),
-        bgBand = Color(0xFFECE9E1),
-        surface = Color(0xFFFBFAF7),
+        bg = Color(0xFFFBFAF5),
+        bgBand = Color(0xFFF0F0E7),
+        surface = Color(0xFFF6F5EE),
         surfaceRaised = Color(0xFFFFFFFF),
         field = Color(0xFFFFFFFF),
         fieldReadonly = Color(0xFFF0EDE6),
@@ -62,16 +62,16 @@ val LightColors =
         fieldBorderStrong = Color(0xFF5C564C),
         rule = Color(0xFFDCD7CC),
         ruleStrong = Color(0xFFC3BCAE),
-        margin = Color(0xFFCFC8BA),
-        ink = Color(0xFF1C1B18),
-        ink2 = Color(0xFF4C4841),
-        ink3 = Color(0xFF686358),
+        margin = Color(0xFFC3BCAE),
+        ink = Color(0xFF1E332E),
+        ink2 = Color(0xFF43534E),
+        ink3 = Color(0xFF5C6964),
         inkDisabled = Color(0xFF9F998D),
-        accent = Color(0xFF2350A0),
-        accentPressed = Color(0xFF1B4189),
+        accent = Color(0xFF17604D),
+        accentPressed = Color(0xFF104936),
         accentInk = Color(0xFFFFFFFF),
-        accentTint = Color(0xFFE2E8F4),
-        accentTintStrong = Color(0xFFCDD8EE),
+        accentTint = Color(0xFFE0EEE6),
+        accentTintStrong = Color(0xFFC3DFD1),
         hover = Color(0x0D1C1B18),
         press = Color(0x171C1B18),
         backdrop = Color(0x6B1E1C18),
@@ -88,26 +88,26 @@ val LightColors =
 val DarkColors =
     JournalColors(
         isDark = true,
-        bg = Color(0xFF151618),
-        bgBand = Color(0xFF1B1D20),
-        surface = Color(0xFF1F2124),
-        surfaceRaised = Color(0xFF26292D),
-        field = Color(0xFF111214),
-        fieldReadonly = Color(0xFF1A1C1F),
+        bg = Color(0xFF111C2A),
+        bgBand = Color(0xFF182638),
+        surface = Color(0xFF1B2A3B),
+        surfaceRaised = Color(0xFF223448),
+        field = Color(0xFF101A29),
+        fieldReadonly = Color(0xFF172537),
         fieldBorder = Color(0xFF6B6F77),
         fieldBorderStrong = Color(0xFF9A9EA6),
-        rule = Color(0xFF2A2D31),
-        ruleStrong = Color(0xFF3B3F45),
-        margin = Color(0xFF34373C),
-        ink = Color(0xFFEBE7DF),
-        ink2 = Color(0xFFBCB8AF),
-        ink3 = Color(0xFF959189),
+        rule = Color(0xFF293A4D),
+        ruleStrong = Color(0xFF42536A),
+        margin = Color(0xFF42536A),
+        ink = Color(0xFFF4EDE0),
+        ink2 = Color(0xFFC4D1DF),
+        ink3 = Color(0xFFA3B5CA),
         inkDisabled = Color(0xFF64625E),
-        accent = Color(0xFF8AACF0),
-        accentPressed = Color(0xFFA8C2F6),
-        accentInk = Color(0xFF0C1427),
-        accentTint = Color(0xFF1D283B),
-        accentTintStrong = Color(0xFF26365A),
+        accent = Color(0xFFF6C785),
+        accentPressed = Color(0xFFFFDA9D),
+        accentInk = Color(0xFF231D15),
+        accentTint = Color(0xFF3B322B),
+        accentTintStrong = Color(0xFF514331),
         hover = Color(0x0FEBE7DF),
         press = Color(0x1AEBE7DF),
         backdrop = Color(0x9E040506),

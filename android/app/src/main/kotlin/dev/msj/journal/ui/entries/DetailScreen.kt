@@ -242,6 +242,7 @@ private fun EntryBody(
                 Prose(text)
             }
         }
+        ui.detail?.let { ProcessingSteps(it, refreshing = ui.loading, onRefresh = onRetry) }
         RawBlock(ui.detail, entry, rawOpen) { rawOpen = !rawOpen }
         ui.neighborsError?.let { ErrorNotice(it) }
     }

@@ -364,6 +364,18 @@ public class JournalApiClient(
         return sendJson(op, ByteArray(0).toRequestBody(), BatchRequested.serializer())
     }
 
+    override suspend fun retryJob(jobId: String): Job {
+        val operation = OperationInfo("Retry job", "POST", "/jobs/{jobId}/retry")
+        if (jobId.isEmpty() || jobId == "." || jobId == "..") {
+            throw ApiException(
+                responseInvalid(operation, DetailLine("Job ID", "The server returned an unusable job identifier."))
+                    .copy(delivery = Delivery.NOT_SENT),
+            )
+        }
+        val op = OperationInfo("Retry job", "POST", "/jobs/${segment(jobId)}/retry")
+        return sendJson(op, ByteArray(0).toRequestBody(), Job.serializer())
+    }
+
     // ------------------------------------------------------------------ plumbing
 
     private suspend fun <T> getJson(

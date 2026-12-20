@@ -61,6 +61,8 @@ object TestTags {
     const val DETAIL_SUMMARY = "detail.summary"
     const val DETAIL_TEXT = "detail.text"
     const val DETAIL_RAW = "detail.raw"
+    const val DETAIL_PROCESSING = "detail.processing"
+    const val DETAIL_STEP_PREFIX = "detail.step."
     const val DETAIL_RAW_TOGGLE = "detail.raw.toggle"
     const val DETAIL_ERROR = "detail.error"
 

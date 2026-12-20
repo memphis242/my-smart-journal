@@ -73,4 +73,7 @@ public interface JournalApi {
 
     /** `POST /batches/run` (202). An active batch is 409 BATCH_ALREADY_RUNNING. */
     public suspend fun runBatch(): BatchRequested
+
+    /** `POST /jobs/{jobId}/retry`: reset a failed current-revision job and queue it again. */
+    public suspend fun retryJob(jobId: String): Job
 }
