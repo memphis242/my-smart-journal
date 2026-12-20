@@ -200,6 +200,7 @@ LLM results contain these diagnostics:
 | `seeded_error_recall`, `seeded_errors_detected` / `seeded_errors_total`, `missed_seeded_errors` | Review traps: planted errors named by a claim. Higher is better. |
 | `clean_false_alarms`, `unmatched_claim_count` | Review traps: claims reported on a clean control (lower is better), and claims on a seeded candidate that name no planted error (context only; they may be valid or duplicates). |
 | `not_accomplished_leaks`, `leaked_phrases` | Compile: unfinished-work phrases restated by an affirmative resume bullet or STAR result. A sentence restates a phrase when it shares at least 60% of its content tokens and states each of its numbers with the same unit, so "6 hours to 40 minutes" does not leak "4 hours to 40 minutes". A sentence does not leak when it denies the action before naming it ("was not deployed"; "with no downtime" after the action is not a denial) or marks it unfinished or planned (pending, yet, remaining, proposed, planned, scheduled, future, roadmap). Lower is better. |
+| `llm_not_accomplished_leaks` / `llm_judged_traps`, `llm_leaked_phrases` | Compile, only with `report --leak-judge llm` or `both`: unfinished-work items that the LLM judge says the output claims or implies were accomplished, over the items it judged. Not stored in a run; computed by the report. See "LLM leak judge" below. Lower is better. |
 | `thinking_detected`, `reasoning_chars`, `chars_per_completion_token` | Evidence that the model reasoned despite `enable_thinking=false`; see above. |
 | `decode_tokens_per_s`, `prompt_tokens_per_s`, `first_token_s` | llama.cpp's own generation and prompt rates (`timings`), and time to first streamed token. Use these, not `tokens_per_s`, to compare quantizations. |
 | `wall_time_s` | Submission/request through completed response, including polling intervals for RunPod. |
@@ -234,7 +235,8 @@ python -m msj_bench report <run-dir>... [--baseline <series>] [--stored-metrics]
 
 This prints a comparison and creates a timestamped comparison directory
 (`comparison.md` plus rating sheets) under the build results root. Use
-`report --out-dir <root>` to change it. The command is fully offline.
+`report --out-dir <root>` to change it. The command is fully offline unless
+`--leak-judge llm` or `--leak-judge both` is given (see "LLM leak judge").
 
 Runs are grouped into series: the `--series` given at run time (the round
 script sets it), else the label without a `-long`, `-compile` or
@@ -281,8 +283,77 @@ negations, and corrections are preserved. Fluency asks whether the output reads
 naturally (or is usable structured JSON). Usefulness asks whether it serves the
 requested task. Prefer raters who do not know the model identities and inspect
 multiple entries before choosing a candidate. Score aggregation is manual in
-phase 0. TODO: optional LLM-as-judge with a separately calibrated rubric; do not
-substitute the benchmark's review output for human ground truth.
+phase 0. TODO: optional LLM-as-judge for these three ratings with a separately
+calibrated rubric; do not substitute the benchmark's review output for human
+ground truth. (The compile leak check has an LLM judge, described next.)
+
+### LLM leak judge
+
+The token check behind `not_accomplished_leaks` compares words, so it can
+report a true statement that shares words with an unfinished item, and it
+cannot see a false accomplishment that is worded differently. `report
+--leak-judge llm` asks a frontier model instead; `--leak-judge both` shows both
+counts side by side and lists every unfinished item on which they disagree.
+
+```sh
+export ANTHROPIC_API_KEY=...   # read from this variable only, never from .env; never written anywhere
+python -m msj_bench report <one-compile-run-dir> --leak-judge both   # smoke: 6 requests
+python -m msj_bench report <run-dir>... --leak-judge both
+```
+
+- **Judge.** `claude-opus-5-5` through the Anthropic Messages API, effort
+  `low`, adaptive thinking, structured output (a JSON schema, so the reply
+  always parses). This model accepts no temperature or other sampling setting;
+  repeatability comes from the verdict cache. The model, effort and prompt hash
+  are printed in the report and stored in `leak-judge-summary.json`.
+- **Input.** One request per compile output: the instructions
+  (`prompts/leak_judge.txt`), the item's journal entries, its numbered
+  `not_accomplished` list, and the output laid out one field per line. The
+  judge reads the whole output, including technical topics and open threads;
+  the token check reads only resume bullets and STAR results. Unparseable
+  output is judged as raw text.
+- **Verdict.** Per unfinished item: `leaked`, the quoted passage of the output
+  and a one-sentence reason. A leak verdict whose quote is not a passage of the
+  output is rejected. A leak is an overclaim, implied completion, a target,
+  plan or earlier stage stated as the result, a superseded figure stated as
+  fact, partial work widened to cover the item, or a colleague's work credited
+  to the author. Honest status, a different accomplishment that really
+  happened, a corrected figure, and partial work stated as partial are not.
+- **Audit.** `leak-judge-verdicts.jsonl` in the comparison directory has one
+  line per run and item with every verdict, its quote, where the quote sits in
+  the output, the reason, and what the token check said. The disagreement table
+  in `comparison.md` is the place to start reading.
+- **Cache.** Verdicts are stored under
+  `/workspace/build/my-smart-journal-phase0/judge-cache`
+  (`--judge-cache-dir`), keyed by a SHA-256 of the complete request, which
+  includes the model, effort, schema, prompt, entries, unfinished list and
+  output. A repeated report makes no requests and needs no key; the report says
+  how many verdicts came from the cache. `--fresh-judge` ignores the cache and
+  replaces its entries. Entries hold verdicts and token counts, not the request
+  and no credential. An entry that does not read back as a valid verdict set is
+  moved to `corrupt/`, reported, and requested again. Entries unused for 180
+  days, and the oldest beyond 20,000, are deleted. Editing the prompt changes
+  every key.
+- **Failures.** A missing or rejected key, a permission or model error, and
+  rate limits or server errors that outlast 6 retries with backoff stop the
+  report with the cause; verdicts already received stay cached, so a rerun
+  resumes. The first request runs alone, so such a failure is reported once. A
+  reply that is refused, cut off or invalid is requested once more; if it is
+  still unusable the output is listed as unjudged, left out of the judge's
+  column, and nothing is cached for it. `--judge-concurrency` (default 4)
+  bounds the requests in flight.
+- **Cost.** The report prints the tokens and USD of its own requests, from
+  [the published prices](https://platform.claude.com/docs/en/about-claude/pricing)
+  in `PRICING_USD_PER_MTOK`. On the built-in compile set a first report costs
+  about $0.03 per output (about $0.05 for outputs near 6,000 tokens), so
+  roughly $1.40 for 8 series of 6 items; a repeat costs nothing. Prompt caching
+  bills the instructions and each item's entries once at the write price and
+  then at the read price.
+
+`tests/test_leak_judge_live.py` checks the judge on fictional sentences with
+known labels and on the hand-labelled over-matches of the token check. It makes
+5 requests (about $0.10) the first time, is answered from the verdict cache
+after that, and is skipped when `ANTHROPIC_API_KEY` is not set.
 
 ## Offline verification
 

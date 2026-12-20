@@ -18,6 +18,7 @@ from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, 
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
 from .datasets import BENCH_ROOT, REVIEW_TRAPS, JournalItem, load_dataset, load_compile_dataset
+from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_MODEL, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
 from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
 from .runpod_client import BenchmarkError, RunPodClient
@@ -63,6 +64,16 @@ def parser() -> argparse.ArgumentParser:
     report.add_argument("--stored-metrics", action="store_true",
                         help="Use the metrics stored in each run instead of re-scoring outputs with the current metrics")
     report.add_argument("--out-dir", type=Path, default=DEFAULT_BUILD / "results", help="Comparison root outside the source tree")
+    report.add_argument("--leak-judge", choices=LEAK_JUDGE_MODES, default="procedural",
+                        help="How compile outputs are checked for unfinished work stated as done: the offline token "
+                             f"check (default), an LLM judge ({JUDGE_MODEL}, effort {JUDGE_EFFORT}; paid requests to the "
+                             "Anthropic API with the key in ANTHROPIC_API_KEY), or both side by side with their disagreements")
+    report.add_argument("--fresh-judge", action="store_true",
+                        help="Ignore cached judge verdicts and request every one again (the new verdicts replace them)")
+    report.add_argument("--judge-cache-dir", type=Path, default=DEFAULT_CACHE_DIR,
+                        help="Judge verdict cache outside the source tree")
+    report.add_argument("--judge-concurrency", type=int, default=DEFAULT_CONCURRENCY,
+                        help="Judge requests in flight at once")
     return cli
 
 
@@ -261,8 +272,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         if args.command == "report":
+            judge: LeakJudge | None = None
+            if args.leak_judge != "procedural":
+                judge = LeakJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge, concurrency=args.judge_concurrency)
+            elif args.fresh_judge:
+                raise BenchmarkError("--fresh-judge applies to the LLM judge; add --leak-judge llm or --leak-judge both")
             directory = _new_directory(args.out_dir, "comparison")
-            print(compare_runs(args.results_dirs, directory, baseline=args.baseline, rescore=not args.stored_metrics), end="")
+            print(compare_runs(args.results_dirs, directory, baseline=args.baseline, rescore=not args.stored_metrics,
+                               leak_judge=args.leak_judge, judge=judge), end="")
             print(f"Rating sheets and comparison: {directory}")
             return 0
         return benchmark(args)
