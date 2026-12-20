@@ -131,7 +131,13 @@ as you create it.
 
 1. **[YOU] Vultr.**
    - **Turn on 2FA:** a hardware key (WebAuthn/FIDO2) or TOTP. Store the backup codes.
-   - **Disable API access** (Account > API). Nothing in this deployment uses the Vultr API, and an unused API key is pure risk. If you later need it, restrict it by IP and use an IAM service user with the narrowest policy.
+   - **API access: enabled, with one standing key, restricted to your PC.** `deploy/scripts/vultr-provision.sh` and `vultr-cli` use it for steps 2, 3 and 6, the pre-checks, and the post-deploy `verify` and `inventory` audits. Account > API:
+     - **Access Control:** allow your PC's public IPv4 as a `/32` **and** your home network's IPv6 `/64`. Your PC may reach the API over either family, and with IPv6 privacy addresses the address rotates within the `/64`, so a single IPv6 `/128` would soon stop matching. Look both up with `curl -4 ifconfig.me` and `curl -6 ifconfig.me` (the `/64` is the first 64 bits of the IPv6 address, the first four groups in expanded form: `2001:db8:1234:5678:aaaa:bbbb:cccc:dddd` gives `2001:db8:1234:5678::/64`; the address may print compressed, so expand any `::` first). A `/64` covers every device on your LAN, so the restriction is "my home network", not "this PC"; a key used from anywhere else is still refused. Update the entries if your ISP changes your addresses; the script's error then shows the API's own message.
+     - **Storage:** the key goes in your password manager and nowhere else. Never put it in a file, `~/.vultr-cli.yaml`, a shell profile or this repository. The script refuses to run if `~/.vultr-cli.yaml` or `~/.config/vultr-cli.yaml` holds an `api-key` entry, because that entry silently overrides the environment. It also refuses when `~/.vultr-cli.yaml` is absent but `~/.config/vultr-cli.yaml` exists: vultr-cli 3.8.0 then prints `Error Reading in file:` on stdout and corrupts its own JSON. Create an empty `~/.vultr-cli.yaml` with `(umask 077; : > ~/.vultr-cli.yaml)`.
+     - **Use:** run the script from an interactive terminal with `VULTR_API_KEY` unset. It prompts for the key with hidden input and keeps it only in its own environment, so the key never reaches your shell, its history or later programs. Do not type `VULTR_API_KEY=... command`: the key lands in your shell history. The `env VULTR_API_KEY=... command` form is worse, because the key is then in the process argument list, visible to `ps`. To call `vultr-cli` by hand, load it into one shell with `read -rs VULTR_API_KEY && export VULTR_API_KEY`, and know that every program started from that shell inherits it; close the shell when done.
+     - **Optional, strictest:** delete the key in the console once provisioning and `verify` have passed, and create a new one for the next rebuild or audit (section 7, Restore C, says when). A key that does not exist cannot leak.
+     - **The trade:** a valid, unrestricted key can create, read, modify and destroy everything on the account, including this instance and its volume, so it is as sensitive as the Vultr login without the second factor. The IP restriction and password-manager storage are what contain that. Keeping the key between deployments keeps `verify` and `inventory` one command away at the cost of a standing credential; deleting it after use costs a minute per rebuild and leaves no standing credential. The console path in steps 2, 3 and 6 needs no API key at all.
+     - **Not used by this deployment beyond that:** nothing on the box uses the Vultr API. If you ever need narrower rights than the account key, use an IAM service user with the narrowest policy.
    - **Turn on maintenance emails:** Manage User > Preferences > "Outage and Maintenance" notifications. A maintenance reboot locks the journal until you unlock it.
 2. **[YOU] NetBird** (`app.netbird.io`).
    - **Account:** sign up with email and password plus a passkey or TOTP, not a social login. Whoever holds this login is inside the network.
@@ -170,6 +176,7 @@ as you create it.
 7. **[YOU] Password manager entries to create** (empty ones are fine until the day):
    - **Credentials:**
      - Vultr root password (the console login, step 6);
+     - Vultr API key (section 3, item 1);
      - LUKS passphrase (step 9);
      - restic repository password (step 11);
      - B2 application key;
@@ -182,33 +189,92 @@ as you create it.
 8. **[PC] Workstation tools:**
    - NetBird connected;
    - an ed25519 SSH key (`ssh-keygen -t ed25519` if you have none);
+   - `vultr-cli` 3.8 or newer but below 4 (only 3.8.0 is verified), `jq` and `flock`, for `deploy/scripts/vultr-provision.sh`;
    - `podman`;
    - `python3.14`;
    - Node 22+ with `pnpm` (see `web/README.md`).
 
 ## 4. Provisioning, step by step
 
-Steps 1-6 happen in web consoles and on your PC. From step 7 on you work on
-the box over NetBird. There is **never** a public SSH port: cloud-init enrols
+Steps 1-6 happen in web consoles and on your PC. Steps 2, 3 and 6 are done by
+`deploy/scripts/vultr-provision.sh` (below); the console path stays as the
+fallback for each. From step 7 on you work on the box over NetBird. There is **never** a public SSH port: cloud-init enrols
 the box in NetBird and closes the host firewall during first boot.
 
 ### Step 1. Vultr account security [YOU]
 
-Do the Vultr items in "Before you start" if not already done: 2FA, API
-disabled, maintenance emails.
+Do the Vultr items in "Before you start" if not already done: 2FA, the API
+key restricted to your PC's IP, maintenance emails.
 
 **Verify:** sign out and back in. The second factor is requested.
 
-### Step 2. Register your SSH key on Vultr [YOU]
+### The Vultr provisioning script [PC]
 
-Account > SSH Keys > Add SSH Key. Paste `~/.ssh/id_ed25519.pub`. Do this
-**before** opening the deploy form, so the key is selectable there.
+`deploy/scripts/vultr-provision.sh` drives `vultr-cli` for steps 2, 3 and 6.
+It takes the API key from `VULTR_API_KEY` or a hidden prompt (section 3), needs
+`vultr-cli` >= 3.8 and < 4 (only 3.8.0 is verified) and `jq`, and never destroys anything: deletion stays a manual
+act.
 
-**Verify:** the key is listed under SSH Keys.
+| Subcommand | Does |
+|---|---|
+| `plan --region R` | Read-only. Confirms region `R` exists, sells NVMe Block Storage and offers `vhp-2c-4gb-amd`; resolves the AlmaLinux 10 image; lists existing `msj*` SSH keys, firewall groups, instances and volumes. |
+| `apply --region R --user-data F --ssh-pubkey K` | Asks y/N before the billable instance create (`--yes` skips), then registers the key (step 2), creates the `msj` group with its one inert rule (step 3), the instance, and the 20 GB NVMe volume, attached live (step 6), re-lists after each create to require exactly one match, then runs `verify`. Reuses a key or group that already exists. Only one `apply` runs at a time. Refuses when an instance labelled `msj-host` exists, unless `--allow-existing-instance` (and then its region and firewall group must match). Refuses when a volume labelled `msj-data` exists, unless `--reuse-volume` (see Restore C) or the volume is already attached to the adopted instance. A volume created by an interrupted `apply` is resumed the same way: `--reuse-volume`, plus `--allow-existing-instance` when the instance exists. |
+| `verify [--region R] [--user-data F]` | Read-only. Checks the group has exactly the one inert rule and is attached, auto backups and IPv6 are off (neither the address nor the `ipv6` feature), no VPC internal IP is set, the volume is attached, the user-data starts with `#cloud-config` (and matches `F` if given); prints the public IPv4. It checks configuration, not reachability: the `nc` probes of step 7 are the proof that the public ports are closed. |
+| `inventory` | Read-only. Lists every instance, volume, snapshot, backup and reserved IP on the account, so a forgotten billed resource is visible. |
 
-### Step 3. Create the firewall group [YOU]
+**Verify:** `deploy/scripts/vultr-provision.sh plan --region <your region>`
+ends with "All pre-checks passed".
 
-Network > Firewall > Add Firewall Group, named `msj`.
+Properties worth knowing:
+
+- **User-data.** The script refuses a file that still contains
+  `REPLACE_WITH_ONE_OFF_SETUP_KEY`, lives inside any git work tree, is
+  group- or world-readable, or does not start with `#cloud-config`. Make it
+  outside the repository with `(umask 077; cp deploy/cloud-init.yaml FILE)`.
+- **Residual exposure.** `vultr-cli instance create` takes the user-data as
+  the value of `--userdata`, not a path, so for the seconds of that one call
+  the setup key is in the process argument list, readable by other local
+  users with `ps`. Run the script on a workstation only you use. The key
+  also stays visible in the Vultr account and the metadata service, which is
+  why it is single-use, one-day and revoked in step 7.
+- **Root password.** The create response carries it; the script never prints
+  or stores it. Read it from the instance's Overview page when you need the
+  web console.
+- **Errors.** A failing `vultr-cli` call is reported with its own stderr
+  (bounded, with the key redacted). On an authorization error (HTTP status 401 or 403 in vultr-cli's own
+  message, or the words unauthorized or forbidden) the
+  script adds the Access Control advice: the key's list must contain this PC's
+  current public IPv4 `/32` and home IPv6 `/64`. A reply that is not JSON, or
+  lacks the expected list key, stops the script rather than reading as "nothing
+  exists"; the replies that may carry a secret (instance create, user-data) are
+  described by length only. If a create fails or the follow-up re-list does not
+  show exactly one resource, the resource may still exist: run `inventory`.
+
+### Step 2. Register your SSH key on Vultr [PC]
+
+`deploy/scripts/vultr-provision.sh apply` does this as its first action (key
+name `msj-operator`, or the existing key with the same key material). Do the
+dry run first (the script prompts for the API key, section 3):
+
+```bash
+deploy/scripts/vultr-provision.sh plan --region <region>
+```
+
+**Console fallback [YOU]:** Account > SSH Keys > Add SSH Key. Paste
+`~/.ssh/id_ed25519.pub`. Do this **before** opening the deploy form, so the
+key is selectable there.
+
+**Verify:** the key is listed under SSH Keys. (On the script path, step 6's
+`verify` is the check.)
+
+### Step 3. Create the firewall group [PC]
+
+`apply` creates the group `msj` and its one rule, reusing a group that
+already has exactly that rule. It refuses to touch a group with any other
+rules.
+
+**Console fallback [YOU]:** Network > Firewall > Add Firewall Group, named
+`msj`, then add the rule below.
 
 **A firewall group with no rules filters nothing.** Vultr documents that the
 default drop only takes effect once the group has at least one rule. So add
@@ -222,7 +288,8 @@ for `100.x` addresses. Those exist only inside the WireGuard tunnel, and the
 firewall group only ever sees encrypted UDP between public addresses.
 Outbound traffic is not filtered by firewall groups at all.
 
-**Verify:** the group lists one inbound IPv4 rule, and nothing else.
+**Verify:** the group lists one inbound IPv4 rule, and nothing else. (On the
+script path, step 6's `verify` checks this.)
 
 ### Step 4. Build the release tarball [PC]
 
@@ -256,9 +323,11 @@ NetBird dashboard > Setup Keys > Create Setup Key:
 
 Copy the key.
 
-Copy `deploy/cloud-init.yaml` to a scratch file outside the repository and
-replace `REPLACE_WITH_ONE_OFF_SETUP_KEY` with the key. Never commit the
-filled-in copy.
+Copy `deploy/cloud-init.yaml` to a scratch file outside the repository,
+readable by you alone (`chmod 600`), and replace
+`REPLACE_WITH_ONE_OFF_SETUP_KEY` with the key. Never commit the filled-in
+copy. `vultr-provision.sh` rejects a copy that is inside a git work tree,
+group- or world-readable, or still has the placeholder.
 
 The key goes into user-data, which any process on the box can read from the
 metadata service at `169.254.169.254`, and which stays visible in the Vultr
@@ -271,9 +340,25 @@ hand, because an expired server login is an outage with no way in.
 
 **Verify:** the key shows usage 0 of 1 in the dashboard.
 
-### Step 6. Deploy the instance and its volume [YOU]
+### Step 6. Deploy the instance and its volume [PC]
 
-Deploy > Deploy New Server:
+```bash
+deploy/scripts/vultr-provision.sh apply --region <region> \
+  --user-data <filled-in cloud-init copy> --ssh-pubkey ~/.ssh/id_ed25519.pub
+```
+
+It runs the pre-checks and asks before creating anything; after you confirm,
+it does steps 2 and 3 if not done, then creates
+`msj-host` with the values in the table below, waits for it to run, creates
+and live-attaches the 20 GB NVMe volume `msj-data`, and ends with `verify`.
+Each billable create asks first and states the monthly price. If a volume
+`msj-data` already exists, `apply` stops before creating anything: it may
+hold your encrypted journal. See Restore C, "instance gone, volume intact", and
+`--reuse-volume`. It prints the
+public IPv4; it does not print the root password (read it on the Overview
+page if you need the web console).
+
+**Console fallback [YOU]:** Deploy > Deploy New Server:
 
 | Field | Value |
 |---|---|
@@ -300,13 +385,13 @@ Why those choices:
   replacement box. It encodes neither plan nor region, so it never becomes a
   lie.
 
-When the instance is running, open its **Overview** page and note:
+When the instance is running (console path), open its **Overview** page and note:
 
 - **the root password.** Change it on the box in step 8 and store the new one;
   it is only ever needed for the web console.
 - **the public IPv4.** Only for the checks in steps 7 and 13.
 
-Then create the data volume: Cloud Storage > Block Storage > Add:
+Then create the data volume (console path): Cloud Storage > Block Storage > Add:
 
 - **NVMe**, **20 GB**;
 - the **same region**;
@@ -314,11 +399,12 @@ Then create the data volume: Cloud Storage > Block Storage > Add:
 - **attach it to `msj-host`**.
 
 Attaching can restart the instance (unconfirmed in Vultr's docs for the web
-console; the API documents a "live" attach). That is why it happens now,
-before anything is configured.
+console; the script attaches with `--live`, which the API documents as
+no-restart). That is why it happens now, before anything is configured.
 
-**Verify:** after a minute the new peer `msj-host` appears on the NetBird
-dashboard's Peers page. With peer approval on, it may show as pending.
+**Verify:** `deploy/scripts/vultr-provision.sh verify` ends with "All
+verification checks passed". After a minute the new peer `msj-host` appears
+on the NetBird dashboard's Peers page. With peer approval on, it may show as pending.
 
 If no peer appears within five minutes:
 
@@ -444,6 +530,13 @@ normally `/dev/vdb`:
 lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
 wipefs -n /dev/vdb      # must print nothing: an empty disk
 ```
+
+**If `wipefs` prints anything, and above all a `crypto_LUKS` signature, stop.**
+The volume is not empty: it is most likely a surviving `msj-data` volume that
+holds your encrypted journal, and `luksFormat` or `mkfs` would destroy it for
+good. Do not format. Go to section 7, Restore C, "instance gone, volume
+intact", and unlock it instead. Format only a disk that prints nothing, or one
+you have decided to discard.
 
 Format, open and make the filesystem:
 
@@ -910,15 +1003,76 @@ entries you expect. Delete `$aside` once you are sure.
 
 ### Restore C: total loss (instance or volume gone) [YOU, BOX]
 
-Everything needed is in the password manager and the B2 repository.
+Everything needed is in the password manager and the B2 repository. First
+work out which case you are in: run `deploy/scripts/vultr-provision.sh
+inventory` (create a new API key first if you deleted yours, section 3) and
+look for a block storage volume labelled `msj-data`.
 
-1. Provision a new instance and volume with section 4, steps 2-9:
-   - **Hostname:** `msj-host` again. restic groups snapshots by host; a new
-     name starts a new group, and the old one is kept forever by retention.
-   - **Firewall group:** the existing `msj` group still applies.
-   - **LUKS passphrase:** may be new.
-2. NetBird gives the new peer a new `100.x` address. Update the A record
-   (step 10) and `MSJ_BIND_IP`.
+**Both cases start the same way.** Provision a new instance with section 4, and
+keep these:
+
+- **Hostname:** `msj-host` again. restic groups snapshots by host; a new name
+  starts a new group, and the old one is kept forever by retention.
+- **Firewall group:** the existing `msj` group still applies.
+- **NetBird:** the new peer gets a new `100.x` address. Update the A record
+  (step 10) and `MSJ_BIND_IP`.
+
+#### Instance gone, volume intact
+
+The `msj-data` volume survived, so the journal and its LUKS header are still on
+it. Nothing is restored from B2 and nothing is formatted.
+
+1. `deploy/scripts/vultr-provision.sh apply ... --reuse-volume` (steps 2-6): it
+   creates the new instance and attaches the existing volume, after checking it
+   is in the same region and not attached to another instance. Without the
+   flag it refuses, because the volume may hold the encrypted journal.
+2. Steps 7 and 8 as usual. In step 9, **skip `luksFormat`, `mkfs.ext4` and
+   the header backup**: formatting would destroy the journal (your stored
+   header backup still applies). `wipefs -n /dev/vdb` will print a
+   `crypto_LUKS` signature; that is expected here. Then:
+
+   ```bash
+   uuid=$(cryptsetup luksUUID /dev/vdb); echo "$uuid"
+   cryptsetup open "/dev/disk/by-uuid/$uuid" msj-data   # the LUKS passphrase
+   ```
+
+   Write `host.env` with the NEW NetBird address and this UUID, then
+   `msj-unlock --no-start` and `bootstrap.sh volume` exactly as step 9 says
+   (both leave existing data in place).
+
+   The rebuilt box may assign different numeric IDs to `msj` and `caddy`
+   than the old one, so the files on the volume can belong to IDs that mean
+   nothing here. After `bootstrap.sh volume`, fix the ownership of everything
+   on the volume that a service account owns (the modes are already right):
+
+   ```bash
+   chown -R msj:msj /srv/msj/data
+   chown -R caddy:caddy /srv/msj/caddy
+   chown -R root:msj /srv/msj/backup
+   chown -R root:root /srv/msj/secrets /srv/msj/restic-cache /srv/msj/restore
+   restorecon -RF /srv/msj
+   ```
+
+   `secrets`, `restic-cache` and `restore` belong to root, `backup` to
+   `root:msj` (the layout `bootstrap.sh volume` creates).
+3. Step 10 (DNS). The secrets and the database are already on the volume, so
+   write nothing from step 11 unless a file is missing; then step 12 without
+   `msj-cli create-token` (the existing token stays valid), and steps 13 and 15.
+4. Check that the restic snapshots continue under `msj-host`:
+   `restic snapshots --tag msj`.
+
+If the volume turns out to be unreadable (wrong passphrase after real
+attempts, or a damaged header and no header backup), treat it as gone and
+continue below, deleting it yourself first.
+
+#### Volume gone
+
+There is nothing to reuse, so the data comes back from B2.
+
+1. Provision a new instance **and a new volume** with section 4, steps 2-9
+   (the script creates both when no `msj-data` exists). The LUKS passphrase may
+   be new.
+2. Step 10 (DNS), as above.
 3. Write only `backup.env` and `restic-password` by hand (step 11). They open
    the backup; everything else comes out of it:
 
@@ -1141,7 +1295,15 @@ no Vultr agent for disk alerts; `msj-health` covers the disk.
   depend on it.
 - **Billing.** Vultr bills stopped instances, and only destroying one stops
   charges. Block Storage bills separately, and survives instance deletion
-  unless you delete it too.
+  unless you delete it too. Run
+  `deploy/scripts/vultr-provision.sh inventory` after any teardown or failed
+  deploy: it lists every instance, volume, snapshot, backup and reserved IP,
+  so an orphan cannot go on billing unseen.
+- **The Vultr API key is a standing credential while it exists.** It is
+  restricted to your home IPv4 `/32` and IPv6 `/64` (which also admits the
+  rest of your LAN) and lives in the password manager. A changed home IP makes
+  every call fail until Access Control is updated. Deleting it after
+  provisioning is an option (section 3).
 - **The setup key stays visible in user-data.** It is in the Vultr account and
   the metadata service for the life of the instance. It is single-use and
   revoked, so it opens nothing.
@@ -1228,7 +1390,6 @@ the public plan list `https://api.vultr.com/v2/plans`.
 - Snapshots: https://docs.vultr.com/products/storage/snapshots/faq
 - Account 2FA: https://docs.vultr.com/support/platform/authentication/what-is-two-factor-authentication
 - API access:
-  - disable: https://docs.vultr.com/platform/other/api/disable-user-api-access
   - access control: https://docs.vultr.com/platform/other/api/manage-api-access-control
   - IAM policies: https://docs.vultr.com/platform/iam/policies/how-to-create-a-policy
 - IPv6 (opt-in): https://docs.vultr.com/products/compute/instances/cloud-compute/networking/ipv6
@@ -1240,6 +1401,7 @@ the public plan list `https://api.vultr.com/v2/plans`.
   - overview: https://docs.vultr.com/products/compute/instances/cloud-compute/connection/vultr-console
   - paste and keyboard: https://docs.vultr.com/vultr-web-console-faq
   - root password reset: https://docs.vultr.com/how-to-reset-the-root-password-of-a-vultr-compute-instance
+- vultr-cli: https://github.com/vultr/vultr-cli
 - Maintenance notifications: https://docs.vultr.com/platform/other/manage-notifications
 - SMTP blocked: https://docs.vultr.com/support/products/compute/why-is-smtp-blocked
 - Vultr DNS and its Caddy module: https://docs.vultr.com/products/network/dns/faq and https://github.com/caddy-dns/vultr

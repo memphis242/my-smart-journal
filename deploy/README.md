@@ -6,8 +6,9 @@ secret or a real hostname; those live only on the box.
 
 | Path | What it is | Installed to |
 |---|---|---|
-| `cloud-init.yaml` | First-boot user-data: NetBird enrolment with a one-off setup key, firewalld `drop`, keys-only sshd | Vultr deploy form |
+| `cloud-init.yaml` | First-boot user-data: NetBird enrolment with a one-off setup key, firewalld `drop`, keys-only sshd | copy it outside the repo, fill in the key, pass it to `vultr-provision.sh apply --user-data` (or paste it in the Vultr deploy form) |
 | `scripts/build-release.sh` | **Workstation:** builds the release tarball (wheel, web bundle, Caddy with the DNS module, this directory) | not installed |
+| `scripts/vultr-provision.sh` | **Workstation:** `vultr-cli` automation of the Vultr console steps (SSH key, firewall group, instance, NVMe volume) with read-only `plan`, `verify` and `inventory`; never deletes | not installed |
 | `scripts/bootstrap.sh` | Idempotent host setup (`host`) and encrypted-volume layout (`volume`) | run from the unpacked release |
 | `scripts/msj-unlock`, `msj-lock` | Unlock the LUKS volume and start the journal; stop and lock it | `/usr/local/sbin/` |
 | `scripts/msj-release` | Install, activate and roll back releases | `/usr/local/sbin/` |

@@ -33,7 +33,7 @@ die() {
     exit 2
 }
 
-backend_gates=(ruff format mypy basedpyright deptry lock scripts runpod-llm audit tests integration)
+backend_gates=(ruff format mypy basedpyright deptry lock scripts vultr-provision runpod-llm audit tests integration)
 web_gates=(web-typecheck web-lint web-test web-build web-audit)
 network_gates=(audit web-audit)
 
@@ -143,8 +143,13 @@ run_gate() {
         lock) UV="${bin}/uv" "${repo_root}/scripts/lock.sh" --check ;;
         scripts)
             cd "${repo_root}"
-            "${bin}/shellcheck" scripts/*.sh
+            "${bin}/shellcheck" scripts/*.sh deploy/scripts/vultr-provision.sh
             "${bin}/actionlint" -shellcheck "${bin}/shellcheck" .github/workflows/*.yml
+            ;;
+        vultr-provision)
+            # deploy/scripts/vultr-provision.sh against a fake vultr-cli on PATH (needs jq, git).
+            cd "${repo_root}/deploy/scripts/tests"
+            "${bin}/python" -m pytest -q -n auto --basetemp="${build}/pytest/vultr-provision"
             ;;
         runpod-llm)
             # The RunPod llama.cpp worker and its endpoint config (deploy/runpod-llm); it has

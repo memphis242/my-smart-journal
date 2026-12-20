@@ -1,7 +1,7 @@
 #cloud-config
 #
 # Vultr deploy form > Additional Features > "Enable Cloud-Init User-Data":
-# paste this file with REPLACE_WITH_ONE_OFF_SETUP_KEY replaced.
+# paste this file with the setup-key placeholder at the bottom replaced.
 #
 # It enrols the box in NetBird and closes the host firewall at first boot, so
 # the box is never reachable over public SSH: you first log in over NetBird.
