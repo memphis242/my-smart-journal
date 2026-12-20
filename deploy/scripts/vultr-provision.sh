@@ -617,7 +617,7 @@ gate_volume() {
   fi
   [[ $vol_region == "$REGION" ]] || die "volume $VOL_LABEL ($EXISTING_VOLUME) is in region \"$vol_region\", not $REGION; a volume attaches only within its region. Use the volume's region."
   [[ -z $vol_attached || $vol_attached == "$EXISTING_INSTANCE" ]] || die "volume $VOL_LABEL ($EXISTING_VOLUME) is attached to a different instance ($vol_attached); detach it in the console first."
-  warn "reusing volume $VOL_LABEL ($EXISTING_VOLUME): it may hold the encrypted journal. On the box, unlock it; never run luksFormat or mkfs on it."
+  warn "reusing volume $VOL_LABEL ($EXISTING_VOLUME): it may hold the encrypted journal. On the box, check it with \"wipefs -n\" first: if it shows a LUKS signature, unlock it and never run luksFormat or mkfs on it; only a volume that prints nothing (one an interrupted apply created) goes through RUNBOOK step 9."
 }
 
 ensure_volume() {
