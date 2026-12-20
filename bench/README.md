@@ -302,11 +302,14 @@ python -m msj_bench report <one-compile-run-dir> --leak-judge both   # smoke: 6 
 python -m msj_bench report <run-dir>... --leak-judge both
 ```
 
-- **Judge.** `claude-opus-5-5` through the Anthropic Messages API, effort
-  `low`, adaptive thinking, structured output (a JSON schema, so the reply
+- **Judge.** `claude-opus-5-5` (default) or `claude-haiku-5-5`
+  (`--judge-model`) through the Anthropic Messages API, effort `low` by
+  default (`--judge-effort low|medium|high`), adaptive thinking, structured output (a JSON schema, so the reply
   always parses). This model accepts no temperature or other sampling setting;
-  repeatability comes from the verdict cache. The model, effort and prompt hash
-  are printed in the report and stored in `leak-judge-summary.json`.
+  repeatability comes from the verdict cache, which is keyed on the full request,
+  so each model and effort has its own verdicts. The model, effort and prompt
+  hash are printed in the report and stored in `leak-judge-summary.json` and
+  in every row of the verdicts file.
 - **Input.** One request per compile output: the instructions
   (`prompts/leak_judge.txt`), the item's journal entries, its numbered
   `not_accomplished` list, and the output laid out one field per line. The

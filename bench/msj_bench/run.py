@@ -18,7 +18,7 @@ from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, 
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
 from .datasets import BENCH_ROOT, REVIEW_TRAPS, JournalItem, load_dataset, load_compile_dataset
-from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_MODEL, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
+from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_EFFORTS, JUDGE_MODEL, JUDGE_MODELS, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
 from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
 from .runpod_client import BenchmarkError, RunPodClient
@@ -66,8 +66,11 @@ def parser() -> argparse.ArgumentParser:
     report.add_argument("--out-dir", type=Path, default=DEFAULT_BUILD / "results", help="Comparison root outside the source tree")
     report.add_argument("--leak-judge", choices=LEAK_JUDGE_MODES, default="procedural",
                         help="How compile outputs are checked for unfinished work stated as done: the offline token "
-                             f"check (default), an LLM judge ({JUDGE_MODEL}, effort {JUDGE_EFFORT}; paid requests to the "
+                             f"check (default), an LLM judge (--judge-model, --judge-effort; paid requests to the "
                              "Anthropic API with the key in ANTHROPIC_API_KEY), or both side by side with their disagreements")
+    report.add_argument("--judge-model", choices=JUDGE_MODELS, default=JUDGE_MODEL, help="Model the LLM leak judge uses")
+    report.add_argument("--judge-effort", choices=JUDGE_EFFORTS, default=JUDGE_EFFORT,
+                        help="Reasoning effort of the LLM leak judge (never off: the judge always thinks adaptively)")
     report.add_argument("--fresh-judge", action="store_true",
                         help="Ignore cached judge verdicts and request every one again (the new verdicts replace them)")
     report.add_argument("--judge-cache-dir", type=Path, default=DEFAULT_CACHE_DIR,
@@ -274,7 +277,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "report":
             judge: LeakJudge | None = None
             if args.leak_judge != "procedural":
-                judge = LeakJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge, concurrency=args.judge_concurrency)
+                judge = LeakJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge, concurrency=args.judge_concurrency,
+                                  model=args.judge_model, effort=args.judge_effort)
             elif args.fresh_judge:
                 raise BenchmarkError("--fresh-judge applies to the LLM judge; add --leak-judge llm or --leak-judge both")
             directory = _new_directory(args.out_dir, "comparison")

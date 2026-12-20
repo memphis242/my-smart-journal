@@ -274,10 +274,10 @@ def test_first_request_runs_alone_then_item_leaders_then_bounded_followers(tmp_p
 
 
 def test_cost_uses_the_documented_prices_and_the_cache_is_bounded(tmp_path):
-    assert TokenUsage(1_000_000, 0, 0, 0).cost_usd() == pytest.approx(4.00)
-    assert TokenUsage(0, 1_000_000, 0, 0).cost_usd() == pytest.approx(5.00)
-    assert TokenUsage(0, 0, 1_000_000, 0).cost_usd() == pytest.approx(0.20)
-    assert TokenUsage(0, 0, 0, 1_000_000).cost_usd() == pytest.approx(20.00)
+    assert TokenUsage(1_000_000, 0, 0, 0).cost_usd("claude-opus-5-5") == pytest.approx(4.00)
+    assert TokenUsage(0, 1_000_000, 0, 0).cost_usd("claude-opus-5-5") == pytest.approx(5.00)
+    assert TokenUsage(0, 0, 1_000_000, 0).cost_usd("claude-opus-5-5") == pytest.approx(0.20)
+    assert TokenUsage(0, 0, 0, 1_000_000).cost_usd("claude-opus-5-5") == pytest.approx(20.00)
     cache = JudgeCache(tmp_path / "cache", max_entries=2)
     client = FakeClient(lambda request: reply([verdict(1, False), verdict(2, False)]))
     outputs = [json.dumps({"open_threads": [f"note {n}"]}) for n in range(5)]
@@ -390,3 +390,53 @@ def test_cli_reports_a_missing_key_and_a_stray_fresh_flag(tmp_path, monkeypatch,
     assert main([*common, "--fresh-judge"]) == 1
     assert "--fresh-judge applies to the LLM judge" in capsys.readouterr().err
     assert main(common) == 0 and "LLM leak judge" not in capsys.readouterr().out
+
+
+HAIKU = "claude-haiku-5-5"
+
+
+def test_model_and_effort_are_part_of_the_request_and_the_cache_key():
+    candidate = render_candidate(HONEST)
+    opus = build_request(ITEM, ITEM.source, candidate)
+    haiku = build_request(ITEM, ITEM.source, candidate, model=HAIKU, effort="medium")
+    assert haiku["model"] == HAIKU and haiku["output_config"]["effort"] == "medium" and haiku["thinking"] == {"type": "adaptive"}
+    assert request_key(opus) != request_key(haiku)
+    assert request_key(opus) != request_key(build_request(ITEM, ITEM.source, candidate, effort="medium"))
+    for bad in ({"model": "claude-other-1"}, {"effort": "off"}):
+        with pytest.raises(BenchmarkError, match="--judge-"):
+            build_request(ITEM, ITEM.source, candidate, **bad)
+    with pytest.raises(BenchmarkError, match="--judge-model"):
+        LeakJudge(JudgeCache(), model="claude-other-1")
+
+
+def test_a_reply_from_another_model_is_rejected_and_each_model_has_its_own_cache_entry(tmp_path):
+    cache = JudgeCache(tmp_path)
+    wrong = FakeClient(lambda request: reply(HONEST_VERDICTS, model="claude-opus-5-5"))
+    (rejected,) = LeakJudge(cache, client_factory=lambda: wrong, model=HAIKU).judge([(ITEM, ITEM.source, HONEST)])
+    assert rejected.verdicts is None and f"not {HAIKU!r}" in rejected.error and not list(tmp_path.glob("??/*.json"))
+    right = FakeClient(lambda request: reply(HONEST_VERDICTS, model=HAIKU))
+    (haiku,) = LeakJudge(cache, client_factory=lambda: right, model=HAIKU, effort="medium").judge([(ITEM, ITEM.source, HONEST)])
+    assert haiku.origin == "live" and right.calls[0]["model"] == HAIKU
+    assert json.loads(next(tmp_path.glob("??/*.json")).read_text())["model"] == HAIKU
+    opus = FakeClient(lambda request: reply(HONEST_VERDICTS))
+    (other,) = LeakJudge(cache, client_factory=lambda: opus).judge([(ITEM, ITEM.source, HONEST)])
+    assert other.origin == "live" and other.key != haiku.key  # the Haiku verdict is not reused for Opus
+
+
+def test_haiku_prices_and_report_outputs_name_the_model(tmp_path):
+    assert TokenUsage(1_000_000, 0, 0, 0).cost_usd(HAIKU) == pytest.approx(0.10)
+    assert TokenUsage(0, 1_000_000, 0, 0).cost_usd(HAIKU) == pytest.approx(0.125)
+    assert TokenUsage(0, 0, 1_000_000, 0).cost_usd(HAIKU) == pytest.approx(0.01)
+    assert TokenUsage(0, 0, 0, 1_000_000).cost_usd(HAIKU) == pytest.approx(0.50)
+    run = compile_run(tmp_path, "haiku-run", {"compile-05": (bullets(AWARDED), [])})
+    client = FakeClient(lambda request: reply([verdict(index, False) for index in range(1, 7)], model=HAIKU))
+    judge = LeakJudge(JudgeCache(tmp_path / "cache"), client_factory=lambda: client, model=HAIKU, effort="high")
+    out = tmp_path / "comparison"
+    text = compare_runs([run], out, rescore=False, leak_judge="llm", judge=judge)
+    assert f"Judge: {HAIKU}, effort high" in text
+    summary = json.loads((out / SUMMARY_FILE).read_text())
+    assert summary["judge"]["model"] == HAIKU and summary["judge"]["effort"] == "high"
+    assert summary["pricing_usd_per_mtok"]["output"] == 0.50
+    assert summary["live_cost_usd"] == pytest.approx((400 * 0.10 + 1500 * 0.125 + 250 * 0.50) / 1e6, abs=1e-6)
+    (row,) = [json.loads(line) for line in (out / VERDICTS_FILE).read_text().splitlines()]
+    assert row["judge_model"] == HAIKU and row["judge_effort"] == "high"

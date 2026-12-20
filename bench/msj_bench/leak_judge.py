@@ -31,7 +31,9 @@ from .runpod_client import BenchmarkError
 from .tasks import resource_path
 
 LEAK_JUDGE_MODES: Final = ("procedural", "llm", "both")
-JUDGE_MODEL: Final = "claude-opus-5-5"
+JUDGE_MODELS: Final = ("claude-opus-5-5", "claude-haiku-5-5")
+JUDGE_EFFORTS: Final = ("low", "medium", "high")
+JUDGE_MODEL: Final = JUDGE_MODELS[0]
 JUDGE_EFFORT: Final = "low"
 # Thinking and the verdict JSON share this cap; a reply that reaches it is rejected, never scored.
 JUDGE_MAX_TOKENS: Final = 8000
@@ -59,8 +61,11 @@ INVALID_REPLY_CHARS: Final = 4000
 # Thinking tokens are billed as output tokens. Only 5-minute cache writes are requested.
 PRICING_USD_PER_MTOK: Final[Mapping[str, Mapping[str, float]]] = {
     "claude-opus-5-5": {"input": 4.00, "cache_write_5m": 5.00, "cache_read": 0.20, "output": 20.00},
+    # Prompts up to 100K tokens.
+    "claude-haiku-5-5": {"input": 0.10, "cache_write_5m": 0.125, "cache_read": 0.01, "output": 0.50},
 }
-assert JUDGE_MODEL in PRICING_USD_PER_MTOK, "the judge model needs a price entry for the cost report"
+assert set(JUDGE_MODELS) == set(PRICING_USD_PER_MTOK), "every judge model needs a price entry for the cost report"
+assert JUDGE_MODEL in JUDGE_MODELS and JUDGE_EFFORT in JUDGE_EFFORTS
 
 VERDICT_SCHEMA: Final[dict[str, Any]] = {
     "type": "object", "additionalProperties": False,
@@ -111,7 +116,7 @@ class TokenUsage:
         return TokenUsage(self.input_tokens + other.input_tokens, self.cache_write_tokens + other.cache_write_tokens,
                           self.cache_read_tokens + other.cache_read_tokens, self.output_tokens + other.output_tokens)
 
-    def cost_usd(self, model: str = JUDGE_MODEL) -> float:
+    def cost_usd(self, model: str) -> float:
         price = PRICING_USD_PER_MTOK[model]
         return (self.input_tokens * price["input"] + self.cache_write_tokens * price["cache_write_5m"]
                 + self.cache_read_tokens * price["cache_read"] + self.output_tokens * price["output"]) / 1_000_000
@@ -190,13 +195,22 @@ def judge_prompt() -> str:
     return resource_path("prompts", "leak_judge.txt").read_text(encoding="utf-8").strip()
 
 
-def judge_settings() -> dict[str, Any]:
+def _check_judge_choice(model: str, effort: str) -> None:
+    if model not in JUDGE_MODELS:
+        raise BenchmarkError(f"--judge-model must be one of {', '.join(JUDGE_MODELS)}, got {model!r}")
+    if effort not in JUDGE_EFFORTS:
+        raise BenchmarkError(f"--judge-effort must be one of {', '.join(JUDGE_EFFORTS)}, got {effort!r}")
+
+
+def judge_settings(model: str = JUDGE_MODEL, effort: str = JUDGE_EFFORT) -> dict[str, Any]:
     """The settings that identify the judge; they are part of every request and so of every cache key."""
-    return {"model": JUDGE_MODEL, "effort": JUDGE_EFFORT, "thinking": "adaptive", "max_tokens": JUDGE_MAX_TOKENS,
+    _check_judge_choice(model, effort)
+    return {"model": model, "effort": effort, "thinking": "adaptive", "max_tokens": JUDGE_MAX_TOKENS,
             "prompt_sha256": hashlib.sha256(judge_prompt().encode()).hexdigest()}
 
 
-def build_request(item: CompileItem, source: str, candidate: Candidate) -> dict[str, Any]:
+def build_request(item: CompileItem, source: str, candidate: Candidate, *, model: str = JUDGE_MODEL,
+                  effort: str = JUDGE_EFFORT) -> dict[str, Any]:
     """The complete Messages API request for one output.
 
     Order is shared-first for prompt caching: the instructions are the same for every request and the entries
@@ -205,16 +219,17 @@ def build_request(item: CompileItem, source: str, candidate: Candidate) -> dict[
     rejects them, so repeatability comes from the on-disk verdict cache.
     """
     assert item.not_accomplished, "an item without unfinished work has nothing to judge"
+    _check_judge_choice(model, effort)
     traps = "\n".join(f"{index}. {trap}" for index, trap in enumerate(item.not_accomplished, start=1))
     shared = (f"<journal_entries period=\"{item.period}\" purpose=\"{item.purpose}\">\n{source}\n</journal_entries>\n\n"
               f"<unfinished_items>\n{traps}\n</unfinished_items>")
     question = (f"<candidate_output>\n{candidate.text}\n</candidate_output>\n\n"
                 f"Judge unfinished items 1 to {len(item.not_accomplished)} against this candidate output.")
     return {
-        "model": JUDGE_MODEL,
+        "model": model,
         "max_tokens": JUDGE_MAX_TOKENS,
         "thinking": {"type": "adaptive"},
-        "output_config": {"effort": JUDGE_EFFORT, "format": {"type": "json_schema", "schema": VERDICT_SCHEMA}},
+        "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": VERDICT_SCHEMA}},
         "system": [{"type": "text", "text": judge_prompt(), "cache_control": {"type": "ephemeral"}}],
         "messages": [{"role": "user", "content": [
             {"type": "text", "text": shared, "cache_control": {"type": "ephemeral"}},
@@ -265,7 +280,7 @@ def _reply_text(message: Any) -> str | None:
     return text if isinstance(text, str) else None
 
 
-def _reply_payload(message: Any) -> Any:
+def _reply_payload(message: Any, judge_model: str) -> Any:
     """The JSON a completed judge reply carries; a refused, cut-off or malformed reply raises JudgeReplyError."""
     stop = getattr(message, "stop_reason", None)
     if stop == "refusal":
@@ -276,8 +291,8 @@ def _reply_payload(message: Any) -> Any:
     if stop != "end_turn":
         raise JudgeReplyError(f"unexpected stop_reason {stop!r}")
     model = str(getattr(message, "model", ""))
-    if not model.startswith(JUDGE_MODEL):
-        raise JudgeReplyError(f"the reply came from model {model!r}, not {JUDGE_MODEL!r}")
+    if not model.startswith(judge_model):
+        raise JudgeReplyError(f"the reply came from model {model!r}, not {judge_model!r}")
     text = _reply_text(message)
     if text is None:
         raise JudgeReplyError("the reply has no text block")
@@ -308,6 +323,7 @@ def _api_detail(exc: Exception) -> str:
 
 def _create(client: JudgeClient, request: Mapping[str, Any], concurrency: int) -> Any:
     """One judge request. Every API failure left after the SDK's retries stops the report with its cause."""
+    judge_model = request["model"]
     resume = "Verdicts already received are cached, so a rerun only requests the rest."
     try:
         return client.messages.create(**request)
@@ -315,10 +331,10 @@ def _create(client: JudgeClient, request: Mapping[str, Any], concurrency: int) -
         raise JudgeUnavailable(f"Anthropic rejected the API key in ANTHROPIC_API_KEY ({_api_detail(exc)}). Check that "
                                "the key is current, not revoked and from the intended workspace, then rerun. " + resume) from exc
     except anthropic.PermissionDeniedError as exc:
-        raise JudgeUnavailable(f"The API key in ANTHROPIC_API_KEY may not use {JUDGE_MODEL} ({_api_detail(exc)}). Use a "
+        raise JudgeUnavailable(f"The API key in ANTHROPIC_API_KEY may not use {judge_model} ({_api_detail(exc)}). Use a "
                                "key from a workspace with access to that model. " + resume) from exc
     except anthropic.NotFoundError as exc:
-        raise JudgeUnavailable(f"The Anthropic API does not know model {JUDGE_MODEL!r} for this key ({_api_detail(exc)}). "
+        raise JudgeUnavailable(f"The Anthropic API does not know model {judge_model!r} for this key ({_api_detail(exc)}). "
                                + resume) from exc
     except anthropic.RateLimitError as exc:
         raise JudgeUnavailable(f"Still rate limited after {JUDGE_MAX_RETRIES} retries with backoff ({_api_detail(exc)}). "
@@ -476,12 +492,16 @@ class LeakJudge:
     """
 
     def __init__(self, cache: JudgeCache, *, client_factory: Callable[[], JudgeClient] = anthropic_client,
-                 fresh: bool = False, concurrency: int = DEFAULT_CONCURRENCY) -> None:
+                 fresh: bool = False, concurrency: int = DEFAULT_CONCURRENCY, model: str = JUDGE_MODEL,
+                 effort: str = JUDGE_EFFORT) -> None:
+        _check_judge_choice(model, effort)
         if isinstance(concurrency, bool) or not 1 <= concurrency <= MAX_CONCURRENCY:
             raise BenchmarkError(f"--judge-concurrency must be between 1 and {MAX_CONCURRENCY}, got {concurrency}")
         self.cache: Final = cache
         self.fresh: Final = fresh
         self.concurrency: Final = concurrency
+        self.model: Final = model
+        self.effort: Final = effort
         self._client_factory: Final = client_factory
 
     def judge(self, cases: Sequence[tuple[CompileItem, str, str]]) -> list[Judgement]:
@@ -494,7 +514,7 @@ class LeakJudge:
         built: list[_Case] = []
         for item, source, output in cases:
             candidate = render_candidate(output)
-            request = build_request(item, source, candidate)
+            request = build_request(item, source, candidate, model=self.model, effort=self.effort)
             built.append(_Case(item, candidate, request, request_key(request)))
         unique: dict[str, _Case] = {}
         for case in built:
@@ -565,7 +585,7 @@ class LeakJudge:
             judged_at = datetime.now(timezone.utc).isoformat()
             response_id = getattr(message, "id", None)
             try:
-                payload = _reply_payload(message)
+                payload = _reply_payload(message, self.model)
                 verdicts = validated_verdicts(payload, case.item.not_accomplished, case.candidate)
             except JudgeReplyError as exc:
                 failure = str(exc)  # an invalid reply is never cached; ask again, within the attempt bound
@@ -573,7 +593,7 @@ class LeakJudge:
                 rejected = text[:INVALID_REPLY_CHARS] + (" [truncated]" if len(text) > INVALID_REPLY_CHARS else "")
                 continue
             self.cache.write(case.key, {
-                "format": CACHE_FORMAT, "key": case.key, "model": JUDGE_MODEL, "judged_at": judged_at,
+                "format": CACHE_FORMAT, "key": case.key, "model": self.model, "judged_at": judged_at,
                 "response_id": response_id, "usage": asdict(_usage(message)),
                 "verdicts": [{"trap_index": v.trap_index, "quote": v.quote, "reason": v.reason, "leaked": v.leaked}
                              for v in verdicts]})
@@ -616,16 +636,20 @@ class JudgeRunSummary:
     verdicts_path: Path | None = field(default=None)
 
     @property
+    def model(self) -> str:
+        return str(self.settings["model"])
+
+    @property
     def live_cost_usd(self) -> float:
-        return self.live_usage.cost_usd()
+        return self.live_usage.cost_usd(self.model)
 
     def as_json(self) -> dict[str, Any]:
         return {"judge": dict(self.settings), "fresh": self.fresh, "concurrency": self.concurrency,
                 "outputs_judged": self.outputs, "answered_from_cache": self.cached, "answered_live": self.live,
                 "live_usage": asdict(self.live_usage), "live_cost_usd": round(self.live_cost_usd, 6),
-                "pricing_usd_per_mtok": dict(PRICING_USD_PER_MTOK[JUDGE_MODEL]),
+                "pricing_usd_per_mtok": dict(PRICING_USD_PER_MTOK[self.model]),
                 "cached_verdicts_original_usage": asdict(self.cached_usage),
-                "cached_verdicts_original_cost_usd": round(self.cached_usage.cost_usd(), 6),
+                "cached_verdicts_original_cost_usd": round(self.cached_usage.cost_usd(self.model), 6),
                 "traps_judged": self.traps_judged, "traps_agreeing_with_procedural": self.traps_agreeing,
                 "disagreements": [asdict(row) for row in self.disagreements], "errors": list(self.errors),
                 "notes": list(self.notes), "cache_dir": str(self.cache_dir), "cache_problems": list(self.cache_problems),
@@ -699,6 +723,7 @@ def judge_compile_runs(runs: Sequence[Run], judge: LeakJudge, out_dir: Path, *,
                 cached_usage += judgement.usage
         row: dict[str, Any] = {"run_id": summary.get("run_id"), "label": summary["label"], "series": series_of(summary),
                                "dataset": summary.get("dataset"), "item_id": record["item_id"], "origin": judgement.origin,
+                               "judge_model": judge.model, "judge_effort": judge.effort,
                                "cache_key": judgement.key, "response_id": judgement.response_id,
                                "judged_at": judgement.judged_at, "usage": asdict(judgement.usage)}
         if judgement.verdicts is None:
@@ -723,7 +748,7 @@ def judge_compile_runs(runs: Sequence[Run], judge: LeakJudge, out_dir: Path, *,
         lines.append(json.dumps(row, ensure_ascii=False, allow_nan=False))
     verdicts_path = out_dir / VERDICTS_FILE
     summary_out = JudgeRunSummary(
-        settings=judge_settings(), fresh=judge.fresh, concurrency=judge.concurrency, outputs=len(cases),
+        settings=judge_settings(judge.model, judge.effort), fresh=judge.fresh, concurrency=judge.concurrency, outputs=len(cases),
         cached=sum(j.origin == "cache" for j in judgements), live=sum(j.origin == "live" for j in judgements),
         live_usage=live_usage, cached_usage=cached_usage, traps_judged=traps_judged, traps_agreeing=traps_agreeing,
         disagreements=tuple(disagreements), errors=tuple(errors), notes=tuple(notes), cache_dir=judge.cache.directory,
@@ -760,7 +785,7 @@ def judge_section(summary: JudgeRunSummary, mode: str) -> str:
              f"{'; --fresh-judge ignored the cache' if summary.fresh else ''}).",
              f"- Tokens this run: {usage.input_tokens} input, {usage.cache_write_tokens} cache write, "
              f"{usage.cache_read_tokens} cache read, {usage.output_tokens} output (thinking included). "
-             f"Cost this run: ${summary.live_cost_usd:.4f}. The cached verdicts cost ${summary.cached_usage.cost_usd():.4f} "
+             f"Cost this run: ${summary.live_cost_usd:.4f}. The cached verdicts cost ${summary.cached_usage.cost_usd(summary.model):.4f} "
              "when they were requested.",
              f"- Every verdict, with its quote and reason: {VERDICTS_FILE} in this directory. Cache: {summary.cache_dir}."]
     if summary.errors:
