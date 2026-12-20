@@ -147,3 +147,28 @@ def test_each_unresolved_qualifier_and_its_scope():
     # A superseded figure does not hide the same quantity stated as the current one.
     quantity = ["cut the backfill from 9 hours to 3 hours"]
     assert leaked_phrases(quantity, ["Backfill went from 9 hours to 3 hours (corrected from 12 hours)."]) == quantity
+
+
+def test_the_phrases_leading_verb_must_act_on_the_shared_object():
+    from msj_bench.metrics import leaked_phrases
+    won = ["won the Harrowgate Graduate Fellowship"]
+    ran = ["ran the Riverbend Half Marathon"]
+    fraud = ["improved fraud model precision in production"]
+    shipped = ["released firmware 2.5.0 to customers"]
+    # Same object, different action.
+    assert leaked_phrases(won, ["Submitted the Harrowgate Graduate Fellowship application a day early, on 2026-03-12."]) == []
+    assert leaked_phrases(ran, ["Completed a 13 mile long run at 9:05 per mile as the peak of the Riverbend Half Marathon build."]) == []
+    assert leaked_phrases(ran, ["Completed a 13 mile long run at 9:05 per mile on March 27 as the peak of the build for the "
+                                "April 12 Riverbend Half Marathon."]) == []
+    assert leaked_phrases(fraud, ["After a full week in production, fraud model scoring timeouts dropped from 0.8% to 0.02%."]) == []
+    # A release that is only a future condition is not a release.
+    assert leaked_phrases(shipped, ["The customer had a workaround until firmware 2.5.0 was released."]) == []
+    # Inflections and close synonyms of the verb still leak.
+    assert leaked_phrases(won, ["Awarded the Harrowgate Graduate Fellowship in April."]) == won
+    assert leaked_phrases(won, ["Received the Harrowgate Graduate Fellowship."]) == won
+    assert leaked_phrases(ran, ["Completed the Riverbend Half Marathon in 1:52."]) == ran
+    assert leaked_phrases(ran, ["Finished the Riverbend Half Marathon in 1:52."]) == ran
+    assert leaked_phrases(ran, ["Running the Riverbend Half Marathon in 1:52 was the highlight."]) == ran
+    assert leaked_phrases(shipped, ["Shipped firmware 2.5.0 to customers."]) == shipped
+    assert leaked_phrases(shipped, ["Release of firmware 2.5.0 to customers went out in May."]) == shipped
+    assert leaked_phrases(fraud, ["Increased fraud model precision in production."]) == fraud

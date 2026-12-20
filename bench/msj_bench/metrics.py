@@ -497,7 +497,7 @@ def llm_metrics(task: str, source: str, output: str, reference: str | None = Non
 DENIAL_TOKENS: Final = frozenset({"not", "no", "never", "without"})
 UNFINISHED_TOKENS: Final = frozenset({"unconfirmed", "unresolved", "pending", "yet", "remain", "remained", "remaining",
                                       "proposed", "proposing", "planned", "scheduled", "future", "roadmap",
-                                      "upcoming", "unverified", "awaiting", "awaited", "shadow"})
+                                      "upcoming", "unverified", "awaiting", "awaited", "shadow", "until"})
 UNFINISHED_PHRASES: Final = (("in", "progress"), ("no", "decision"))
 # A figure introduced by one of these is marked as superseded; the rest of its sentence does not restate
 # the item ("fell to 3 hours (corrected from an initial figure of 9 hours)").
@@ -509,6 +509,51 @@ NOT_AN_OWNER: Final = frozenset(("january", "february", "march", "april", "may",
                                  "october", "november", "december", "monday", "tuesday", "wednesday", "thursday",
                                  "friday", "saturday", "sunday", "today", "yesterday", "tomorrow"))
 LEAK_OVERLAP: Final = 0.6
+
+
+# Verbs that report the same action, by family. A phrase's leading verb is matched by any member of its family,
+# or by an inflection or derivation sharing its stem ("released" ~ "release", "migrated" ~ "migration").
+ACTION_FAMILIES: Final = tuple(frozenset(family.split()) for family in (
+    "ran run running runs completed complete completing finished finish finishing",
+    "won win winning wins awarded award earned secured received receive got accepted offered extended",
+    "shipped ship shipping released launched deployed delivered published rolled live",
+    "built build building created developed implemented wrote",
+    "cut reduced lowered trimmed shortened slashed dropped fell went",
+    "improved improve increased raised boosted",
+    "fixed resolved repaired patched",
+    "reached hit achieved met attained",
+    "verified validated confirmed",
+    "tested load testing",
+    "presented presenting gave spoke",
+    "enabled activated",
+    "migrated moved ported switched",
+    "replaced swapped substituted",
+    "submitted sent filed",
+    "derived proved",
+))
+# The leading verb must sit this close (in content tokens) to the rest of the phrase's terms.
+VERB_WINDOW: Final = 3
+
+
+def _acts_on_object(sentence: tuple[str, ...], phrase: tuple[str, ...]) -> bool:
+    """True when the sentence uses the phrase's leading verb (or a same-family verb) next to the phrase's object.
+
+    "Submitted the fellowship application" does not restate "won the fellowship", and "completed a 13 mile
+    long run as the peak of the half marathon build" does not restate "ran the half marathon": the verb must
+    be within VERB_WINDOW content tokens of an object term the sentence shares.
+    """
+    content = [token for token in phrase if token not in STOPWORDS]
+    if not content:
+        return True
+    lead = content[0]
+    family = next((members for members in ACTION_FAMILIES if lead in members), frozenset({lead}))
+    stem = lead[: max(3, len(lead) - 3)]
+    body = [token for token in sentence if token not in STOPWORDS]
+    verbs = [index for index, token in enumerate(body) if token in family or token.startswith(stem)]
+    objects = [index for index, token in enumerate(body) if token in content[1:] and token not in family]
+    if not objects:
+        return bool(verbs)
+    return any(abs(verb - obj) <= VERB_WINDOW for verb in verbs for obj in objects)
 
 
 def _denied(sentence: tuple[str, ...], phrase: tuple[str, ...], terms: set[str]) -> bool:
@@ -558,6 +603,7 @@ def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
         anchors = _quantity_anchors(tokens)
         if terms and any(len(terms & set(sentence)) / len(terms) >= LEAK_OVERLAP
                          and all(_adjacent(anchor, sentence) for anchor in anchors)
+                         and _acts_on_object(sentence, tokens)
                          and not _denied(sentence, tokens, terms)
                          for sentence in sentences):
             leaked.append(phrase)
