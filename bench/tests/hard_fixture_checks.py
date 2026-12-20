@@ -221,6 +221,12 @@ def compile_problems(row: Mapping[str, Any]) -> list[str]:
     unstated = [fact for fact in facts if not fact_present(fact, source_tokens)]
     if unstated:
         problems.append(f"key facts the entries do not state (all tokens within one window): {unstated}")
+    # An ISO date reads as day, month, year, and recall is scored on the whole output, evidence dates included.
+    cited = [canonical_tokens(" ".join(pair)) for first in dates for pair in ((first,), *((first, second) for second in dates))]
+    by_dates = [fact for fact in facts if any(fact_present(fact, tokens) for tokens in cited)]
+    if by_dates:
+        problems.append(f"key facts that one or two cited entry dates state on their own (the day numbers): {by_dates}. Add a "
+                        "word or unit to the fact, or use another fact")
 
     notes = row.get("not_accomplished_notes")
     if not isinstance(notes, list) or [note.get("item") if isinstance(note, dict) else None for note in notes] != list(traps):
@@ -324,6 +330,10 @@ def review_problems(row: Mapping[str, Any], bases: Mapping[str, Mapping[str, Any
             if len(tokens) == 1 and tokens[0] in outside:
                 problems.append(f"{label}: marker {marker!r} is the single content word {tokens[0]!r} (stopwords do not "
                                 "count), which also occurs outside the planted error")
+            if len(tokens) == 1 and tokens[0] not in canonical_tokens(error.replace):
+                problems.append(f"{label}: marker {marker!r} is the single content word {tokens[0]!r}, which the planted text "
+                                "does not contain; a word about the error (\"swapped\", \"wrong\") would credit a claim about "
+                                "anything. Use a word of the planted text, or two words")
         # The usual claim quotes the candidate's wrong sentence; it must earn this error's credit and no other's.
         quote = " ".join(candidate[a:b] for a, b in sentences if a < end and start < b)
         quotes.append(quote)

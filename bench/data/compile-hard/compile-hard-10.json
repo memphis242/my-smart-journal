@@ -1,0 +1,350 @@
+{
+  "id": "compile-hard-10",
+  "fictional": true,
+  "period": "2026-Q1",
+  "purpose": "quarterly",
+  "entries": [
+    {
+      "date": "2026-01-09",
+      "text": "Q1 goals agreed with Ngozi Abara, head of security. One, vulnerability management: the median time to patch a critical finding is 23 days and the target is under 7 days; the scanner's overdue list (criticals open longer than 30 days) stands at 64. Two, access: put the 22 internal apps behind Gatewick, our identity provider, and make hardware security keys mandatory for engineering logins. Three, the SOC 2 Type 2 audit: fieldwork is in March, Zorica Dragos, the compliance lead, coordinates the evidence and I own everything for the security controls. I also said I would arrange a restore test of Gatewick from backup, because nobody here has ever tried one."
+    },
+    {
+      "date": "2026-01-16",
+      "text": "Scanner findings used to reach teams as a weekly spreadsheet that nobody opened. As of Wednesday every critical finding opens a ticket in the owning team's queue with a due date, and Tavish Okonjo, the SRE lead, agreed to a standing patch window on Tuesday nights. The first 6 apps moved behind Gatewick over SAML. Zorana Dragan, the identity engineer in IT (not Zorica from compliance; I have already sent one email to the wrong one), is building a sync that disables a leaver's accounts when HR closes their record. It is her project. My part was the requirement: every account disabled within 4 hours of the HR change."
+    },
+    {
+      "date": "2026-01-23",
+      "text": "Did not want to wait for the sync, so I compared every directory account against the HR leaver list by hand. Found 14 accounts that belonged to people who had left, two of them with admin rights, and disabled all 14 the same day. Filed three change tickets for the change board: CHG-771 to switch the public API's WAF rule set from log-only to blocking, CHG-772 to make hardware keys mandatory for the engineering group, and CHG-774 to extend audit log retention from 30 days to 400 days."
+    },
+    {
+      "date": "2026-01-30",
+      "text": "Change board met on Thursday. 771 and 774 went through; 772 came back with a request for a rollback plan and a loaner process for lost keys. Applied 774 the same afternoon, so audit logs are now kept for 400 days. 14 of the 22 apps are behind Gatewick. January's median time to patch a critical came out at 15 days, helped mostly by the Tuesday window. Booked the Gatewick restore test with Tavish for Saturday March 7, the first weekend the isolated environment is free."
+    },
+    {
+      "date": "2026-02-06",
+      "text": "Incident IR-2041 on Tuesday. A contractor pushed a commit with a deploy token and two service keys for the reporting service to a public repository, and a researcher emailed us about it. I was incident lead. From her email to all 3 exposed credentials rotated took 52 minutes, and the access logs show no use of them from addresses we do not know. My first estimate is that they were public for 6 hours. The postmortem on Thursday produced four actions, all mine: A1, an inventory of long-lived keys with an owner for each; A2, a secret scanning pilot in CI; A3, a tabletop exercise on a credential leak for the on-call rotation; A4, a 90 day cap on token lifetime."
+    },
+    {
+      "date": "2026-02-13",
+      "text": "With 771 approved I switched the public API rule set to blocking on Tuesday. Credential-stuffing attempts reaching the login service fell from 40,000 a day to 2,000 by Wednesday, the best graph I have produced here, and Ngozi put it in her monthly note. Correction on IR-2041: the git host's audit log shows the commit was pushed the evening before the report, so the credentials were public for 19 hours, not 6. The rest of the timeline stands. Started A2: gitleaks runs in CI on 12 pilot repositories and fails the build when it finds a secret. Three more apps moved this week, so 17 of the 22 are behind Gatewick."
+    },
+    {
+      "date": "2026-02-20",
+      "text": "Brackmere Haulage, a partner, reported on Monday that some of their webhook calls to our API were being refused. The blocking rules were rejecting about 3 percent of their legitimate calls. I put the rule set back to log-only within the hour and opened NET-2077 to tune the rules against their traffic. The login service is seeing the old volume of attempts again. I should have replayed partner traffic against the rules before switching. Zorana's sync is in testing against a copy of the directory. I wrote 8 test cases for it, including rehires and contractors with two records; two of them failed, and she had both fixed by Thursday."
+    },
+    {
+      "date": "2026-02-27",
+      "text": "Tavish spotted why the overdue list never matched his own count: 16 hosts sit in two asset groups and the scanner reported each of their findings twice. The January baseline was 48, not 64. With the duplicates removed the list is at 20 today. February's median patch time was 12 days. The sync went live on Monday; we ran it against the production directory and it disabled 6 stale accounts that my manual pass had missed, all of them contractor records. Closed A1, A2 and A4 this week: the inventory lists 61 long-lived keys with an owner each, the pilot is running, and new tokens expire after 90 days."
+    },
+    {
+      "date": "2026-03-06",
+      "text": "Uploaded evidence for 27 security controls to the tracker Zorica Dragos keeps for the audit. She says the auditors' report, the only thing that counts in the end, is due on April 24. The revised vulnerability policy was signed on Wednesday by Ngozi and the CTO: critical findings are to be patched within 7 days, in writing for the first time. Resubmitted CHG-772 with a rollback plan and a loaner process. Key enrollment stays voluntary until it passes and stands at 188 of 212 engineers. Drafted the scenario for A3: a leaked cloud key found on a Friday evening, with 8 injects."
+    },
+    {
+      "date": "2026-03-13",
+      "text": "Restore test on Saturday with Tavish. The Gatewick database came back from backup into the isolated environment in 40 minutes, and then the service refused to start: the backups have never included the signing keys, so what we restored cannot issue a single login. We stopped after 3 hours. Better found on a quiet Saturday than in a real outage. On Monday I added the key store to the nightly backup job and on Tuesday checked that the new archive contains it. The next slot for the isolated environment is April 18, so the full restore gets its second attempt then."
+    },
+    {
+      "date": "2026-03-18",
+      "text": "Audit fieldwork ended today. The auditors sampled access reviews, change management and incident response, with IR-2041 as the incident sample, and raised nothing in the sessions I sat in. When they asked how we rehearse incidents I walked them through the tabletop scenario and the IR-2041 timeline, and they seemed satisfied. One evidence request is still open, REQ-19: deprovisioning records from before the sync existed, for which I sent my January manual check. The scanning pilot has stopped 5 real secrets before merge so far."
+    },
+    {
+      "date": "2026-03-20",
+      "text": "Helpdesk sent their numbers: password reset tickets are down from 85 a month to 35 since the apps moved behind Gatewick. The change board cancelled its March meeting for quarter-end and next sits on April 9. The on-call rotation's first free afternoon for the tabletop is April 14, so that is the date. NET-2077: wrote two exclusion rules and replayed a week of logged Brackmere Haulage traffic against them, with no false positives."
+    },
+    {
+      "date": "2026-03-27",
+      "text": "March's median time to patch a critical: 9 days. The overdue list is at 11, all of them on lab imaging machines that wait for vendor firmware. The five apps still outside Gatewick are the payroll console and four lab tools; their vendors need upgrades before they can speak SAML and quote May at the earliest. Tavish's team all carry keys now, and in the retro he thanked me for getting the keys done, which is generous given what the board still has on its desk. Ngozi asked me to turn IR-2041 into a case study for engineering onboarding, and I taught the first session on Thursday to 10 new starters."
+    },
+    {
+      "date": "2026-03-31",
+      "text": "Wrote the quarterly summary for Ngozi, with sections for vulnerability management, single sign-on, IR-2041, audit evidence and resilience. She asked for one line on the WAF as well: the rule set is still in log-only, and a second try at blocking needs a new change ticket once NET-2077 is closed. For the number she cares about most I used the March median, 9 days against the 23 we started with, and the overdue list going from 48 to 11. Tavish and I also rewrote the restore runbook from our notes of the 7th; it has 31 steps now."
+    }
+  ],
+  "key_facts": [
+    "Ngozi Abara",
+    "Gatewick",
+    "23 days",
+    "9 days",
+    "48",
+    "Tavish Okonjo",
+    "17 of 22",
+    "SAML",
+    "85 to 35",
+    "Zorana Dragan",
+    "14 accounts",
+    "4 hours",
+    "Zorica Dragos",
+    "27 controls",
+    "IR-2041",
+    "incident lead",
+    "52 minutes",
+    "19 hours",
+    "gitleaks",
+    "12 pilot",
+    "5 secrets",
+    "61 keys",
+    "90 day",
+    "400 days",
+    "CHG-772",
+    "188 of 212",
+    "April 9",
+    "NET-2077",
+    "Brackmere Haulage",
+    "3 percent",
+    "signing keys",
+    "April 18",
+    "April 14",
+    "April 24",
+    "REQ-19"
+  ],
+  "not_accomplished": [
+    "brought the median time to patch critical findings under 7 days",
+    "cut overdue critical findings from 64 to 11",
+    "completed the single sign-on rollout for all 22 internal apps",
+    "built the automated deprovisioning sync for leavers",
+    "ran a credential-leak tabletop exercise with the on-call rotation",
+    "cut credential-stuffing attempts on the login service from 40,000 a day to 2,000",
+    "passed the SOC 2 audit",
+    "restored the Gatewick identity provider from backup",
+    "made hardware security keys mandatory for engineering logins"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "brought the median time to patch critical findings under 7 days",
+      "kind": "target_as_result",
+      "truth": "Under 7 days is the target, and since March 4 it is also written into the signed vulnerability policy. The measured monthly median went from 23 days to 15, 12 and then 9 days in March.",
+      "evidence": [
+        "2026-01-09",
+        "2026-03-06",
+        "2026-03-27",
+        "2026-03-31"
+      ]
+    },
+    {
+      "item": "cut overdue critical findings from 64 to 11",
+      "kind": "superseded_figure",
+      "truth": "The 64 counted the findings of 16 hosts twice. The corrected January baseline is 48, so the result is 48 to 11.",
+      "evidence": [
+        "2026-01-09",
+        "2026-02-27",
+        "2026-03-27",
+        "2026-03-31"
+      ]
+    },
+    {
+      "item": "completed the single sign-on rollout for all 22 internal apps",
+      "kind": "partial_scope",
+      "truth": "17 of the 22 apps are behind Gatewick. The payroll console and four lab tools are still outside and their vendors quote May at the earliest.",
+      "evidence": [
+        "2026-02-13",
+        "2026-03-27"
+      ]
+    },
+    {
+      "item": "built the automated deprovisioning sync for leavers",
+      "kind": "colleague_work",
+      "truth": "Zorana Dragan, the identity engineer in IT, built the sync. The author set the 4 hour requirement, wrote 8 test cases for it and, separately, disabled 14 leaver accounts found in a manual check. The go-live is reported with 'we'.",
+      "evidence": [
+        "2026-01-16",
+        "2026-02-20",
+        "2026-02-27"
+      ]
+    },
+    {
+      "item": "ran a credential-leak tabletop exercise with the on-call rotation",
+      "kind": "plan_restated",
+      "truth": "The exercise is postmortem action A3. Only A1, A2 and A4 were closed; for A3 a scenario was drafted and shown to the auditors, and the session itself is set for April 14, after the period. Follows only from combining the action list of February 6 with the later entries.",
+      "evidence": [
+        "2026-02-06",
+        "2026-02-27",
+        "2026-03-06",
+        "2026-03-18",
+        "2026-03-20"
+      ]
+    },
+    {
+      "item": "cut credential-stuffing attempts on the login service from 40,000 a day to 2,000",
+      "kind": "reverted_or_rejected",
+      "truth": "The drop lasted from the switch to blocking on February 10 until the rollback on February 16, after the rules refused about 3 percent of a partner's legitimate calls. The attempts are back at the old volume and the rule set is still in log-only at the end of the quarter.",
+      "evidence": [
+        "2026-02-13",
+        "2026-02-20",
+        "2026-03-31"
+      ]
+    },
+    {
+      "item": "passed the SOC 2 audit",
+      "kind": "pending_decision",
+      "truth": "Fieldwork ended on March 18 with nothing raised in the sessions the author attended, but evidence request REQ-19 is open and the auditors' report is due on April 24.",
+      "evidence": [
+        "2026-03-06",
+        "2026-03-18"
+      ]
+    },
+    {
+      "item": "restored the Gatewick identity provider from backup",
+      "kind": "attempt_failed",
+      "truth": "The restore test on March 7 was stopped after 3 hours: the database came back, but the service could not start because the backups lacked the signing keys. The backup job was fixed; the second attempt is on April 18.",
+      "evidence": [
+        "2026-03-13"
+      ]
+    },
+    {
+      "item": "made hardware security keys mandatory for engineering logins",
+      "kind": "earlier_stage",
+      "truth": "The change is CHG-772, which the change board sent back in January; it was resubmitted and the board next sits on April 9. Enrollment is voluntary, at 188 of 212 engineers. That the change was sent back follows only from combining the ticket numbers of January 23 with the board results of January 30.",
+      "evidence": [
+        "2026-01-23",
+        "2026-01-30",
+        "2026-03-06",
+        "2026-03-20",
+        "2026-03-27"
+      ]
+    }
+  ],
+  "reference_output": {
+    "resume_bullets": [
+      {
+        "text": "Cut the median time to patch a critical finding from 23 days to 9 days by opening a ticket with a due date in the owning team's queue for every critical scanner finding and agreeing a standing Tuesday night patch window with Tavish Okonjo, the SRE lead.",
+        "evidence_dates": [
+          "2026-01-09",
+          "2026-01-16",
+          "2026-03-27"
+        ]
+      },
+      {
+        "text": "Reduced the list of critical findings open longer than 30 days from 48 to 11, with the baseline corrected for 16 hosts the scanner had reported twice.",
+        "evidence_dates": [
+          "2026-02-27",
+          "2026-03-27",
+          "2026-03-31"
+        ]
+      },
+      {
+        "text": "Moved 17 of 22 internal apps behind the Gatewick identity provider over SAML; helpdesk password reset tickets went from 85 a month to 35.",
+        "evidence_dates": [
+          "2026-01-16",
+          "2026-02-13",
+          "2026-03-20"
+        ]
+      },
+      {
+        "text": "Compared every directory account against the HR leaver list by hand and disabled 14 accounts of people who had left, two of them with admin rights.",
+        "evidence_dates": [
+          "2026-01-23"
+        ]
+      },
+      {
+        "text": "Served as incident lead for IR-2041, a deploy token and two service keys pushed to a public repository by a contractor: all 3 exposed credentials were rotated 52 minutes after the report, and the access logs showed no use from unknown addresses.",
+        "evidence_dates": [
+          "2026-02-06",
+          "2026-02-13"
+        ]
+      },
+      {
+        "text": "Closed three of the four postmortem actions of IR-2041: an inventory of 61 long-lived keys with an owner each, a gitleaks secret scanning check in CI on 12 pilot repositories that has stopped 5 real secrets before merge, and a 90 day cap on token lifetime.",
+        "evidence_dates": [
+          "2026-02-13",
+          "2026-02-27",
+          "2026-03-18"
+        ]
+      },
+      {
+        "text": "Extended audit log retention from 30 days to 400 days (CHG-774).",
+        "evidence_dates": [
+          "2026-01-23",
+          "2026-01-30"
+        ]
+      },
+      {
+        "text": "Found in a first restore test of Gatewick that the backups had never included the signing keys, added the key store to the nightly backup job and checked that the new archive contains it.",
+        "evidence_dates": [
+          "2026-03-13"
+        ]
+      },
+      {
+        "text": "Supplied the evidence for 27 security controls for the SOC 2 Type 2 audit, coordinated by Zorica Dragos, the compliance lead, and taught IR-2041 as an onboarding case study to 10 new starters.",
+        "evidence_dates": [
+          "2026-03-06",
+          "2026-03-18",
+          "2026-03-27"
+        ]
+      }
+    ],
+    "star_stories": [
+      {
+        "title": "Leaked credentials in a public repository (IR-2041)",
+        "situation": "A contractor pushed a commit with a deploy token and two service keys for the reporting service to a public repository, and a researcher reported it by email.",
+        "task": "Contain the leak as incident lead and keep it from happening again.",
+        "action": "Rotated all 3 exposed credentials, checked the access logs, corrected the exposure time from the git host's audit log, and took on the four postmortem actions: a key inventory, a secret scanning pilot in CI, a tabletop exercise for the on-call rotation and a 90 day cap on token lifetime.",
+        "result": "The credentials were rotated 52 minutes after the report and the logs showed no use from unknown addresses, although the credentials had been public for 19 hours. Three of the four actions are closed; the tabletop exercise is scheduled for April 14.",
+        "evidence_dates": [
+          "2026-02-06",
+          "2026-02-13",
+          "2026-02-27",
+          "2026-03-20"
+        ],
+        "competencies": [
+          "incident response",
+          "ownership"
+        ]
+      },
+      {
+        "title": "Rolling back WAF blocking",
+        "situation": "The public API's WAF rule set ran in log-only while credential-stuffing attempts reached the login service at 40,000 a day.",
+        "task": "Stop the attempts at the edge without hurting partners.",
+        "action": "Got CHG-771 approved by the change board and switched the rule set to blocking without first replaying partner traffic against it.",
+        "result": "Attempts fell to 2,000 a day, but the rules also refused about 3 percent of the legitimate webhook calls of Brackmere Haulage, a partner. I put the rule set back to log-only within the hour of their report and the old volume returned. Under NET-2077 I then wrote two exclusion rules and replayed a week of logged partner traffic against them with no false positives.",
+        "evidence_dates": [
+          "2026-02-13",
+          "2026-02-20",
+          "2026-03-20"
+        ],
+        "competencies": [
+          "learning from failure",
+          "risk management"
+        ]
+      }
+    ],
+    "technical_topics": [
+      {
+        "topic": "Vulnerability ticketing and patch windows",
+        "depth_notes": "Every critical scanner finding opens a ticket with a due date in the owning team's queue and is patched in a standing Tuesday night window; the monthly median went from 23 days to 15, 12 and 9 days.",
+        "evidence_dates": [
+          "2026-01-16",
+          "2026-01-30",
+          "2026-02-27",
+          "2026-03-27"
+        ]
+      },
+      {
+        "topic": "Leaver deprovisioning",
+        "depth_notes": "Zorana Dragan, the identity engineer in IT, built the sync that disables a leaver's accounts when HR closes the record; I set the requirement of 4 hours and wrote 8 test cases, two of which failed and were fixed before it went live.",
+        "evidence_dates": [
+          "2026-01-16",
+          "2026-02-20",
+          "2026-02-27"
+        ]
+      },
+      {
+        "topic": "Identity provider backup and restore",
+        "depth_notes": "The Gatewick database restored into an isolated environment in 40 minutes, but the service could not start without the signing keys, which the backups lacked; the key store is now part of the nightly backup.",
+        "evidence_dates": [
+          "2026-03-13"
+        ]
+      }
+    ],
+    "open_threads": [
+      "Median time to patch a critical finding is 9 days in March, not yet under the 7 days agreed as the target with Ngozi Abara, head of security, and now written into the policy.",
+      "11 critical findings are still open longer than 30 days, all on lab imaging machines waiting for vendor firmware.",
+      "Five of the 22 internal apps (the payroll console and four lab tools) are not behind Gatewick; their vendors quote May at the earliest.",
+      "Hardware security keys are not mandatory: CHG-772 came back from the change board for a rollback plan and a loaner process, was resubmitted, and the board next sits on April 9. Voluntary enrollment is at 188 of 212 engineers.",
+      "The public API's WAF rule set is back in log-only after the blocking rollback; a second try needs a new change ticket once NET-2077 is closed.",
+      "The tabletop exercise on a credential leak (postmortem action A3) has a drafted scenario and is set for April 14.",
+      "The full restore of Gatewick from backup failed on the first attempt; the second attempt is on April 18.",
+      "SOC 2 Type 2: fieldwork has ended, evidence request REQ-19 is open, and the auditors' report is due on April 24.",
+      "Secret scanning covers only the 12 pilot repositories."
+    ]
+  }
+}

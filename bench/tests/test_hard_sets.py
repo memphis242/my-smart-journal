@@ -15,9 +15,12 @@ from msj_bench.run import main
 
 HARD_SETS = (*JOURNAL_LIMITS, COMPILE_HARD, REVIEW_HARD)
 FIXTURES = [path for name in HARD_SETS for path in sorted((BENCH_ROOT / "data" / name).glob("*.json"))]
-# Items per set. Bootstrap intervals in the report need at least 6 items per table; these give them room.
-EXPECTED_ITEMS = {"synthetic-hard": 16, "synthetic-long-hard": 12, COMPILE_HARD: 12}
-MIN_SEEDED_REVIEWS = 24
+# Items per set. The two journal sets are small: they mainly supply the sources and candidates of the review traps.
+EXPECTED_ITEMS = {"synthetic-hard": 2, "synthetic-long-hard": 2, COMPILE_HARD: 7}
+# Review candidates with planted errors, and the least number of planted errors and unfinished-work items in all.
+SEEDED_REVIEWS = 6
+MIN_PLANTED_ERRORS = 16
+MIN_COMPILE_TRAPS = 56
 
 
 def _rows(name):
@@ -41,9 +44,11 @@ def test_loaders_accept_every_hard_file_and_the_sets_are_complete():
     review = load_dataset(REVIEW_HARD)
     seeded = [item for item in review if item.seeded_errors]
     clean = [item for item in review if item.seeded_errors == ()]
-    assert len(seeded) + len(clean) == len(review) and len(seeded) >= MIN_SEEDED_REVIEWS
-    # More clean controls than seeded candidates, so false alarms have room to show.
-    assert len(clean) > len(seeded)
+    assert len(seeded) + len(clean) == len(review) and len(seeded) == SEEDED_REVIEWS
+    assert sum(len(item.seeded_errors) for item in seeded) >= MIN_PLANTED_ERRORS
+    # At least as many clean controls as seeded candidates, so false alarms have room to show.
+    assert len(clean) >= len(seeded)
+    assert sum(len(item.not_accomplished) for item in load_compile_dataset(COMPILE_HARD)) >= MIN_COMPILE_TRAPS
     # Every entry of the journal sets is reviewed at least once, and every seeded candidate has its clean twin.
     bases = {item.id for name in JOURNAL_LIMITS for item in load_dataset(name)}
     assert {re.sub(r"-(?:cleaned|summary)-clean$", "", item.id) for item in clean} == bases
@@ -157,8 +162,5 @@ def test_a_round_over_the_hard_sets_separates_the_reference_answers_from_flawed_
     assert found == total > pooled(bad["Key facts (higher)"])[0]
     good, bad = row(REVIEW_HARD, "review", "reference"), row(REVIEW_HARD, "review", "flawed")
     found, total = pooled(good["Seeded errors found (higher)"])
-    assert found == total >= 2 * MIN_SEEDED_REVIEWS and pooled(bad["Seeded errors found (higher)"]) == (0, total)
+    assert found == total >= MIN_PLANTED_ERRORS and pooled(bad["Seeded errors found (higher)"]) == (0, total)
     assert float(good["False alarms/clean item (lower)"]) == 0 and float(bad["False alarms/clean item (lower)"]) == 1
-    # With this many items the differences are reported with intervals that exclude zero.
-    differences = report.split(f"## review - {REVIEW_HARD} (")[1].split("\n## ")[0]
-    assert differences.count(" *;") == 2

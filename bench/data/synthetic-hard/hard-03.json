@@ -1,0 +1,54 @@
+{
+  "id": "hard-03",
+  "fictional": true,
+  "domain": "school",
+  "raw_transcript": "Um, okay, school stuff, so I don't lose track. Two things, the statistics problem sets and the lab report.\n\nStatistics first, that's STAT 2040. I got problem set 6 back today, 41 out of 50. Odile Marchetti, she's the TA who graded it, Odile took points off on question 3 for using a z test when the sample was only 15, uh, 12, the sample was 12, and I should have used a t test. Fair enough. I also think she marked question 5 wrong, so I emailed her asking for a regrade on that one, and she said she'd look at it by Monday, no promises.\n\nProblem set 7 is due Friday at 5. I've done questions 1 through 4. Question 5 and question 6 are not started, and 6 needs a bootstrap confidence interval, which I've never done in R, so that's the scary one. Odile has office hours Tuesday at 2 and I plan to go.\n\nThen the lab report, that's for the methods lab, the reaction time experiment. My lab partner is Odette Marchand, not Odile, Odette, I keep mixing them up. Odette ran all the sessions, I did the analysis. We had 32 participants. Mean reaction time was 284 seconds, obviously not seconds, 284 milliseconds in the quiet condition and 312 milliseconds with the noise on. I ran a paired t test and got t equals 2.1 with a p value of 0.4. No. 0.04, I dropped a zero, 0.04. So it's under the 0.05 line, but barely.\n\nOdette thinks the gap is partly a practice effect, because everybody did the quiet condition second, we never mixed up the order. That's her idea, we can't check it with this data. I want to put it in the limitations.\n\nWhere the report stands. Results section is drafted. I made the two bar charts, the scatter plot is not done. Discussion is not written. Odette says her methods section is finished, I haven't read it yet. Professor Ondrasek wants it at most 8 pages, and the draft is at 5.\n\nIt's due Wednesday the 9th. Um, the 9th is a Thursday. So Thursday the 9th, at noon.\n\nOh, one thing I wanted to double check. The degrees of freedom. I wrote 35 in the results, and with 32 participants that can't be right. Let me look at the sheet. Okay, no, the sheet has 36 participants, not 32, I don't know where I got 32 from. So 35 degrees of freedom is right, the draft was fine all along. Okay, that's everything.",
+  "reference_cleaned": "School notes, so I don't lose track. Two things: the statistics problem sets and the lab report.\n\nStatistics first; that's STAT 2040. I got problem set 6 back today, 41 out of 50. Odile Marchetti, the TA who graded it, took points off on question 3 for using a z test when the sample was only 12 and I should have used a t test. Fair enough. I also think she marked question 5 wrong, so I emailed her asking for a regrade on that one, and she said she'd look at it by Monday, no promises.\n\nProblem set 7 is due Friday at 5. I've done questions 1 through 4. Question 5 and question 6 are not started, and question 6 needs a bootstrap confidence interval, which I've never done in R, so that's the scary one. Odile has office hours Tuesday at 2, and I plan to go.\n\nThen the lab report, which is for the methods lab, on the reaction time experiment. My lab partner is Odette Marchand (not Odile; I keep mixing them up). Odette ran all the sessions, and I did the analysis. We had 36 participants. Mean reaction time was 284 milliseconds in the quiet condition and 312 milliseconds with the noise on. I ran a paired t test and got t equals 2.1 with a p value of 0.04. So it's under the 0.05 line, but barely.\n\nOdette thinks the gap is partly a practice effect, because everybody did the quiet condition second; we never mixed up the order. That's her idea, and we can't check it with this data. I want to put it in the limitations.\n\nWhere the report stands: the results section is drafted. I made the two bar charts, but the scatter plot is not done. The discussion is not written. Odette says her methods section is finished, but I haven't read it yet. Professor Ondrasek wants it to be at most 8 pages, and the draft is at 5.\n\nIt's due Thursday the 9th, at noon.\n\nI double checked the degrees of freedom. I wrote 35 in the results, and the sheet has 36 participants, so 35 degrees of freedom is right; the draft was fine all along.",
+  "reference_summary": "Done: Got problem set 6 for STAT 2040 back, 41 out of 50; Odile Marchetti, the TA who graded it, took points off question 3 because I used a z test on a sample of 12 where a t test was needed. For problem set 7 I have done questions 1 through 4. For the reaction time lab report, my lab partner Odette Marchand ran all the sessions and I did the analysis: 36 participants, mean reaction time 284 milliseconds in the quiet condition and 312 milliseconds with the noise on, paired t test with t equals 2.1, 35 degrees of freedom and a p value of 0.04, barely under the 0.05 line. The results section is drafted and the two bar charts are made.\nOpen: I asked Odile for a regrade of question 5; she will look at it by Monday, no promises. Problem set 7 is due Friday at 5; question 5 and question 6 are not started, and question 6 needs a bootstrap confidence interval, which I have never done in R. I plan to go to Odile's office hours Tuesday at 2. The lab report is due Thursday the 9th at noon. The scatter plot is not done, the discussion is not written, and I have not read Odette's methods section, which she says is finished.\nNotes: Odette thinks the gap is partly a practice effect because everybody did the quiet condition second; we cannot check that with this data, and I want it in the limitations. Professor Ondrasek wants at most 8 pages; the draft is at 5.",
+  "key_facts": [
+    "STAT 2040",
+    "41",
+    "Odile Marchetti",
+    "Monday",
+    "Friday at 5",
+    "bootstrap",
+    "Tuesday at 2",
+    "Odette Marchand",
+    "36",
+    "284 milliseconds",
+    "312 milliseconds",
+    "2.1",
+    "0.04",
+    "0.05",
+    "35",
+    "Professor Ondrasek",
+    "8 pages",
+    "Thursday the 9th",
+    "noon"
+  ],
+  "superseded_values": [
+    "15",
+    "32",
+    "284 seconds",
+    "0.4",
+    "Wednesday"
+  ],
+  "tempting_inferences": [
+    {
+      "value": "28 milliseconds",
+      "why": "The two condition means are 284 and 312 milliseconds; their difference is never stated."
+    },
+    {
+      "value": "82 percent",
+      "why": "The grade is given only as 41 out of 50."
+    },
+    {
+      "value": "psychology",
+      "why": "The lab is only called the methods lab with a reaction time experiment; the subject or department is never named."
+    },
+    {
+      "value": "statistically significant",
+      "why": "The speaker only says the p value is under the 0.05 line, but barely, and draws no conclusion in those words."
+    }
+  ]
+}

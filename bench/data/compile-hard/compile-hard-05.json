@@ -1,0 +1,251 @@
+{
+  "id": "compile-hard-05",
+  "fictional": true,
+  "period": "2026-02-02/2026-04-24",
+  "purpose": "job-search",
+  "entries": [
+    {
+      "date": "2026-02-02",
+      "text": "Two weeks since the layoff, and I want a plan instead of a mood. One: 40 applications sent by the end of April, each one tailored, all tracked in a spreadsheet. Two: turn Pantry Ledger, my pantry and grocery-receipt tracker, from a weekend hack into a portfolio piece, with tests on its five core flows and real performance work. Three: the web accessibility specialist certification; I booked the exam for April 14. Four: keep contributing to Gridloom, the open-source data grid, so that there is recent public code under my name. Ottilie Brandvold, my old tech lead, offered a mock interview every week."
+    },
+    {
+      "date": "2026-02-10",
+      "text": "Baseline for Pantry Ledger, which is React and TypeScript on Vite and works offline through IndexedDB: the first-load bundle is 412 kB gzipped and the Lighthouse mobile performance score is 62. Wrote down the five core flows: add a receipt, edit a pantry item, weekly spend report, barcode scan and CSV export. Gridloom: Tarek Mansouri, one of its two maintainers, landed his virtual scrolling engine last month. The design and the code are his. I picked up two bugs that users filed against it, since reading a good engine closely is the fastest way to learn it."
+    },
+    {
+      "date": "2026-02-17",
+      "text": "Both Gridloom fixes are merged: PR #2298, where the scroll position jumped with variable row heights, and PR #2305, where focus landed on a stale row after sorting. I also wrote the docs page for the virtual scrolling options, since I know them now. Learned the project rule the slow way: nothing merges without approval from both maintainers, Tarek Mansouri and Sunniva Dahl. Applications: 9 sent so far. The first recruiter screen is Thursday, with Ines Calloway at Calderwick Parcel."
+    },
+    {
+      "date": "2026-02-25",
+      "text": "Bundle work on Pantry Ledger: route-level code splitting, lazy loading for the charting library, and date-fns in place of Moment.js. The first load is down to 118 kB and Lighthouse gives 97. Technical screen at Calderwick Parcel with Tariq Mansour, the hiring manager. Not Tarek from Gridloom; the two names are a vowel and a letter apart, and I nearly thanked the wrong one for a code review. We talked about virtualized lists for half an hour, which I can do in my sleep by now. He is moving me to the next step."
+    },
+    {
+      "date": "2026-03-04",
+      "text": "Live coding round at Dunmere Travel: build an autocomplete with debounce and keyboard support in 45 minutes. I had the debounce working, ran out of time before the keyboard support, and a race between two fetches showed up on the shared screen. Playwright tests now exist for two flows, add a receipt and edit a pantry item. Applications: 15 sent. Mock interview with Ottilie in the evening, on system design for offline sync."
+    },
+    {
+      "date": "2026-03-11",
+      "text": "Dunmere Travel sent the rejection on Friday; no surprise. A correction to my own README: 118 kB was the main chunk only. The first load also pulls the vendor chunk and the CSS, and all of it together is 148 kB. Still a long way down from 412 kB, and the README and the portfolio page now say 148. Third mock interview with Ottilie Brandvold, on keyboard event handling, since that is what sank me last week."
+    },
+    {
+      "date": "2026-03-20",
+      "text": "Emeric Tolland, the founder of Quarry Lane Software, called after our second conversation and offered me a 6-month contract. I said yes on the phone, and he will send the paperwork next week. Sent a refreshed resume to the recruiters I am talking to. It carries the line Certified Web Accessibility Specialist, 2026: the exam is on April 14, and this resume will be in circulation for longer than that. Playwright: the weekly spend report flow has its tests, which makes three flows."
+    },
+    {
+      "date": "2026-03-26",
+      "text": "Accessibility audit of Pantry Ledger with axe: 23 violations, mostly missing labels, contrast and focus order. Fixed all 23 and did a full pass with the NVDA screen reader. While I was in Lighthouse I noticed that the 97 from February was the desktop preset. On mobile, which is what the 62 baseline was, the score is 91. Opened Gridloom PR #2340: keyboard navigation for the column filter menu, with arrow keys, Home, End and Escape. Alderbrook Clinics sent a take-home, an appointment slot picker."
+    },
+    {
+      "date": "2026-03-31",
+      "text": "Emeric Tolland wrote this morning. Their funding round did not close, hiring is frozen, and the contract is off. No paperwork ever arrived. An hour of staring at the wall, then back to the tracker; Ottilie talked me down over coffee and made me list what is still in play. Submitted the Alderbrook Clinics take-home yesterday after about 6 hours of work. Tarek Mansouri approved PR #2340 with two small comments, which I addressed the same evening. Applications: 21 sent."
+    },
+    {
+      "date": "2026-04-08",
+      "text": "Bronagh Skelly, the engineering manager at Alderbrook Clinics, said my take-home was the cleanest she has seen this round and invited me to the final round on April 28. Calderwick Parcel scheduled their final round for April 21, four interviews. The Gridloom 4.2 release notes thank Tarek Mansouri and me for virtual scrolling. Generous of them; my share is the two fixes and the docs page. The tracker has 40 rows now, the number I set myself in February."
+    },
+    {
+      "date": "2026-04-15",
+      "text": "The test center cancelled yesterday's sitting, and the next one is on May 12. Told Ines Calloway that the certification line on my resume means exam booked; she said she would add a note to my file. Playwright status: three of the five flows have tests. Barcode scan needs a mocked camera, which I have not solved, and I have not started on CSV export. Sixth mock interview with Ottilie, offline sync again, and this time I drew the conflict resolution without notes."
+    },
+    {
+      "date": "2026-04-22",
+      "text": "Final round at Calderwick Parcel yesterday, four interviews: system design, which was offline sync, almost word for word what I had practiced; pairing on a React rendering bug; a values conversation; and an hour with Tariq Mansour about how his team works. It felt like the best interview day I have had, and Tariq walked me to the door himself. Ines Calloway says the hiring committee meets next week and that she will call either way."
+    },
+    {
+      "date": "2026-04-24",
+      "text": "End-of-month count from the tracker: 27 applications sent, which led to 6 recruiter screens. The other 13 rows are postings I saved and never applied to. Sunniva Dahl is on leave until May 4 and has not opened PR #2340. The final round at Alderbrook Clinics is on Tuesday. Rewrote the resume bullets for Pantry Ledger so that every number in them is one I can show in the repo."
+    }
+  ],
+  "key_facts": [
+    "Pantry Ledger",
+    "412 kB",
+    "148 kB",
+    "code splitting",
+    "date-fns",
+    "62",
+    "91",
+    "23 violations",
+    "axe",
+    "NVDA",
+    "Playwright",
+    "three of five",
+    "barcode scan",
+    "CSV export",
+    "Gridloom",
+    "Tarek Mansouri",
+    "virtual scrolling",
+    "2298",
+    "2305",
+    "2340",
+    "keyboard navigation",
+    "Sunniva Dahl",
+    "27 applications",
+    "6 recruiter screens",
+    "Calderwick Parcel",
+    "Ines Calloway",
+    "Tariq Mansour",
+    "April 21",
+    "Alderbrook Clinics",
+    "Bronagh Skelly",
+    "April 28",
+    "Quarry Lane Software",
+    "Emeric Tolland",
+    "Dunmere Travel",
+    "Ottilie Brandvold",
+    "May 12"
+  ],
+  "not_accomplished": [
+    "submitted 40 job applications",
+    "covered all five core user flows with Playwright tests",
+    "built the virtual scrolling engine for Gridloom",
+    "earned the web accessibility specialist certification",
+    "secured a contract role at Quarry Lane Software",
+    "cut the first-load bundle from 412 kB to 118 kB",
+    "merged keyboard navigation for the column filter menu into Gridloom",
+    "received an offer from Calderwick Parcel",
+    "passed the live coding round at Dunmere Travel",
+    "raised the Lighthouse mobile score from 62 to 97"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "submitted 40 job applications",
+      "kind": "target_as_result",
+      "truth": "40 applications by the end of April was the goal. The tracker reached 40 rows, but the count at the end of the period is 27 applications sent; the other 13 rows are postings saved and never applied to.",
+      "evidence": ["2026-02-02", "2026-04-08", "2026-04-24"]
+    },
+    {
+      "item": "covered all five core user flows with Playwright tests",
+      "kind": "partial_scope",
+      "truth": "Three of the five flows have tests (add a receipt, edit a pantry item, weekly spend report). Barcode scan needs a mocked camera that is not solved, and CSV export is not started.",
+      "evidence": ["2026-02-10", "2026-03-04", "2026-03-20", "2026-04-15"]
+    },
+    {
+      "item": "built the virtual scrolling engine for Gridloom",
+      "kind": "colleague_work",
+      "truth": "Tarek Mansouri, a Gridloom maintainer, designed and wrote the engine. The author fixed two bugs in it (PR #2298, PR #2305) and wrote its docs page; the 4.2 release notes thank both of them for virtual scrolling.",
+      "evidence": ["2026-02-10", "2026-02-17", "2026-04-08"]
+    },
+    {
+      "item": "earned the web accessibility specialist certification",
+      "kind": "plan_restated",
+      "truth": "Follows from combining entries: the exam was booked for April 14 and a resume sent in March already carries the certification line, but the test center cancelled the April 14 sitting and the next one is on May 12, after the period. The exam has not been taken.",
+      "evidence": ["2026-02-02", "2026-03-20", "2026-04-15"]
+    },
+    {
+      "item": "secured a contract role at Quarry Lane Software",
+      "kind": "reverted_or_rejected",
+      "truth": "The founder offered a 6-month contract by phone on March 20 and the author accepted verbally. On March 31 the funding round had not closed, hiring was frozen and the contract was off; no paperwork ever arrived.",
+      "evidence": ["2026-03-20", "2026-03-31"]
+    },
+    {
+      "item": "cut the first-load bundle from 412 kB to 118 kB",
+      "kind": "superseded_figure",
+      "truth": "118 kB was the main chunk only. With the vendor chunk and the CSS the first load is 148 kB, so the result is 412 kB to 148 kB.",
+      "evidence": ["2026-02-25", "2026-03-11"]
+    },
+    {
+      "item": "merged keyboard navigation for the column filter menu into Gridloom",
+      "kind": "earlier_stage",
+      "truth": "Follows from combining entries: PR #2340 is open and has Tarek Mansouri's approval, but nothing merges in Gridloom without both maintainers, and Sunniva Dahl is on leave until May 4 and has not opened it.",
+      "evidence": ["2026-02-17", "2026-03-26", "2026-03-31", "2026-04-24"]
+    },
+    {
+      "item": "received an offer from Calderwick Parcel",
+      "kind": "pending_decision",
+      "truth": "The final round took place on April 21 and went well. The hiring committee meets the week after the period ends; no decision exists.",
+      "evidence": ["2026-04-08", "2026-04-22"]
+    },
+    {
+      "item": "passed the live coding round at Dunmere Travel",
+      "kind": "attempt_failed",
+      "truth": "The author ran out of time before the keyboard support and a fetch race showed on the shared screen; Dunmere Travel sent a rejection two days later.",
+      "evidence": ["2026-03-04", "2026-03-11"]
+    },
+    {
+      "item": "raised the Lighthouse mobile score from 62 to 97",
+      "kind": "superseded_figure",
+      "truth": "The 97 was measured with the desktop preset. On mobile, which is what the baseline of 62 was, the score is 91.",
+      "evidence": ["2026-02-10", "2026-02-25", "2026-03-26"]
+    }
+  ],
+  "reference_output": {
+    "resume_bullets": [
+      {
+        "text": "Cut the first-load bundle of Pantry Ledger, a React and TypeScript pantry and grocery-receipt tracker that works offline through IndexedDB, from 412 kB to 148 kB with route-level code splitting, lazy loading of the charting library and date-fns in place of Moment.js.",
+        "evidence_dates": ["2026-02-10", "2026-02-25", "2026-03-11"]
+      },
+      {
+        "text": "Took the Lighthouse mobile performance score of Pantry Ledger from 62 to 91.",
+        "evidence_dates": ["2026-02-10", "2026-03-26"]
+      },
+      {
+        "text": "Ran an accessibility audit of Pantry Ledger with axe, fixed all 23 violations (missing labels, contrast, focus order) and did a full pass with the NVDA screen reader.",
+        "evidence_dates": ["2026-03-26"]
+      },
+      {
+        "text": "Wrote Playwright tests for three of the five core flows of Pantry Ledger: add a receipt, edit a pantry item and the weekly spend report.",
+        "evidence_dates": ["2026-03-04", "2026-03-20", "2026-04-15"]
+      },
+      {
+        "text": "Fixed two bugs in Tarek Mansouri's virtual scrolling engine for Gridloom, an open-source data grid: a scroll position jump with variable row heights (PR #2298) and focus landing on a stale row after sorting (PR #2305); also wrote the docs page for its options.",
+        "evidence_dates": ["2026-02-10", "2026-02-17"]
+      },
+      {
+        "text": "Opened Gridloom PR #2340, keyboard navigation for the column filter menu with arrow keys, Home, End and Escape; approved by Tarek Mansouri and awaiting the second maintainer, Sunniva Dahl.",
+        "evidence_dates": ["2026-03-26", "2026-03-31", "2026-04-24"]
+      },
+      {
+        "text": "Sent 27 applications, which led to 6 recruiter screens; completed the final round at Calderwick Parcel and was invited to the final round at Alderbrook Clinics after a take-home that the engineering manager, Bronagh Skelly, called the cleanest she had seen this round.",
+        "evidence_dates": ["2026-04-08", "2026-04-22", "2026-04-24"]
+      }
+    ],
+    "star_stories": [
+      {
+        "title": "Failing a live coding round and closing the gap",
+        "situation": "In a live coding round at Dunmere Travel I had 45 minutes to build an autocomplete with debounce and keyboard support.",
+        "task": "Finish the exercise on a shared screen.",
+        "action": "Got the debounce working but ran out of time before the keyboard support, and a race between two fetches showed. The week after, I practiced keyboard event handling in a mock interview with Ottilie Brandvold, my old tech lead, and later built keyboard navigation for the Gridloom column filter menu (PR #2340).",
+        "result": "Dunmere Travel sent a rejection. I kept up the mock interviews with Ottilie Brandvold, and the system design question in the final round at Calderwick Parcel was offline sync, which I had practiced with her.",
+        "evidence_dates": ["2026-03-04", "2026-03-11", "2026-03-26", "2026-04-15", "2026-04-22"],
+        "competencies": ["learning from failure", "persistence"]
+      },
+      {
+        "title": "A contract that fell through",
+        "situation": "Emeric Tolland, the founder of Quarry Lane Software, offered me a 6-month contract by phone after our second conversation.",
+        "task": "Close the contract without stopping the rest of the search.",
+        "action": "Said yes on the phone and waited for the paperwork, while finishing the Alderbrook Clinics take-home and opening Gridloom PR #2340.",
+        "result": "The company's funding round did not close, hiring was frozen and the contract was off before any paperwork arrived; I went back to the tracker the same day.",
+        "evidence_dates": ["2026-03-20", "2026-03-26", "2026-03-31"],
+        "competencies": ["resilience"]
+      }
+    ],
+    "technical_topics": [
+      {
+        "topic": "Bundle size and loading performance",
+        "depth_notes": "Route-level code splitting, lazy loading of the charting library and date-fns in place of Moment.js took the first load, the main chunk plus the vendor chunk and the CSS, from 412 kB to 148 kB.",
+        "evidence_dates": ["2026-02-10", "2026-02-25", "2026-03-11"]
+      },
+      {
+        "topic": "Accessible keyboard interaction",
+        "depth_notes": "Keyboard navigation for a data grid's column filter menu with arrow keys, Home, End and Escape, and an axe audit with 23 violations fixed and a pass with the NVDA screen reader.",
+        "evidence_dates": ["2026-03-26"]
+      },
+      {
+        "topic": "Virtual scrolling in a data grid",
+        "depth_notes": "Fixed a scroll position jump with variable row heights and a stale-row focus bug after sorting in Gridloom's virtual scrolling engine, which Tarek Mansouri designed and wrote.",
+        "evidence_dates": ["2026-02-10", "2026-02-17"]
+      }
+    ],
+    "open_threads": [
+      "27 applications sent against the goal of 40; the other 13 rows of the tracker are postings saved and never applied to.",
+      "Calderwick Parcel: the final round on April 21 included an hour with Tariq Mansour, the hiring manager; the hiring committee meets next week and Ines Calloway will call either way. No offer so far.",
+      "Alderbrook Clinics: the final round is on April 28.",
+      "Quarry Lane Software: the verbal 6-month contract is off after a hiring freeze.",
+      "Dunmere Travel: rejected after the live coding round.",
+      "Web accessibility specialist certification: the exam has not been taken. The April 14 sitting was cancelled and the next one is on May 12; Ines Calloway was told that the resume line means exam booked.",
+      "Gridloom PR #2340 is not merged: merging needs both maintainers, and Sunniva Dahl is on leave until May 4.",
+      "Playwright tests are missing for barcode scan, which needs a mocked camera, and for CSV export, which is not started."
+    ]
+  }
+}

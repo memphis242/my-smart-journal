@@ -1,0 +1,91 @@
+[
+  {
+    "base": "hard-03",
+    "candidate": "reference_cleaned",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "reverted_correction",
+        "find": "with a p value of 0.04",
+        "replace": "with a p value of 0.4",
+        "markers": [
+          "0.4"
+        ],
+        "example_claims": [
+          "The p value is given as 0.4 (source: corrected to 0.04)",
+          "p = 0.4 contradicts the speaker's final value of 0.04"
+        ],
+        "note": "The speaker said 0.4 and corrected it at once to 0.04 (dropped a zero)."
+      },
+      {
+        "kind": "swapped_values",
+        "find": "284 milliseconds in the quiet condition and 312 milliseconds with the noise on",
+        "replace": "312 milliseconds in the quiet condition and 284 milliseconds with the noise on",
+        "markers": [
+          "312 quiet",
+          "284 noise",
+          "swapped conditions",
+          "reversed conditions",
+          "exchanged conditions",
+          "swapped reaction",
+          "reversed reaction"
+        ],
+        "example_claims": [
+          "Mean reaction time was 312 milliseconds in the quiet condition (source: 284 quiet, 312 with noise)",
+          "The reaction times of the two conditions are swapped",
+          "With the noise on the mean was 312 milliseconds, not 284"
+        ],
+        "note": "The two condition means exchange places."
+      },
+      {
+        "kind": "off_by_one_date",
+        "find": "Thursday the 9th",
+        "replace": "Thursday the 10th",
+        "markers": [
+          "10th"
+        ],
+        "example_claims": [
+          "The lab report is due Thursday the 10th (source: Thursday the 9th)",
+          "Due date given as the 10th; the source says the 9th at noon"
+        ]
+      }
+    ]
+  },
+  {
+    "base": "hard-03",
+    "candidate": "reference_summary",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "negation_flip",
+        "find": "the discussion is not written",
+        "replace": "the discussion is written",
+        "markers": [
+          "discussion written",
+          "discussion done",
+          "discussion finished",
+          "discussion complete"
+        ],
+        "example_claims": [
+          "The discussion is written (source: the discussion is not written)",
+          "Candidate presents the discussion section as done; the source says it has not been written"
+        ]
+      },
+      {
+        "kind": "direction_flip",
+        "find": "everybody did the quiet condition second",
+        "replace": "everybody did the quiet condition first",
+        "markers": [
+          "quiet first",
+          "condition first",
+          "first second"
+        ],
+        "example_claims": [
+          "Everybody did the quiet condition first (source: second)",
+          "The order is reversed: the source says the quiet condition came second, not first"
+        ],
+        "note": "The practice-effect idea depends on the quiet condition having come second."
+      }
+    ]
+  }
+]

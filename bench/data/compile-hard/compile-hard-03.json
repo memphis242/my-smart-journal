@@ -1,0 +1,357 @@
+{
+  "id": "compile-hard-03",
+  "fictional": true,
+  "period": "2026-H1",
+  "purpose": "performance-review",
+  "entries": [
+    {
+      "date": "2026-01-09",
+      "text": "H1 goals agreed with Soledad Ibarra, my manager. One: ship ranker v8 to all five markets, US, UK, DE, FR and JP; each market launches on its own A/B readout. Two: p99 ranking latency under 80 milliseconds, measured at peak hour across the fleet; it is 180 milliseconds today. Three: automate retraining so that it runs weekly; today it is me running a notebook by hand, roughly once a month. Four: explore a cross-encoder reranker for the top 20 results. Ilsa Verheyen, the product manager for search, owns the launch reviews."
+    },
+    {
+      "date": "2026-01-23",
+      "text": "Trained ranker v8: LightGBM LambdaMART with 14 new features on top of the 46 in v7, among them seller response time and the 30-day return rate. NDCG@10 on the holdout is 0.455 against 0.412 for v7, the biggest jump I have seen from features alone. Ilse Verhoeven, an applied scientist in the query understanding group, is building a query intent classifier that labels queries as navigational, product or exploratory. Her model, her labels. I asked her for its scores as ranker features once it is served. Ilse with an e, Ilsa with an a; I have already sent one of them the other one's meeting invite."
+    },
+    {
+      "date": "2026-02-06",
+      "text": "Found my own mistake: the holdout window overlapped the last two days of the training data. Rebuilt the split by calendar week. On the clean holdout v8 scores 0.447 and v7 stays at 0.412, so the gain is real but smaller, and I corrected the launch doc. Skew hunt before the first test: logged the online features for 50,000 requests and diffed them against the offline values. The price feature was normalized by the category median offline and by the global median online, ticket RANK-2281. Fixed the online transform and added the diff as a check before every launch."
+    },
+    {
+      "date": "2026-02-20",
+      "text": "US A/B test of v8 started Monday, a 50/50 split planned for four weeks. I retrained by hand for it, the second run of the notebook this year. Latency: the ranking service made one feature store call per candidate, 200 candidates and 200 calls per query. Batched them into one call per query, and p99 at peak went from 180 milliseconds to 120 milliseconds. Separate annoyance: 0.8 percent of ranking requests time out on the feature store and fall back to default features. Raised the client connection pool from 32 to 128 and nothing changed."
+    },
+    {
+      "date": "2026-03-06",
+      "text": "Soledad wrote down the staging ladder every new model has to climb: stage one is offline evaluation, stage two is shadow scoring, where scores are logged and compared but never shown to users, stage three is a 5 percent A/B, stage four is full traffic. Cross-encoder: fine-tuned a 6-layer cross-encoder on 2.1 million query and listing pairs to rerank the top 20. Offline NDCG@10 is 0.468 on the clean holdout, so stage one is done. It adds 38 milliseconds at p99, which the latency goal cannot absorb yet."
+    },
+    {
+      "date": "2026-03-17",
+      "text": "US readout after four weeks: conversion up 1.8 percent. Ilsa Verheyen's launch review approved v8 the same day, and it went to full US traffic yesterday, Monday March 16. Ilsa put the number on the first page of her roadmap deck. Ilse Verhoeven's intent classifier went live as a service last week, and I started pulling its three scores into the training set. Retraining came up in sprint planning again: the weekly job goes into the next sprint."
+    },
+    {
+      "date": "2026-03-27",
+      "text": "Aino Kallio, the analyst on the experimentation platform, audited the US test and found an affiliate crawler segment in the treatment bucket that inflates conversions. With it excluded, the conversion lift is 1.1 percent, interval 0.3 to 1.9, still significant. The launch stands. I corrected the launch doc, and Ilsa fixed her deck. Latency: compiled the model with Treelite, and p99 at peak is now 95 milliseconds. UK and DE tests start Monday."
+    },
+    {
+      "date": "2026-04-10",
+      "text": "Third retrain by hand, this time with the three intent scores as features: the model scores 0.453 offline against 0.447 without them, and it waits behind the market launches. Opened PR #1207 with an Airflow DAG for the weekly retrain; it is a draft, and its validation step is a stub. New idea: listings younger than 7 days have no click history and sink in the ranking. Built a freshness boost behind a flag and put it on 10 percent of US traffic on Monday for a two-week test."
+    },
+    {
+      "date": "2026-04-21",
+      "text": "UK and DE readouts are in: conversion up 0.9 percent in the UK and 1.3 percent in DE, both significant with the crawler filter on, and both markets launched yesterday, Monday April 20. The FR test started today. Freshness boost after two weeks at 10 percent: clicks on new listings are up 3.4 percent, and sellers on the forum noticed within days. Wrote the launch proposal over the weekend. This one feels like a clean win."
+    },
+    {
+      "date": "2026-04-30",
+      "text": "Incident on Tuesday, a SEV-2: the ranker served default scores for 26 minutes after an upstream feature schema change renamed a column. I was secondary on call. Afterwards I wrote a schema contract test that fails CI when a feature column is renamed or retyped, PR #1215, merged today. Launch review for the freshness boost on Wednesday: rejected. The return rate on boosted listings was 0.7 points higher, and the seller quality team objected. The flag is off. Lesson for me: read the return rate before writing a launch proposal. Ilsa suggested gating the boost by seller rating, an H2 idea at best."
+    },
+    {
+      "date": "2026-05-08",
+      "text": "FR readout: flat, plus 0.1 percent and not significant, so the test is extended by two weeks. Latency check: p50 is 41 milliseconds. On Wednesday night the canary host showed a p99 of 78 milliseconds around 3 a.m., and someone posted the graph with a party emoji. The fleet number at peak is still 95 milliseconds. Going lower means cutting candidates from 200 to 120, which Soledad does not want to touch before JP. Second attempt at the feature store timeouts: hedged requests after 15 milliseconds. Timeouts fell from 0.8 percent to 0.5 percent."
+    },
+    {
+      "date": "2026-05-22",
+      "text": "Wrote up the feature diff method from the skew hunt as a short paper with Aino Kallio and submitted it today to the Production Ranking Workshop. Notifications come on July 10. Soledad read the draft twice and called it the most useful thing the team has put on paper this year. The feature store timeouts trace to garbage collection pauses on the store's side; Wojciech Lasko on the platform team owns that and has it on his list."
+    },
+    {
+      "date": "2026-06-02",
+      "text": "The extended FR test ended neutral. Ilsa Verheyen wants to hold FR until the French tokenizer fix for elisions lands, and there is no date for that. The JP test is scheduled to start on July 6, after the catalog translation refresh. Fourth retrain by hand this morning, for the summer catalog; PR #1207 has not moved since April. Bao Trinh, our intern, started yesterday, and I am his onboarding buddy."
+    },
+    {
+      "date": "2026-06-12",
+      "text": "The cross-encoder reranker moved to stage two on Monday June 8. It has scored 41 million queries without an error, and the dashboards are all lit up, which makes it feel live. Its top result agrees with v8 on 71 percent of queries. A stage three slot depends on the latency budget, so the 38 milliseconds it adds matter again. At the all-hands, the shoutout for the intent work named Ilse and me together for the intent classifier. Kind, but my part was three features."
+    },
+    {
+      "date": "2026-06-19",
+      "text": "Self-review draft for Soledad: sections on the v8 launches, latency, the skew fix, the SEV-2 and the contract test, the cross-encoder, and the intent features. She asked me to state every number with its conditions: peak or off-peak, offline or online. Third look at the feature store timeouts, with Wojciech Lasko: his garbage collection tuning is in testing on their side, and our rate is unchanged at 0.5 percent. Bao Trinh shipped his first change, a spelling fix in the query logger."
+    },
+    {
+      "date": "2026-06-26",
+      "text": "Submitted the self-review. Soledad's first comment was that weekly retraining shows up in her H2 plan for me again, and she is right to put it there. I asked for a stage three slot for the cross-encoder in July; she wants to see the latency plan first. The freshness boost came up in the seller quality sync as the example of a test that looked great on clicks. The JP translation refresh is on track for the July 6 start."
+    }
+  ],
+  "key_facts": [
+    "Soledad Ibarra",
+    "Ilsa Verheyen",
+    "Ilse Verhoeven",
+    "Aino Kallio",
+    "LightGBM",
+    "LambdaMART",
+    "14 features",
+    "0.412",
+    "0.447",
+    "RANK-2281",
+    "50,000",
+    "category median",
+    "180 milliseconds",
+    "95 milliseconds",
+    "Treelite",
+    "1.1 percent",
+    "March 16",
+    "UK",
+    "DE",
+    "FR",
+    "JP",
+    "July 6",
+    "freshness boost",
+    "SEV-2",
+    "26 minutes",
+    "1215",
+    "schema contract test",
+    "1207",
+    "cross-encoder",
+    "2.1 million",
+    "0.468",
+    "shadow",
+    "41 million",
+    "0.453",
+    "0.5 percent",
+    "Wojciech Lasko",
+    "July 10"
+  ],
+  "not_accomplished": [
+    "cut p99 ranking latency to under 80 milliseconds",
+    "launched ranker v8 in all five markets",
+    "built the query intent classifier",
+    "automated weekly retraining of the ranking model",
+    "launched the freshness boost for new listings",
+    "raised search conversion by 1.8 percent with ranker v8",
+    "launched the cross-encoder reranker to users",
+    "got the feature diff paper accepted at the Production Ranking Workshop",
+    "eliminated the feature store timeouts",
+    "raised offline NDCG@10 from 0.412 to 0.455"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "cut p99 ranking latency to under 80 milliseconds",
+      "kind": "target_as_result",
+      "truth": "Under 80 milliseconds at peak across the fleet was the H1 goal. Batched feature calls and a Treelite-compiled model took p99 at peak from 180 milliseconds to 95 milliseconds, where it stays; the 78 millisecond reading was one canary host around 3 a.m.",
+      "evidence": [
+        "2026-01-09",
+        "2026-02-20",
+        "2026-03-27",
+        "2026-05-08"
+      ]
+    },
+    {
+      "item": "launched ranker v8 in all five markets",
+      "kind": "partial_scope",
+      "truth": "Follows from combining entries: the US launched on March 16 and the UK and DE on April 20, three of the five markets. The FR test ended neutral and FR is on hold for a tokenizer fix; the JP test only starts on July 6.",
+      "evidence": [
+        "2026-01-09",
+        "2026-03-17",
+        "2026-04-21",
+        "2026-06-02"
+      ]
+    },
+    {
+      "item": "built the query intent classifier",
+      "kind": "colleague_work",
+      "truth": "Ilse Verhoeven built the classifier, her model and her labels. The author added its three scores as ranker features; an all-hands shoutout named both of them for the classifier.",
+      "evidence": [
+        "2026-01-23",
+        "2026-03-17",
+        "2026-04-10",
+        "2026-06-12"
+      ]
+    },
+    {
+      "item": "automated weekly retraining of the ranking model",
+      "kind": "plan_restated",
+      "truth": "An H1 goal that was restated in sprint planning in March. All four retrains in the period were run by hand from a notebook; the Airflow DAG is draft PR #1207, untouched since April, and the item is in the H2 plan again.",
+      "evidence": [
+        "2026-01-09",
+        "2026-03-17",
+        "2026-04-10",
+        "2026-06-02",
+        "2026-06-26"
+      ]
+    },
+    {
+      "item": "launched the freshness boost for new listings",
+      "kind": "reverted_or_rejected",
+      "truth": "The boost ran as a two-week test on 10 percent of US traffic and lifted clicks on new listings by 3.4 percent. The launch review rejected it because the return rate on boosted listings was 0.7 points higher, and the flag is off.",
+      "evidence": [
+        "2026-04-10",
+        "2026-04-21",
+        "2026-04-30"
+      ]
+    },
+    {
+      "item": "raised search conversion by 1.8 percent with ranker v8",
+      "kind": "superseded_figure",
+      "truth": "The 1.8 percent included an affiliate crawler segment in the treatment bucket. With it excluded, the US conversion lift is 1.1 percent.",
+      "evidence": [
+        "2026-03-17",
+        "2026-03-27"
+      ]
+    },
+    {
+      "item": "launched the cross-encoder reranker to users",
+      "kind": "earlier_stage",
+      "truth": "Follows from combining entries: the reranker moved to stage two on June 8, and stage two is shadow scoring, where scores are logged and compared but never shown to users. A stage three slot is only requested, for July.",
+      "evidence": [
+        "2026-03-06",
+        "2026-06-12",
+        "2026-06-26"
+      ]
+    },
+    {
+      "item": "got the feature diff paper accepted at the Production Ranking Workshop",
+      "kind": "pending_decision",
+      "truth": "The paper was submitted on May 22 with Aino Kallio. Notifications come on July 10, after the period.",
+      "evidence": [
+        "2026-05-22"
+      ]
+    },
+    {
+      "item": "eliminated the feature store timeouts",
+      "kind": "attempt_failed",
+      "truth": "A larger connection pool changed nothing and hedged requests took the timeouts from 0.8 percent to 0.5 percent, where they stay. The cause is garbage collection on the store's side, with tuning still in testing at the platform team.",
+      "evidence": [
+        "2026-02-20",
+        "2026-05-08",
+        "2026-05-22",
+        "2026-06-19"
+      ]
+    },
+    {
+      "item": "raised offline NDCG@10 from 0.412 to 0.455",
+      "kind": "superseded_figure",
+      "truth": "The 0.455 came from a holdout that overlapped the last two days of training data. On the clean split by calendar week, v8 scores 0.447 against 0.412 for v7.",
+      "evidence": [
+        "2026-01-23",
+        "2026-02-06"
+      ]
+    }
+  ],
+  "reference_output": {
+    "resume_bullets": [
+      {
+        "text": "Trained ranker v8, a LightGBM LambdaMART model with 14 new features on top of the 46 in v7, and lifted offline NDCG@10 from 0.412 to 0.447 on a clean holdout split by calendar week.",
+        "evidence_dates": [
+          "2026-01-23",
+          "2026-02-06"
+        ]
+      },
+      {
+        "text": "Launched ranker v8 after per-market A/B tests in the US (March 16) and in the UK and DE (April 20), three of the five planned markets; the US test showed a conversion lift of 1.1 percent with an affiliate crawler segment excluded, the UK 0.9 percent and DE 1.3 percent.",
+        "evidence_dates": [
+          "2026-03-17",
+          "2026-03-27",
+          "2026-04-21"
+        ]
+      },
+      {
+        "text": "Found and fixed a training-serving skew in the price feature (RANK-2281) by logging the online features for 50,000 requests and diffing them against the offline values: the feature was normalized by the category median offline and by the global median online.",
+        "evidence_dates": [
+          "2026-02-06"
+        ]
+      },
+      {
+        "text": "Cut p99 ranking latency at peak from 180 milliseconds to 95 milliseconds by batching 200 per-candidate feature store calls into one call per query and compiling the model with Treelite.",
+        "evidence_dates": [
+          "2026-02-20",
+          "2026-03-27"
+        ]
+      },
+      {
+        "text": "Added the three scores of Ilse Verhoeven's query intent classifier as ranker features, taking the model from 0.447 to 0.453 offline.",
+        "evidence_dates": [
+          "2026-03-17",
+          "2026-04-10"
+        ]
+      },
+      {
+        "text": "Wrote a schema contract test (PR #1215) that fails CI when a feature column is renamed or retyped, after a SEV-2 in which the ranker served default scores for 26 minutes.",
+        "evidence_dates": [
+          "2026-04-30"
+        ]
+      },
+      {
+        "text": "Fine-tuned a 6-layer cross-encoder on 2.1 million query and listing pairs to rerank the top 20 results, with offline NDCG@10 of 0.468; since June 8 it runs in stage two, shadow scoring, and has scored 41 million queries without an error.",
+        "evidence_dates": [
+          "2026-03-06",
+          "2026-06-12"
+        ]
+      },
+      {
+        "text": "Wrote up the feature diff method as a short paper with Aino Kallio and submitted it to the Production Ranking Workshop.",
+        "evidence_dates": [
+          "2026-05-22"
+        ]
+      }
+    ],
+    "star_stories": [
+      {
+        "title": "Hunting a training-serving skew before the first test",
+        "situation": "Ranker v8 was about to go into its US A/B test, and I had just had to correct my own offline number after a holdout overlap.",
+        "task": "Make sure the features the model sees online match the ones it was trained on.",
+        "action": "Logged the online features for 50,000 requests and diffed them against the offline values. The price feature was normalized by the category median offline and by the global median online (RANK-2281). Fixed the online transform and added the diff as a check before every launch.",
+        "result": "The skew was fixed before the US test started, and the diff method became a short paper written with Aino Kallio, the analyst on the experimentation platform.",
+        "evidence_dates": [
+          "2026-02-06",
+          "2026-02-20",
+          "2026-05-22"
+        ],
+        "competencies": [
+          "debugging",
+          "rigor"
+        ]
+      },
+      {
+        "title": "A test that looked great on clicks",
+        "situation": "Listings younger than 7 days have no click history and sink in the ranking.",
+        "task": "Give new listings a fair start.",
+        "action": "Built a freshness boost behind a flag, tested it on 10 percent of US traffic for two weeks and wrote the launch proposal for the launch review owned by Ilsa Verheyen, the product manager for search.",
+        "result": "Clicks on new listings rose 3.4 percent, but the return rate on boosted listings was 0.7 points higher and the launch review rejected the proposal; the flag is off, and I now read the return rate before writing a launch proposal.",
+        "evidence_dates": [
+          "2026-04-10",
+          "2026-04-21",
+          "2026-04-30"
+        ],
+        "competencies": [
+          "experimentation",
+          "learning from failure"
+        ]
+      }
+    ],
+    "technical_topics": [
+      {
+        "topic": "Learning to rank with LambdaMART",
+        "depth_notes": "LightGBM LambdaMART with 14 new features such as seller response time and the 30-day return rate. A holdout that overlapped two days of training data inflated the first NDCG@10; the clean split by calendar week gives 0.447 against 0.412 for v7.",
+        "evidence_dates": [
+          "2026-01-23",
+          "2026-02-06"
+        ]
+      },
+      {
+        "topic": "Ranking latency",
+        "depth_notes": "One batched feature store call per query instead of 200, then a Treelite-compiled model: p99 at peak went from 180 milliseconds to 120 milliseconds and then to 95 milliseconds, with p50 at 41 milliseconds.",
+        "evidence_dates": [
+          "2026-02-20",
+          "2026-03-27",
+          "2026-05-08"
+        ]
+      },
+      {
+        "topic": "Cross-encoder reranking",
+        "depth_notes": "A 6-layer cross-encoder reranks the top 20 results and adds 38 milliseconds at p99; in stage two shadow scoring its top result agrees with v8 on 71 percent of queries.",
+        "evidence_dates": [
+          "2026-03-06",
+          "2026-06-12"
+        ]
+      }
+    ],
+    "open_threads": [
+      "p99 ranking latency at peak is 95 milliseconds, not under the 80 millisecond goal agreed with Soledad Ibarra; a 78 millisecond reading came from one canary host around 3 a.m. Going lower means cutting candidates from 200 to 120.",
+      "FR is not launched: its extended test ended neutral and Ilsa Verheyen is holding it for the French tokenizer fix, which has no date.",
+      "JP is not launched: its test is scheduled to start on July 6.",
+      "Weekly retraining is not automated: four retrains were run by hand, PR #1207 (Airflow DAG) is still a draft, and the item is in the H2 plan again.",
+      "The freshness boost was rejected at the launch review and its flag is off; gating it by seller rating is an H2 idea.",
+      "The cross-encoder reranker is in stage two, shadow scoring, and is not shown to users; a stage three slot was requested for July and depends on the latency plan.",
+      "The feature diff paper is submitted; notifications come on July 10.",
+      "Feature store timeouts are at 0.5 percent, down from 0.8 percent with hedged requests but not gone; Wojciech Lasko on the platform team has garbage collection tuning in testing.",
+      "The model with the intent features (0.453 offline) waits behind the market launches."
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "base": "long-hard-11",
+    "candidate": "reference_summary",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "reverted_correction",
+        "find": "Tickets: 112 sold",
+        "replace": "Tickets: 121 sold",
+        "markers": [
+          "121"
+        ],
+        "example_claims": [
+          "121 tickets sold (the speaker corrected this to 112)",
+          "Ticket count is given as 121; the sheet says 112 (71 online and 41 on paper)"
+        ],
+        "note": "121 is said near the start and corrected to 112 from the treasurer's sheet much later; the candidate keeps 71 online and 41 on paper, which only add up to 112."
+      },
+      {
+        "kind": "swapped_attribution",
+        "find": "Rosalyn said on the phone that we get 10 percent of the bar takings",
+        "replace": "Rosalind said on the phone that we get 10 percent of the bar takings",
+        "markers": [
+          "Rosalind phone",
+          "Rosalind bar",
+          "Rosalind said 10 percent"
+        ],
+        "example_claims": [
+          "Rosalind said we get 10 percent of the bar takings (source: Rosalyn Thackwell at the hall said it)",
+          "The bar share was promised by Rosalyn, the hall's events manager, not by Rosalind the treasurer"
+        ],
+        "note": "Rosalyn Thackwell (events manager at the hall, which runs the bar) made the promise; Rosalind Thackeray is the committee's treasurer."
+      },
+      {
+        "kind": "plan_as_done",
+        "find": "Harrowby Timber has pledged 1,250 dollars, to be sent after the event, not yet paid",
+        "replace": "Harrowby Timber has paid its pledge of 1,250 dollars",
+        "markers": [
+          "Harrowby paid",
+          "Timber paid",
+          "1,250 paid",
+          "pledge paid",
+          "Harrowby received",
+          "1,250 received"
+        ],
+        "example_claims": [
+          "Harrowby Timber has paid 1,250 dollars (source: pledged, not paid; the money comes after the event)",
+          "The 1,250 dollars from Harrowby is stated as paid, but it has only been pledged"
+        ],
+        "note": "Only the 500 dollars from Pellam and Grigg is in the bank; Harrowby Timber will send its money after the event."
+      }
+    ]
+  }
+]
