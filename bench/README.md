@@ -192,7 +192,7 @@ LLM results contain these diagnostics:
 | `content_preservation_recall` | Fraction of distinct source content terms retained by cleanup after stopword and filler removal. Higher is better; an empty source content set scores 1. |
 | `reference_wer` | Cleanup WER against an optional cleaned reference using the STT normalization. Lower is better. |
 | `json_parses`, `schema_valid` | Strict JSON parsing and schema validation for extract/review. Code fences, missing properties, extra properties, and NaN constants fail. |
-| `ungrounded_field_count`, `ungrounded_fields`, `all_strings_grounded` | For extract, the string fields that state something the source does not support. A field is ungrounded when it has an unsupported specific (listed under `unsupported` with its kind: `number`, `date`, `version`, `identifier`, `name`) or when none of its content words has a relative in the source (`novel_terms`). A word has a relative when the source has it, another form of it (inflection, derivation, negating prefix, irregular form: "merged" for "merge", "failures" for "fail", "unproven" for "proved", "told" for "tell"), its clipped or full form ("oscilloscope" for "scope", "father" for "Dad"), its two halves ("runtime" for "run time"), or the words it abbreviates ("pull request" for "PR"). A number is supported when the source states it (same rules as `hallucination_flags`, plus number words) or implies it: the sum or difference of two numbers stated within six tokens of each other, their percentage change, share or ratio when the output marks the number as relative ("25%", "3x"), a source quantity in another unit ("2 days" for "48 hours"), or the day after or before a source date when the source says tomorrow or yesterday. A name is a novel word with a capital that sentence case does not explain. Lower is better. Invalid JSON has unknown grounding (`null`). The check is lexical: it does not see a wrong value built from source words (a role given to the wrong person, a value the speaker corrected away, a plan listed as done), and it counts a correct label that shares no word with the source ("health" for a running diary). |
+| `ungrounded_field_count`, `ungrounded_fields`, `all_strings_grounded` | For extract, the string fields that state something the source does not support. A field is ungrounded when it has an unsupported specific (listed under `unsupported` with its kind: `number`, `date`, `version`, `identifier`, `name`) or when none of its content words has a relative in the source (`novel_terms`). A word has a relative when the source has it, another form of it (inflection, derivation, negating prefix, irregular form: "merged" for "merge", "failures" for "fail", "unproven" for "proved", "told" for "tell"), its clipped or full form ("oscilloscope" for "scope", "father" for "Dad"), its two halves ("runtime" for "run time"), or the words it abbreviates ("pull request" for "PR"). A number is supported when the source states it (same rules as `hallucination_flags`, plus number words) or implies it: the sum or difference of two numbers stated within six tokens of each other when a comparative or aggregate cue (from ... to, total, combined, more, fewer, saved, difference, increase, decrease, down, up, cut, off, or "N of M") is within five words of the output number, "zero" only when the source negates the same noun ("no duplicates"), their percentage change, share or ratio when the output marks the number as relative ("25%", "3x"), a source quantity in another unit ("2 days" for "48 hours"), or the day after or before a source date when the source says tomorrow or yesterday. A name is a novel word with a capital that sentence case does not explain. Lower is better. Invalid JSON has unknown grounding (`null`). The check is lexical: a cue word near an unrelated sum or difference of two source numbers still passes, and it does not see a wrong value built from source words (a role given to the wrong person, a value the speaker corrected away, a plan listed as done), and it counts a correct label that shares no word with the source ("health" for a running diary). |
 | `reworded_field_count`, `reworded_fields` | For extract, grounded fields that still contain content words with no relative in the source (`novel_terms`): a synonym ("BigQuery cost" for "BigQuery bill"), a task framed in the model's words ("investigate the gap"), or an invention around source words ("improved export reliability"). No lexical rule separates these, so the count is context for the prompt's "use exact source words" instruction and a review list for a human or an LLM judge, not a hallucination count. |
 | `key_fact_recall`, `key_facts_found` / `key_facts_total`, `missing_key_facts` | A fact is present when all its canonical tokens (stopwords dropped, but "not", "no" and "never" kept) occur within one window of its length plus three tokens, in any order, and each of its numbers sits next to its own unit there ("12 mm" is absent from "12 cm error, 3 mm drift"). Canonical tokens equate renderings of a quantity: digits and number words, "%" and "percent", unit symbols and names, "minus 10" and "-10", "$5" and "5 dollars", ISO and written dates, singular and plural. The counts let reports pool facts across items. |
 | `superseded_value_mentions` / count | `superseded_values` that the output still states. Meaningful for summarize and extract, whose prompts ask for the final value only; a cleanup may legitimately narrate a correction. Lower is better. |
@@ -236,8 +236,12 @@ python -m msj_bench report <run-dir>... [--baseline <series>] [--stored-metrics]
 
 This prints a comparison and creates a timestamped comparison directory
 (`comparison.md` plus rating sheets) under the build results root. Use
-`report --out-dir <root>` to change it. The command is fully offline unless
-`--leak-judge llm` or `--leak-judge both` is given (see "LLM leak judge").
+`report --out-dir <root>` to change it. `--leak-judge` defaults to `both`, so
+compile outputs not yet in the verdict cache are sent to the Anthropic API
+(see "LLM leak judge"); `--leak-judge procedural` keeps the report fully offline.
+`--stored-metrics` refuses runs whose stored metrics versions differ for one
+dataset and task unless `--allow-mixed-metrics` is given, and prints the stored
+versions in the header.
 
 Runs are grouped into series: the `--series` given at run time (the round
 script sets it), else the label without a `-long`, `-compile` or
@@ -350,15 +354,16 @@ python -m msj_bench report <run-dir>... --leak-judge both
   bounds the requests in flight.
 - **Cost.** The report prints the tokens and USD of its own requests, from
   [the published prices](https://platform.claude.com/docs/en/about-claude/pricing)
-  in `PRICING_USD_PER_MTOK`. On the built-in compile set a first report costs
-  about $0.03 per output (about $0.05 for outputs near 6,000 tokens), so
-  roughly $1.40 for 8 series of 6 items; a repeat costs nothing. Prompt caching
+  in `PRICING_USD_PER_MTOK` (the Haiku 5.5 entry is the tier for prompts up to
+  100K tokens, which every judge request is). A full first re-grade of 8
+  compile runs costs about $0.053 with Haiku 5.5, the default, and about $1.34
+  with Opus 5.5 (`--judge-model claude-opus-5-5`); a repeat costs nothing. Prompt caching
   bills the instructions and each item's entries once at the write price and
   then at the read price.
 
 `tests/test_leak_judge_live.py` checks the judge on fictional sentences with
 known labels and on the hand-labelled over-matches of the token check. It makes
-5 requests (about $0.10) the first time, is answered from the verdict cache
+5 requests (about $0.10 on Opus, far less on Haiku) the first time, is answered from the verdict cache
 after that, and is skipped when `ANTHROPIC_API_KEY` is not set.
 
 ## Offline verification

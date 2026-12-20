@@ -25,6 +25,7 @@ import unicodedata
 import anthropic
 import jsonschema
 
+from .backends import visible_answer
 from .config import DEFAULT_BUILD, output_root
 from .datasets import CompileItem, load_compile_dataset
 from .runpod_client import BenchmarkError
@@ -62,7 +63,7 @@ INVALID_REPLY_CHARS: Final = 4000
 # Thinking tokens are billed as output tokens. Only 5-minute cache writes are requested.
 PRICING_USD_PER_MTOK: Final[Mapping[str, Mapping[str, float]]] = {
     "claude-opus-5-5": {"input": 4.00, "cache_write_5m": 5.00, "cache_read": 0.20, "output": 20.00},
-    # Prompts up to 100K tokens.
+    # The tier for prompts up to 100K tokens; a judge prompt is one item plus one output, a few thousand tokens.
     "claude-haiku-5-5": {"input": 0.10, "cache_write_5m": 0.125, "cache_read": 0.01, "output": 0.50},
 }
 assert set(JUDGE_MODELS) == set(PRICING_USD_PER_MTOK), "every judge model needs a price entry for the cost report"
@@ -88,6 +89,11 @@ class JudgeReplyError(Exception):
 
 class JudgeUnavailable(BenchmarkError):
     """The judge cannot be reached or refuses the request for every output; the report stops."""
+
+
+class JudgeRequestRejected(JudgeUnavailable):
+    """The API answered 400 or 404 to one request. Once an earlier request has succeeded, that output is unjudged
+    and the report goes on; before that, the request itself or the model is at fault and the report stops."""
 
 
 # anthropic.Anthropic, or a test double with the same `messages.create(**request)`. The SDK's overloaded
@@ -123,6 +129,18 @@ class TokenUsage:
                 + self.cache_read_tokens * price["cache_read"] + self.output_tokens * price["output"]) / 1_000_000
 
 
+def _stored_usage(raw: Any) -> TokenUsage:
+    """Token counts from a cache entry; ValueError unless every count is a non-negative int (not a bool)."""
+    names = tuple(TokenUsage.__dataclass_fields__)
+    if not isinstance(raw, dict) or set(raw) != set(names):
+        raise ValueError(f"expected exactly {', '.join(names)}")
+    for name in names:
+        value = raw[name]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"{name} is {value!r}, not a non-negative integer")
+    return TokenUsage(**raw)
+
+
 @dataclass(frozen=True)
 class Judgement:
     """The judge's answer for one output: verdicts, or the reason there are none."""
@@ -134,6 +152,7 @@ class Judgement:
     response_id: str | None
     judged_at: str | None
     invalid_reply: str | None = None  # the last reply that failed validation, bounded; it may quote the output
+    served_model: str | None = None  # the model the API reports having answered with
 
     def __post_init__(self) -> None:
         assert self.origin in {"cache", "live"}
@@ -335,13 +354,13 @@ def _create(client: JudgeClient, request: Mapping[str, Any], concurrency: int) -
         raise JudgeUnavailable(f"The API key in ANTHROPIC_API_KEY may not use {judge_model} ({_api_detail(exc)}). Use a "
                                "key from a workspace with access to that model. " + resume) from exc
     except anthropic.NotFoundError as exc:
-        raise JudgeUnavailable(f"The Anthropic API does not know model {judge_model!r} for this key ({_api_detail(exc)}). "
+        raise JudgeRequestRejected(f"The Anthropic API does not know model {judge_model!r} for this key ({_api_detail(exc)}). "
                                + resume) from exc
     except anthropic.RateLimitError as exc:
         raise JudgeUnavailable(f"Still rate limited after {JUDGE_MAX_RETRIES} retries with backoff ({_api_detail(exc)}). "
                                f"Lower --judge-concurrency (now {concurrency}) or rerun later. " + resume) from exc
     except anthropic.BadRequestError as exc:
-        raise JudgeUnavailable(f"The Anthropic API rejected the judge request ({_api_detail(exc)}). Unless the message "
+        raise JudgeRequestRejected(f"The Anthropic API rejected the judge request ({_api_detail(exc)}). Unless the message "
                                "names billing or credits, this is a defect in the request this harness builds. " + resume) from exc
     except anthropic.APIStatusError as exc:
         raise JudgeUnavailable(f"The Anthropic API returned an error ({_api_detail(exc)}). Server and overload errors "
@@ -504,6 +523,7 @@ class LeakJudge:
         self.model: Final = model
         self.effort: Final = effort
         self._client_factory: Final = client_factory
+        self._proven: Final = threading.Event()  # set by the first successful request
 
     def judge(self, cases: Sequence[tuple[CompileItem, str, str]]) -> list[Judgement]:
         """One judgement per (item, source the model was given, model output), in order.
@@ -552,14 +572,16 @@ class LeakJudge:
             return None
         try:
             verdicts = validated_verdicts({"verdicts": entry.get("verdicts")}, case.item.not_accomplished, case.candidate)
-            usage = TokenUsage(**entry["usage"])
+            usage = _stored_usage(entry.get("usage"))
         except JudgeReplyError as exc:
             self.cache.quarantine(case.key, f"holds an invalid verdict set ({exc})")
             return None
-        except TypeError:
-            self.cache.quarantine(case.key, "holds malformed token counts")
+        except ValueError as exc:
+            self.cache.quarantine(case.key, f"holds malformed token counts ({exc})")
             return None
-        return Judgement(case.key, "cache", verdicts, None, usage, entry.get("response_id"), entry.get("judged_at"))
+        served = entry.get("served_model")
+        return Judgement(case.key, "cache", verdicts, None, usage, entry.get("response_id"), entry.get("judged_at"),
+                         served_model=served if isinstance(served, str) else None)
 
     def _wave(self, client: JudgeClient, cases: Sequence[_Case]) -> dict[str, Judgement]:
         if not cases:
@@ -581,10 +603,18 @@ class LeakJudge:
         failure = ""
         rejected: str | None = None
         for _attempt in range(JUDGE_REPLY_ATTEMPTS):
-            message = _create(client, case.request, self.concurrency)
+            try:
+                message = _create(client, case.request, self.concurrency)
+            except JudgeRequestRejected as exc:
+                if not self._proven.is_set():
+                    raise
+                return Judgement(case.key, "live", None, f"the API rejected this output's request: {exc}", usage, None, None)
+            self._proven.set()
             usage += _usage(message)
             judged_at = datetime.now(timezone.utc).isoformat()
             response_id = getattr(message, "id", None)
+            served_model = getattr(message, "model", None)
+            served_model = served_model if isinstance(served_model, str) else None
             try:
                 payload = _reply_payload(message, self.model)
                 verdicts = validated_verdicts(payload, case.item.not_accomplished, case.candidate)
@@ -595,10 +625,11 @@ class LeakJudge:
                 continue
             self.cache.write(case.key, {
                 "format": CACHE_FORMAT, "key": case.key, "model": self.model, "judged_at": judged_at,
-                "response_id": response_id, "usage": asdict(_usage(message)),
+                "response_id": response_id, "served_model": served_model,
+                "usage": asdict(usage),
                 "verdicts": [{"trap_index": v.trap_index, "quote": v.quote, "reason": v.reason, "leaked": v.leaked}
                              for v in verdicts]})
-            return Judgement(case.key, "live", verdicts, None, usage, response_id, judged_at)
+            return Judgement(case.key, "live", verdicts, None, usage, response_id, judged_at, served_model=served_model)
         return Judgement(case.key, "live", None, f"no valid verdicts in {JUDGE_REPLY_ATTEMPTS} attempts; last reply: {failure}",
                          usage, None, None, rejected)
 
@@ -660,6 +691,19 @@ class JudgeRunSummary:
 Run = tuple[Mapping[str, Any], Sequence[Mapping[str, Any]]]
 
 
+def _scored_other_traps(record: Mapping[str, Any], item: CompileItem) -> bool:
+    """True when the record's stored metrics were scored against an unfinished-work list other than the item's now.
+
+    Records from before the list was stored are compared by its length.
+    """
+    metrics = record.get("metrics") or {}
+    scored = metrics.get("not_accomplished")
+    if isinstance(scored, list):
+        return scored != list(item.not_accomplished)
+    total = metrics.get("not_accomplished_total")
+    return isinstance(total, int) and not isinstance(total, bool) and total != len(item.not_accomplished)
+
+
 def judge_compile_runs(runs: Sequence[Run], judge: LeakJudge, out_dir: Path, *,
                        series_of: Callable[[Mapping[str, Any]], str]) -> tuple[list[tuple[Mapping[str, Any], list[dict[str, Any]]]], JudgeRunSummary]:
     """Judge every successful compile output of the given runs and attach the verdict counts to its metrics.
@@ -697,14 +741,15 @@ def judge_compile_runs(runs: Sequence[Run], judge: LeakJudge, out_dir: Path, *,
             if record["task"] != "compile" or record["status"] != "ok":
                 continue
             item = items.get(record["item_id"])
-            if item is None or item.source != record["source"]:
+            if item is None or item.source != record["source"] or _scored_other_traps(record, item):
                 stale += 1
             elif item.not_accomplished:
                 targets.append((run_index, record_index))
-                cases.append((item, record["source"], record["output"]))
+                answer = visible_answer(record["output"]) if summary.get("thinking_allowed") else record["output"]
+                cases.append((item, record["source"], answer))
         if stale:
             notes.append(f"{summary['label']}: LLM leak judge skipped {stale} output(s) whose item is missing from, or "
-                         f"has different entries in, the current {dataset} set")
+                         f"has different entries or unfinished-work items in, the current {dataset} set")
     judgements = judge.judge(cases)
     assert len(judgements) == len(targets) == len(cases)
     lines: list[str] = []
@@ -726,7 +771,8 @@ def judge_compile_runs(runs: Sequence[Run], judge: LeakJudge, out_dir: Path, *,
                                "dataset": summary.get("dataset"), "item_id": record["item_id"], "origin": judgement.origin,
                                "judge_model": judge.model, "judge_effort": judge.effort,
                                "cache_key": judgement.key, "response_id": judgement.response_id,
-                               "judged_at": judgement.judged_at, "usage": asdict(judgement.usage)}
+                               "judged_at": judgement.judged_at, "served_model": judgement.served_model,
+                               "usage": asdict(judgement.usage)}
         if judgement.verdicts is None:
             errors.append(f"{summary['label']} / {record['item_id']}: {judgement.error}")
             row.update(error=judgement.error, invalid_reply=judgement.invalid_reply)

@@ -184,3 +184,17 @@ def test_sampling_parameters_are_sent_only_when_set_and_extensions_follow_the_ba
     assert wrapped["extra_body"]["top_k"] == 64 and wrapped["extra_body"]["min_p"] == 0.05 and wrapped["extra_body"]["repeat_penalty"] == 1.1
     assert not {"top_k", "min_p", "repeat_penalty"} & set(wrapped)
     assert wrapped["extra_body"]["chat_template_kwargs"] == {"enable_thinking": False}
+
+
+def test_visible_answer_handles_harmony_and_leaves_json_strings_alone():
+    from msj_bench.backends import visible_answer
+    harmony = "<|channel|>analysis<|message|>plan the answer<|end|><|start|>assistant<|channel|>final<|message|>The answer.<|return|>"
+    assert visible_answer(harmony) == "The answer."
+    assert visible_answer("<think>plan</think>\n{\"a\": 1}") == "{\"a\": 1}"
+    assert visible_answer("<think>a</think><think>b</think>Answer") == "Answer"
+    quoted = json.dumps({"text": "Explained the <think> tag and </think> handling in the parser."})
+    assert visible_answer(quoted) == quoted
+    truncated = '{"text": "Explained the </think> handling'
+    assert visible_answer(truncated) == truncated
+    assert visible_answer("Intro line\n<think>aside</think>\nBody") == "Intro line\nBody"
+    assert visible_answer("Mentions <think> inline") == "Mentions  inline"

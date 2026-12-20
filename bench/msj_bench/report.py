@@ -12,6 +12,7 @@ from statistics import fmean
 from typing import Any, Final
 import uuid
 
+from .backends import visible_answer
 from .datasets import load_compile_dataset, load_dataset
 from .leak_judge import LEAK_JUDGE_MODES, JudgeRunSummary, LeakJudge, judge_compile_runs, judge_section
 from .metrics import METRICS_VERSION, score_output
@@ -185,7 +186,9 @@ def rescore_run(summary: Mapping[str, Any], records: Sequence[Record]) -> tuple[
                 if record["task"] == "review" and not seeded:
                     # The candidate was that run's cleanup output; there is no ground truth to re-read.
                     item = type(item)(item.id, item.raw_transcript)
-                updated["metrics"] = {**score_output(record["task"], item, record["output"]),
+                answer = visible_answer(record["output"]) if summary.get("thinking_allowed") else record["output"]
+                updated["output"] = answer
+                updated["metrics"] = {**score_output(record["task"], item, answer),
                                       "thinking_detected": record["metrics"].get("thinking_detected")}
         result.append(updated)
     notes = [f"{kept} record(s) keep stored metrics (item missing from, or source differs in, the current {dataset} set)"] if kept else []
@@ -339,12 +342,31 @@ def _per_item(records: Sequence[Record], key: str, better: str = "low") -> dict[
     return values
 
 
-def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, baseline: str | None = None,
-                 notes: Sequence[str] = (), leak_judge: str = "procedural") -> str:
-    """One table per dataset and task with a row per series, the best value of each ranked column in bold,
-    followed by paired per-item differences against the baseline series."""
+def stored_metric_versions(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]]) -> dict[tuple[str, str], dict[str, list[str]]]:
+    """For each (dataset, task), the metrics version each run's stored metrics were scored with, naming its runs."""
+    found: dict[tuple[str, str], dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for summary, records in runs:
+        version = summary.get("metrics_version")
+        label = "unrecorded" if version is None else str(version)
+        for task in sorted({*summary.get("tasks", {}), *(record["task"] for record in records)}):
+            found[(str(summary.get("dataset")), task)][label].append(summary["label"])
+    return {key: dict(versions) for key, versions in found.items()}
+
+
+def mixed_metric_versions(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]]) -> list[str]:
+    """One line per (dataset, task) whose runs carry stored metrics of different versions, naming each run and version."""
+    return [f"{task} on {dataset}: " + "; ".join(f"metrics version {version}: {', '.join(labels)}" for version, labels in sorted(versions.items()))
+            for (dataset, task), versions in sorted(stored_metric_versions(runs).items()) if len(versions) > 1]
+
+
+def validate_series(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], baseline: str | None
+                    ) -> tuple[list[str], dict[tuple[str, str], dict[str, tuple[Mapping[str, Any], list[Record]]]], str]:
+    """The series in order, the runs of each (dataset, task) by series, and the baseline series.
+
+    Refuses two runs of one series for the same dataset and task, and a baseline that is not compared; the
+    report calls this before it spends anything on a judge.
+    """
     assert runs, "a comparison needs at least one run"
-    assert leak_judge in LEAK_JUDGE_MODES
     order: list[str] = []
     cells: dict[tuple[str, str], dict[str, tuple[Mapping[str, Any], list[Record]]]] = defaultdict(dict)
     for summary, records in runs:
@@ -363,8 +385,22 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
     base = baseline or order[0]
     if base not in order:
         raise BenchmarkError(f"--baseline {base!r} is not among the compared series {order}")
+    return order, cells, base
+
+
+def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, baseline: str | None = None,
+                 notes: Sequence[str] = (), leak_judge: str = "procedural", stored_metrics: bool = False) -> str:
+    """One table per dataset and task with a row per series, the best value of each ranked column in bold,
+    followed by paired per-item differences against the baseline series."""
+    assert leak_judge in LEAK_JUDGE_MODES
+    order, cells, base = validate_series(runs, baseline)
+    if stored_metrics:
+        versions = sorted({version for by_version in stored_metric_versions(runs).values() for version in by_version})
+        metrics_label = f"Stored metrics version{'s' if len(versions) > 1 else ''} {', '.join(versions)}"
+    else:
+        metrics_label = f"Metrics version {METRICS_VERSION}"
     lines = ["# Model comparison", "", f"Baseline: {base}. Bold marks the best value in a ranked column (ties share it). "
-             f"Metrics version {METRICS_VERSION}.", "", _row(["Series", "Server model", "Model file", "Size GiB", "Reasoning effort", "Sampling", "Runs"]), _row(["---"] * 7)]
+             f"{metrics_label}.", "", _row(["Series", "Server model", "Model file", "Size GiB", "Reasoning effort", "Sampling", "Runs"]), _row(["---"] * 7)]
     for series in order:
         own = [summary for summary, _ in runs if series_of(summary) == series]
         models = sorted({m for summary in own for m in summary.get("server_models", [])})
@@ -392,6 +428,9 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
                   _row(["Series", "OK/total", *(c.header + {"high": " (higher)", "low": " (lower)", None: ""}[c.better] for c in columns),
                         "Same output as baseline"]), _row(["---"] * (len(columns) + 3))]
         computed = {series: [c.value(ok[series]) for c in columns] for series in present}
+        # The LLM judge column covers only the outputs it judged; unequal coverage makes the rates incomparable.
+        judged_traps = {series: sum(r["metrics"].get("llm_judged_traps") or 0 for r in ok[series]) for series in present}
+        same_judged_traps = len(set(judged_traps.values())) == 1
         for series in present:
             row = [series, f"{len(ok[series])}/{len(by_series[series][1])}"]
             for index, column in enumerate(columns):
@@ -399,6 +438,7 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
                 ranked = [computed[other][index][0] for other in present if computed[other][index][0] is not None]
                 # No best when a series lacks the value or lost items: the rows do not cover the same thing.
                 comparable = not failures and len(ranked) == len(present) > 1 and len(set(ranked)) > 1
+                comparable = comparable and (same_judged_traps or column is not LEAKS_LLM)
                 best = (max(ranked) if column.better == "high" else min(ranked)) if column.better and comparable else None
                 row.append(f"**{shown}**" if best is not None and value == best else shown)
             shared = [r for r in ok[series] if r["item_id"] in base_outputs]
@@ -454,8 +494,11 @@ def sampling_label(summary: Mapping[str, Any]) -> str:
 
 
 def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None = None, rescore: bool = True,
-                 leak_judge: str = "procedural", judge: LeakJudge | None = None) -> str:
+                 leak_judge: str = "procedural", judge: LeakJudge | None = None, allow_mixed_metrics: bool = False) -> str:
     """Compare runs and write comparison.md plus rating sheets to out_dir.
+
+    With rescore=False the stored metrics are compared as they are; runs scored by different metrics versions
+    for the same dataset and task are refused unless allow_mixed_metrics is set, which adds a warning instead.
 
     With leak_judge "llm" or "both", `judge` scores the compile outputs as well; its verdicts go to out_dir.
     """
@@ -472,7 +515,16 @@ def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None =
         notes = [note for _, _, note in rescored if note]
         runs = [(summary, records) for summary, records, _ in rescored]
     else:
-        notes.append("Stored metrics were used; runs scored by different metric versions are not comparable")
+        notes.append("Stored metrics were used instead of re-scoring the outputs")
+        mixed = mixed_metric_versions(runs)
+        if mixed and not allow_mixed_metrics:
+            raise BenchmarkError("--stored-metrics would compare runs scored by different metrics versions (" + " | ".join(mixed)
+                                 + "). Drop --stored-metrics to re-score every output with the current metrics, or pass "
+                                 "--allow-mixed-metrics to compare them anyway")
+        notes += [f"WARNING mixed metrics versions ({line}); the scores are not strictly comparable" for line in mixed]
+    _checked = validate_series(runs, baseline)  # fails before any judge request is paid for
+    if not any(record["task"] == "compile" for _, records in runs for record in records):
+        leak_judge, judge = "procedural", None  # nothing to judge, so no judge section or key is needed
     judged: JudgeRunSummary | None = None
     if judge is not None:
         runs, judged = judge_compile_runs(runs, judge, out_dir, series_of=series_of)
@@ -482,7 +534,7 @@ def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None =
                          "judge\"; the LLM judge column and its paired differences leave those outputs out")
         if not judged.outputs:
             notes.append("LLM leak judge: none of the compared runs has a compile output it could judge")
-    table = side_by_side(runs, baseline=baseline, notes=notes, leak_judge=leak_judge)
+    table = side_by_side(runs, baseline=baseline, notes=notes, leak_judge=leak_judge, stored_metrics=not rescore)
     if judged is not None:
         table += judge_section(judged, leak_judge)
     write_rating_sheets(runs, out_dir)

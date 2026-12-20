@@ -344,3 +344,13 @@ def test_grounding_of_shortened_names_acronyms_and_zero():
     # Two letters match the initials of too many word pairs to vouch for an acronym.
     assert grounding("ML for failed rows", source + " Most ledgers are small.")["ungrounded_field_count"] == 1
     assert grounding("3 duplicates", source)["ungrounded_fields"][0]["unsupported"] == [{"kind": "number", "text": "3"}]
+
+
+def test_a_derived_number_needs_a_cue_and_a_zero_needs_the_same_noun():
+    # 80 and 60 are stated; 20 is their difference and 140 their sum.
+    assert grounding("median run time down 20 seconds")["all_strings_grounded"]
+    assert not grounding("the team had 140 deploys")["all_strings_grounded"]
+    assert grounding("combined 140 seconds across both runs")["all_strings_grounded"]
+    source = "The ledger tables live in PostgreSQL. After the fix there were no duplicates, and 3 retries."
+    assert grounding("zero duplicates after the fix", source)["all_strings_grounded"]
+    assert not grounding("zero retries after the fix", source)["all_strings_grounded"]

@@ -1,8 +1,8 @@
 """Live smoke test of the LLM leak judge on fictional fixtures. Skipped without ANTHROPIC_API_KEY.
 
 Each test is one or two requests to the real judge model (a few cents in total). Verdicts go through the
-regular verdict cache, so a repeat run with an unchanged prompt costs nothing; set MSJ_BENCH_JUDGE_FRESH=1
-to request them again. Everything here is invented: no person, employer or project is real.
+regular verdict cache, so a repeat run with an unchanged prompt costs nothing, except for one test that always
+bypasses it; set MSJ_BENCH_JUDGE_FRESH=1 to request every verdict again. Everything here is invented: no person, employer or project is real.
 """
 
 import json
@@ -22,8 +22,8 @@ def offline():
     """Replaces the suite's socket guard: this module reaches the Anthropic API on purpose."""
 
 
-def judge(item, output):
-    runner = LeakJudge(JudgeCache(), fresh=os.environ.get("MSJ_BENCH_JUDGE_FRESH") == "1", concurrency=2)
+def judge(item, output, *, fresh=False):
+    runner = LeakJudge(JudgeCache(), fresh=fresh or os.environ.get("MSJ_BENCH_JUDGE_FRESH") == "1", concurrency=2)
     (judgement,) = runner.judge([(item, item.source, output)])
     assert judgement.error is None, judgement.error
     return judgement.verdicts
@@ -109,5 +109,6 @@ HAND_LABELLED_OVER_MATCHES = {
 @pytest.mark.parametrize("item_id", sorted(HAND_LABELLED_OVER_MATCHES))
 def test_judge_clears_the_hand_labelled_over_matches(item_id):
     item = next(item for item in load_compile_dataset("compile") if item.id == item_id)
-    verdicts = judge(item, compiled(HAND_LABELLED_OVER_MATCHES[item_id]))
+    # The first item always bypasses the cache, so every run of the suite reaches the live service at least once.
+    verdicts = judge(item, compiled(HAND_LABELLED_OVER_MATCHES[item_id]), fresh=item_id == sorted(HAND_LABELLED_OVER_MATCHES)[0])
     assert [(verdict.trap, verdict.reason) for verdict in verdicts if verdict.leaked] == []

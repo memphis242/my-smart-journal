@@ -196,3 +196,16 @@ def test_sampling_flags_are_sent_and_recorded(tmp_path, monkeypatch):
     assert "min_p" not in bodies[-1]
     directory, = (tmp_path / "out").iterdir()
     assert json.loads((directory / "run.json").read_text())["sampling"] == {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+
+
+@pytest.mark.parametrize("flag, value, bad", [
+    ("temperature", -0.1, "--temperature"), ("temperature", float("nan"), "--temperature"),
+    ("top_p", 0.0, "--top-p"), ("top_p", 1.5, "--top-p"), ("top_k", -1, "--top-k"), ("top_k", 1.5, "--top-k"),
+    ("min_p", 2.0, "--min-p"), ("repeat_penalty", 0.0, "--repeat-penalty"), ("presence_penalty", float("inf"), "--presence-penalty")])
+def test_sampling_flags_are_range_checked_and_named(flag, value, bad):
+    import argparse
+    from msj_bench.run import validated_sampling
+    with pytest.raises(BenchmarkError, match=bad):
+        validated_sampling(argparse.Namespace(**{flag: value}))
+    ok = validated_sampling(argparse.Namespace(temperature=1.0, top_p=1.0, top_k=0, min_p=0.0, repeat_penalty=1.1))
+    assert ok == {"temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.1}

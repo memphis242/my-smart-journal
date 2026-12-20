@@ -191,7 +191,8 @@ def test_one_invalid_reply_is_asked_again_and_the_valid_one_is_cached(tmp_path):
     (judgement,) = LeakJudge(JudgeCache(tmp_path), client_factory=lambda: client).judge([(ITEM, ITEM.source, HONEST)])
     assert judgement.error is None and len(client.calls) == 2 and judgement.usage.input_tokens == 800
     (entry,) = tmp_path.glob("??/*.json")
-    assert json.loads(entry.read_text())["usage"]["input_tokens"] == 400
+    stored = json.loads(entry.read_text())
+    assert stored["usage"]["input_tokens"] == 800 and stored["served_model"] == JUDGE_MODEL  # every attempt was billed
 
 
 def message_body(verdicts):
@@ -363,7 +364,7 @@ def test_report_notes_outputs_the_judge_could_not_score(tmp_path):
     client = FakeClient(lambda request: reply([verdict(1, False)]))
     text = compare_runs([run], tmp_path / "out", rescore=False, leak_judge="llm",
                         judge=LeakJudge(JudgeCache(tmp_path / "cache"), client_factory=lambda: client))
-    assert "skipped 1 output(s) whose item is missing from, or has different entries in" in text
+    assert "skipped 1 output(s) whose item is missing from, or has different entries or unfinished-work items in" in text
     assert "no valid verdicts for 1 output(s)" in text and "solo-compile / compile-05: no valid verdicts in 2 attempts" in text
     failed = json.loads((tmp_path / "out" / VERDICTS_FILE).read_text())
     assert failed["error"].endswith("expected 1 to 6 in order") and json.loads(failed["invalid_reply"])["verdicts"][0]["trap_index"] == 1
@@ -387,9 +388,11 @@ def test_cli_reports_a_missing_key_and_a_stray_fresh_flag(tmp_path, monkeypatch,
     common = ["report", str(run), "--out-dir", str(tmp_path / "results"), "--judge-cache-dir", str(tmp_path / "cache")]
     assert main([*common, "--leak-judge", "both"]) == 1
     assert "ANTHROPIC_API_KEY is not set" in capsys.readouterr().err
-    assert main([*common, "--fresh-judge"]) == 1
+    assert main(common) == 1  # the default is both, which needs a key for uncached outputs
+    assert "--leak-judge procedural" in capsys.readouterr().err
+    assert main([*common, "--leak-judge", "procedural", "--fresh-judge"]) == 1
     assert "--fresh-judge applies to the LLM judge" in capsys.readouterr().err
-    assert main(common) == 0 and "LLM leak judge" not in capsys.readouterr().out
+    assert main([*common, "--leak-judge", "procedural"]) == 0 and "LLM leak judge" not in capsys.readouterr().out
 
 
 HAIKU = "claude-haiku-5-5"
@@ -440,3 +443,60 @@ def test_haiku_prices_and_report_outputs_name_the_model(tmp_path):
     assert summary["live_cost_usd"] == pytest.approx((400 * 0.10 + 1500 * 0.125 + 250 * 0.50) / 1e6, abs=1e-6)
     (row,) = [json.loads(line) for line in (out / VERDICTS_FILE).read_text().splitlines()]
     assert row["judge_model"] == HAIKU and row["judge_effort"] == "high"
+
+
+@pytest.mark.parametrize("usage", [{"input_tokens": True, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1},
+                                   {"input_tokens": -1, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1},
+                                   {"input_tokens": 1.5, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 1},
+                                   {"input_tokens": 1}, "many"])
+def test_cached_token_counts_must_be_non_negative_integers(tmp_path, usage):
+    cache = JudgeCache(tmp_path / "cache")
+    _first = LeakJudge(cache, client_factory=lambda: FakeClient([reply(HONEST_VERDICTS)])).judge([(ITEM, ITEM.source, HONEST)])
+    (entry,) = (tmp_path / "cache").glob("??/*.json")
+    _written = entry.write_text(json.dumps({**json.loads(entry.read_text()), "usage": usage}))
+    again = JudgeCache(tmp_path / "cache")
+    client = FakeClient([reply(HONEST_VERDICTS)])
+    (judgement,) = LeakJudge(again, client_factory=lambda: client).judge([(ITEM, ITEM.source, HONEST)])
+    assert judgement.origin == "live" and len(client.calls) == 1
+    assert again.problems
+
+
+def test_the_served_model_is_stored_and_reported(tmp_path):
+    served = "claude-haiku-5-5-20261201"
+    client = FakeClient([reply(HONEST_VERDICTS, model=served)])
+    cache = JudgeCache(tmp_path / "cache")
+    (live,) = LeakJudge(cache, client_factory=lambda: client).judge([(ITEM, ITEM.source, HONEST)])
+    (cached,) = LeakJudge(cache, client_factory=no_client).judge([(ITEM, ITEM.source, HONEST)])
+    assert live.served_model == cached.served_model == served and cached.origin == "cache"
+
+
+def test_a_rejected_request_after_a_success_is_one_unjudged_output(tmp_path, monkeypatch):
+    other = json.dumps({"open_threads": ["Buoy firmware update: planned for May."]})
+
+    def handler(request):
+        text = json.loads(request.content)["messages"][0]["content"][1]["text"]
+        if "Updated the buoy firmware" in text:
+            return api_error(400, "invalid_request_error", "this one is too large")
+        return httpx2.Response(200, json=message_body(HONEST_VERDICTS))
+    client = sdk_client(monkeypatch, handler)
+    judgements = LeakJudge(JudgeCache(tmp_path), client_factory=lambda: client, concurrency=1).judge(
+        [(ITEM, ITEM.source, HONEST), (ITEM, ITEM.source, LEAKY), (ITEM, ITEM.source, other)])
+    assert [j.error is None for j in judgements] == [True, False, True]
+    assert "HTTP 400" in judgements[1].error and "this one is too large" in judgements[1].error
+    # Before any request has succeeded the same answer stops the report.
+    first = sdk_client(monkeypatch, lambda request: api_error(404, "not_found_error", "no such model"))
+    with pytest.raises(JudgeUnavailable, match="does not know model"):
+        LeakJudge(JudgeCache(tmp_path / "other"), client_factory=lambda: first).judge([(ITEM, ITEM.source, HONEST)])
+
+
+def test_judge_skips_records_scored_against_another_unfinished_list(tmp_path):
+    run = compile_run(tmp_path, "stale", {"compile-05": (bullets(SUBMITTED), []), "compile-03": (bullets("Passed the Halvard phone screen."), [])})
+    records = [json.loads(line) for line in (run / "results.jsonl").read_text().splitlines()]
+    items = {item.id: item for item in load_compile_dataset("compile")}
+    records[0]["metrics"]["not_accomplished"] = [*items["compile-05"].not_accomplished[:-1], "an older unfinished item"]
+    records[1]["metrics"]["not_accomplished_total"] = len(items["compile-03"].not_accomplished) + 1
+    _written = (run / "results.jsonl").write_text("\n".join(json.dumps(record) for record in records))
+    client = FakeClient(lambda request: reply([verdict(1, False)]))
+    text = compare_runs([run], tmp_path / "out", rescore=False, leak_judge="llm",
+                        judge=LeakJudge(JudgeCache(tmp_path / "cache"), client_factory=lambda: client))
+    assert "skipped 2 output(s)" in text and not client.calls

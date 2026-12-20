@@ -468,7 +468,14 @@ IDENTIFIER_RE: Final = re.compile(r"(?<![\w.-])\w+(?:_\w+)+(?![\w-])")
 ORDINAL_DAY_RE: Final = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)\b", re.IGNORECASE)
 FIELD_WORD_RE: Final = re.compile(r"[^\W\d_]+")
 ACRONYM_RE: Final = re.compile(r"\b[A-Z]{2,6}\b")
-NO_QUANTITY_WORDS: Final = frozenset({"0", "no", "none", "nothing", "never", "without"})
+NO_QUANTITY_WORDS: Final = frozenset({"no", "none", "nothing", "never", "without"})
+# A derived number reads as a sum or difference only beside one of these words.
+AGGREGATE_CUE_WORDS: Final = frozenset({"more", "fewer", "less", "down", "up", "cut", "cuts", "off", "gained", "lost", "saved"})
+PART_OF_WHOLE_RE: Final = re.compile(r"\s+of\s+(?:the\s+|all\s+)?\d")
+PART_OF_WHOLE_CUE: Final = "of-whole"
+AGGREGATE_CUE_PREFIXES: Final = ("total", "combin", "increas", "decreas", "save", "saving", "differ", "reduc")
+DERIVATION_CONTEXT_WORDS: Final = 5
+NEGATION_REACH: Final = 2  # words after "no" that "no" still negates ("no duplicate rows")
 
 
 def _stem(word: str) -> str:
@@ -546,6 +553,7 @@ class _GroundingSource:
     acronyms: frozenset[str]
     initialisms: frozenset[str]
     numbers: _SourceNumbers
+    ordered: tuple[str, ...]
     sums_differences: frozenset[float]
     relative: frozenset[float]
     quantities: frozenset[tuple[str, float]]
@@ -573,13 +581,27 @@ class _GroundingSource:
         return any(min(len(word), len(other)) >= _SHARED_PREFIX_LENGTH and (word.startswith(other) or other.startswith(word))
                    for other in self.words - GROUNDING_FUNCTION_WORDS)
 
-    def derives(self, core: str, *, relative_mark: bool) -> bool:
-        """True when a number absent from the source follows from two of its numbers, to the precision shown."""
+    def negates(self, nouns: Sequence[str]) -> bool:
+        """True when the source negates one of the nouns ("no duplicates", "without retries")."""
+        wanted = {key for noun in nouns for key in _family_keys(noun)}
+        return any(word in NO_QUANTITY_WORDS and wanted & {key for later in self.ordered[index + 1: index + 1 + NEGATION_REACH]
+                                                           for key in _family_keys(later)}
+                   for index, word in enumerate(self.ordered))
+
+    def derives(self, core: str, *, relative_mark: bool, nearby: Sequence[str] = (), nouns: Sequence[str] = ()) -> bool:
+        """True when a number absent from the source follows from two of its numbers, to the precision shown.
+
+        A sum or difference counts only beside a comparative or aggregate cue among `nearby`, the words around the
+        number ("from 4 to 7", "total", "combined", "more", "saved"). "0" counts only when the source negates one
+        of `nouns` ("zero duplicates" for "no duplicates").
+        """
         if not PLAIN_NUMBER_RE.fullmatch(core):
             return False
         if core == "0":
-            return bool(NO_QUANTITY_WORDS & self.tokens)  # "zero duplicates" for "no duplicates"
-        candidates = self.sums_differences | self.relative if relative_mark else self.sums_differences
+            return self.negates(nouns)
+        cues = {word.casefold() for word in nearby}
+        cued = bool((AGGREGATE_CUE_WORDS | {PART_OF_WHOLE_CUE}) & cues) or {"from", "to"} <= cues or any(word.startswith(AGGREGATE_CUE_PREFIXES) for word in cues)
+        candidates = (self.sums_differences if cued else frozenset()) | (self.relative if relative_mark else frozenset())
         return any(abs(candidate - float(core)) <= _tolerance(core) for candidate in candidates)
 
     def converts(self, number: str, unit: str) -> bool:
@@ -622,11 +644,29 @@ def _grounding_source(source: str) -> _GroundingSource:
         acronyms=frozenset(match.group().casefold() for match in ACRONYM_RE.finditer(plain_source)),
         initialisms=frozenset("".join(word[0] for word in ordered[start: start + size])
                               for size in (3, 4, 5) for start in range(len(ordered) - size + 1)),
-        numbers=numbers, sums_differences=frozenset(sums_differences), relative=frozenset(relative),
+        numbers=numbers, ordered=tuple(ordered), sums_differences=frozenset(sums_differences), relative=frozenset(relative),
         quantities=frozenset((_UNIT_SCALES[unit][0], float(number) * _UNIT_SCALES[unit][1]) for number, unit in _quantities(tokens)),
         dates=dates, versions=frozenset(match.group().casefold() for match in VERSION_RE.finditer(presubstituted)),
         shifted_weekdays=frozenset(WEEKDAYS[(WEEKDAYS.index(day) + shift) % 7] for day in dates & set(WEEKDAYS) for shift in shifts),
         shifted_days=frozenset(str(int(match.group(1)) + shift) for match in ORDINAL_DAY_RE.finditer(presubstituted) for shift in shifts))
+
+
+def _words_around(text: str, start: int, end: int) -> dict[str, list[str]]:
+    """The words within DERIVATION_CONTEXT_WORDS of the span: all of them as `nearby`, the content words
+    next to the span as `nouns` (the ones a "0" would count)."""
+    before = FIELD_WORD_RE.findall(text[:start])[-DERIVATION_CONTEXT_WORDS:]
+    after = FIELD_WORD_RE.findall(text[end:])[:DERIVATION_CONTEXT_WORDS]
+    nouns = [word.casefold() for word in (*before[-2:], *after[:2]) if word.casefold() not in GROUNDING_FUNCTION_WORDS]
+    nearby = [*before, *after]
+    if PART_OF_WHOLE_RE.match(text, end):
+        nearby.append(PART_OF_WHOLE_CUE)  # "7 of the 12 runs": the difference of the whole and a part
+    return {"nearby": nearby, "nouns": nouns}
+
+
+def _field_words(text: str) -> dict[str, list[str]]:
+    """Every word of the field as `nearby`, its content words as `nouns`, for a number written as a word."""
+    words = FIELD_WORD_RE.findall(text)
+    return {"nearby": words, "nouns": [word.casefold() for word in words if word.casefold() not in GROUNDING_FUNCTION_WORDS]}
 
 
 def _unsupported_specifics(field: str, source: _GroundingSource) -> list[tuple[str, str]]:
@@ -640,15 +680,16 @@ def _unsupported_specifics(field: str, source: _GroundingSource) -> list[tuple[s
         relative_mark = match.group().endswith("%") or RELATIVE_MARK_RE.match(text, match.end()) is not None
         dated = bool(DATE_BEFORE_RE.search(text[: match.start()]) or DATE_AFTER_RE.match(text[match.end():])
                      or ORDINAL_DAY_RE.match(text, match.start()))
+        around = _words_around(text, match.start(), match.end())
         if not (_number_supported(text, match, source.numbers) or core in converted
-                or source.derives(core, relative_mark=relative_mark) or core in source.shifted_days and dated):
+                or source.derives(core, relative_mark=relative_mark, **around) or core in source.shifted_days and dated):
             found.append(("number", match.group()))
     digits = {_plain_number(number) for number in re.findall(r"\d+(?:\.\d+)?", text)}
     for token in tokens:
         # A number written as a word ("seven"); "one" is as often a pronoun as a count.
         written_as_word = token[-1].isdigit() and token.lstrip("-") not in digits and token != "1"
         if written_as_word and token not in source.numbers.values and token not in converted \
-                and not source.derives(token, relative_mark=False):
+                and not source.derives(token, relative_mark=False, **_field_words(text)):
             found.append(("number", token))
     found += [("date", word) for word in sorted(_date_words(text))
               if word.casefold() not in source.dates | source.shifted_weekdays]
@@ -1027,6 +1068,7 @@ def compile_metrics(output: str, item: Any, schema: Mapping[str, Any]) -> dict[s
     result.update(checks)
     result.update(key_fact_metrics(item.key_facts, output))
     result["not_accomplished_total"] = len(item.not_accomplished)
+    result["not_accomplished"] = list(item.not_accomplished)
     try:
         value = json.loads(output)
     except ValueError:

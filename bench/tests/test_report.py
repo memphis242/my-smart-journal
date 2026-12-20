@@ -179,3 +179,46 @@ def test_sampling_is_shown_per_series_and_differences_are_flagged():
     text = side_by_side([greedy, sampled])
     assert "| greedy |" in text and "temperature=1, top_k=64, top_p=0.95" in text
     assert "different sampling settings (a: greedy, c: temperature=1, top_k=64, top_p=0.95)" in text
+
+
+def stored_run(tmp_path, name, version, series=None):
+    summary = {"label": name, "run_id": name, "dataset": "synthetic", "requested_tasks": ["cleanup"],
+               "tasks": {"cleanup": {}}, "metrics_version": version}
+    if series:
+        summary["series"] = series
+    run = tmp_path / name
+    run.mkdir()
+    write_json(run / "summary.json", summary)
+    _written = (run / "results.jsonl").write_text(json.dumps(record()))
+    return run
+
+
+def test_stored_metrics_of_different_versions_are_refused_unless_allowed(tmp_path):
+    old, new = stored_run(tmp_path, "old-run", 4), stored_run(tmp_path, "new-run", 5)
+    with pytest.raises(BenchmarkError, match=r"old-run.*new-run|metrics version 4: old-run.*metrics version 5: new-run"):
+        compare_runs([old, new], tmp_path / "refused", rescore=False)
+    assert not (tmp_path / "refused").exists()
+    table = compare_runs([old, new], tmp_path / "allowed", rescore=False, allow_mixed_metrics=True)
+    assert "WARNING mixed metrics versions" in table and "Stored metrics versions 4, 5." in table
+    same = compare_runs([stored_run(tmp_path, "a", 5), stored_run(tmp_path, "b", 5)], tmp_path / "same", rescore=False)
+    assert "Stored metrics version 5." in same and "WARNING" not in same
+
+
+def test_a_duplicate_series_or_unknown_baseline_fails_before_the_judge_runs(tmp_path):
+    from msj_bench.leak_judge import JudgeCache, LeakJudge
+
+    def refuse():
+        raise AssertionError("the judge must not be reached")
+    judge = LeakJudge(JudgeCache(tmp_path / "cache"), client_factory=refuse)
+    summary = {"label": "m-compile", "run_id": "r", "dataset": "compile", "requested_tasks": ["compile"], "tasks": {"compile": {}}}
+    runs = []
+    for name in ("one", "two"):
+        run = tmp_path / name
+        run.mkdir()
+        write_json(run / "summary.json", {**summary, "label": f"m-{name}", "series": "m"})
+        _written = (run / "results.jsonl").write_text(json.dumps({**record(), "task": "compile"}))
+        runs.append(run)
+    with pytest.raises(BenchmarkError, match="two runs"):
+        compare_runs(runs, tmp_path / "out", rescore=False, leak_judge="both", judge=judge)
+    with pytest.raises(BenchmarkError, match="--baseline"):
+        compare_runs(runs[:1], tmp_path / "out2", rescore=False, baseline="nope", leak_judge="both", judge=judge)

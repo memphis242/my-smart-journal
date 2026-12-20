@@ -20,23 +20,55 @@ THINKING_TAG_RE: Final = re.compile(
     re.IGNORECASE)
 
 
-# Reasoning blocks that precede or surround the answer in content; a lone closing tag means the
-# chat template opened the block itself, so everything before it is reasoning.
-_THINKING_BLOCK_RES: Final = (
-    re.compile(r"<think(?:ing)?>.*?</think(?:ing)?>", re.IGNORECASE | re.DOTALL),
-    re.compile(r"<\|?channel\|?>\s*thought.*?<\|?channel\|?>", re.IGNORECASE | re.DOTALL),
-    re.compile(r"\A.*?</think(?:ing)?>", re.IGNORECASE | re.DOTALL),
+# Reasoning blocks that lead the content or stand on their own lines.
+_THINKING_BLOCKS: Final = (
+    r"<think(?:ing)?>.*?</think(?:ing)?>",
+    r"<\|?channel\|?>\s*thought.*?<\|?channel\|?>",
 )
+_LEADING_BLOCK_RES: Final = tuple(re.compile(r"\A\s*" + block, re.IGNORECASE | re.DOTALL) for block in _THINKING_BLOCKS)
+_STANDALONE_BLOCK_RES: Final = tuple(
+    re.compile(r"(?:^|(?<=\n))[ \t]*" + block + r"[ \t]*(?:\n|\Z)", re.IGNORECASE | re.DOTALL) for block in _THINKING_BLOCKS)
+# A lone closing tag means the chat template opened the block itself, so everything before it is reasoning.
+_LEADING_LONE_CLOSE_RE: Final = re.compile(r"\A(?:(?!<think(?:ing)?>).)*?</think(?:ing)?>", re.IGNORECASE | re.DOTALL)
+# Harmony: reasoning arrives on an analysis channel and the answer on the final channel.
+_HARMONY_FINAL_RE: Final = re.compile(r"<\|channel\|>\s*final\s*<\|message\|>", re.IGNORECASE)
+_HARMONY_END_RE: Final = re.compile(r"(?:<\|(?:return|end)\|>\s*)+\Z", re.IGNORECASE)
 # "on" is for templates with only an on/off switch (enable_thinking=true, no effort levels).
 REASONING_EFFORTS: Final = ("on", "low", "medium", "high", "xhigh")
 
 
+def _is_json(text: str) -> bool:
+    try:
+        json.loads(text)
+    except ValueError:
+        return False
+    return True
+
+
 def visible_answer(text: str) -> str:
-    """The answer with any reasoning markup that leaked into content removed; metrics score only this."""
+    """The answer with any reasoning markup that leaked into content removed; metrics score only this.
+
+    Only leading and standalone reasoning blocks are removed, and a Harmony final channel is kept alone. Text
+    that is a JSON document, or starts like one, keeps every tag inside its string values.
+    """
+    if _is_json(text):
+        return text
+    finals = list(_HARMONY_FINAL_RE.finditer(text))
+    if finals:
+        return _HARMONY_END_RE.sub("", text[finals[-1].end():]).strip()
     cleaned = text
-    for block in _THINKING_BLOCK_RES:
-        cleaned = block.sub("", cleaned)
-    cleaned = THINKING_TAG_RE.sub("", cleaned)
+    changed = True
+    while changed:
+        changed = False
+        for block in _LEADING_BLOCK_RES:
+            stripped = block.sub("", cleaned, count=1)
+            changed = changed or stripped != cleaned
+            cleaned = stripped
+    if not cleaned.lstrip().startswith(("{", "[")):
+        cleaned = _LEADING_LONE_CLOSE_RE.sub("", cleaned, count=1)
+        for block in _STANDALONE_BLOCK_RES:
+            cleaned = block.sub("", cleaned)
+        cleaned = THINKING_TAG_RE.sub("", cleaned)
     return cleaned if cleaned == text else cleaned.strip()
 
 
