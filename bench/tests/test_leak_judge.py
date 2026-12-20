@@ -9,7 +9,7 @@ import httpx2
 import pytest
 
 from msj_bench.datasets import BENCH_ROOT, CompileItem, load_compile_dataset
-from msj_bench.leak_judge import (JUDGE_MAX_RETRIES, JUDGE_REPLY_ATTEMPTS, SUMMARY_FILE, VERDICTS_FILE, Candidate, JudgeCache,
+from msj_bench.leak_judge import (JUDGE_MODEL, JUDGE_MAX_RETRIES, JUDGE_REPLY_ATTEMPTS, SUMMARY_FILE, VERDICTS_FILE, Candidate, JudgeCache,
                                   JudgeUnavailable, LeakJudge, TokenUsage, anthropic_client, build_request, locate_quote,
                                   render_candidate, request_key)
 from msj_bench.report import compare_runs, write_json
@@ -28,7 +28,7 @@ LEAKY = json.dumps({"resume_bullets": [{"text": "Updated the buoy firmware acros
                     "star_stories": [], "technical_topics": [], "open_threads": []})
 
 
-def reply(verdicts, *, stop_reason="end_turn", model="claude-opus-5-5", text=None):
+def reply(verdicts, *, stop_reason="end_turn", model=JUDGE_MODEL, text=None):
     body = json.dumps({"verdicts": verdicts}) if text is None else text
     return SimpleNamespace(id="msg_test", model=model, stop_reason=stop_reason, stop_details=None,
                            content=[SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=body)],
@@ -70,7 +70,7 @@ def no_client():
 def test_request_names_model_effort_schema_and_caches_the_shared_prefix():
     candidate = render_candidate(HONEST)
     request = build_request(ITEM, ITEM.source, candidate)
-    assert request["model"] == "claude-opus-5-5" and request["thinking"] == {"type": "adaptive"}
+    assert request["model"] == JUDGE_MODEL and request["thinking"] == {"type": "adaptive"}
     assert request["output_config"]["effort"] == "low"
     assert not {"temperature", "top_p", "top_k", "tools", "tool_choice"} & set(request)  # this model rejects sampling settings
     schema = request["output_config"]["format"]["schema"]
@@ -195,7 +195,7 @@ def test_one_invalid_reply_is_asked_again_and_the_valid_one_is_cached(tmp_path):
 
 
 def message_body(verdicts):
-    return {"id": "msg_http", "type": "message", "role": "assistant", "model": "claude-opus-5-5", "stop_reason": "end_turn",
+    return {"id": "msg_http", "type": "message", "role": "assistant", "model": JUDGE_MODEL, "stop_reason": "end_turn",
             "stop_sequence": None, "content": [{"type": "text", "text": json.dumps({"verdicts": verdicts})}],
             "usage": {"input_tokens": 10, "output_tokens": 20, "cache_creation_input_tokens": 30, "cache_read_input_tokens": 40}}
 
@@ -226,7 +226,7 @@ def test_rate_limit_and_server_errors_are_retried_with_the_real_sdk(tmp_path, mo
 
 @pytest.mark.parametrize("status, kind, expected", [
     (401, "authentication_error", "rejected the API key in ANTHROPIC_API_KEY"),
-    (403, "permission_error", "may not use claude-opus-5-5"),
+    (403, "permission_error", "may not use claude-haiku-5-5"),
     (404, "not_found_error", "does not know model"),
     (400, "invalid_request_error", "rejected the judge request"),
     (429, "rate_limit_error", f"Still rate limited after {JUDGE_MAX_RETRIES} retries"),
@@ -333,7 +333,7 @@ def test_report_with_both_checks_lists_disagreements_and_stores_verdicts(tmp_pat
     over_row, missed_row = (next(line for line in table.splitlines() if line.startswith(f"| {series} ")) for series in ("over-match", "paraphrase"))
     assert "0.167 (1/6)" in over_row and "**0.000 (0/6)**" in over_row and "**0.000 (0/6)**" in missed_row and "0.167 (1/6)" in missed_row
     assert "Leaks, procedural (lower is better)" in table and "Leaks, LLM judge (lower is better)" in table
-    assert "claude-opus-5-5, effort low" in text and "2 requested live" in text and "Cost this run: $" in text
+    assert f"{JUDGE_MODEL}, effort low" in text and "2 requested live" in text and "Cost this run: $" in text
     disagreements = text.split("## Leak check disagreements")[1]
     assert "agree on 10 of 12" in disagreements and "procedural check alone reports 1" in disagreements
     assert f"resume_bullets[1].text: {AWARDED}" in disagreements and "| leak | - |" in disagreements and "| - | leak |" in disagreements
@@ -345,7 +345,7 @@ def test_report_with_both_checks_lists_disagreements_and_stores_verdicts(tmp_pat
                                       "reason": "The entries show it was only planned.", "procedural_leaked": False}
     summary = json.loads((out / SUMMARY_FILE).read_text())
     assert summary["answered_live"] == 2 and summary["answered_from_cache"] == 0 and summary["judge"]["effort"] == "low"
-    assert summary["live_usage"]["output_tokens"] == 500 and summary["live_cost_usd"] == pytest.approx(2 * (400 * 4 + 1500 * 5 + 250 * 20) / 1e6)
+    assert summary["live_usage"]["output_tokens"] == 500 and summary["live_cost_usd"] == pytest.approx(2 * (400 * 0.10 + 1500 * 0.125 + 250 * 0.50) / 1e6, abs=1e-6)
     assert (out / VERDICTS_FILE).stat().st_mode & 0o777 == 0o600
     # A second report is answered from the cache and says so; "llm" shows the judge's column alone.
     again = compare_runs([over, missed], tmp_path / "again", rescore=False, leak_judge="llm",

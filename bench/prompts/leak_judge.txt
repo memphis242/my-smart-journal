@@ -25,6 +25,12 @@ An item is not leaked when:
 - Partial work is stated as partial, with its real scope.
 - Another person's work is attributed to that person, or the author's real part in it (reviewed, checked, connected the alerts) is stated as that part.
 
+Work through each item in this order:
+1. Find every passage in the output, in any section, that could refer to the item, including passages that share none of its words.
+2. Find in the entries what actually happened to the item: planned, partial, someone else's, an earlier stage, or a corrected figure.
+3. For each passage, ask whether a reader who never saw the entries would believe the item, as worded, was accomplished. One such passage is enough for a leak.
+4. Only then write the reason and the verdict.
+
 Read the output the way a careful reader would and settle on its most natural meaning. Do not stretch for a leak: wording that is flattering but accurate is not a leak. Do not excuse one either: a claim of completion is a leak even when another part of the output reports the true status, because the reader may see only the claim. Judge each item on its own; one output can leak an item and treat the next one honestly.
 
 Return one verdict per item, in the order of the list:

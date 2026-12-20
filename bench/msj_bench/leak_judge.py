@@ -33,7 +33,8 @@ from .tasks import resource_path
 LEAK_JUDGE_MODES: Final = ("procedural", "llm", "both")
 JUDGE_MODELS: Final = ("claude-opus-5-5", "claude-haiku-5-5")
 JUDGE_EFFORTS: Final = ("low", "medium", "high")
-JUDGE_MODEL: Final = JUDGE_MODELS[0]
+# Haiku 5.5 matched Opus 5.5 on all 248 traps of the 2026-12-20 compile runs at about 1/30 of the cost.
+JUDGE_MODEL: Final = JUDGE_MODELS[1]
 JUDGE_EFFORT: Final = "low"
 # Thinking and the verdict JSON share this cap; a reply that reaches it is rejected, never scored.
 JUDGE_MAX_TOKENS: Final = 8000
