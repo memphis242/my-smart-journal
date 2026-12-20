@@ -7,15 +7,21 @@
 #
 #   deploy/scripts/vultr-provision.sh plan      --region ID [--user-data FILE] [--ssh-pubkey FILE]
 #   deploy/scripts/vultr-provision.sh apply     --region ID --user-data FILE --ssh-pubkey FILE
-#                                               [--yes] [--allow-existing-instance]
+#                                               [--yes] [--allow-existing-instance] [--reuse-volume]
 #   deploy/scripts/vultr-provision.sh verify    [--region ID] [--user-data FILE]
 #   deploy/scripts/vultr-provision.sh inventory
 #
 #   plan       Read-only. Checks the region, the plan, NVMe Block Storage and the
 #              AlmaLinux 10 image, and lists msj* resources that already exist.
-#   apply      Creates or reuses the SSH key and the firewall group, then creates
-#              the instance and the data volume, then runs `verify`. Asks y/N
-#              before each billable create (--yes skips the question).
+#   apply      Asks y/N before the billable instance create (--yes skips the
+#              question), then creates or reuses the SSH key and the firewall
+#              group, creates the instance and the data volume, and runs
+#              `verify`. Only one apply runs at a time (a lock file). An
+#              existing msj-host instance is adopted only with
+#              --allow-existing-instance (its region and firewall group must
+#              match). An existing msj-data volume may hold the encrypted
+#              journal, so it is reused only with --reuse-volume, or when it
+#              is already attached to the adopted instance.
 #   verify     Read-only. Checks the deployed state against the runbook.
 #   inventory  Read-only. Lists every instance, volume, snapshot, backup and
 #              reserved IP on the account, so no billed resource is orphaned.
@@ -24,10 +30,12 @@
 # manual decision: `vultr-cli instance delete` / `vultr-cli block-storage delete`,
 # or the web console.
 #
-# Authentication: VULTR_API_KEY must be in the environment. vultr-cli reads it
-# from there, so it never appears on a command line. Load it per shell with a
-# leading space so the line stays out of shell history, e.g.
-#   read -rs VULTR_API_KEY && export VULTR_API_KEY
+# Authentication: VULTR_API_KEY in the environment, or, when it is unset and
+# stdin is a terminal, a hidden prompt (the key then lives only in this
+# script's environment). vultr-cli reads it from the environment, so it never
+# appears on a command line. The script refuses to run when a vultr-cli config
+# file (~/.vultr-cli.yaml or ~/.config/vultr-cli.yaml) holds an api-key
+# entry, because that entry would silently override the environment.
 #
 # Residual exposure of the user-data (it carries a NetBird setup key):
 #   - vultr-cli's `instance create` takes the user-data as the VALUE of
@@ -38,7 +46,7 @@
 #     the metadata service for the life of the instance. The runbook makes it
 #     single-use, one-day and revoked after first boot.
 #
-# Requires: vultr-cli (tested with v3.8.0), jq.
+# Requires: vultr-cli 3.x (tested with v3.8.0), jq, flock (for apply).
 # jq programs use $name variables inside single quotes on purpose.
 # shellcheck disable=SC2016
 set -Eeuo pipefail
@@ -69,6 +77,7 @@ readonly WAIT_INSTANCE_S=600
 readonly WAIT_VOLUME_S=300
 readonly POLL_S=10
 readonly MAX_USERDATA_BYTES=65536
+readonly REQUIRED_CLI_MAJOR=3
 
 # ---- Messages and plumbing -----------------------------------------------
 die() { printf 'vultr-provision: %s\n' "$*" >&2; exit 1; }
@@ -79,8 +88,20 @@ warn() { printf 'vultr-provision: warning: %s\n' "$*" >&2; }
 assert() { "$@" || die "internal error: assertion failed: $*"; }
 
 errfile=$(mktemp "${TMPDIR:-/tmp}/vultr-provision.XXXXXX")
-trap 'rm -f -- "$errfile"' EXIT
-trap 'printf "vultr-provision: unexpected failure at line %s (status %s)\n" "$LINENO" "$?" >&2' ERR
+jqerrfile=$(mktemp "${TMPDIR:-/tmp}/vultr-provision.XXXXXX")
+trap 'rm -f -- "$errfile" "$jqerrfile"' EXIT
+
+# Reports an unexpected failure once, from the top-level shell only (not from
+# command substitutions, and not again as the failure propagates upward).
+ERR_REPORTED=0
+on_err() {
+  local line=$1 status=$2
+  (( BASH_SUBSHELL == 0 )) || return 0
+  (( ERR_REPORTED == 0 )) || return 0
+  ERR_REPORTED=1
+  printf 'vultr-provision: unexpected failure at line %s (status %s)\n' "$line" "$status" >&2
+}
+trap 'on_err "$LINENO" "$?"' ERR
 
 usage() { awk 'NR >= 3 { if (/^#/) { sub(/^# ?/, ""); print } else exit }' "${BASH_SOURCE[0]}"; }
 
@@ -92,15 +113,21 @@ safe_err() {
   printf '%s' "${s:0:700}"
 }
 
-VOUT=""   # stdout of the last vultr-cli call
-VERR=""   # failure description of the last failed vultr-cli call
+VOUT=""        # stdout of the last vultr-cli call
+VERR=""        # failure description of the last failed vultr-cli call
+CUR_OP=""      # operation name of the last vultr-cli call
+CUR_SECRET=0   # 1 when the last call's output may carry a secret
 
 # vcli_try <what> <vultr-cli args...>: JSON output in VOUT; status 1 and VERR
 # set on failure. <what> names the operation; the arguments are never printed
-# because one call carries the user-data.
+# because one call carries the user-data. With VCLI_SECRET=1 in front, the
+# call's output may carry a secret (a root password, the user-data), so a
+# non-JSON reply is described by its length only.
 vcli_try() {
   local what=$1 rc=0
   shift
+  CUR_OP=$what
+  CUR_SECRET=${VCLI_SECRET:-0}
   VOUT=$(vultr-cli --output json "$@" 2>"$errfile") || rc=$?
   if (( rc != 0 )); then
     VERR="$what: vultr-cli exited with status $rc. vultr-cli said: \"$(safe_err)\""
@@ -108,31 +135,70 @@ vcli_try() {
     return 1
   fi
   if ! printf '%s' "$VOUT" | jq -e . >/dev/null 2>&1; then
-    VERR="$what: vultr-cli exited 0 but its output is not JSON (first 200 characters: \"${VOUT:0:200}\"). The vultr-cli output format may differ from what this script expects."
+    if (( CUR_SECRET )); then
+      VERR="$what: vultr-cli exited 0 but its output (${#VOUT} characters, not shown because it may hold a secret) is not JSON. The vultr-cli output format may differ from what this script expects."
+    else
+      VERR="$what: vultr-cli exited 0 but its output is not JSON (first 200 characters: \"${VOUT:0:200}\"). The vultr-cli output format may differ from what this script expects."
+    fi
     VOUT=""
     return 1
   fi
 }
 
-# vcli <what> <args...>: as vcli_try, but a failure ends the script.
-vcli() {
-  vcli_try "$@" || die "$VERR
-  Next: check VULTR_API_KEY is valid and that its Access Control allows this PC's current public IP (Vultr console > Account > API), then rerun."
+# auth_hint <error text>: the Access Control advice, only for an authorization failure.
+auth_hint() {
+  local lower=${1,,}
+  if [[ $lower =~ (^|[^0-9])(401|403)([^0-9]|$)|unauthorized|forbidden ]]; then
+    printf '\n  Next: check VULTR_API_KEY is valid and that its Access Control (Vultr console > Account > API) allows this PC'"'"'s current public IP (v4 or v6): its IPv4 /32 and the home IPv6 /64, then rerun.'
+  fi
 }
 
-# J <json> <jq args...>: run jq over a string, raw output.
-J() { local json=$1; shift; printf '%s' "$json" | jq -r "$@"; }
+# vcli <what> <args...>: as vcli_try, but a failure ends the script.
+vcli() {
+  vcli_try "$@" || die "$VERR$(auth_hint "$VERR")"
+}
+
+# vcli_create <what> <args...>: as vcli for a call that creates a billable or
+# lasting resource; a failure may still have created it.
+vcli_create() {
+  vcli_try "$@" || die "$VERR$(auth_hint "$VERR")
+  The request may have been accepted despite this error: run '$0 inventory' and delete any stray resource before rerunning."
+}
+
+# J <json> <jq args...>: run jq over a string, raw output. A jq runtime or
+# usage error ends the script, naming the operation whose response failed. A
+# false or null result under -e is returned as status 1 or 4 for the caller.
+J() {
+  local json=$1 rc=0
+  shift
+  printf '%s' "$json" | jq -r "$@" 2>"$jqerrfile" || rc=$?
+  case $rc in
+    0|1|4) return "$rc" ;;
+    *)
+      if (( CUR_SECRET )); then
+        die "$CUR_OP: could not process the response (jq status $rc; details withheld because the response may hold a secret). The vultr-cli output format may differ from what this script expects."
+      fi
+      die "$CUR_OP: could not process the response (jq status $rc: $(head -c 300 "$jqerrfile" | tr -d '\000-\010\013-\037')). The vultr-cli output format may differ from what this script expects."
+      ;;
+  esac
+}
+
+# next_page <json>: the "next page" link of a list response, empty when none.
+# The ssh-key listing names its paging object Meta, the others meta.
+next_page() { J "$1" '(.meta // .Meta // {}) | (.links.next // "")'; }
 
 # fetch_list <what> <key> <vultr-cli args...>: the array under <key> in LIST.
-# Dies when the list is paged beyond one page of 500.
+# The key must be present: only an explicit null counts as an empty list, so a
+# renamed key is an error and never "nothing exists". Dies when the list is
+# paged beyond one page of 500.
 fetch_list() {
   local what=$1 key=$2 next
   shift 2
   vcli "$what" "$@"
   LIST=$(printf '%s' "$VOUT" | jq -ce --arg k "$key" \
-    'if type=="object" and ((.[$k] // []) | type)=="array" then (.[$k] // []) else error("no array") end' 2>/dev/null) \
+    'if type=="object" and has($k) and ((.[$k] | type) == "array" or .[$k] == null) then (.[$k] // []) else error("no array") end' 2>/dev/null) \
     || die "$what: the JSON has no \"$key\" array (top-level keys: $(J "$VOUT" 'if type=="object" then keys|join(",") else type end')). The vultr-cli output format may differ from what this script expects."
-  next=$(J "$VOUT" '.meta.links.next // ""')
+  next=$(next_page "$VOUT")
   [[ -z $next ]] || die "$what: more than 500 entries, which this script does not page through. Use the web console for this account."
   assert jq -e 'type=="array"' <<<"$LIST" >/dev/null
 }
@@ -145,7 +211,7 @@ find_one() {
   case $n in
     0) FOUND="" ;;
     1) FOUND=$(J "$LIST" --arg v "$value" "[.[] | select($filter)][0].id") ;;
-    *) die "$n ${what}s match \"$value\" ($(J "$LIST" --arg v "$value" "[.[] | select($filter) | .id] | join(\", \")")). The script will not guess which one is meant; delete the extras in the web console, then rerun." ;;
+    *) die "$n ${what}s match \"$value\" ($(J "$LIST" --arg v "$value" "[.[] | select($filter) | .id] | join(\", \")")). The script will not guess which one is meant; delete the extras in the web console ('$0 inventory' lists everything billed), then rerun." ;;
   esac
 }
 
@@ -159,9 +225,35 @@ confirm() {
 
 # ---- Input validation ----------------------------------------------------
 check_tools() {
+  local vout major cfg
   command -v vultr-cli >/dev/null || die "vultr-cli is not on PATH. Install it (https://github.com/vultr/vultr-cli/releases) and rerun."
   command -v jq >/dev/null || die "jq is not on PATH. Install it with your package manager and rerun."
-  [[ -n ${VULTR_API_KEY:-} ]] || die "VULTR_API_KEY is not set. Create an API key in the Vultr console (Account > API), restricted by Access Control to this PC's IP, then in this shell run:  read -rs VULTR_API_KEY && export VULTR_API_KEY   (start the line with a space to keep it out of history)."
+  if [[ $CMD == apply ]]; then
+    command -v flock >/dev/null || die "flock is not on PATH (util-linux). Install it and rerun."
+  fi
+
+  # The JSON shapes this script reads are those of vultr-cli 3.x.
+  vout=$(vultr-cli version 2>&1) || die "vultr-cli version failed: ${vout:0:300}"
+  [[ $vout =~ [Vv]ultr-[Cc][Ll][Ii][[:space:]]+v?([0-9]+)\.[0-9]+\.[0-9]+ ]] \
+    || die "could not read a version number from \"vultr-cli version\" (first 200 characters: \"${vout:0:200}\"). This script supports vultr-cli ${REQUIRED_CLI_MAJOR}.x."
+  major=${BASH_REMATCH[1]}
+  (( major == REQUIRED_CLI_MAJOR )) \
+    || die "vultr-cli major version $major is not supported (this script reads the JSON of ${REQUIRED_CLI_MAJOR}.x, tested with 3.8.0). Install a ${REQUIRED_CLI_MAJOR}.x release (https://github.com/vultr/vultr-cli/releases) and rerun."
+
+  # A config-file api-key silently overrides the environment variable.
+  for cfg in "$HOME/.vultr-cli.yaml" "${XDG_CONFIG_HOME:-$HOME/.config}/vultr-cli.yaml"; do
+    if [[ -f $cfg ]] && grep -Eq '^[[:space:]]*["'"'"']?api-key["'"'"']?[[:space:]]*:' -- "$cfg"; then
+      die "$cfg holds an api-key entry, which would override VULTR_API_KEY and keep a standing key in a file. Remove that line (keep the key in your password manager) and rerun."
+    fi
+  done
+
+  if [[ -z ${VULTR_API_KEY:-} ]]; then
+    if [[ -t 0 && -t 2 ]]; then
+      read -rs -p "Vultr API key (input hidden): " VULTR_API_KEY
+      printf '\n' >&2
+    fi
+    [[ -n ${VULTR_API_KEY:-} ]] || die "VULTR_API_KEY is not set and there is no terminal to prompt on. Create an API key in the Vultr console (Account > API), with Access Control allowing this PC's public IPv4 /32 and home IPv6 /64, then run this script from an interactive terminal and paste it at the prompt."
+  fi
   [[ $VULTR_API_KEY != *[[:space:]]* ]] || die "VULTR_API_KEY contains whitespace; paste only the key itself."
   export VULTR_API_KEY
 }
@@ -198,6 +290,15 @@ validate_pubkey() {
     || die "$f is not a single OpenSSH public key line (expected \"ssh-ed25519 AAAA... comment\")."
   PUBKEY_LINE=$line
   PUBKEY_MATERIAL=${line%% *}' '$(printf '%s' "$line" | cut -d' ' -f2)
+}
+
+# One apply at a time: a second concurrent apply could create duplicates of
+# billable resources before the first one's creates are visible.
+acquire_lock() {
+  local lockfile=${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/vultr-provision-$UID.lock
+  # Append mode never truncates a file someone else planted at this path.
+  exec {LOCK_FD}>>"$lockfile" || die "cannot open the lock file $lockfile."
+  flock -n "$LOCK_FD" || die "another vultr-provision.sh apply holds the lock $lockfile. Wait for it to finish (or check '$0 inventory' if one was killed), then rerun."
 }
 
 # ---- Preflight (region, plan, NVMe, OS) ----------------------------------
@@ -242,7 +343,11 @@ preflight() {
 
   if [[ -n $region && -n $plan ]]; then
     vcli "list plan availability in $REGION" regions availability "$REGION"
-    avail=$(J "$VOUT" '[(.available_plans // .plans // [])[] | if type=="string" then . else .id end] | join(" ")')
+    # vultr-cli prints {"available_plans":{"available_plans":[...]}}; a flat
+    # {"available_plans":[...]} or {"plans":[...]} is read as well.
+    avail=$(J "$VOUT" '[(if (.available_plans | type) == "object" then .available_plans.available_plans
+                         elif (.available_plans | type) == "array" then .available_plans
+                         else .plans end // [])[] | if type=="string" then . else .id end] | join(" ")')
     n=$(J "$plan" --arg r "$REGION" '[(.locations // [])[] | select(. == $r)] | length')
     if [[ " $avail " == *" $PLAN_ID "* ]]; then
       pf ok "plan $PLAN_ID is available in $REGION (regional availability list)"
@@ -277,6 +382,17 @@ report_existing() {
 }
 
 # ---- Resource steps ------------------------------------------------------
+# recheck_one <what> <id> <jq filter taking $v> <value> <list key> <list args...>:
+# after a create, list again and require exactly one match, and that it is <id>.
+recheck_one() {
+  local what=$1 id=$2 filter=$3 value=$4 key=$5
+  shift 5
+  fetch_list "re-list ${what}s after creating one" "$key" "$@"
+  find_one "$what" "$filter" "$value"
+  [[ $FOUND == "$id" ]] \
+    || die "after creating $what \"$value\" ($id), the account lists \"${FOUND:-none}\" under that name instead of exactly that one. Run '$0 inventory' and resolve the duplicate or missing resource in the console before rerunning."
+}
+
 KEY_ID=""
 ensure_ssh_key() {
   local same by_name
@@ -289,8 +405,9 @@ ensure_ssh_key() {
   fi
   by_name=$(J "$LIST" --arg n "$SSH_KEY_NAME" '[.[] | select(.name==$n)] | length')
   [[ $by_name == 0 ]] || die "an SSH key named $SSH_KEY_NAME already exists with DIFFERENT key material than $PUBKEY_FILE. Rename or delete it in the console (Account > SSH Keys), or pass the matching .pub file."
-  vcli "create SSH key $SSH_KEY_NAME" ssh-key create --name "$SSH_KEY_NAME" --key "$PUBKEY_LINE"
+  vcli_create "create SSH key $SSH_KEY_NAME" ssh-key create --name "$SSH_KEY_NAME" --key "$PUBKEY_LINE"
   KEY_ID=$(J "$VOUT" -e '.ssh_key.id') || die "create SSH key: the response has no .ssh_key.id; check the account's SSH keys in the console before rerunning."
+  recheck_one "SSH key" "$KEY_ID" '.name==$v' "$SSH_KEY_NAME" ssh_keys ssh-key list --per-page 500
   log "SSH key: created $SSH_KEY_NAME ($KEY_ID)."
 }
 
@@ -302,13 +419,19 @@ rules_match() {
     'length == 1 and (.[0] | (.ip_type == $ipt) and ((.protocol | ascii_downcase) == $proto) and ((.port | tostring) == $port) and (.subnet == $sub) and (.subnet_size == $size) and ((.action // $act) == $act))' >/dev/null
 }
 
-FW_ID=""
-ensure_firewall_group() {
+# find_firewall_group: FOUND is the id of the group named $FW_GROUP, or empty.
+find_firewall_group() {
   fetch_list "list firewall groups" firewall_groups firewall group list --per-page 500
   find_one "firewall group" '.description==$v' "$FW_GROUP"
+}
+
+FW_ID=""
+ensure_firewall_group() {
+  find_firewall_group
   if [[ -z $FOUND ]]; then
-    vcli "create firewall group $FW_GROUP" firewall group create --description "$FW_GROUP"
+    vcli_create "create firewall group $FW_GROUP" firewall group create --description "$FW_GROUP"
     FW_ID=$(J "$VOUT" -e '.firewall_group.id') || die "create firewall group: the response has no .firewall_group.id; check Network > Firewall in the console before rerunning."
+    recheck_one "firewall group" "$FW_ID" '.description==$v' "$FW_GROUP" firewall_groups firewall group list --per-page 500
     log "Firewall group: created $FW_GROUP ($FW_ID)."
   else
     FW_ID=$FOUND
@@ -321,7 +444,7 @@ ensure_firewall_group() {
   fi
   [[ $(J "$LIST" 'length') == 0 ]] \
     || die "firewall group $FW_GROUP ($FW_ID) has rules other than the single expected one. This script never edits or deletes rules. Fix it in the console (Network > Firewall) or delete the group, then rerun. Rules found: $(J "$LIST" '[.[] | "\(.protocol)/\(.port) from \(.subnet)/\(.subnet_size)"] | join("; ")')"
-  vcli "add the inert rule to firewall group $FW_ID" firewall rule create "$FW_ID" \
+  vcli_create "add the inert rule to firewall group $FW_ID" firewall rule create "$FW_ID" \
     --ip-type "$RULE_IP_TYPE" --protocol "$RULE_PROTOCOL" --port "$RULE_PORT" \
     --subnet "$RULE_SUBNET" --size "$RULE_SIZE" --notes "inert rule: TEST-NET-1 (RFC 5737), turns the default drop on"
   fetch_list "re-list rules of firewall group $FW_ID" firewall_rules firewall rule list "$FW_ID" --per-page 500
@@ -345,32 +468,63 @@ wait_for() {
   done
 }
 
-ensure_instance() {
+# lookup_instance: EXISTING_INSTANCE is the id of the msj-host instance, or empty.
+EXISTING_INSTANCE=""
+lookup_instance() {
   fetch_list "list instances" instances instance list --per-page 500
   find_one "instance" '.label==$v' "$HOST_LABEL"
-  if [[ -n $FOUND ]]; then
-    (( ALLOW_EXISTING )) || die "an instance labelled $HOST_LABEL already exists ($FOUND). Creating another would double the bill and split the NetBird peer name. To continue the provisioning of THAT instance (volume, verification), rerun with --allow-existing-instance; to start over, delete it yourself first (this script never deletes)."
-    INSTANCE_ID=$FOUND
-    log "Instance: adopting existing $HOST_LABEL ($INSTANCE_ID); not creating one."
-    wait_for "instance $INSTANCE_ID to be active" "$WAIT_INSTANCE_S" instance_ready
-    return
+  EXISTING_INSTANCE=$FOUND
+  if [[ -n $EXISTING_INSTANCE ]] && (( ! ALLOW_EXISTING )); then
+    die "an instance labelled $HOST_LABEL already exists ($EXISTING_INSTANCE). Creating another would double the bill and split the NetBird peer name. To continue the provisioning of THAT instance (volume, verification), rerun with --allow-existing-instance; to start over, delete it yourself first (this script never deletes)."
   fi
-  confirm "Create instance $HOST_LABEL: $PLAN_ID in $REGION, $OS_NAME, \$$PLAN_PRICE/month (billed until the instance is destroyed, even when stopped)?"
+}
+
+# adopt_instance: take over EXISTING_INSTANCE after checking it is in the
+# expected region and attached to the expected firewall group.
+adopt_instance() {
+  local inst inst_region inst_fw
+  find_firewall_group
+  FW_ID=$FOUND
+  [[ -n $FW_ID ]] || die "instance $HOST_LABEL ($EXISTING_INSTANCE) exists but no firewall group named $FW_GROUP does. Create and attach the group first (RUNBOOK step 3), then rerun."
+  vcli "get instance $EXISTING_INSTANCE" instance get "$EXISTING_INSTANCE"
+  inst=$(J "$VOUT" -c '.instance')
+  VOUT=""
+  inst_region=$(J "$inst" '.region // ""')
+  inst_fw=$(J "$inst" '.firewall_group_id // ""')
+  [[ $inst_region == "$REGION" ]] || die "instance $HOST_LABEL ($EXISTING_INSTANCE) is in region \"$inst_region\", not $REGION. Pass the instance's region, or delete the instance yourself to start over."
+  [[ $inst_fw == "$FW_ID" ]] || die "instance $HOST_LABEL ($EXISTING_INSTANCE) is attached to firewall group \"$inst_fw\", not $FW_GROUP ($FW_ID). Attach it first: vultr-cli instance update-firewall-group $EXISTING_INSTANCE --firewall-group-id $FW_ID"
+  INSTANCE_ID=$EXISTING_INSTANCE
+  log "Instance: adopting existing $HOST_LABEL ($INSTANCE_ID); not creating one."
+  wait_for "instance $INSTANCE_ID to be active" "$WAIT_INSTANCE_S" instance_ready
+}
+
+create_instance() {
   local userdata
+  confirm "Create instance $HOST_LABEL: $PLAN_ID in $REGION, $OS_NAME, \$$PLAN_PRICE/month (billed until the instance is destroyed, even when stopped)?"
+  ensure_ssh_key
+  ensure_firewall_group
+  assert test -n "$KEY_ID"
+  assert test -n "$FW_ID"
   userdata=$(<"$USERDATA_PATH")
   assert test -n "$userdata"
-  vcli "create instance $HOST_LABEL" instance create \
+  # The response carries the generated root password.
+  VCLI_SECRET=1 vcli_create "create instance $HOST_LABEL" instance create \
     --region "$REGION" --plan "$PLAN_ID" --os "$OS_ID" \
     --host "$HOST_LABEL" --label "$HOST_LABEL" \
     --auto-backup=false --ipv6=false --vpc-enable=false --ddos=false \
     --ssh-keys "$KEY_ID" --firewall-group "$FW_ID" \
     --userdata "$userdata"
   userdata=""
-  # The create response carries the generated root password; only the id is read.
   INSTANCE_ID=$(J "$VOUT" -e '.instance.id') || die "create instance: the response has no .instance.id. The instance may exist; run '$0 inventory' and delete a stray one before retrying."
   VOUT=""
+  CUR_SECRET=0
+  recheck_one "instance" "$INSTANCE_ID" '.label==$v' "$HOST_LABEL" instances instance list --per-page 500
   log "Instance: created $HOST_LABEL ($INSTANCE_ID); waiting for it to run (up to ${WAIT_INSTANCE_S}s)."
   wait_for "instance $INSTANCE_ID to be active" "$WAIT_INSTANCE_S" instance_ready
+}
+
+ensure_instance() {
+  if [[ -n $EXISTING_INSTANCE ]]; then adopt_instance; else create_instance; fi
 }
 
 VOLUME_ID=""
@@ -383,25 +537,46 @@ volume_attached() {
   printf '%s' "$VOUT" | jq -e --arg i "$INSTANCE_ID" '.block.attached_to_instance==$i' >/dev/null
 }
 
-ensure_volume() {
-  local vol_region vol_size vol_attached
-  assert test -n "$INSTANCE_ID"
+# gate_volume: decide, before anything is created, whether an existing msj-data
+# volume may be reused. EXISTING_VOLUME is its id, or empty when there is none.
+# A volume survives its instance and may hold the encrypted journal, so it is
+# reused only with --reuse-volume, or when it is already attached to the
+# instance being adopted (the same deployment, resumed).
+EXISTING_VOLUME=""
+gate_volume() {
+  local vol_region vol_attached
   fetch_list "list block storage" blocks block-storage list --per-page 500
   find_one "block storage volume" '.label==$v' "$VOL_LABEL"
-  if [[ -z $FOUND ]]; then
+  EXISTING_VOLUME=$FOUND
+  if [[ -z $EXISTING_VOLUME ]]; then
+    (( ! REUSE_VOLUME )) || die "--reuse-volume was given but no volume labelled $VOL_LABEL exists. A fresh volume is a different procedure (RUNBOOK section 7, Restore C: volume gone); rerun without --reuse-volume."
+    return
+  fi
+  vcli "get volume $EXISTING_VOLUME" block-storage get "$EXISTING_VOLUME"
+  vol_region=$(J "$VOUT" '.block.region // ""')
+  vol_attached=$(J "$VOUT" '.block.attached_to_instance // ""')
+  if (( ! REUSE_VOLUME )) && [[ -z $EXISTING_INSTANCE || $vol_attached != "$EXISTING_INSTANCE" ]]; then
+    die "a volume labelled $VOL_LABEL ($EXISTING_VOLUME) already exists and may hold the ENCRYPTED JOURNAL. apply will not reuse it unless you say so. If the instance was lost and this volume is intact, rerun with --reuse-volume, then unlock it on the new box WITHOUT running luksFormat (RUNBOOK section 7, Restore C: instance gone, volume intact). If the volume is not wanted, delete it yourself first (this script never deletes)."
+  fi
+  [[ $vol_region == "$REGION" ]] || die "volume $VOL_LABEL ($EXISTING_VOLUME) is in region \"$vol_region\", not $REGION; a volume attaches only within its region. Use the volume's region."
+  [[ -z $vol_attached || $vol_attached == "$EXISTING_INSTANCE" ]] || die "volume $VOL_LABEL ($EXISTING_VOLUME) is attached to a different instance ($vol_attached); detach it in the console first."
+  warn "reusing volume $VOL_LABEL ($EXISTING_VOLUME): it may hold the encrypted journal. On the box, unlock it; never run luksFormat or mkfs on it."
+}
+
+ensure_volume() {
+  local vol_size
+  assert test -n "$INSTANCE_ID"
+  if [[ -z $EXISTING_VOLUME ]]; then
     confirm "Create NVMe block storage $VOL_LABEL: $VOL_GB GB in $REGION (about \$2/month at \$0.10/GB; billed until deleted, and it survives instance deletion)?"
-    vcli "create block storage $VOL_LABEL" block-storage create \
+    vcli_create "create block storage $VOL_LABEL" block-storage create \
       --region "$REGION" --size "$VOL_GB" --label "$VOL_LABEL" --block-type "$VOL_BLOCK_TYPE"
     VOLUME_ID=$(J "$VOUT" -e '.block.id') || die "create block storage: the response has no .block.id. The volume may exist; run '$0 inventory' and check before retrying."
+    recheck_one "block storage volume" "$VOLUME_ID" '.label==$v' "$VOL_LABEL" blocks block-storage list --per-page 500
     log "Volume: created $VOL_LABEL ($VOLUME_ID)."
   else
-    VOLUME_ID=$FOUND
+    VOLUME_ID=$EXISTING_VOLUME
     vcli "get volume $VOLUME_ID" block-storage get "$VOLUME_ID"
-    vol_region=$(J "$VOUT" '.block.region')
     vol_size=$(J "$VOUT" '.block.size_gb')
-    vol_attached=$(J "$VOUT" '.block.attached_to_instance // ""')
-    [[ $vol_region == "$REGION" ]] || die "volume $VOL_LABEL ($VOLUME_ID) is in region $vol_region, not $REGION; a volume attaches only within its region. Delete or choose the matching region."
-    [[ -z $vol_attached || $vol_attached == "$INSTANCE_ID" ]] || die "volume $VOL_LABEL ($VOLUME_ID) is attached to a different instance ($vol_attached); detach it in the console first."
     (( vol_size == VOL_GB )) || warn "volume $VOL_LABEL is $vol_size GB, not the runbook's $VOL_GB GB."
     log "Volume: reusing existing $VOL_LABEL ($VOLUME_ID)."
   fi
@@ -427,6 +602,14 @@ vk() {
   esac
 }
 
+# verify_finish: the one exit of verify_state; every path tallies VFAILS here.
+verify_finish() {
+  if (( VFAILS > 0 )); then
+    die "$VFAILS verification check(s) failed (see FAIL lines above). Fix each, then rerun: $0 verify"
+  fi
+  log "All verification checks passed. (verify reads configuration, not reachability: the closed-port probes of RUNBOOK step 7 are the proof.)"
+}
+
 verify_state() {
   local inst vol fw_id region ip b64 first got want
   VFAILS=0
@@ -450,6 +633,7 @@ verify_state() {
   find_one "instance" '.label==$v' "$HOST_LABEL"
   if [[ -z $FOUND ]]; then
     vk fail "no instance labelled $HOST_LABEL. Run apply."
+    verify_finish
     return
   fi
   INSTANCE_ID=$FOUND
@@ -471,15 +655,25 @@ verify_state() {
 
   if [[ $(J "$inst" '(.features | type)') != array ]]; then
     vk fail "the instance record has no features list, so auto backups cannot be confirmed off. Check the instance's Backups tab in the console."
-  elif [[ $(J "$inst" 'if any(.features[]; . == "auto_backups") then "on" else "off" end') == off ]]; then
-    vk ok "auto backups are off"
   else
-    vk fail "auto backups are ON. Disable them in the console (instance > Backups); they cost 20% of the plan and image only the boot disk."
+    if [[ $(J "$inst" 'if any(.features[]; . == "auto_backups") then "on" else "off" end') == off ]]; then
+      vk ok "auto backups are off"
+    else
+      vk fail "auto backups are ON. Disable them in the console (instance > Backups); they cost 20% of the plan and image only the boot disk."
+    fi
+    if [[ $(J "$inst" 'if any(.features[]; . == "ipv6") then "on" else "off" end') == on ]]; then
+      vk fail "the instance's features list contains ipv6; the runbook has IPv6 off (instance > Settings > IPv6)."
+    fi
   fi
 
   ip=$(J "$inst" '.v6_main_ip // ""')
   if [[ -z $ip ]]; then vk ok "no IPv6 address"; else vk fail "the instance has IPv6 address $ip; the runbook has IPv6 off (instance > Settings > IPv6)."; fi
-  vk info "VPC attachment is not readable through vultr-cli; confirm in the console that the instance's VPC list is empty."
+  ip=$(J "$inst" '.internal_ip // ""')
+  if [[ -z $ip ]]; then
+    vk ok "no VPC internal IP"
+  else
+    vk fail "the instance has internal IP $ip, so it is attached to a VPC; the runbook has VPC off (instance > Settings > VPC)."
+  fi
 
   fetch_list "list block storage" blocks block-storage list --per-page 500
   find_one "block storage volume" '.label==$v' "$VOL_LABEL"
@@ -498,7 +692,7 @@ verify_state() {
 
   # User-data: only the first line and a digest are examined; the content
   # (it holds the setup key) is never printed.
-  if vcli_try "read user-data of instance $INSTANCE_ID" instance user-data get "$INSTANCE_ID"; then
+  if VCLI_SECRET=1 vcli_try "read user-data of instance $INSTANCE_ID" instance user-data get "$INSTANCE_ID"; then
     got=$(J "$VOUT" '[.. | strings] | max_by(length) // ""')
     VOUT=""
     first=${got%%$'\n'*}
@@ -537,16 +731,13 @@ verify_state() {
     vk fail "the instance has no public IPv4 yet."
   fi
 
-  if (( VFAILS > 0 )); then
-    die "$VFAILS verification check(s) failed (see FAIL lines above). Fix each, then rerun: $0 verify"
-  fi
-  log "All verification checks passed."
+  verify_finish
 }
 
 # ---- inventory -----------------------------------------------------------
 INV_FAILS=0
 inv_section() { # inv_section <title> <key> <jq row filter> <vultr-cli args...>
-  local title=$1 key=$2 row=$3 count
+  local title=$1 key=$2 row=$3 arr count
   shift 3
   printf '\n%s\n' "$title"
   if ! vcli_try "list $title" "$@"; then
@@ -554,10 +745,17 @@ inv_section() { # inv_section <title> <key> <jq row filter> <vultr-cli args...>
     INV_FAILS=$((INV_FAILS + 1))
     return
   fi
-  count=$(J "$VOUT" --arg k "$key" '(.[$k] // []) | length')
+  # The key must be present; only an explicit null is an empty list.
+  arr=$(J "$VOUT" --arg k "$key" -c 'if type=="object" and has($k) and ((.[$k] | type) == "array" or .[$k] == null) then (.[$k] // []) else empty end')
+  if [[ -z $arr ]]; then
+    printf '  FAILED: the JSON has no "%s" array (top-level keys: %s). The vultr-cli output format may differ from what this script expects.\n' "$key" "$(J "$VOUT" 'if type=="object" then keys|join(",") else type end')"
+    INV_FAILS=$((INV_FAILS + 1))
+    return
+  fi
+  count=$(J "$arr" 'length')
   printf '  %s found\n' "$count"
-  J "$VOUT" --arg k "$key" "(.[\$k] // [])[] | $row" | sed 's/^/  /'
-  [[ -z $(J "$VOUT" '.meta.links.next // ""') ]] || { printf '  FAILED: more than one page; open the console to see the rest\n'; INV_FAILS=$((INV_FAILS + 1)); }
+  J "$arr" ".[] | $row" | sed 's/^/  /'
+  [[ -z $(next_page "$VOUT") ]] || { printf '  FAILED: more than one page; open the console to see the rest\n'; INV_FAILS=$((INV_FAILS + 1)); }
 }
 
 do_inventory() {
@@ -591,6 +789,7 @@ USERDATA_FILE=""
 PUBKEY_FILE=""
 ASSUME_YES=0
 ALLOW_EXISTING=0
+REUSE_VOLUME=0
 USERDATA_PATH=""
 PUBKEY_LINE=""
 PUBKEY_MATERIAL=""
@@ -601,6 +800,7 @@ while (( $# > 0 )); do
     --ssh-pubkey) (( $# >= 2 )) || usage_die "--ssh-pubkey needs a file path"; PUBKEY_FILE=$2; shift 2 ;;
     --yes) ASSUME_YES=1; shift ;;
     --allow-existing-instance) ALLOW_EXISTING=1; shift ;;
+    --reuse-volume) REUSE_VOLUME=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) usage_die "unknown option \"$1\"" ;;
   esac
@@ -614,8 +814,8 @@ if [[ $CMD == apply ]]; then
   [[ -n $USERDATA_FILE ]] || usage_die "apply needs --user-data FILE (RUNBOOK step 5)"
   [[ -n $PUBKEY_FILE ]] || usage_die "apply needs --ssh-pubkey FILE, e.g. ~/.ssh/id_ed25519.pub"
 fi
-if [[ $CMD != apply ]] && (( ASSUME_YES || ALLOW_EXISTING )); then
-  usage_die "--yes and --allow-existing-instance apply only to the apply subcommand"
+if [[ $CMD != apply ]] && (( ASSUME_YES || ALLOW_EXISTING || REUSE_VOLUME )); then
+  usage_die "--yes, --allow-existing-instance and --reuse-volume apply only to the apply subcommand"
 fi
 
 check_tools
@@ -632,14 +832,15 @@ case $CMD in
     log "All pre-checks passed. Nothing was created. Next: $0 apply --region $REGION --user-data FILE --ssh-pubkey FILE"
     ;;
   apply)
+    acquire_lock
     preflight
     echo
     if (( FAILS > 0 )); then die "$FAILS pre-check(s) failed (see FAIL lines above); nothing was created. Choose a different --region or see RUNBOOK section 3."; fi
     assert test -n "$OS_ID"
     report_existing
     echo
-    ensure_ssh_key
-    ensure_firewall_group
+    lookup_instance
+    gate_volume
     ensure_instance
     ensure_volume
     echo

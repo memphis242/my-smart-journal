@@ -1,16 +1,18 @@
 """Behavioural tests for deploy/scripts/vultr-provision.sh against a fake vultr-cli.
 
 The fake (fake_vultr_cli.py) is put first on PATH, serves canned JSON from a per-test
-state file, applies creates to that state, and logs every call. The JSON shapes are
-assumed, not captured from a real account. No test reaches the network.
+state file, applies creates to that state, and logs every call. The JSON shapes follow the
+printers of vultr-cli v3.8.0. No test reaches the network.
 """
 
 from __future__ import annotations
 
 import base64
 import copy
+import fcntl
 import json
 import os
+import pty
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -89,6 +91,7 @@ def deployed_state(userdata: str = USERDATA) -> dict[str, Any]:
             "power_status": "running",
             "main_ip": "203.0.113.10",
             "v6_main_ip": "",
+            "internal_ip": "",
             "features": [],
             "firewall_group_id": "fwg-1",
             "user_data": base64.b64encode(userdata.encode()).decode(),
@@ -134,6 +137,8 @@ class Env:
         # Outside any git work tree (tmp dirs are not repositories).
         self.work = root / "work"
         self.work.mkdir()
+        self.run_dir = root / "run"
+        self.run_dir.mkdir()
         self.userdata = self.userdata_file()
         self.pubkey = self.pubkey_file()
 
@@ -154,28 +159,35 @@ class Env:
         *args: str | Path,
         api_key: str | None = API_KEY,
     ) -> Result:
-        self.state_path.write_text(json.dumps(state), encoding="utf-8")
-        self.calls_path.write_text("", encoding="utf-8")
-        env = {
-            "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
-            "HOME": str(self.root),
-            "TMPDIR": str(self.root),
-            "FAKE_VULTR_STATE": str(self.state_path),
-            "FAKE_VULTR_CALLS": str(self.calls_path),
-        }
-        if api_key is not None:
-            env["VULTR_API_KEY"] = api_key
         proc = subprocess.run(
             ["bash", str(SCRIPT), *map(str, args)],
-            env=env,
+            env=self.environ(state, api_key),
             stdin=subprocess.DEVNULL,  # never a terminal
             capture_output=True,
             text=True,
             timeout=60,
             check=False,
         )
+        return self.result(proc.returncode, proc.stdout + proc.stderr)
+
+    def environ(self, state: dict[str, Any], api_key: str | None) -> dict[str, str]:
+        self.state_path.write_text(json.dumps(state), encoding="utf-8")
+        self.calls_path.write_text("", encoding="utf-8")
+        env = {
+            "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
+            "HOME": str(self.root),
+            "TMPDIR": str(self.root),
+            "XDG_RUNTIME_DIR": str(self.run_dir),
+            "FAKE_VULTR_STATE": str(self.state_path),
+            "FAKE_VULTR_CALLS": str(self.calls_path),
+        }
+        if api_key is not None:
+            env["VULTR_API_KEY"] = api_key
+        return env
+
+    def result(self, rc: int, out: str) -> Result:
         calls = [json.loads(line) for line in self.calls_path.read_text().splitlines() if line]
-        return Result(proc.returncode, proc.stdout + proc.stderr, calls, json.loads(self.state_path.read_text()))
+        return Result(rc, out, calls, json.loads(self.state_path.read_text()))
 
     def apply_args(self, *extra: str) -> list[str | Path]:
         return ["apply", "--region", "ewr", "--user-data", self.userdata, "--ssh-pubkey", self.pubkey, *extra]
@@ -277,8 +289,8 @@ def test_apply_is_idempotent_with_allow_existing(env: Env) -> None:
 def test_apply_refuses_without_yes_when_not_a_tty(env: Env) -> None:
     res = env.run(base_state(), *env.apply_args())
     assert res.rc != 0
-    assert not res.called("instance create")
-    assert not res.called("block-storage create")
+    # Nothing, not even the free SSH key and firewall group, is created before the confirmation.
+    assert_nothing_mutated(res)
 
 
 def test_apply_refuses_existing_instance_without_flag(env: Env) -> None:
@@ -421,6 +433,10 @@ def _mutate(kind: str, st: dict[str, Any]) -> None:
             inst["features"] = ["auto_backups"]
         case "ipv6":
             inst["v6_main_ip"] = "2001:db8::10"
+        case "ipv6_feature":
+            inst["features"] = ["ipv6"]
+        case "internal_ip":
+            inst["internal_ip"] = "10.1.96.3"
         case "extra_rule":
             st["rules"]["fwg-1"].append({**INERT_RULE, "id": 2, "port": "22"})
         case "no_rules":
@@ -452,14 +468,7 @@ def _mutate(kind: str, st: dict[str, Any]) -> None:
         "backups_on", "ipv6", "extra_rule", "no_rules", "wrong_rule", "wrong_subnet",
         "volume_detached", "volume_missing", "no_firewall", "wrong_plan",
         "userdata_not_cloud_config",
-        pytest.param(
-            "instance_missing",
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="script bug: verify returns before the VFAILS check when no msj-host "
-                "instance exists, so it prints FAIL but exits 0",
-            ),
-        ),
+        "instance_missing", "ipv6_feature", "internal_ip",
     ],
 )
 def test_verify_fails_on_drift(env: Env, kind: str) -> None:
@@ -573,4 +582,311 @@ def test_usage_errors_exit_64_without_calls(env: Env, args: list[str]) -> None:
 def test_help_succeeds(env: Env) -> None:
     res = env.run(base_state(), "--help", api_key=None)
     assert res.rc == 0
+    assert res.calls == []
+
+
+# ---- response shapes and the vultr-cli version gate ---------------------------
+
+
+def test_plan_accepts_the_flat_availability_shape(env: Env) -> None:
+    st = base_state()
+    st["availability_flat"] = True
+    assert env.run(st, "plan", "--region", "ewr").rc == 0
+
+
+@pytest.mark.parametrize(
+    ("argv", "key"),
+    [
+        (["plan", "--region", "ewr"], "regions list"),
+        (["plan", "--region", "ewr"], "plans list"),
+        (["inventory"], "snapshot list"),
+        (["verify"], "instance list"),
+    ],
+)
+def test_missing_list_key_is_an_error_not_an_empty_list(env: Env, argv: list[str], key: str) -> None:
+    list_key = {"regions list": "regions", "plans list": "plans", "snapshot list": "snapshots",
+                "instance list": "instances"}[key]
+    st = deployed_state()
+    st["drop_key"] = {key: list_key}
+    res = env.run(st, *argv)
+    assert res.rc != 0, res.out
+    assert list_key in res.out
+    if argv == ["inventory"]:
+        assert "FAILED" in res.out  # the section is reported failed, not "0 found"
+
+
+def test_apply_does_not_create_when_a_list_lacks_its_key(env: Env) -> None:
+    # A renamed key would otherwise read as "no instance exists" and create a second one.
+    st = deployed_state()
+    st["drop_key"] = {"instance list": "instances"}
+    res = env.run(st, *env.apply_args("--yes", "--allow-existing-instance"))
+    assert res.rc != 0
+    assert_nothing_mutated(res)
+
+
+def test_null_list_is_an_empty_list(env: Env) -> None:
+    # The fake prints `null` for every empty list, as the real printers do.
+    res = env.run(base_state(), "inventory")
+    assert res.rc == 0, res.out
+    assert "0 found" in res.out
+
+
+def test_ssh_key_listing_with_capitalised_meta_is_read(env: Env) -> None:
+    st = base_state()
+    st["ssh_keys"] = [{"id": "key-9", "name": "laptop", "ssh_key": PUBKEY}]
+    res = env.run(st, "inventory")
+    assert res.rc == 0, res.out
+    assert "key-9" in res.out
+
+
+@pytest.mark.parametrize("version", ["Vultr-CLI v2.9.0", "Vultr-CLI v4.0.1", "dev", ""])
+def test_unsupported_cli_version_is_refused_before_any_call(env: Env, version: str) -> None:
+    st = base_state()
+    st["cli_version"] = version
+    res = env.run(st, "inventory")
+    assert res.rc != 0
+    assert res.calls == []
+    assert "3" in res.out
+
+
+def test_other_3x_cli_versions_are_accepted(env: Env) -> None:
+    st = base_state()
+    st["cli_version"] = "Vultr-CLI v3.12.4"
+    assert env.run(st, "inventory").rc == 0
+
+
+# ---- API key sources ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize("where", [".vultr-cli.yaml", ".config/vultr-cli.yaml"])
+def test_config_file_api_key_is_refused_before_any_call(env: Env, where: str) -> None:
+    cfg = env.root / where
+    cfg.parent.mkdir(parents=True, exist_ok=True)
+    cfg.write_text("output: json\napi-key: 'NOT-THE-ENV-KEY'\n", encoding="utf-8")
+    res = env.run(base_state(), "inventory")
+    assert res.rc != 0
+    assert res.calls == []
+    assert "NOT-THE-ENV-KEY" not in res.out
+    assert str(cfg) in res.out
+
+
+def test_config_file_without_api_key_is_fine(env: Env) -> None:
+    (env.root / ".vultr-cli.yaml").write_text("output: json\n", encoding="utf-8")
+    assert env.run(base_state(), "inventory").rc == 0
+
+
+def test_api_key_is_prompted_for_on_a_terminal(env: Env) -> None:
+    master, slave = pty.openpty()
+    try:
+        proc = subprocess.Popen(
+            ["bash", str(SCRIPT), "inventory"],
+            env=env.environ(base_state(), None),
+            stdin=slave,
+            stdout=subprocess.PIPE,
+            stderr=slave,
+            text=True,
+        )
+        os.close(slave)
+        os.write(master, (API_KEY + "\n").encode())
+        out, _ = proc.communicate(timeout=60)
+    finally:
+        os.close(master)
+    res = env.result(proc.returncode, out)
+    assert res.rc == 0, res.out
+    assert res.calls
+    assert all(c["key_in_env"] for c in res.calls)
+    assert API_KEY not in res.out
+    assert API_KEY not in json.dumps(res.calls)
+
+
+# ---- apply: ordering, locking and duplicate detection -------------------------------
+
+
+def test_apply_creates_free_resources_only_after_the_confirmation(env: Env) -> None:
+    res = env.run(base_state(), *env.apply_args("--yes"))
+    assert res.rc == 0, res.out
+    order = [a.split(" ")[0] for a in res.argvs() if a.split(" ")[0] in ("ssh-key", "firewall", "instance")
+             and any(a.startswith(p) for p in MUTATING)]
+    assert order.index("ssh-key") < order.index("instance")
+    assert order.index("firewall") < order.index("instance")
+
+
+def test_a_second_concurrent_apply_is_refused(env: Env) -> None:
+    lock = env.run_dir / f"vultr-provision-{os.getuid()}.lock"
+    with open(lock, "a", encoding="utf-8") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        res = env.run(base_state(), *env.apply_args("--yes"))
+    assert res.rc != 0
+    assert res.calls == []
+    assert "lock" in res.out
+
+
+@pytest.mark.parametrize("kind", ["instance", "ssh-key", "firewall-group", "block"])
+def test_apply_stops_when_a_create_leaves_duplicates(env: Env, kind: str) -> None:
+    st = base_state()
+    st["create_dup"] = [kind]
+    res = env.run(st, *env.apply_args("--yes"))
+    assert res.rc != 0, res.out
+    assert "inventory" in res.out
+    if kind == "instance":
+        assert not res.called("block-storage create")
+
+
+def test_failed_instance_create_says_it_may_exist(env: Env) -> None:
+    st = base_state()
+    st["create_then_fail"] = True
+    res = env.run(st, *env.apply_args("--yes"))
+    assert res.rc != 0
+    assert "500" in res.out  # the upstream cause is passed on
+    assert "inventory" in res.out
+    assert len(res.state["instances"]) == 1  # the fake did record it: the warning is warranted
+    assert "Access Control" not in res.out
+
+
+def test_non_json_instance_create_reply_is_not_echoed(env: Env) -> None:
+    st = base_state()
+    st["nonjson"] = {"instance create": f"root password {SETUP_KEY} created"}
+    res = env.run(st, *env.apply_args("--yes"))
+    assert res.rc != 0
+    assert SETUP_KEY not in res.out
+    assert "characters" in res.out
+    assert "inventory" in res.out
+
+
+def test_non_json_user_data_reply_is_not_echoed(env: Env) -> None:
+    st = deployed_state()
+    st["nonjson"] = {"instance user-data": f"data {SETUP_KEY}"}
+    res = env.run(st, "verify")
+    assert res.rc != 0
+    assert SETUP_KEY not in res.out
+
+
+def test_non_json_reply_of_a_plain_call_shows_its_start(env: Env) -> None:
+    st = deployed_state()
+    st["nonjson"] = {"snapshot list": "plain text, not json"}
+    assert "plain text" in env.run(st, "inventory").out
+
+
+@pytest.mark.parametrize(
+    ("stderr", "hint"),
+    [("401 unauthorized", True), ("403 Forbidden: ip not allowed", True), ("500 internal server error", False),
+     ("connection reset by peer", False)],
+)
+def test_access_control_hint_only_on_authorization_errors(env: Env, stderr: str, hint: bool) -> None:
+    st = base_state()
+    st["fail"] = {"regions list": stderr}
+    res = env.run(st, "plan", "--region", "ewr")
+    assert res.rc != 0
+    assert ("Access Control" in res.out) is hint
+    assert stderr.split(":")[0] in res.out
+
+
+def test_unexpected_failure_is_reported_once(env: Env) -> None:
+    st = base_state()
+    st["nonjson"] = {"regions list": "[1,2"}
+    res = env.run(st, "plan", "--region", "ewr")
+    assert res.rc != 0
+    assert res.out.count("unexpected failure") <= 1
+
+
+# ---- apply: adopting an instance -------------------------------------------------------
+
+
+def test_adoption_refuses_an_instance_in_another_region(env: Env) -> None:
+    st = deployed_state()
+    st["instances"][0]["region"] = "sgp"
+    st["blocks"] = []
+    res = env.run(st, *env.apply_args("--yes", "--allow-existing-instance"))
+    assert res.rc != 0
+    assert "sgp" in res.out
+    assert_nothing_mutated(res)
+
+
+def test_adoption_refuses_an_instance_on_another_firewall_group(env: Env) -> None:
+    st = deployed_state()
+    st["instances"][0]["firewall_group_id"] = "fwg-other"
+    st["blocks"] = []
+    res = env.run(st, *env.apply_args("--yes", "--allow-existing-instance"))
+    assert res.rc != 0
+    assert "fwg-other" in res.out
+    assert_nothing_mutated(res)
+
+
+def test_adoption_refuses_when_the_firewall_group_is_missing(env: Env) -> None:
+    st = deployed_state()
+    st["firewall_groups"] = []
+    st["blocks"] = []
+    res = env.run(st, *env.apply_args("--yes", "--allow-existing-instance"))
+    assert res.rc != 0
+    assert_nothing_mutated(res)
+
+
+# ---- apply: an existing data volume -----------------------------------------------------
+
+
+def orphan_volume_state(**volume: Any) -> dict[str, Any]:
+    """Instance lost, volume intact (and still listed as attached to the dead instance's id)."""
+    st = deployed_state()
+    st["instances"] = []
+    st["blocks"][0]["attached_to_instance"] = ""
+    st["blocks"][0].update(volume)
+    return st
+
+
+def test_existing_volume_is_not_reused_without_the_flag(env: Env) -> None:
+    res = env.run(orphan_volume_state(), *env.apply_args("--yes"))
+    assert res.rc != 0
+    assert "--reuse-volume" in res.out
+    assert_nothing_mutated(res)  # not even the instance: the gate runs before any create
+
+
+def test_existing_volume_is_reattached_with_the_flag(env: Env) -> None:
+    res = env.run(orphan_volume_state(), *env.apply_args("--yes", "--reuse-volume"))
+    assert res.rc == 0, res.out
+    assert not res.called("block-storage create")
+    assert res.called("block-storage attach")
+    (inst,) = res.state["instances"]
+    (blk,) = res.state["blocks"]
+    assert blk["attached_to_instance"] == inst["id"]
+
+
+def test_reuse_refuses_a_volume_in_another_region(env: Env) -> None:
+    res = env.run(orphan_volume_state(region="sgp"), *env.apply_args("--yes", "--reuse-volume"))
+    assert res.rc != 0
+    assert "sgp" in res.out
+    assert_nothing_mutated(res)
+
+
+def test_reuse_refuses_a_volume_attached_elsewhere(env: Env) -> None:
+    res = env.run(orphan_volume_state(attached_to_instance="inst-elsewhere"), *env.apply_args("--yes", "--reuse-volume"))
+    assert res.rc != 0
+    assert "inst-elsewhere" in res.out
+    assert_nothing_mutated(res)
+
+
+def test_reuse_flag_without_a_volume_is_refused(env: Env) -> None:
+    res = env.run(base_state(), *env.apply_args("--yes", "--reuse-volume"))
+    assert res.rc != 0
+    assert_nothing_mutated(res)
+
+
+def test_volume_attached_to_the_adopted_instance_needs_no_flag(env: Env) -> None:
+    # A resumed apply of the same deployment: the volume already belongs to the adopted instance.
+    res = env.run(deployed_state(), *env.apply_args("--yes", "--allow-existing-instance"))
+    assert res.rc == 0, res.out
+    assert_nothing_mutated(res)
+
+
+def test_adopted_instance_does_not_license_a_volume_attached_elsewhere(env: Env) -> None:
+    st = deployed_state()
+    st["blocks"][0]["attached_to_instance"] = ""
+    res = env.run(st, *env.apply_args("--yes", "--allow-existing-instance"))
+    assert res.rc != 0
+    assert "--reuse-volume" in res.out
+    assert_nothing_mutated(res)
+
+
+def test_reuse_volume_flag_is_apply_only(env: Env) -> None:
+    res = env.run(base_state(), "plan", "--region", "ewr", "--reuse-volume")
+    assert res.rc == 64
     assert res.calls == []

@@ -23,12 +23,12 @@ account is not ready yet.
 
 | # | Who | What | Time | Runbook |
 |---|---|---|---|---|
-| 1 | YOU | Vultr: 2FA, API key restricted to your PC's IP (in the password manager), maintenance emails; load it with `read -rs VULTR_API_KEY && export VULTR_API_KEY` | 10 min | [Step 1](RUNBOOK.md#step-1-vultr-account-security-you) |
+| 1 | YOU | Vultr: 2FA, API key with Access Control for your public IPv4 `/32` and home IPv6 `/64` (in the password manager), maintenance emails; the script prompts for the key | 10 min | [Step 1](RUNBOOK.md#step-1-vultr-account-security-you) |
 | 2 | PC | `deploy/scripts/vultr-provision.sh plan --region <region>`: region, plan, NVMe and image checks (step 2's SSH key is registered by `apply` in step 6) | 3 min | [Step 2](RUNBOOK.md#step-2-register-your-ssh-key-on-vultr-pc) |
 | 3 | PC | Firewall group `msj` with the one inert rule (created by `apply` in step 6; console fallback in the runbook) | 0 min | [Step 3](RUNBOOK.md#step-3-create-the-firewall-group-pc) |
 | 4 | PC | `deploy/scripts/build-release.sh` | 2 min | [Step 4](RUNBOOK.md#step-4-build-the-release-tarball-pc) |
 | 5 | YOU | NetBird one-off setup key; paste it into a copy of `deploy/cloud-init.yaml` | 5 min | [Step 5](RUNBOOK.md#step-5-create-the-servers-netbird-setup-key-and-the-user-data-you-pc) |
-| 6 | PC | `deploy/scripts/vultr-provision.sh apply ...`: SSH key, firewall group, instance (AlmaLinux 10, `vhp-2c-4gb-amd`, no backups/IPv6/VPC, user-data, firewall group), 20 GB NVMe volume attached, then `verify` | 10 min | [Step 6](RUNBOOK.md#step-6-deploy-the-instance-and-its-volume-pc) |
+| 6 | PC | `deploy/scripts/vultr-provision.sh apply ...`: confirmation first, then SSH key, firewall group, instance (AlmaLinux 10, `vhp-2c-4gb-amd`, no backups/IPv6/VPC, user-data, firewall group), 20 GB NVMe volume attached, then `verify` | 10 min | [Step 6](RUNBOOK.md#step-6-deploy-the-instance-and-its-volume-pc) |
 | 7 | YOU, PC | Approve the peer, revoke the key, SSH over NetBird, prove the public IP is closed | 10 min | [Step 7](RUNBOOK.md#step-7-approve-the-peer-reach-the-box-over-netbird-close-the-loop-you-pc) |
 | 8 | BOX | Copy the release, `bootstrap.sh host`, new root password, `dnf upgrade`, reboot if needed | 15 min | [Step 8](RUNBOOK.md#step-8-install-the-host-box-pc) |
 | 9 | YOU, BOX | LUKS format (passphrase), header backup off the box, `host.env`, `bootstrap.sh volume`, prove the paper copy | 15 min | [Step 9](RUNBOOK.md#step-9-encrypt-the-data-volume-you-box) |
@@ -44,7 +44,7 @@ account is not ready yet.
 - Anything that surprised you goes into RUNBOOK.md at its step, today
   ([section 1](RUNBOOK.md#1-keeping-this-runbook-true)).
 - Calendar: the domain's expiry, a month ahead.
-- Run `deploy/scripts/vultr-provision.sh inventory` once to see everything billed on the account; decide whether to delete the Vultr API key (runbook section 3).
+- Run `deploy/scripts/vultr-provision.sh inventory` once to see everything billed on the account. The restricted Vultr API key stays as a standing credential; deleting it is an option (runbook section 3).
 - Bookmark [5. Unlock after a reboot](RUNBOOK.md#5-unlock-after-a-reboot) and
   [6. Deploying a new version](RUNBOOK.md#6-deploying-a-new-version).
 
@@ -55,7 +55,7 @@ its message. The usual suspects for each step:
 
 | Step | Usual cause |
 |---|---|
-| 2, 6 | `vultr-provision.sh` fails: read its message (it passes on `vultr-cli`'s own error). An authorization error usually means the API key's Access Control does not list this PC's current IP. |
+| 2, 6 | `vultr-provision.sh` fails: read its message (it passes on `vultr-cli`'s own error). An authorization error usually means the API key's Access Control does not list this PC's current IPv4 `/32` or home IPv6 `/64`. `apply` refusing because a volume `msj-data` exists is deliberate: see runbook section 7, Restore C. |
 | 6 | No peer appears: the setup key was used or expired. Fix it from the Vultr console. |
 | 7 | `nc` says "refused": a firewall layer is missing. Recheck step 3 and `firewall-cmd --get-active-zones`. |
 | 12 | No certificate: the token is on the wrong zone, the record is proxied, or `MSJ_HOSTNAME` has a typo. |

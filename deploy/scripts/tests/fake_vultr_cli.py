@@ -5,13 +5,21 @@ State lives in the JSON file named by FAKE_VULTR_STATE (read and rewritten on ev
 Every call appends one JSON line (argv, and whether VULTR_API_KEY was in the environment,
 never its value) to the file named by FAKE_VULTR_CALLS.
 
-ASSUMED SHAPES: the JSON below is modelled on what the script's jq programs expect from
-vultr-cli v3.x, not captured from a real account. If real output differs, these fixtures
-(and the script) need revisiting together.
+SHAPES: the JSON follows the printers of vultr-cli v3.8.0 (cmd/*/printer.go): list replies
+carry their array under a per-resource key plus a `meta` paging object (the ssh-key listing
+names it `Meta`), an empty list is `null` (Go nil slice), and `regions availability` nests
+the array as {"available_plans": {"available_plans": [...]}}.
 
-State key "fail" maps a space-joined argv prefix (after `--output json`) to stderr text;
-a matching call exits 1 with that text. Key "nonjson" maps a prefix to stdout text printed
-with exit 0.
+State keys, all optional:
+  "fail"            argv prefix (after `--output json`) -> stderr text; a matching call exits 1.
+  "nonjson"         argv prefix -> stdout text printed with exit 0.
+  "drop_key"        argv prefix -> top-level JSON key removed from that call's reply.
+  "availability_flat" true: `regions availability` replies {"available_plans": [...]}.
+  "cli_version"     text printed by `vultr-cli version` (default "Vultr-CLI v3.8.0").
+  "create_dup"      list of resource kinds ("instance", "ssh-key", "firewall-group", "block")
+                    whose create adds a second record with the same name.
+  "create_then_fail" true: `instance create` records the instance, then exits 1.
+`version` is not logged: the script runs it before any account call.
 """
 
 from __future__ import annotations
@@ -27,6 +35,11 @@ calls_path = os.environ["FAKE_VULTR_CALLS"]
 argv = sys.argv[1:]
 if argv[:2] == ["--output", "json"]:
     argv = argv[2:]
+
+if argv[:1] == ["version"]:
+    with open(state_path, encoding="utf-8") as fh:
+        print(json.load(fh).get("cli_version", "Vultr-CLI v3.8.0"))
+    sys.exit(0)
 
 with open(calls_path, "a", encoding="utf-8") as calls:
     calls.write(json.dumps({"argv": argv, "key_in_env": bool(os.environ.get("VULTR_API_KEY"))}) + "\n")
@@ -60,12 +73,16 @@ def new_id(prefix: str) -> str:
 
 
 def listing(key: str, items: list[Any]) -> dict[str, Any]:
-    return {key: items, "meta": {"total": len(items), "links": {"next": "", "prev": ""}}}
+    meta_key = "Meta" if key == "ssh_keys" else "meta"
+    return {key: items or None, meta_key: {"total": len(items), "links": {"next": "", "prev": ""}}}
 
 
 def out(doc: Any) -> None:
     with open(state_path, "w", encoding="utf-8") as fh:
         json.dump(st, fh)
+    for prefix, key in st.get("drop_key", {}).items():
+        if line.startswith(prefix) and isinstance(doc, dict):
+            doc.pop(key, None)
     sys.stdout.write(json.dumps(doc))
     sys.exit(0)
 
@@ -85,7 +102,8 @@ pos = [a for a in argv[2:] if not a.startswith("--")]
 if cmd == "regions" and sub == "list":
     out(listing("regions", st["regions"]))
 elif cmd == "regions" and sub == "availability":
-    out({"available_plans": st["availability"].get(argv[2], [])})
+    plans = st["availability"].get(argv[2], []) or None
+    out({"available_plans": plans if st.get("availability_flat") else {"available_plans": plans}})
 elif cmd == "plans" and sub == "list":
     out(listing("plans", st["plans"]))
 elif cmd == "os" and sub == "list":
@@ -95,6 +113,8 @@ elif cmd == "ssh-key" and sub == "list":
 elif cmd == "ssh-key" and sub == "create":
     key = {"id": new_id("key"), "name": opt("--name"), "ssh_key": opt("--key")}
     st["ssh_keys"].append(key)
+    if "ssh-key" in st.get("create_dup", []):
+        st["ssh_keys"].append({**key, "id": new_id("key")})
     out({"ssh_key": key})
 elif cmd == "firewall" and sub == "group" and argv[2] == "list":
     out(listing("firewall_groups", st["firewall_groups"]))
@@ -102,6 +122,8 @@ elif cmd == "firewall" and sub == "group" and argv[2] == "create":
     grp = {"id": new_id("fwg"), "description": opt("--description"), "rule_count": 0, "instance_count": 0}
     st["firewall_groups"].append(grp)
     st["rules"][grp["id"]] = []
+    if "firewall-group" in st.get("create_dup", []):
+        st["firewall_groups"].append({**grp, "id": new_id("fwg")})
     out({"firewall_group": grp})
 elif cmd == "firewall" and sub == "rule" and argv[2] == "list":
     out(listing("firewall_rules", st["rules"].get(argv[3], [])))
@@ -132,11 +154,19 @@ elif cmd == "instance" and sub == "create":
         "power_status": "running",
         "main_ip": "203.0.113.10",
         "v6_main_ip": "2001:db8::10" if flags[1] == "true" else "",
-        "features": ["auto_backups"] if flags[0] == "true" else [],
+        "internal_ip": "",
+        "features": (["auto_backups"] if flags[0] == "true" else []) + (["ipv6"] if flags[1] == "true" else []),
         "firewall_group_id": opt("--firewall-group"),
         "user_data": base64.b64encode((opt("--userdata") or "").encode()).decode(),
     }
     st["instances"].append(inst)
+    if "instance" in st.get("create_dup", []):
+        st["instances"].append({**inst, "id": new_id("inst")})
+    if st.get("create_then_fail"):
+        with open(state_path, "w", encoding="utf-8") as fh:
+            json.dump(st, fh)
+        sys.stderr.write("500 internal server error\n")
+        sys.exit(1)
     out({"instance": {**inst, "default_password": "FAKE-ROOT-PASSWORD-0000"}})
 elif cmd == "instance" and sub == "get":
     out({"instance": find(st["instances"], argv[2])})
@@ -155,6 +185,8 @@ elif cmd == "block-storage" and sub == "create":
         "attached_to_instance": "",
     }
     st["blocks"].append(blk)
+    if "block" in st.get("create_dup", []):
+        st["blocks"].append({**blk, "id": new_id("blk")})
     out({"block": blk})
 elif cmd == "block-storage" and sub == "get":
     out({"block": find(st["blocks"], argv[2])})
