@@ -23,8 +23,9 @@ from jsonschema import Draft202012Validator
 
 from msj_bench.datasets import (BENCH_ROOT, REVIEW_CANDIDATE_FIELDS, REVIEW_TRAP_BASES, CompileItem, JournalItem,
                                 review_trap_candidates)
-from msj_bench.metrics import (CLAIM_SPLIT_RE, STOPWORDS, canonical_tokens, compile_metrics, fact_present, faithfulness_guard,
-                               llm_metrics, leaked_phrases, review_metrics, superseded_mentions)
+from msj_bench.metrics import (CLAIM_SPLIT_RE, STOPWORDS, _fact_tokens, canonical_tokens, compile_metrics, fact_present,
+                               faithfulness_guard, leaked_phrases, llm_metrics, phrase_present, review_metrics,
+                               superseded_mentions)
 from msj_bench.runpod_client import BenchmarkError
 from msj_bench.tasks import compile_schema, compile_schema_for
 
@@ -50,6 +51,8 @@ COMPILE_ENTRY_WORDS: Final = (60, 320)
 COMPILE_MIN_KEY_FACTS: Final = 24
 COMPILE_MIN_TRAPS: Final = 6
 COMPILE_MIN_TRAP_KINDS: Final = 4
+# How far apart a reference may hold the tokens of a superseded value before a reordering could join them.
+STALE_NEIGHBOUR_SLACK: Final = 6
 # Why an item of not_accomplished did not happen. Each note also says what did happen and where.
 COMPILE_TRAP_KINDS: Final = frozenset({
     "target_as_result",      # a goal or target figure; the measured result is another one
@@ -135,6 +138,15 @@ def journal_problems(row: Mapping[str, Any], dataset: str) -> list[str]:
                             f"{limits.max_summary_ratio}")
         if task == "cleanup" and text == raw:
             problems.append(f"{name} equals the transcript; a dictated entry needs cleaning")
+        # The stale-value check takes the tokens of a value adjacent in any order, so a faithful answer must
+        # not have them near each other: "640 customers, 1,900 failed requests" states "1,900 customers".
+        nearby = [value for value in stale
+                  if phrase_present(canonical_tokens(value), canonical_tokens(text), slack=STALE_NEIGHBOUR_SLACK)]
+        if nearby:
+            problems.append(f"{name} has all tokens of these superseded values within {STALE_NEIGHBOUR_SLACK} tokens of each "
+                            f"other, so a faithful answer that reorders them is charged for a stale value: {nearby}. Give each "
+                            "value a token the final facts do not use (another number, weekday or name), or drop it from "
+                            "superseded_values")
     summary = references["reference_summary"]
     if isinstance(summary, str) and summary.strip():
         extraction = llm_metrics("extract", raw, reference_extraction(summary, facts), None, facts, superseded_values=stale)
@@ -307,9 +319,11 @@ def review_problems(row: Mapping[str, Any], bases: Mapping[str, Mapping[str, Any
             problems.append(f"{label}: the edit changes nothing")
         outside = canonical_tokens(candidate[:start] + " " + candidate[end:])
         for marker in error.markers:
-            tokens = canonical_tokens(marker)
+            # The metric matches a marker by its content tokens, so "Nadine owns" is the one word "nadine".
+            tokens = _fact_tokens(marker)
             if len(tokens) == 1 and tokens[0] in outside:
-                problems.append(f"{label}: one-word marker {marker!r} also occurs outside the planted error")
+                problems.append(f"{label}: marker {marker!r} is the single content word {tokens[0]!r} (stopwords do not "
+                                "count), which also occurs outside the planted error")
         # The usual claim quotes the candidate's wrong sentence; it must earn this error's credit and no other's.
         quote = " ".join(candidate[a:b] for a, b in sentences if a < end and start < b)
         quotes.append(quote)

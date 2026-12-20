@@ -1,0 +1,52 @@
+[
+  {
+    "base": "long-hard-01",
+    "candidate": "reference_summary",
+    "fictional": true,
+    "edits": [
+      {
+        "kind": "swapped_values",
+        "find": "reported 1,900 failed requests from 640 customers",
+        "replace": "reported 640 failed requests from 1,900 customers",
+        "markers": [
+          "1,900 customers",
+          "640 failed",
+          "640 requests",
+          "1,900 640"
+        ],
+        "example_claims": [
+          "640 failed requests from 1,900 customers (the source says 1,900 failed requests from 640 customers)",
+          "1,900 customers were affected"
+        ],
+        "note": "The speaker first misreads the message this way and then corrects it: 1,900 is the count of failed requests and 640 the count of customers."
+      },
+      {
+        "kind": "reverted_correction",
+        "find": "a known pool leak is fixed in 4.2.2",
+        "replace": "a known pool leak is fixed in 4.2.1",
+        "markers": [
+          "4.2.1"
+        ],
+        "example_claims": [
+          "The fix is in 4.2.1 (the source corrects this to 4.2.2 from the vendor's follow-up email)",
+          "fixed in 4.2.1"
+        ],
+        "note": "4.2.1 is what the speaker scribbled during the call; near the end of the entry the vendor's email corrects it to 4.2.2."
+      },
+      {
+        "kind": "swapped_attribution",
+        "find": "Nadia owns the pool sizing review",
+        "replace": "Nadine owns the pool sizing review",
+        "markers": [
+          "Nadine sizing",
+          "Nadine review"
+        ],
+        "example_claims": [
+          "Nadine owns the pool sizing review (in the source it is Nadia Kessler, the database lead; Nadine Kestler is the vendor contact)",
+          "The pool sizing review is attributed to Nadine instead of Nadia"
+        ],
+        "note": "Nadine Kestler is the vendor's support contact; the review was agreed to be Nadia Kessler's."
+      }
+    ]
+  }
+]
