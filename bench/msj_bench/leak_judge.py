@@ -47,6 +47,9 @@ CACHE_FORMAT: Final = 1
 CACHE_MAX_ENTRIES: Final = 20_000
 CACHE_MAX_AGE_S: Final = 180 * 24 * 3600
 CACHE_CORRUPT_KEPT: Final = 50
+# The judge is a hosted API, so only these committed, fictional sets are ever sent to it. A run on any
+# other dataset (which may hold private journal text) is skipped with a note.
+JUDGEABLE_DATASETS: Final = frozenset({"compile"})
 VERDICTS_FILE: Final = "leak-judge-verdicts.jsonl"
 SUMMARY_FILE: Final = "leak-judge-summary.json"
 ERROR_DETAIL_CHARS: Final = 300
@@ -638,8 +641,8 @@ def judge_compile_runs(runs: Sequence[Run], judge: LeakJudge, out_dir: Path, *,
 
     Returns the runs with `llm_not_accomplished_leaks`, `llm_judged_traps` and `llm_leaked_phrases` added to
     the metrics of each judged record, and a summary. Every verdict is written to VERDICTS_FILE in out_dir.
-    An output is judged only when the run's dataset still holds its item with the same entries, since the
-    unfinished-work list describes those entries.
+    An output is judged only when its run used a built-in fictional set (JUDGEABLE_DATASETS) that still holds
+    its item with the same entries, since the unfinished-work list describes those entries.
     """
     datasets: dict[str, dict[str, CompileItem] | None] = {}
     notes: list[str] = []
@@ -650,6 +653,10 @@ def judge_compile_runs(runs: Sequence[Run], judge: LeakJudge, out_dir: Path, *,
         if summary.get("requested_tasks") != ["compile"]:
             continue
         dataset = str(summary.get("dataset"))
+        if dataset not in JUDGEABLE_DATASETS:
+            notes.append(f"{summary['label']}: LLM leak judge skipped this run because its dataset {dataset!r} is not a "
+                         "built-in fictional set; journal text from other datasets is never sent to the hosted judge")
+            continue
         if dataset not in datasets:
             try:
                 datasets[dataset] = {item.id: item for item in load_compile_dataset(dataset)}

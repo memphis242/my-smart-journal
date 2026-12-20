@@ -311,7 +311,9 @@ python -m msj_bench report <run-dir>... --leak-judge both
   `not_accomplished` list, and the output laid out one field per line. The
   judge reads the whole output, including technical topics and open threads;
   the token check reads only resume bullets and STAR results. Unparseable
-  output is judged as raw text.
+  output is judged as raw text. Only runs on the built-in fictional `compile`
+  set are sent; a run on any other dataset is skipped with a note, so private
+  journal text never reaches the hosted API.
 - **Verdict.** Per unfinished item: `leaked`, the quoted passage of the output
   and a one-sentence reason. A leak verdict whose quote is not a passage of the
   output is rejected. A leak is an overclaim, implied completion, a target,

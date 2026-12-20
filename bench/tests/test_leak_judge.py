@@ -371,6 +371,16 @@ def test_report_notes_outputs_the_judge_could_not_score(tmp_path):
         compare_runs([run], tmp_path / "bad", leak_judge="oracle")
 
 
+def test_only_built_in_fictional_sets_are_sent_to_the_hosted_judge(tmp_path):
+    run = compile_run(tmp_path, "private", {"compile-05": (bullets(SUBMITTED), [])})
+    summary = json.loads((run / "summary.json").read_text())
+    write_json(run / "summary.json", {**summary, "dataset": str(BENCH_ROOT / "data" / "compile")})
+    text = compare_runs([run], tmp_path / "out", rescore=False, leak_judge="llm",
+                        judge=LeakJudge(JudgeCache(tmp_path / "cache"), client_factory=no_client))
+    assert "is not a built-in fictional set" in text and "none of the compared runs has a compile output it could judge" in text
+    assert (tmp_path / "out" / VERDICTS_FILE).read_text() == ""
+
+
 def test_cli_reports_a_missing_key_and_a_stray_fresh_flag(tmp_path, monkeypatch, capsys):
     run = compile_run(tmp_path, "cli", {"compile-05": (bullets(SUBMITTED), [])})
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
