@@ -22,6 +22,8 @@
   --rule: #e2e1dc;
   --axis: #b9b8b2;
   --muse: #257de0;
+  --muse-deep: #0f4a96;
+  --muse-pale: #6aabf1;
   --qwen: #f47230;
   --mistral: #00b894;
   --neutral-mark: #8a8a8a;
@@ -42,6 +44,8 @@
     --rule: #333332;
     --axis: #55554f;
     --muse: #338ced;
+    --muse-deep: #1b64be;
+    --muse-pale: #9dc8f7;
     --qwen: #e76624;
     --mistral: #00a888;
     --neutral-mark: #8f8f8f;
@@ -59,6 +63,8 @@
   --rule: #333332;
   --axis: #55554f;
   --muse: #338ced;
+    --muse-deep: #1b64be;
+    --muse-pale: #9dc8f7;
   --qwen: #e76624;
   --mistral: #00a888;
   --neutral-mark: #8f8f8f;
@@ -123,6 +129,8 @@ main > section.hero { border-top: 0; margin-top: 0; padding-top: 2.2rem; }
 .key { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.45rem; vertical-align: -0.08rem; border-radius: 1px; }
 .k-muse { background: var(--muse); } .k-qwen { background: var(--qwen); } .k-mis4 { background: var(--mistral); }
 .k-mis1 { background: transparent; border: 2px solid var(--mistral); }
+.c-pro { background: transparent; border: 2px solid var(--neutral-mark); } .c-g4090 { background: var(--muse-deep); } .c-l4 { background: var(--muse-pale); }
+.cb-pro { background: transparent; border: 2px solid var(--neutral-mark); border-left-width: 0; } .cb-g4090 { background: var(--muse-deep); } .cb-l4 { background: var(--muse-pale); }
 .k-hatch { border: 1px solid var(--ink-2); background: repeating-linear-gradient(45deg, var(--ink-2) 0 1.5px, transparent 1.5px 5px); }
 .k-solid { background: var(--ink-2); }
 
@@ -458,7 +466,7 @@ footer { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1re
     </table>
     </div>
   </details>
-  <p class="dim" style="margin-top:1rem">These timings come from the benchmark pods, single llama.cpp slot, streaming. The run metadata does not record the GPU model, so it cannot be confirmed here that every model ran on the same card; read the absolute seconds as indicative and the ratios with that in mind. The first Mistral run is left out here because its times end at the cap.</p>
+  <p class="dim" style="margin-top:1rem">These timings come from benchmark pods, single llama.cpp slot, streaming. The Muse run was on an RTX PRO 6000 (96 GB); the run metadata does not record the card for the other models, so read the absolute seconds as indicative. Muse on production-class cards is measured <a href="#muse-24gb">below</a>. The first Mistral run is left out here because its times end at the cap.</p>
 </section>
 
 <section id="gpus">
@@ -478,17 +486,86 @@ footer { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1re
     </tbody>
   </table>
   </div>
-  <p>Within the 24 GB class the cards differ in speed, not in whether Muse fits. The cheaper <span class="mono">AMPERE_24</span> pool is the plan; the section below will say what the RTX 4090 buys for 79% more per hour.</p>
+  <p>Within the 24 GB class the cards differ in speed, not in whether Muse fits. The cheaper <span class="mono">AMPERE_24</span> pool is the plan; the next section measures what the RTX 4090 buys for 79% more per hour.</p>
 </section>
 
-<section id="muse-24gb" data-status="pending">
+<section id="muse-24gb">
   <p class="eyebrow">Hardware timing</p>
   <h2>Muse on 24 GB GPUs</h2>
-  <div class="pending" id="muse-24gb-body">
-    <span class="status">Pending: run in progress</span>
-    <p>A timing run of the chosen configuration on an L4 and on an RTX 4090 is in progress. Its per-task seconds, decode speed and cost per task will appear here.</p>
+  <p>The chosen configuration was rerun on an RTX 4090 and on an L4, standard sets only, with the same settings as the reference run on an RTX PRO 6000 (96 GB): reasoning low, Meta sampling, 32,768-token context, one slot, llama.cpp b13449. The weights used about 15 GB of the 24 GB on both cards. Nothing was cut off on any card.</p>
+  <ul class="legend" aria-label="Cards">
+    <li><i class="key c-pro"></i>RTX PRO 6000, 96 GB (reference run, hollow)</li>
+    <li><i class="key c-g4090"></i>RTX 4090, 24 GB (dark)</li>
+    <li><i class="key c-l4"></i>L4, 24 GB (light)</li>
+  </ul>
+  <div class="panels">
+    <section class="panel">
+      <h4>Decode speed</h4>
+      <p class="dir"><span class="arr" aria-hidden="true">&#8593;</span> higher is better <span class="unit">&middot; tokens per second, mean over all 90 items per card</span></p>
+      <div class="brow" data-tip="RTX PRO 6000 (96 GB): mean decode 76.9 tokens/s over all items, range 74.4 to 77.7"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:96.12%"></span></span><span class="val">76.9<small> tok/s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB): mean decode 53.5 tokens/s over all items, range 51.3 to 54.3"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:66.90%"></span></span><span class="val">53.5<small> tok/s</small></span></div><div class="brow" data-tip="L4 (24 GB): mean decode 15.7 tokens/s over all items, range 15.3 to 15.8"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:19.61%"></span></span><span class="val">15.7<small> tok/s</small></span></div>
+      <p class="pnote">The L4 decodes at about 0.29 of the RTX 4090's speed and 0.20 of the RTX PRO 6000's. Speed barely varies by task on any card.</p>
+    </section>
+    <section class="panel">
+      <h4>What the speed means for a batch</h4>
+      <p class="dir"><span class="arr" aria-hidden="true">&#8595;</span> lower is better <span class="unit">&middot; seconds, sums and means from the table below</span></p>
+      <div class="tablewrap" style="margin:0">
+      <table>
+        <thead><tr><th scope="col">Work</th><th scope="col" class="num">PRO 6000</th><th scope="col" class="num">RTX 4090</th><th scope="col" class="num">L4</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" title="Sum of the mean times for cleanup, review of the cleanup, summarize and extract on a short entry. A real entry may add review rounds.">One short entry, four tasks once each</th><td class="num">19.8 s</td><td class="num">28.1 s</td><td class="num">87.8 s</td></tr>
+          <tr><th scope="row">One compiled period</th><td class="num">34.0 s</td><td class="num">48.7 s</td><td class="num">160.1 s</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="pnote">Jobs are asynchronous and arrive sporadically, so about a minute and a half per entry and under three minutes per compilation on an L4 is acceptable.</p>
+    </section>
   </div>
+  <h3>Time per task by card</h3>
+  <p class="dim">Mean wall-clock seconds per item, lower is better. Bars are scaled within each task.</p>
+  <div class="tgrid">
+    <div><div class="tblock"><h5>Cleanup <span class="n">12 short entries</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), cleanup: mean 3.9 s, median 3.8 s, range 2.3 to 6.4 s over 12 items; mean 275 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:21.37%"></span></span><span class="val">3.9<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), cleanup: mean 6.1 s, median 6.3 s, range 3.6 to 8.0 s over 12 items; mean 310 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:33.39%"></span></span><span class="val">6.1<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), cleanup: mean 18.2 s, median 16.3 s, range 11.1 to 36.0 s over 12 items; mean 275 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">18.2<small> s</small></span></div></div><div class="tblock"><h5>Summarize <span class="n">12 short entries</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), summarize: mean 5.4 s, median 5.4 s, range 4.5 to 6.5 s over 12 items; mean 380 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:20.09%"></span></span><span class="val">5.4<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), summarize: mean 7.6 s, median 7.5 s, range 4.8 to 9.5 s over 12 items; mean 375 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:28.10%"></span></span><span class="val">7.6<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), summarize: mean 26.9 s, median 25.6 s, range 21.3 to 36.4 s over 12 items; mean 409 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">26.9<small> s</small></span></div></div><div class="tblock"><h5>Extract <span class="n">12 short entries</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), extract: mean 8.9 s, median 9.0 s, range 6.7 to 10.9 s over 12 items; mean 629 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:24.08%"></span></span><span class="val">8.9<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), extract: mean 12.4 s, median 11.9 s, range 10.4 to 18.2 s over 12 items; mean 629 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:33.46%"></span></span><span class="val">12.4<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), extract: mean 37.0 s, median 36.4 s, range 27.9 to 51.3 s over 12 items; mean 567 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">37.0<small> s</small></span></div></div><div class="tblock"><h5>Review a cleanup <span class="n">12 short entries</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), review a cleanup: mean 1.5 s, median 1.6 s, range 1.0 to 2.1 s over 12 items; mean 73 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:27.34%"></span></span><span class="val">1.5<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), review a cleanup: mean 2.1 s, median 2.0 s, range 1.5 to 3.4 s over 12 items; mean 76 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:36.62%"></span></span><span class="val">2.1<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), review a cleanup: mean 5.7 s, median 5.3 s, range 3.8 to 9.3 s over 12 items; mean 73 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">5.7<small> s</small></span></div></div></div>
+    <div><div class="tblock"><h5>Review, planted errors <span class="n">24 candidates</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), review, planted errors: mean 1.6 s, median 1.6 s, range 0.8 to 2.9 s over 24 items; mean 95 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:21.10%"></span></span><span class="val">1.6<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), review, planted errors: mean 2.4 s, median 2.3 s, range 1.4 to 4.5 s over 24 items; mean 104 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:30.73%"></span></span><span class="val">2.4<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), review, planted errors: mean 7.7 s, median 7.4 s, range 3.9 to 15.3 s over 24 items; mean 108 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">7.7<small> s</small></span></div></div><div class="tblock"><h5>Summarize, long <span class="n">6 long entries</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), summarize, long: mean 11.3 s, median 11.6 s, range 9.3 to 12.4 s over 6 items; mean 794 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:22.17%"></span></span><span class="val">11.3<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), summarize, long: mean 12.4 s, median 11.6 s, range 10.3 to 16.5 s over 6 items; mean 605 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:24.17%"></span></span><span class="val">12.4<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), summarize, long: mean 51.1 s, median 53.7 s, range 37.1 to 56.7 s over 6 items; mean 762 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">51.1<small> s</small></span></div></div><div class="tblock"><h5>Extract, long <span class="n">6 long entries</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), extract, long: mean 17.1 s, median 16.9 s, range 14.5 to 21.4 s over 6 items; mean 1221 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:23.04%"></span></span><span class="val">17.1<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), extract, long: mean 21.4 s, median 22.6 s, range 15.9 to 24.0 s over 6 items; mean 1080 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:28.92%"></span></span><span class="val">21.4<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), extract, long: mean 74.2 s, median 73.0 s, range 65.5 to 91.0 s over 6 items; mean 1110 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">74.2<small> s</small></span></div></div><div class="tblock"><h5>Compile <span class="n">6 periods</span></h5><div class="brow" data-tip="RTX PRO 6000 (96 GB), compile: mean 34.0 s, median 34.1 s, range 25.5 to 40.2 s over 6 items; mean 2457 output tokens"><span class="who"><i class="key c-pro"></i>RTX PRO 6000</span><span class="track"><span class="bar cb-pro" style="width:21.21%"></span></span><span class="val">34.0<small> s</small></span></div><div class="brow" data-tip="RTX 4090 (24 GB), compile: mean 48.7 s, median 47.8 s, range 38.3 to 61.8 s over 6 items; mean 2462 output tokens"><span class="who"><i class="key c-g4090"></i>RTX 4090</span><span class="track"><span class="bar cb-g4090" style="width:30.44%"></span></span><span class="val">48.7<small> s</small></span></div><div class="brow" data-tip="L4 (24 GB), compile: mean 160.1 s, median 163.9 s, range 122.7 to 188.3 s over 6 items; mean 2416 output tokens"><span class="who"><i class="key c-l4"></i>L4</span><span class="track"><span class="bar cb-l4" style="width:100.00%"></span></span><span class="val">160.1<small> s</small></span></div></div></div>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <caption>Mean seconds per item and fastest-to-slowest range. Cost is mean seconds at the serverless price of the pool that card belongs to (RTX 4090: ADA_24 at $1.34/hr; L4: AMPERE_24 at $0.75/hr), compute time only, with no cold start or idle time. Lower is better in every column.</caption>
+    <thead><tr>
+      <th scope="col">Task</th><th scope="col" title="Number of items timed">n</th>
+      <th scope="col" class="num">PRO 6000 s</th>
+      <th scope="col" class="num">RTX 4090 s</th><th scope="col" class="num">range</th>
+      <th scope="col" class="num">L4 s</th><th scope="col" class="num">range</th>
+      <th scope="col" class="num" title="L4 mean divided by RTX 4090 mean">L4 / 4090</th>
+      <th scope="col" class="num" title="Mean seconds times $1.34 per hour">4090 cost</th>
+      <th scope="col" class="num" title="Mean seconds times $0.75 per hour">L4 cost</th>
+    </tr></thead>
+    <tbody>
+    <tr><th scope="row">Cleanup</th><td class="n">12</td><td class="num">3.9</td><td class="num">6.1</td><td class="num dim">3.6-8.0</td><td class="num">18.2</td><td class="num dim">11.1-36.0</td><td class="num">3.0x</td><td class="num">$0.0023</td><td class="num">$0.0038</td></tr><tr><th scope="row">Summarize</th><td class="n">12</td><td class="num">5.4</td><td class="num">7.6</td><td class="num dim">4.8-9.5</td><td class="num">26.9</td><td class="num dim">21.3-36.4</td><td class="num">3.6x</td><td class="num">$0.0028</td><td class="num">$0.0056</td></tr><tr><th scope="row">Extract</th><td class="n">12</td><td class="num">8.9</td><td class="num">12.4</td><td class="num dim">10.4-18.2</td><td class="num">37.0</td><td class="num dim">27.9-51.3</td><td class="num">3.0x</td><td class="num">$0.0046</td><td class="num">$0.0077</td></tr><tr><th scope="row">Review a cleanup</th><td class="n">12</td><td class="num">1.5</td><td class="num">2.1</td><td class="num dim">1.5-3.4</td><td class="num">5.7</td><td class="num dim">3.8-9.3</td><td class="num">2.7x</td><td class="num">$0.0008</td><td class="num">$0.0012</td></tr><tr><th scope="row">Review, planted errors</th><td class="n">24</td><td class="num">1.6</td><td class="num">2.4</td><td class="num dim">1.4-4.5</td><td class="num">7.7</td><td class="num dim">3.9-15.3</td><td class="num">3.3x</td><td class="num">$0.0009</td><td class="num">$0.0016</td></tr><tr><th scope="row">Summarize, long</th><td class="n">6</td><td class="num">11.3</td><td class="num">12.4</td><td class="num dim">10.3-16.5</td><td class="num">51.1</td><td class="num dim">37.1-56.7</td><td class="num">4.1x</td><td class="num">$0.0046</td><td class="num">$0.0106</td></tr><tr><th scope="row">Extract, long</th><td class="n">6</td><td class="num">17.1</td><td class="num">21.4</td><td class="num dim">15.9-24.0</td><td class="num">74.2</td><td class="num dim">65.5-91.0</td><td class="num">3.5x</td><td class="num">$0.0080</td><td class="num">$0.0155</td></tr><tr><th scope="row">Compile</th><td class="n">6</td><td class="num">34.0</td><td class="num">48.7</td><td class="num dim">38.3-61.8</td><td class="num">160.1</td><td class="num dim">122.7-188.3</td><td class="num">3.3x</td><td class="num">$0.0181</td><td class="num">$0.0334</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="finding">
+    <p><strong>The cheaper pool is not cheaper per task on an L4.</strong> The RTX 4090 costs 79% more per hour but finishes in about a third of the time, so a compiled period costs about $0.018 of compute on it against $0.033 on an L4. Two things soften that: the <span class="mono">AMPERE_24</span> pool also contains RTX A5000 and RTX 3090 cards, which were not measured, and serverless bills cold starts and idle seconds that this table leaves out. As dedicated pods the listed prices are $0.89/hr for the RTX 4090 and $0.69/hr for the L4.</p>
+  </div>
+  <h3>Quality does not depend on the card</h3>
+  <div class="tablewrap">
+  <table>
+    <caption>Same model and settings on three cards. Sampling is random at temperature 1.0, so small differences between columns are run-to-run noise, not a property of the card. Leaks here are the procedural check only; the LLM judge was not run on these.</caption>
+    <thead><tr><th scope="col">Check</th><th scope="col" class="num">PRO 6000</th><th scope="col" class="num">RTX 4090</th><th scope="col" class="num">L4</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Compile key facts (higher is better)</th><td class="num">112/112</td><td class="num">110/112</td><td class="num">112/112</td></tr>
+      <tr><th scope="row">Compile leaks, procedural (lower is better)</th><td class="num">1/31</td><td class="num">0/31</td><td class="num">1/31</td></tr>
+      <tr><th scope="row">Compile flags per period (lower is better)</th><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.50</td></tr>
+      <tr><th scope="row">Long extraction key facts (higher is better)</th><td class="num">126/130</td><td class="num">128/130</td><td class="num">127/130</td></tr>
+      <tr><th scope="row">Long summary key facts (higher is better)</th><td class="num">127/130</td><td class="num">128/130</td><td class="num">128/130</td></tr>
+      <tr><th scope="row">Short cleanup, summary, extraction key facts</th><td class="num">119/119 each</td><td class="num">119/119 each</td><td class="num">119/119 each</td></tr>
+      <tr><th scope="row">Cleanup word error rate (lower is better)</th><td class="num">0.044</td><td class="num">0.043</td><td class="num">0.043</td></tr>
+      <tr><th scope="row">Planted review errors found / false alarms</th><td class="num">24/24, 0</td><td class="num">24/24, 0</td><td class="num">24/24, 0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dim">The RTX 4090 run had 1 ungrounded field and 1 flag across the 6 long extractions; the other two runs had none. The PRO 6000 run repeated 1 outdated figure there; the other two did not.</p>
 </section>
+
 
 <section id="earlier">
   <p class="eyebrow">How the field narrowed</p>
@@ -553,7 +630,7 @@ footer { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1re
       <ul class="plain">
         <li><strong>Fictional data.</strong> Every entry is synthetic. No real journal text was used or is reproduced here.</li>
         <li><strong>Metrics.</strong> Version 5 of the bench metrics: quantity-aware key-fact matching, a lexical grounding rule for extraction, a procedural leak check plus the LLM judge (Claude Haiku 5.5, low effort, cached verdicts).</li>
-        <li><strong>Timing hardware.</strong> Benchmark pods, not the production pool. Use the timing section for ratios between models and the 24 GB section, once filled in, for production seconds.</li>
+        <li><strong>Timing hardware.</strong> Benchmark pods, not the production pool. Use the timing section for ratios between models and the 24 GB section for seconds on production-class cards.</li>
         <li><strong>Reasons outside the benchmark.</strong> The recorded decision also weighs Muse's smaller file and its US origin.</li>
       </ul>
     </div>
