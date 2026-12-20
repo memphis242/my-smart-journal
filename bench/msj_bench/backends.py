@@ -89,14 +89,24 @@ class LLMBackend(Protocol):
                  schema: Mapping[str, Any] | None = None) -> Generation: ...
 
 
+# Sampling parameters a run can set. The first group is standard OpenAI chat-completions; the second is
+# llama.cpp-specific, which the RunPod passthrough worker takes inside extra_body.
+STANDARD_SAMPLING: Final = ("temperature", "top_p", "presence_penalty")
+EXTENSION_SAMPLING: Final = ("top_k", "min_p", "repeat_penalty")
+
+
 def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
               schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False,
-              reasoning_effort: str | None = None) -> dict[str, Any]:
+              reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None) -> dict[str, Any]:
     if max_tokens <= 0:
         raise BenchmarkError("max_tokens must be positive")
     assert not (passthrough and stream), "the RunPod passthrough worker returns one complete response"
     body: dict[str, Any] = {"model": model, "messages": list(messages),
                             "max_tokens": max_tokens, "temperature": 0, "stream": stream}
+    chosen = dict(sampling or {})
+    assert set(chosen) <= {*STANDARD_SAMPLING, *EXTENSION_SAMPLING}, sorted(chosen)
+    body.update({key: chosen[key] for key in STANDARD_SAMPLING if key in chosen})
+    extension = {key: chosen[key] for key in EXTENSION_SAMPLING if key in chosen}
     if stream:
         body["stream_options"] = {"include_usage": True}
     if reasoning_effort is None:
@@ -109,10 +119,11 @@ def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
         # read the top-level field instead.
         template = {"chat_template_kwargs": {"reasoning_effort": reasoning_effort}, "reasoning_effort": reasoning_effort}
     if passthrough:
-        body["extra_body"] = template
+        body["extra_body"] = {**template, **extension}
     else:
         # extra_body is an SDK argument; direct OpenAI-compatible HTTP flattens it.
         body.update(template)
+        body.update(extension)
     if schema is not None:
         body["response_format"] = {"type": "json_schema", "json_schema": {
             "name": "journal_result", "strict": True, "schema": dict(schema)}}
@@ -171,14 +182,17 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
 
 
 class RunPodLLM:
-    def __init__(self, client: RunPodClient, model: str = "any", reasoning_effort: str | None = None) -> None:
+    def __init__(self, client: RunPodClient, model: str = "any", reasoning_effort: str | None = None,
+                 sampling: Mapping[str, float] | None = None) -> None:
         self._client = client
         self._model = model
         self._effort = reasoning_effort
+        self._sampling = dict(sampling or {})
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
-        body = chat_body(messages, self._model, max_tokens, schema, passthrough=True, reasoning_effort=self._effort)
+        body = chat_body(messages, self._model, max_tokens, schema, passthrough=True, reasoning_effort=self._effort,
+                         sampling=self._sampling)
         job = self._client.run({"openai_route": "/v1/chat/completions", "openai_input": body})
         return parse_chat(job.output, job.wall_time_s, job)
 
@@ -203,7 +217,7 @@ def _model_id(model: str) -> str:
 class OpenAIBackend:
     def __init__(self, http: httpx.Client, *, base_url: str, model: str = "local",
                  api_key: str | None = None, timeout_s: float = 300, stream: bool = False,
-                 reasoning_effort: str | None = None) -> None:
+                 reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None) -> None:
         self._http = http
         self._base = base_url.rstrip("/")
         self._url = f"{self._base}/chat/completions"
@@ -212,12 +226,13 @@ class OpenAIBackend:
         self._timeout_s = timeout_s
         self._stream = stream
         self._effort = reasoning_effort
+        self._sampling = dict(sampling or {})
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
         started = time.monotonic()
         body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream,
-                         reasoning_effort=self._effort)
+                         reasoning_effort=self._effort, sampling=self._sampling)
         if self._stream:
             data, first_token_s = self._streamed(body, started)
             return parse_chat(data, time.monotonic() - started, first_token_s=first_token_s)

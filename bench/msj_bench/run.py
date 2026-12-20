@@ -51,6 +51,12 @@ def parser() -> argparse.ArgumentParser:
                              help="For models that cannot disable thinking: send this effort level instead of "
                                   "enable_thinking=false; \"on\" sends enable_thinking=true for templates without effort levels (implies --allow-thinking). Reasoning consumes --max-tokens, "
                                   "so raise it; items cut off by the cap are counted as truncated")
+            sub.add_argument("--temperature", type=float, default=0.0, help="Sampling temperature (default 0, greedy)")
+            sub.add_argument("--top-p", type=float, help="Nucleus sampling cutoff; not sent when omitted")
+            sub.add_argument("--top-k", type=int, help="Top-k cutoff (llama.cpp); not sent when omitted")
+            sub.add_argument("--min-p", type=float, help="Min-p cutoff (llama.cpp); not sent when omitted")
+            sub.add_argument("--presence-penalty", type=float, help="Presence penalty; not sent when omitted")
+            sub.add_argument("--repeat-penalty", type=float, help="Repeat penalty (llama.cpp); not sent when omitted")
     report = commands.add_parser("report", help="Compare runs and create blind rating sheets")
     report.add_argument("results_dirs", nargs="+", type=Path)
     report.add_argument("--baseline", help="Series that differences are measured against (default: the first run's)")
@@ -123,6 +129,13 @@ def benchmark(args: argparse.Namespace) -> int:
     tasks = ("stt",)
     max_tokens = config.max_tokens
     reasoning_effort: str | None = getattr(args, "reasoning_effort", None)
+    sampling: dict[str, float] = {"temperature": float(getattr(args, "temperature", 0.0))}
+    for name in ("top_p", "top_k", "min_p", "presence_penalty", "repeat_penalty"):
+        value = getattr(args, name, None)
+        if value is not None:
+            sampling[name] = value
+    if sampling["temperature"] < 0:
+        raise BenchmarkError("--temperature must not be negative")
     allow_thinking = bool(getattr(args, "allow_thinking", False)) or reasoning_effort is not None
     if args.command == "llm":
         requested = [part.strip() for part in args.tasks.split(",")]
@@ -151,11 +164,11 @@ def benchmark(args: argparse.Namespace) -> int:
         if args.command == "stt":
             whisper = WhisperBackend(_runpod(http, config, config.stt_endpoint), args.model or config.stt_model)
         elif backend_name == "runpod":
-            llm = RunPodLLM(_runpod(http, config, config.llm_endpoint), args.model or config.llm_model, reasoning_effort)
+            llm = RunPodLLM(_runpod(http, config, config.llm_endpoint), args.model or config.llm_model, reasoning_effort, sampling)
         else:
             openai = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
                                    model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
-                                   timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort)
+                                   timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling)
             llm = openai
             served_models, server_props = _preflight(openai, args.expect_model, max_tokens)
         requested_model = args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model)
@@ -165,6 +178,7 @@ def benchmark(args: argparse.Namespace) -> int:
             "series": getattr(args, "series", None) or args.label, "metrics_version": METRICS_VERSION,
             "served_models": served_models, "server_props": server_props,
             "stream": bool(getattr(args, "stream", False)), "thinking_allowed": allow_thinking, "reasoning_effort": reasoning_effort,
+            "sampling": sampling if args.command == "llm" else None,
             "created_at": datetime.now(timezone.utc).isoformat(), "backend": backend_name,
             "dataset": str(args.dataset), "dataset_sha256": _fingerprint(items),
             "item_ids": [item.id for item in items], "requested_tasks": list(tasks),

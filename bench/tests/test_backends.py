@@ -169,3 +169,18 @@ def test_reasoning_effort_replaces_the_thinking_switch_and_is_parsed_from_usage(
     assert visible_answer("plan</think>Answer") == "Answer"
     assert visible_answer("<|channel>thought\nplan<channel|>Answer") == "Answer"
     assert visible_answer("Plain answer") == "Plain answer"
+
+
+def test_sampling_parameters_are_sent_only_when_set_and_extensions_follow_the_backend():
+    from msj_bench.backends import chat_body
+    messages = [{"role": "user", "content": "hi"}]
+    plain = chat_body(messages, "m", 10, None, passthrough=False)
+    assert plain["temperature"] == 0 and not {"top_p", "top_k", "min_p", "presence_penalty", "repeat_penalty"} & set(plain)
+    sampling = {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "min_p": 0.05, "presence_penalty": 1.5, "repeat_penalty": 1.1}
+    direct = chat_body(messages, "m", 10, None, passthrough=False, sampling=sampling)
+    assert {key: direct[key] for key in sampling} == sampling
+    wrapped = chat_body(messages, "m", 10, None, passthrough=True, sampling=sampling)
+    assert (wrapped["temperature"], wrapped["top_p"], wrapped["presence_penalty"]) == (1.0, 0.95, 1.5)
+    assert wrapped["extra_body"]["top_k"] == 64 and wrapped["extra_body"]["min_p"] == 0.05 and wrapped["extra_body"]["repeat_penalty"] == 1.1
+    assert not {"top_k", "min_p", "repeat_penalty"} & set(wrapped)
+    assert wrapped["extra_body"]["chat_template_kwargs"] == {"enable_thinking": False}

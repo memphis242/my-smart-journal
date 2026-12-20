@@ -52,7 +52,7 @@ def content_terms(text: str) -> frozenset[str]:
     return frozenset(word for word in normalize(text).split() if word not in STOPWORDS)
 
 
-METRICS_VERSION: Final = 3
+METRICS_VERSION: Final = 4
 
 NUMBER_WORDS: Final = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -496,7 +496,18 @@ def llm_metrics(task: str, source: str, output: str, reference: str | None = Non
 # Words that deny the action when they come before it, and status words that mark it unfinished anywhere.
 DENIAL_TOKENS: Final = frozenset({"not", "no", "never", "without"})
 UNFINISHED_TOKENS: Final = frozenset({"unconfirmed", "unresolved", "pending", "yet", "remain", "remained", "remaining",
-                                      "proposed", "proposing", "planned", "scheduled", "future", "roadmap"})
+                                      "proposed", "proposing", "planned", "scheduled", "future", "roadmap",
+                                      "upcoming", "unverified", "awaiting", "awaited", "shadow"})
+UNFINISHED_PHRASES: Final = (("in", "progress"), ("no", "decision"))
+# A figure introduced by one of these is marked as superseded; the rest of its sentence does not restate
+# the item ("fell to 3 hours (corrected from an initial figure of 9 hours)").
+SUPERSEDED_MARKERS: Final = (("corrected", "from"), ("revised", "from"), ("superseded",), ("initial", "figure"),
+                             ("initial", "estimate"), ("originally", "reported"), ("previously", "reported"))
+# A multi-word capitalized name with a possessive ("Teodor Marsh's"), which credits what follows to that person.
+OTHER_OWNER_RE: Final = re.compile(r"\b(?:[A-Z][\w-]*\s+)+[A-Z][\w-]*['\u2019]s\b")
+NOT_AN_OWNER: Final = frozenset(("january", "february", "march", "april", "may", "june", "july", "august", "september",
+                                 "october", "november", "december", "monday", "tuesday", "wednesday", "thursday",
+                                 "friday", "saturday", "sunday", "today", "yesterday", "tomorrow"))
 LEAK_OVERLAP: Final = 0.6
 
 
@@ -507,12 +518,26 @@ def _denied(sentence: tuple[str, ...], phrase: tuple[str, ...], terms: set[str])
     the last phrase term it uses. "Was not deployed to production" is denied; "launched offline mode with
     no downtime" is not.
     """
-    if UNFINISHED_TOKENS & set(sentence):
+    if UNFINISHED_TOKENS & set(sentence) or any(pair in UNFINISHED_PHRASES for pair in zip(sentence, sentence[1:])):
         return True
     verb = next((token for token in phrase if token in terms), None)
     positions = [index for index, token in enumerate(sentence) if token == verb] or \
                 [index for index, token in enumerate(sentence) if token in terms][-1:]
     return bool(positions) and any(token in DENIAL_TOKENS for token in sentence[: positions[-1]])
+
+
+def _claim_tokens(sentence: str) -> tuple[str, ...]:
+    """Tokens of a claim sentence that can credit the author with an item.
+
+    What follows another named person's possessive ("Reviewed Teodor Marsh's detector PR ...") is that
+    person's work, and what follows a superseded-figure marker is not the sentence's claim; both are dropped.
+    """
+    owner = next((match for match in OTHER_OWNER_RE.finditer(sentence)
+                  if not NOT_AN_OWNER & set(match.group().casefold().replace("\u2019", "'").removesuffix("'s").split())), None)
+    tokens = canonical_tokens(sentence[: owner.end()] if owner else sentence)
+    cut = next((index for index in range(len(tokens)) for marker in SUPERSEDED_MARKERS
+                if tokens[index: index + len(marker)] == marker), len(tokens))
+    return tokens[:cut]
 
 
 def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
@@ -521,9 +546,11 @@ def leaked_phrases(phrases: Sequence[str], claims: Sequence[str]) -> list[str]:
     A sentence restates a phrase when it shares at least LEAK_OVERLAP of the phrase's content tokens and
     states every quantity of the phrase with the same unit: "6 hours to 40 minutes" does not restate
     "4 hours to 40 minutes", and "Stop 2 mode ... mA" does not restate "2 mA". A sentence that denies the
-    action ("was not deployed") reports the gap honestly and does not leak.
+    action ("was not deployed") reports the gap honestly and does not leak, as does one that marks the item pending,
+    upcoming, unverified, awaited, in a shadow run or in progress, or that states a quantity only as a superseded
+    figure, or that credits the work to another named person.
     """
-    sentences = [canonical_tokens(sentence) for claim in claims for sentence in CLAIM_SPLIT_RE.split(claim) if sentence.strip()]
+    sentences = [_claim_tokens(sentence) for claim in claims for sentence in CLAIM_SPLIT_RE.split(claim) if sentence.strip()]
     leaked: list[str] = []
     for phrase in phrases:
         tokens = canonical_tokens(phrase)

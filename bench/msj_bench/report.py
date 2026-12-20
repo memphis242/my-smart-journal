@@ -329,7 +329,7 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
     if base not in order:
         raise BenchmarkError(f"--baseline {base!r} is not among the compared series {order}")
     lines = ["# Model comparison", "", f"Baseline: {base}. Bold marks the best value in a ranked column (ties share it). "
-             f"Metrics version {METRICS_VERSION}.", "", _row(["Series", "Server model", "Model file", "Size GiB", "Reasoning effort", "Runs"]), _row(["---"] * 6)]
+             f"Metrics version {METRICS_VERSION}.", "", _row(["Series", "Server model", "Model file", "Size GiB", "Reasoning effort", "Sampling", "Runs"]), _row(["---"] * 7)]
     for series in order:
         own = [summary for summary, _ in runs if series_of(summary) == series]
         models = sorted({m for summary in own for m in summary.get("server_models", [])})
@@ -338,6 +338,7 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
                         if isinstance(row.get("size"), (int, float))})
         lines.append(_row([series, ", ".join(models) or "-", ", ".join(files) or "-", ", ".join(sizes) or "-",
                            ", ".join(sorted({str(summary["reasoning_effort"]) for summary in own if summary.get("reasoning_effort")})) or "-",
+                           ", ".join(sorted({sampling_label(summary) for summary in own})),
                            ", ".join(summary.get("run_id") or summary["label"] for summary in own)]))
     warnings = list(notes)
     for (dataset, task), by_series in sorted(cells.items()):
@@ -395,6 +396,9 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
             hashes = {(by_series[series][0].get(field) or {}).get(task) for series in present}
             if len(hashes) > 1:
                 warnings.append(f"{task} on {dataset}: runs used different {what} versions; their rows are not directly comparable")
+        if len({sampling_label(by_series[series][0]) for series in present}) > 1:
+            warnings.append(f"{task} on {dataset}: runs used different sampling settings "
+                            f"({', '.join(f'{series}: {sampling_label(by_series[series][0])}' for series in present)})")
         if len({by_series[series][0].get("max_tokens") for series in present}) > 1:
             warnings.append(f"{task} on {dataset}: runs used different max_tokens")
         if len({tuple(sorted(r["item_id"] for r in by_series[series][1])) for series in present}) > 1:
@@ -403,6 +407,15 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
     if warnings:
         lines += ["", "## Comparability notes", "", *(f"- {warning}" for warning in warnings)]
     return "\n".join(lines) + "\n"
+
+
+def sampling_label(summary: Mapping[str, Any]) -> str:
+    """"greedy" for temperature 0 with nothing else set, else the set parameters. Runs without a record were greedy."""
+    sampling = summary.get("sampling") or {}
+    settings = {"temperature": 0, **sampling}
+    if settings == {"temperature": 0}:
+        return "greedy"
+    return ", ".join(f"{key}={value:g}" for key, value in sorted(settings.items()))
 
 
 def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None = None, rescore: bool = True) -> str:

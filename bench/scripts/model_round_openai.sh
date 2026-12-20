@@ -10,6 +10,7 @@
 # Environment: MSJ_BENCH_STREAM=1 streams responses (use it if the proxy returns HTTP 524 on long generations);
 #   REASONING_EFFORT=on|low|medium|high|xhigh (on = enable_thinking=true) sends that effort level instead of enable_thinking=false (for models
 #   that cannot disable thinking); raise MSJ_BENCH_MAX_TOKENS since reasoning consumes the output budget.
+#   MSJ_BENCH_SAMPLING is passed verbatim as extra arguments, e.g. "--temperature 1.0 --top-p 0.95 --top-k 64" (default: greedy).
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
 if [[ $# -ne 3 ]]; then
@@ -29,6 +30,10 @@ extra=()
 if [[ "${MSJ_BENCH_STREAM:-0}" == "1" ]]; then extra+=(--stream); fi
 if [[ -n "${REASONING_EFFORT:-}" ]]; then extra+=(--reasoning-effort "$REASONING_EFFORT"); fi
 if [[ -n "${MSJ_BENCH_MAX_TOKENS:-}" ]]; then extra+=(--max-tokens "$MSJ_BENCH_MAX_TOKENS"); fi
+if [[ -n "${MSJ_BENCH_SAMPLING:-}" ]]; then
+  read -r -a sampling_args <<< "$MSJ_BENCH_SAMPLING"
+  extra+=("${sampling_args[@]}")
+fi
 
 run() {
   "$py" -m msj_bench llm --backend openai --base-url "$base_url" --expect-model "$expect" \
