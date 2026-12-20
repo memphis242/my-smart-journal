@@ -247,7 +247,9 @@ TASK_COLUMNS: Final[dict[str, tuple[Column, ...]]] = {
     "cleanup": (Column("WER vs reference", "low", _mean("reference_wer")),
                 Column("Preservation", "high", _mean("content_preservation_recall")), KEY_FACTS, FLAGS),
     "summarize": (KEY_FACTS, Column("Length ratio", None, _mean("compression_ratio")), FLAGS, STALE),
-    "extract": (SCHEMA, KEY_FACTS, Column("Ungrounded fields/item", "low", _mean("ungrounded_field_count")), FLAGS, STALE),
+    "extract": (SCHEMA, KEY_FACTS, Column("Ungrounded fields/item", "low", _mean("ungrounded_field_count")),
+                # Context, not ranked: a reworded field may be a faithful paraphrase or an invention around source words.
+                Column("Reworded fields/item", None, _mean("reworded_field_count")), FLAGS, STALE),
     "review": (SCHEMA, Column("Seeded errors found", "high", _pooled("seeded_errors_detected", "seeded_errors_total")),
                Column("False alarms/clean item", "low", _mean("clean_false_alarms")),
                Column("Claims/item", None, _mean("unsupported_claim_count"))),
