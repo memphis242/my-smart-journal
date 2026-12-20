@@ -45,7 +45,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/build/pip-cache
           key: pip-${{ runner.os }}-${{ hashFiles('backend/requirements/dev.txt') }}
-      - run: scripts/check.sh --setup --only ruff,format,mypy,basedpyright,deptry,lock,scripts,runpod-llm
+      - run: scripts/check.sh --setup --only ruff,format,mypy,basedpyright,deptry,lock,scripts,vultr-provision,runpod-llm
 
   backend-tests:
     name: Backend tests and coverage
