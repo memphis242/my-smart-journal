@@ -182,7 +182,7 @@ def test_apply_sends_bearer_patch_and_summarizes(monkeypatch: pytest.MonkeyPatch
 
 
 def test_expected_model_follows_the_worker_naming(config: dict[str, Any]) -> None:
-    assert endpoint.expected_model(config, "staging") == "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL"
+    assert endpoint.expected_model(config, "staging") == "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
     config["env"]["LLAMA_ARG_ALIAS"] = "journal-llm"
     assert endpoint.expected_model(config, "production") == "journal-llm"
 

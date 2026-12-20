@@ -25,7 +25,7 @@ Configuration comes from `MSJ_*` environment variables and an optional TOML file
 
 Without configuration, tasks use an OpenAI-compatible server at `http://127.0.0.1:8080/v1`, with task-specific model names. Configure the actual endpoints before processing real entries. Fake inference requires explicit `provider = "fake"` routing and reports model `fake`; it produces synthetic transcripts and empty extractions for development only.
 
-The example routes transcription to a RunPod faster-whisper endpoint, and cleanup, review, summary, extraction, and compilation to Gemma-4-26B-A4B (UD-Q4_K_XL, 24 GB GPU). Configure a task with `provider = "openai"` and a local OpenAI-compatible `base_url` to run against a server on your own machine. `provider = "fake"` selects deterministic output for tests and local development. `expect_model` is an optional exact server-reported model guard; use the model string returned by the endpoint. `RUNPOD_API_KEY` and `OPENAI_API_KEY` are read only from the process environment and must never be stored in TOML or logs. Authentication guidance names the credential for the configured provider kind, including when an OpenAI-compatible endpoint uses a RunPod hostname.
+The example routes transcription to a RunPod faster-whisper endpoint, and cleanup, review, summary, extraction, and compilation to Qwen4-35B-A3B (UD-Q4_K_XL, 32 GB GPU plus about 12 GB host RAM for CPU-resident tensors). Configure a task with `provider = "openai"` and a local OpenAI-compatible `base_url` to run against a server on your own machine. `provider = "fake"` selects deterministic output for tests and local development. `expect_model` is an optional exact server-reported model guard; use the model string returned by the endpoint. `RUNPOD_API_KEY` and `OPENAI_API_KEY` are read only from the process environment and must never be stored in TOML or logs. Authentication guidance names the credential for the configured provider kind, including when an OpenAI-compatible endpoint uses a RunPod hostname.
 
 RunPod audio is sent as base64 in JSON. `runpod_max_payload_bytes` (default `9500000`, environment `MSJ_RUNPOD_MAX_PAYLOAD_BYTES`) caps the complete encoded `/run` body independently of the upload limit. Oversized recordings fail immediately without submission or automatic retry, with guidance to record in Opus/compressed format or split the recording. HTTP 413 from either provider also fails immediately as a non-retryable request-size error. A manual retry remains available after correcting the input or configuration.
 
@@ -172,7 +172,7 @@ finalized content atomically when claimed. Retries keep that source snapshot;
 embedding jobs do not block compilation. Failed source jobs remain visible as
 prerequisite blocks. It uses the packaged
 v3 compile prompt and JSON schema with `tasks.compile` (default model
-`Gemma-4-26B-A4B`). `GET /api/v1/compilations` and `GET /api/v1/compilations/{id}`
+`Qwen4-35B-A3B`; 6144 max tokens). `GET /api/v1/compilations` and `GET /api/v1/compilations/{id}`
 return status, result, error, model, and prompt hash; DELETE removes a record.
 Only schema-valid results are published.
 

@@ -21,7 +21,7 @@ repository = "ghcr.io/memphis242/msj-runpod-llm"
 [env]
 # llama-server reads LLAMA_ARG_* itself; see the llama.cpp server README for each flag.
 # The worker joins LLAMA_HF_QUANT to LLAMA_ARG_HF_REPO as "repo:quant".
-LLAMA_ARG_HF_REPO = "unsloth/gemma-4-26B-A4B-it-GGUF"
+LLAMA_ARG_HF_REPO = "unsloth/Qwen4-35B-A3B-GGUF"
 LLAMA_HF_QUANT = "UD-Q4_K_XL"
 LLAMA_ARG_CTX_SIZE = "16384"
 LLAMA_ARG_N_GPU_LAYERS = "999"
@@ -37,13 +37,17 @@ LLAMA_CACHE = "/runpod-volume/llama-cache"
 # Jobs a worker accepts at once. llama-server serves LLAMA_ARG_N_PARALLEL requests at a time and
 # queues the rest, so a value above N_PARALLEL only lets jobs wait inside the worker.
 MAX_CONCURRENCY = "8"
-# Optional: keep specific tensors on the CPU (for example Qwen4's per-layer token embeddings):
-# LLAMA_ARG_OVERRIDE_TENSOR = "per_layer_token_embd=CPU"
+# Qwen4's per-layer token embeddings stay in host RAM (about 12 GB at UD-Q4_K_XL); the rest
+# (about 25 GB of weights plus context) needs a 32 GB GPU.
+LLAMA_ARG_OVERRIDE_TENSOR = "per_layer_token_embd=CPU"
+# Thinking off: a token budget of 0 ends reasoning immediately.
+LLAMA_ARG_THINK_BUDGET = "0"
 # Optional: the model name the worker reports (what the backend's expect_model compares to):
 # LLAMA_ARG_ALIAS = "..."
 
 [gpu]
-pools = ["AMPERE_24", "ADA_24", "ADA_32_PRO"]
+# Every pool has at least 32 GB of VRAM.
+pools = ["BLACKWELL_32", "AMPERE_48", "ADA_32_PRO", "ADA_48_PRO"]
 min_cuda_version = "12.8"
 # count = 1
 

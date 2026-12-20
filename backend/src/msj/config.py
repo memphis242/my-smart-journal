@@ -13,6 +13,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic_settings.sources import EnvSettingsSource
 
 TaskKind = Literal["transcribe", "cleanup", "review", "summarize", "extract", "compile"]
+# Qwen4 compile output reaches about 6100 tokens on the longest periods.
+COMPILE_MAX_TOKENS = 6144
 TASKS: tuple[TaskKind, ...] = ("transcribe", "cleanup", "review", "summarize", "extract", "compile")
 ProducerKind = Literal["cleanup", "summarize", "extract"]
 PRODUCERS: tuple[ProducerKind, ...] = ("cleanup", "summarize", "extract")
@@ -107,7 +109,8 @@ class Settings(BaseSettings):
         default_factory=lambda: {
             kind: TaskRoute(
                 provider="openai",
-                model={"transcribe": "turbo", "cleanup": "Phi-4-mini"}.get(kind, "Gemma-4-26B-A4B"),
+                model={"transcribe": "turbo", "cleanup": "Phi-4-mini"}.get(kind, "Qwen4-35B-A3B"),
+                **({"max_tokens": COMPILE_MAX_TOKENS} if kind == "compile" else {}),
             )
             for kind in TASKS
         }
@@ -134,8 +137,9 @@ class Settings(BaseSettings):
                     "model": {
                         "transcribe": "turbo",
                         "cleanup": "Phi-4-mini",
-                        "compile": "Gemma-4-26B-A4B",
-                    }.get(kind, "Gemma-4-26B-A4B"),
+                        "compile": "Qwen4-35B-A3B",
+                    }.get(kind, "Qwen4-35B-A3B"),
+                    **({"max_tokens": COMPILE_MAX_TOKENS} if kind == "compile" else {}),
                 }
                 for kind in TASKS
             }

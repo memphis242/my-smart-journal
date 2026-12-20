@@ -53,7 +53,7 @@ llama.cpp), or `fake` (deterministic, for tests). Production
 | Task | Engine | Model | Runs on |
 |---|---|---|---|
 | Transcribe | RunPod `worker-faster_whisper` | Whisper large-v3-turbo | RunPod GPU (16-24 GB pools) |
-| Cleanup, review, summarize, extract, compile | llama.cpp RunPod worker, OpenAI-compatible chat | `unsloth/gemma-4-26B-A4B-it-GGUF` `UD-Q4_K_XL`, 16k context | RunPod GPU (24-32 GB pools) |
+| Cleanup, review, summarize, extract, compile | llama.cpp RunPod worker, OpenAI-compatible chat | `unsloth/Qwen4-35B-A3B-GGUF` `UD-Q4_K_XL`, 16k context, thinking off | RunPod GPU (32-48 GB pools, about 12 GB host RAM) |
 | Semantic search embeddings | sentence-transformers | `BAAI/bge-small-en-v1.5` (pinned revision) | CPU on the VPS |
 
 `expect_model` pins the model name each worker must report; a mismatch fails the job.

@@ -5,7 +5,7 @@
 | Name | Endpoint ID | Worker (Hub release) | GPU pools | Model |
 |---|---|---|---|---|
 | msj-bench-whisper | b92qs7e2v6wi3n | runpod-workers/worker-faster_whisper 1.0.10 | AMPERE_16, AMPERE_24, ADA_24; min CUDA 12.3, no upper cap | Whisper large-v3-turbo (`"model": "turbo"`; the worker reports `"turbo"`) |
-| msj-bench-llm | rcybvy10rvnu2q | eniewold/llama-cpp-runpod b11723 (console-managed; being replaced by our own worker, see CD below) | AMPERE_24, ADA_24, ADA_32_PRO; min CUDA 12.8 | unsloth/gemma-4-26B-A4B-it-GGUF UD-Q4_K_XL, ctx 16384 |
+| msj-bench-llm | rcybvy10rvnu2q | eniewold/llama-cpp-runpod b11723 (console-managed; being replaced by our own worker, see CD below) | AMPERE_24, ADA_24, ADA_32_PRO; min CUDA 12.8 (console, until the Qwen4 deploy) | unsloth/gemma-4-26B-A4B-it-GGUF UD-Q4_K_XL, ctx 16384 (production moves to unsloth/Qwen4-35B-A3B-GGUF UD-Q4_K_XL; pools BLACKWELL_32, AMPERE_48, ADA_32_PRO, ADA_48_PRO, see deploy/runpod-llm/endpoint.toml) |
 
 Serverless prices (list-gpu-types, 2026-11-10): AMPERE_16 $0.58/hr, AMPERE_24 $0.75/hr, ADA_24 $1.34/hr, ADA_32_PRO $1.79/hr.
 

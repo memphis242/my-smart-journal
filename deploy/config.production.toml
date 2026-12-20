@@ -4,7 +4,7 @@
 # in (docs/phase0-runpod.md). No credentials here: RUNPOD_API_KEY comes from
 # /srv/msj/secrets/app.env.
 #
-# Every language-model task runs on the Gemma endpoint; Whisper does
+# Every language-model task runs on the Qwen4 endpoint; Whisper does
 # transcription. expect_model is what each worker reports, and a mismatch
 # fails the job with both names in the error.
 
@@ -53,28 +53,29 @@ expect_model = "turbo"
 provider = "runpod"
 endpoint_id = "rcybvy10rvnu2q"
 model = "any"
-expect_model = "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL"
+expect_model = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 
 [tasks.review]
 provider = "runpod"
 endpoint_id = "rcybvy10rvnu2q"
 model = "any"
-expect_model = "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL"
+expect_model = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 
 [tasks.summarize]
 provider = "runpod"
 endpoint_id = "rcybvy10rvnu2q"
 model = "any"
-expect_model = "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL"
+expect_model = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 
 [tasks.extract]
 provider = "runpod"
 endpoint_id = "rcybvy10rvnu2q"
 model = "any"
-expect_model = "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL"
+expect_model = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 
 [tasks.compile]
 provider = "runpod"
 endpoint_id = "rcybvy10rvnu2q"
-model = "Gemma-4-26B-A4B"
-expect_model = "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL"
+model = "Qwen4-35B-A3B"
+expect_model = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
+max_tokens = 6144
