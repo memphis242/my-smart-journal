@@ -20,6 +20,58 @@ THINKING_TAG_RE: Final = re.compile(
     re.IGNORECASE)
 
 
+# Reasoning blocks that lead the content or stand on their own lines.
+_THINKING_BLOCKS: Final = (
+    r"<think(?:ing)?>.*?</think(?:ing)?>",
+    r"<\|?channel\|?>\s*thought.*?<\|?channel\|?>",
+)
+_LEADING_BLOCK_RES: Final = tuple(re.compile(r"\A\s*" + block, re.IGNORECASE | re.DOTALL) for block in _THINKING_BLOCKS)
+_STANDALONE_BLOCK_RES: Final = tuple(
+    re.compile(r"(?:^|(?<=\n))[ \t]*" + block + r"[ \t]*(?:\n|\Z)", re.IGNORECASE | re.DOTALL) for block in _THINKING_BLOCKS)
+# A lone closing tag means the chat template opened the block itself, so everything before it is reasoning.
+_LEADING_LONE_CLOSE_RE: Final = re.compile(r"\A(?:(?!<think(?:ing)?>).)*?</think(?:ing)?>", re.IGNORECASE | re.DOTALL)
+# Harmony: reasoning arrives on an analysis channel and the answer on the final channel.
+_HARMONY_FINAL_RE: Final = re.compile(r"<\|channel\|>\s*final\s*<\|message\|>", re.IGNORECASE)
+_HARMONY_END_RE: Final = re.compile(r"(?:<\|(?:return|end)\|>\s*)+\Z", re.IGNORECASE)
+# "on" is for templates with only an on/off switch (enable_thinking=true, no effort levels).
+REASONING_EFFORTS: Final = ("on", "low", "medium", "high", "xhigh")
+
+
+def _is_json(text: str) -> bool:
+    try:
+        json.loads(text)
+    except ValueError:
+        return False
+    return True
+
+
+def visible_answer(text: str) -> str:
+    """The answer with any reasoning markup that leaked into content removed; metrics score only this.
+
+    Only leading and standalone reasoning blocks are removed, and a Harmony final channel is kept alone. Text
+    that is a JSON document, or starts like one, keeps every tag inside its string values.
+    """
+    if _is_json(text):
+        return text
+    finals = list(_HARMONY_FINAL_RE.finditer(text))
+    if finals:
+        return _HARMONY_END_RE.sub("", text[finals[-1].end():]).strip()
+    cleaned = text
+    changed = True
+    while changed:
+        changed = False
+        for block in _LEADING_BLOCK_RES:
+            stripped = block.sub("", cleaned, count=1)
+            changed = changed or stripped != cleaned
+            cleaned = stripped
+    if not cleaned.lstrip().startswith(("{", "[")):
+        cleaned = _LEADING_LONE_CLOSE_RE.sub("", cleaned, count=1)
+        for block in _STANDALONE_BLOCK_RES:
+            cleaned = block.sub("", cleaned)
+        cleaned = THINKING_TAG_RE.sub("", cleaned)
+    return cleaned if cleaned == text else cleaned.strip()
+
+
 class Message(TypedDict):
     role: str
     content: str
@@ -39,6 +91,8 @@ class Generation:
     finish_reason: str | None = None
     # Characters of separate reasoning output (message.reasoning_content); nonzero means thinking ran.
     reasoning_chars: int = 0
+    # Reasoning tokens when the server reports them (usage.completion_tokens_details.reasoning_tokens).
+    reasoning_tokens: int | None = None
     # Server-measured rates (llama.cpp "timings"), free of network and queue time.
     decode_tokens_per_s: float | None = None
     prompt_tokens_per_s: float | None = None
@@ -67,21 +121,41 @@ class LLMBackend(Protocol):
                  schema: Mapping[str, Any] | None = None) -> Generation: ...
 
 
+# Sampling parameters a run can set. The first group is standard OpenAI chat-completions; the second is
+# llama.cpp-specific, which the RunPod passthrough worker takes inside extra_body.
+STANDARD_SAMPLING: Final = ("temperature", "top_p", "presence_penalty")
+EXTENSION_SAMPLING: Final = ("top_k", "min_p", "repeat_penalty")
+
+
 def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
-              schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False) -> dict[str, Any]:
+              schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False,
+              reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None) -> dict[str, Any]:
     if max_tokens <= 0:
         raise BenchmarkError("max_tokens must be positive")
     assert not (passthrough and stream), "the RunPod passthrough worker returns one complete response"
     body: dict[str, Any] = {"model": model, "messages": list(messages),
                             "max_tokens": max_tokens, "temperature": 0, "stream": stream}
+    chosen = dict(sampling or {})
+    assert set(chosen) <= {*STANDARD_SAMPLING, *EXTENSION_SAMPLING}, sorted(chosen)
+    body.update({key: chosen[key] for key in STANDARD_SAMPLING if key in chosen})
+    extension = {key: chosen[key] for key in EXTENSION_SAMPLING if key in chosen}
     if stream:
         body["stream_options"] = {"include_usage": True}
-    template = {"chat_template_kwargs": {"enable_thinking": False}}
+    if reasoning_effort is None:
+        template: dict[str, Any] = {"chat_template_kwargs": {"enable_thinking": False}}
+    elif reasoning_effort == "on":
+        template = {"chat_template_kwargs": {"enable_thinking": True}}
+    else:
+        assert reasoning_effort in REASONING_EFFORTS, reasoning_effort
+        # Models that cannot disable thinking take an effort level through the template, and some servers
+        # read the top-level field instead.
+        template = {"chat_template_kwargs": {"reasoning_effort": reasoning_effort}, "reasoning_effort": reasoning_effort}
     if passthrough:
-        body["extra_body"] = template
+        body["extra_body"] = {**template, **extension}
     else:
         # extra_body is an SDK argument; direct OpenAI-compatible HTTP flattens it.
         body.update(template)
+        body.update(extension)
     if schema is not None:
         body["response_format"] = {"type": "json_schema", "json_schema": {
             "name": "journal_result", "strict": True, "schema": dict(schema)}}
@@ -116,6 +190,8 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
         usage = data.get("usage") or {}
         prompt_tokens = usage.get("prompt_tokens")
         completion_tokens = usage.get("completion_tokens")
+        details = usage.get("completion_tokens_details")
+        reasoning_tokens = details.get("reasoning_tokens") if isinstance(details, dict) else None
         finish_reason = choice.get("finish_reason")
     except (KeyError, IndexError, TypeError, AttributeError):
         raise BenchmarkError("LLM response lacks choices[0].message.content") from None
@@ -127,24 +203,28 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
         raise BenchmarkError("LLM response has a non-text reasoning_content")
     if finish_reason is not None and not isinstance(finish_reason, str):
         raise BenchmarkError("LLM response has an invalid finish_reason")
-    for value in (prompt_tokens, completion_tokens):
+    for value in (prompt_tokens, completion_tokens, reasoning_tokens):
         if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
             raise BenchmarkError("LLM response has invalid token usage")
     return Generation(text, model, wall_time_s, prompt_tokens, completion_tokens,
                       job.delay_time_ms if job else None, job.execution_time_ms if job else None,
                       job.worker_id if job else None, job.job_id if job else None, finish_reason,
-                      len(reasoning), _rate(timings, "predicted_per_second"), _rate(timings, "prompt_per_second"),
-                      first_token_s)
+                      len(reasoning), reasoning_tokens, _rate(timings, "predicted_per_second"),
+                      _rate(timings, "prompt_per_second"), first_token_s)
 
 
 class RunPodLLM:
-    def __init__(self, client: RunPodClient, model: str = "any") -> None:
+    def __init__(self, client: RunPodClient, model: str = "any", reasoning_effort: str | None = None,
+                 sampling: Mapping[str, float] | None = None) -> None:
         self._client = client
         self._model = model
+        self._effort = reasoning_effort
+        self._sampling = dict(sampling or {})
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
-        body = chat_body(messages, self._model, max_tokens, schema, passthrough=True)
+        body = chat_body(messages, self._model, max_tokens, schema, passthrough=True, reasoning_effort=self._effort,
+                         sampling=self._sampling)
         job = self._client.run({"openai_route": "/v1/chat/completions", "openai_input": body})
         return parse_chat(job.output, job.wall_time_s, job)
 
@@ -168,7 +248,8 @@ def _model_id(model: str) -> str:
 
 class OpenAIBackend:
     def __init__(self, http: httpx.Client, *, base_url: str, model: str = "local",
-                 api_key: str | None = None, timeout_s: float = 300, stream: bool = False) -> None:
+                 api_key: str | None = None, timeout_s: float = 300, stream: bool = False,
+                 reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None) -> None:
         self._http = http
         self._base = base_url.rstrip("/")
         self._url = f"{self._base}/chat/completions"
@@ -176,11 +257,14 @@ class OpenAIBackend:
         self._headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self._timeout_s = timeout_s
         self._stream = stream
+        self._effort = reasoning_effort
+        self._sampling = dict(sampling or {})
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
         started = time.monotonic()
-        body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream)
+        body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream,
+                         reasoning_effort=self._effort, sampling=self._sampling)
         if self._stream:
             data, first_token_s = self._streamed(body, started)
             return parse_chat(data, time.monotonic() - started, first_token_s=first_token_s)

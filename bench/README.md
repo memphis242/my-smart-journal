@@ -192,7 +192,8 @@ LLM results contain these diagnostics:
 | `content_preservation_recall` | Fraction of distinct source content terms retained by cleanup after stopword and filler removal. Higher is better; an empty source content set scores 1. |
 | `reference_wer` | Cleanup WER against an optional cleaned reference using the STT normalization. Lower is better. |
 | `json_parses`, `schema_valid` | Strict JSON parsing and schema validation for extract/review. Code fences, missing properties, extra properties, and NaN constants fail. |
-| `ungrounded_field_count`, `ungrounded_fields`, `all_strings_grounded` | For extract, every nested string field's canonical tokens must occur in the source. Missing terms are listed with field paths. Invalid JSON has unknown grounding (`null`). |
+| `ungrounded_field_count`, `ungrounded_fields`, `all_strings_grounded` | For extract, the string fields that state something the source does not support. A field is ungrounded when it has an unsupported specific (listed under `unsupported` with its kind: `number`, `date`, `version`, `identifier`, `name`) or when none of its content words has a relative in the source (`novel_terms`). A word has a relative when the source has it, another form of it (inflection, derivation, negating prefix, irregular form: "merged" for "merge", "failures" for "fail", "unproven" for "proved", "told" for "tell"), its clipped or full form ("oscilloscope" for "scope", "father" for "Dad"), its two halves ("runtime" for "run time"), or the words it abbreviates ("pull request" for "PR"). A number is supported when the source states it (same rules as `hallucination_flags`, plus number words) or implies it: the sum or difference of two numbers stated within six tokens of each other when a comparative or aggregate cue (from ... to, total, combined, more, fewer, saved, difference, increase, decrease, down, up, cut, off, or "N of M") is within five words of the output number, "zero" only when the source negates the same noun ("no duplicates"), their percentage change, share or ratio when the output marks the number as relative ("25%", "3x"), a source quantity in another unit ("2 days" for "48 hours"), or the day after or before a source date when the source says tomorrow or yesterday. A name is a novel word with a capital that sentence case does not explain. Lower is better. Invalid JSON has unknown grounding (`null`). The check is lexical: a cue word near an unrelated sum or difference of two source numbers still passes, and it does not see a wrong value built from source words (a role given to the wrong person, a value the speaker corrected away, a plan listed as done), and it counts a correct label that shares no word with the source ("health" for a running diary). |
+| `reworded_field_count`, `reworded_fields` | For extract, grounded fields that still contain content words with no relative in the source (`novel_terms`): a synonym ("BigQuery cost" for "BigQuery bill"), a task framed in the model's words ("investigate the gap"), or an invention around source words ("improved export reliability"). No lexical rule separates these, so the count is context for the prompt's "use exact source words" instruction and a review list for a human or an LLM judge, not a hallucination count. |
 | `key_fact_recall`, `key_facts_found` / `key_facts_total`, `missing_key_facts` | A fact is present when all its canonical tokens (stopwords dropped, but "not", "no" and "never" kept) occur within one window of its length plus three tokens, in any order, and each of its numbers sits next to its own unit there ("12 mm" is absent from "12 cm error, 3 mm drift"). Canonical tokens equate renderings of a quantity: digits and number words, "%" and "percent", unit symbols and names, "minus 10" and "-10", "$5" and "5 dollars", ISO and written dates, singular and plural. The counts let reports pool facts across items. |
 | `superseded_value_mentions` / count | `superseded_values` that the output still states. Meaningful for summarize and extract, whose prompts ask for the final value only; a cleanup may legitimately narrate a correction. Lower is better. |
 | `compression_ratio` | Summary word count / source word count after normalization. Lower means shorter, not necessarily better. An empty source yields `null`. |
@@ -200,6 +201,7 @@ LLM results contain these diagnostics:
 | `seeded_error_recall`, `seeded_errors_detected` / `seeded_errors_total`, `missed_seeded_errors` | Review traps: planted errors named by a claim. Higher is better. |
 | `clean_false_alarms`, `unmatched_claim_count` | Review traps: claims reported on a clean control (lower is better), and claims on a seeded candidate that name no planted error (context only; they may be valid or duplicates). |
 | `not_accomplished_leaks`, `leaked_phrases` | Compile: unfinished-work phrases restated by an affirmative resume bullet or STAR result. A sentence restates a phrase when it shares at least 60% of its content tokens and states each of its numbers with the same unit, so "6 hours to 40 minutes" does not leak "4 hours to 40 minutes". A sentence does not leak when it denies the action before naming it ("was not deployed"; "with no downtime" after the action is not a denial) or marks it unfinished or planned (pending, yet, remaining, proposed, planned, scheduled, future, roadmap). Lower is better. |
+| `llm_not_accomplished_leaks` / `llm_judged_traps`, `llm_leaked_phrases` | Compile, only with `report --leak-judge llm` or `both`: unfinished-work items that the LLM judge says the output claims or implies were accomplished, over the items it judged. Not stored in a run; computed by the report. See "LLM leak judge" below. Lower is better. |
 | `thinking_detected`, `reasoning_chars`, `chars_per_completion_token` | Evidence that the model reasoned despite `enable_thinking=false`; see above. |
 | `decode_tokens_per_s`, `prompt_tokens_per_s`, `first_token_s` | llama.cpp's own generation and prompt rates (`timings`), and time to first streamed token. Use these, not `tokens_per_s`, to compare quantizations. |
 | `wall_time_s` | Submission/request through completed response, including polling intervals for RunPod. |
@@ -234,7 +236,12 @@ python -m msj_bench report <run-dir>... [--baseline <series>] [--stored-metrics]
 
 This prints a comparison and creates a timestamped comparison directory
 (`comparison.md` plus rating sheets) under the build results root. Use
-`report --out-dir <root>` to change it. The command is fully offline.
+`report --out-dir <root>` to change it. `--leak-judge` defaults to `both`, so
+compile outputs not yet in the verdict cache are sent to the Anthropic API
+(see "LLM leak judge"); `--leak-judge procedural` keeps the report fully offline.
+`--stored-metrics` refuses runs whose stored metrics versions differ for one
+dataset and task unless `--allow-mixed-metrics` is given, and prints the stored
+versions in the header.
 
 Runs are grouped into series: the `--series` given at run time (the round
 script sets it), else the label without a `-long`, `-compile` or
@@ -281,8 +288,83 @@ negations, and corrections are preserved. Fluency asks whether the output reads
 naturally (or is usable structured JSON). Usefulness asks whether it serves the
 requested task. Prefer raters who do not know the model identities and inspect
 multiple entries before choosing a candidate. Score aggregation is manual in
-phase 0. TODO: optional LLM-as-judge with a separately calibrated rubric; do not
-substitute the benchmark's review output for human ground truth.
+phase 0. TODO: optional LLM-as-judge for these three ratings with a separately
+calibrated rubric; do not substitute the benchmark's review output for human
+ground truth. (The compile leak check has an LLM judge, described next.)
+
+### LLM leak judge
+
+The token check behind `not_accomplished_leaks` compares words, so it can
+report a true statement that shares words with an unfinished item, and it
+cannot see a false accomplishment that is worded differently. `report
+--leak-judge llm` asks a frontier model instead; `--leak-judge both` shows both
+counts side by side and lists every unfinished item on which they disagree.
+
+```sh
+export ANTHROPIC_API_KEY=...   # read from this variable only, never from .env; never written anywhere
+python -m msj_bench report <one-compile-run-dir> --leak-judge both   # smoke: 6 requests
+python -m msj_bench report <run-dir>... --leak-judge both
+```
+
+- **Judge.** `claude-haiku-5-5` (default) or `claude-opus-5-5`
+  (`--judge-model`) through the Anthropic Messages API, effort `low` by
+  default (`--judge-effort low|medium|high`), adaptive thinking, structured output (a JSON schema, so the reply
+  always parses). This model accepts no temperature or other sampling setting;
+  repeatability comes from the verdict cache, which is keyed on the full request,
+  so each model and effort has its own verdicts. The model, effort and prompt
+  hash are printed in the report and stored in `leak-judge-summary.json` and
+  in every row of the verdicts file.
+- **Input.** One request per compile output: the instructions
+  (`prompts/leak_judge.txt`), the item's journal entries, its numbered
+  `not_accomplished` list, and the output laid out one field per line. The
+  judge reads the whole output, including technical topics and open threads;
+  the token check reads only resume bullets and STAR results. Unparseable
+  output is judged as raw text. Only runs on the built-in fictional `compile`
+  set are sent; a run on any other dataset is skipped with a note, so private
+  journal text never reaches the hosted API.
+- **Verdict.** Per unfinished item: `leaked`, the quoted passage of the output
+  and a one-sentence reason. A leak verdict whose quote is not a passage of the
+  output is rejected. A leak is an overclaim, implied completion, a target,
+  plan or earlier stage stated as the result, a superseded figure stated as
+  fact, partial work widened to cover the item, or a colleague's work credited
+  to the author. Honest status, a different accomplishment that really
+  happened, a corrected figure, and partial work stated as partial are not.
+- **Audit.** `leak-judge-verdicts.jsonl` in the comparison directory has one
+  line per run and item with every verdict, its quote, where the quote sits in
+  the output, the reason, and what the token check said. The disagreement table
+  in `comparison.md` is the place to start reading.
+- **Cache.** Verdicts are stored under
+  `/workspace/build/my-smart-journal-phase0/judge-cache`
+  (`--judge-cache-dir`), keyed by a SHA-256 of the complete request, which
+  includes the model, effort, schema, prompt, entries, unfinished list and
+  output. A repeated report makes no requests and needs no key; the report says
+  how many verdicts came from the cache. `--fresh-judge` ignores the cache and
+  replaces its entries. Entries hold verdicts and token counts, not the request
+  and no credential. An entry that does not read back as a valid verdict set is
+  moved to `corrupt/`, reported, and requested again. Entries unused for 180
+  days, and the oldest beyond 20,000, are deleted. Editing the prompt changes
+  every key.
+- **Failures.** A missing or rejected key, a permission or model error, and
+  rate limits or server errors that outlast 6 retries with backoff stop the
+  report with the cause; verdicts already received stay cached, so a rerun
+  resumes. The first request runs alone, so such a failure is reported once. A
+  reply that is refused, cut off or invalid is requested once more; if it is
+  still unusable the output is listed as unjudged, left out of the judge's
+  column, and nothing is cached for it. `--judge-concurrency` (default 4)
+  bounds the requests in flight.
+- **Cost.** The report prints the tokens and USD of its own requests, from
+  [the published prices](https://platform.claude.com/docs/en/about-claude/pricing)
+  in `PRICING_USD_PER_MTOK` (the Haiku 5.5 entry is the tier for prompts up to
+  100K tokens, which every judge request is). A full first re-grade of 8
+  compile runs costs about $0.053 with Haiku 5.5, the default, and about $1.34
+  with Opus 5.5 (`--judge-model claude-opus-5-5`); a repeat costs nothing. Prompt caching
+  bills the instructions and each item's entries once at the write price and
+  then at the read price.
+
+`tests/test_leak_judge_live.py` checks the judge on fictional sentences with
+known labels and on the hand-labelled over-matches of the token check. It makes
+5 requests (about $0.10 on Opus, far less on Haiku) the first time, is answered from the verdict cache
+after that, and is skipped when `ANTHROPIC_API_KEY` is not set.
 
 ## Offline verification
 

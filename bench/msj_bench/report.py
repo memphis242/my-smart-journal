@@ -12,7 +12,9 @@ from statistics import fmean
 from typing import Any, Final
 import uuid
 
+from .backends import visible_answer
 from .datasets import load_compile_dataset, load_dataset
+from .leak_judge import LEAK_JUDGE_MODES, JudgeRunSummary, LeakJudge, judge_compile_runs, judge_section
 from .metrics import METRICS_VERSION, score_output
 from .runpod_client import BenchmarkError
 
@@ -184,7 +186,9 @@ def rescore_run(summary: Mapping[str, Any], records: Sequence[Record]) -> tuple[
                 if record["task"] == "review" and not seeded:
                     # The candidate was that run's cleanup output; there is no ground truth to re-read.
                     item = type(item)(item.id, item.raw_transcript)
-                updated["metrics"] = {**score_output(record["task"], item, record["output"]),
+                answer = visible_answer(record["output"]) if summary.get("thinking_allowed") else record["output"]
+                updated["output"] = answer
+                updated["metrics"] = {**score_output(record["task"], item, answer),
                                       "thinking_detected": record["metrics"].get("thinking_detected")}
         result.append(updated)
     notes = [f"{kept} record(s) keep stored metrics (item missing from, or source differs in, the current {dataset} set)"] if kept else []
@@ -240,21 +244,55 @@ KEY_FACTS: Final = Column("Key facts", "high", _pooled("key_facts_found", "key_f
 FLAGS: Final = Column("Flags/item", "low", _mean("hallucination_flag_count"))
 STALE: Final = Column("Stale values", "low", _total("superseded_value_mention_count"))
 SCHEMA: Final = Column("Schema valid", "high", _mean("schema_valid"))
+LEAKS: Final = Column("Unfinished work leaked", "low", _pooled("not_accomplished_leaks", "not_accomplished_total"))
 TASK_COLUMNS: Final[dict[str, tuple[Column, ...]]] = {
     "stt": (Column("WER", "low", _mean("wer")), Column("CER", "low", _mean("cer"))),
     "cleanup": (Column("WER vs reference", "low", _mean("reference_wer")),
                 Column("Preservation", "high", _mean("content_preservation_recall")), KEY_FACTS, FLAGS),
     "summarize": (KEY_FACTS, Column("Length ratio", None, _mean("compression_ratio")), FLAGS, STALE),
-    "extract": (SCHEMA, KEY_FACTS, Column("Ungrounded fields/item", "low", _mean("ungrounded_field_count")), FLAGS, STALE),
+    "extract": (SCHEMA, KEY_FACTS, Column("Ungrounded fields/item", "low", _mean("ungrounded_field_count")),
+                # Context, not ranked: a reworded field may be a faithful paraphrase or an invention around source words.
+                Column("Reworded fields/item", None, _mean("reworded_field_count")), FLAGS, STALE),
     "review": (SCHEMA, Column("Seeded errors found", "high", _pooled("seeded_errors_detected", "seeded_errors_total")),
                Column("False alarms/clean item", "low", _mean("clean_false_alarms")),
                Column("Claims/item", None, _mean("unsupported_claim_count"))),
-    "compile": (SCHEMA, KEY_FACTS, Column("Unfinished work leaked", "low", _pooled("not_accomplished_leaks", "not_accomplished_total")),
-                Column("Evidence dates valid", "high", _mean("evidence_dates_valid")), FLAGS),
+    "compile": (SCHEMA, KEY_FACTS, LEAKS, Column("Evidence dates valid", "high", _mean("evidence_dates_valid")), FLAGS),
 }
+# The compile leak column by --leak-judge mode. The LLM judge's denominator counts only the outputs it judged.
+LEAKS_LLM: Final = Column("Unfinished work leaked, LLM judge", "low", _pooled("llm_not_accomplished_leaks", "llm_judged_traps"))
+LEAK_COLUMNS: Final[dict[str, tuple[Column, ...]]] = {
+    "procedural": (LEAKS,),
+    "llm": (LEAKS_LLM,),
+    "both": (Column("Unfinished work leaked, procedural", "low", _pooled("not_accomplished_leaks", "not_accomplished_total")),
+             LEAKS_LLM),
+}
+LEAK_PAIRED: Final[dict[str, tuple[tuple[str, str, str], ...]]] = {
+    "procedural": (("not_accomplished_leaks", "Leaks", "low"),),
+    "llm": (("llm_not_accomplished_leaks", "Leaks, LLM judge", "low"),),
+    "both": (("not_accomplished_leaks", "Leaks, procedural", "low"), ("llm_not_accomplished_leaks", "Leaks, LLM judge", "low")),
+}
+assert set(LEAK_COLUMNS) == set(LEAK_PAIRED) == set(LEAK_JUDGE_MODES)
+
+
+def task_columns(task: str, leak_judge: str = "procedural") -> tuple[Column, ...]:
+    """A task's quality columns; the compile leak column follows the --leak-judge mode."""
+    columns = TASK_COLUMNS.get(task, ())
+    if task != "compile":
+        return columns
+    return tuple(replacement for column in columns
+                 for replacement in (LEAK_COLUMNS[leak_judge] if column is LEAKS else (column,)))
+
+
+def paired_metrics(task: str, leak_judge: str = "procedural") -> tuple[tuple[str, str, str], ...]:
+    paired = PAIRED_METRICS.get(task, ())
+    if task != "compile":
+        return paired
+    return tuple(replacement for spec in paired
+                 for replacement in (LEAK_PAIRED[leak_judge] if spec[0] == "not_accomplished_leaks" else (spec,)))
 COMMON_COLUMNS: Final = (
     Column("Truncated", "low", _total("truncated")), Column("Thinking", "low", _total("thinking_detected")),
-    Column("Out tokens", None, _mean("completion_tokens")), Column("Chars/token", None, _mean("chars_per_completion_token")),
+    Column("Out tokens", None, _mean("completion_tokens")),
+    Column("Reasoning tokens", None, _mean("reasoning_tokens")), Column("Reasoning chars", None, _mean("reasoning_chars")), Column("Chars/token", None, _mean("chars_per_completion_token")),
     # Two sources, never mixed: the server's own decode rate, and completion tokens over request time (prefill included).
     Column("Decode tok/s, server timings", "high", _mean("decode_tokens_per_s")),
     Column("Tok/s, tokens over request time", None, _mean("tokens_per_s")), Column("Wall s", None, _mean("wall_time_s")),
@@ -304,10 +342,30 @@ def _per_item(records: Sequence[Record], key: str, better: str = "low") -> dict[
     return values
 
 
-def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, baseline: str | None = None,
-                 notes: Sequence[str] = ()) -> str:
-    """One table per dataset and task with a row per series, the best value of each ranked column in bold,
-    followed by paired per-item differences against the baseline series."""
+def stored_metric_versions(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]]) -> dict[tuple[str, str], dict[str, list[str]]]:
+    """For each (dataset, task), the metrics version each run's stored metrics were scored with, naming its runs."""
+    found: dict[tuple[str, str], dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for summary, records in runs:
+        version = summary.get("metrics_version")
+        label = "unrecorded" if version is None else str(version)
+        for task in sorted({*summary.get("tasks", {}), *(record["task"] for record in records)}):
+            found[(str(summary.get("dataset")), task)][label].append(summary["label"])
+    return {key: dict(versions) for key, versions in found.items()}
+
+
+def mixed_metric_versions(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]]) -> list[str]:
+    """One line per (dataset, task) whose runs carry stored metrics of different versions, naming each run and version."""
+    return [f"{task} on {dataset}: " + "; ".join(f"metrics version {version}: {', '.join(labels)}" for version, labels in sorted(versions.items()))
+            for (dataset, task), versions in sorted(stored_metric_versions(runs).items()) if len(versions) > 1]
+
+
+def validate_series(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], baseline: str | None
+                    ) -> tuple[list[str], dict[tuple[str, str], dict[str, tuple[Mapping[str, Any], list[Record]]]], str]:
+    """The series in order, the runs of each (dataset, task) by series, and the baseline series.
+
+    Refuses two runs of one series for the same dataset and task, and a baseline that is not compared; the
+    report calls this before it spends anything on a judge.
+    """
     assert runs, "a comparison needs at least one run"
     order: list[str] = []
     cells: dict[tuple[str, str], dict[str, tuple[Mapping[str, Any], list[Record]]]] = defaultdict(dict)
@@ -327,8 +385,22 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
     base = baseline or order[0]
     if base not in order:
         raise BenchmarkError(f"--baseline {base!r} is not among the compared series {order}")
+    return order, cells, base
+
+
+def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, baseline: str | None = None,
+                 notes: Sequence[str] = (), leak_judge: str = "procedural", stored_metrics: bool = False) -> str:
+    """One table per dataset and task with a row per series, the best value of each ranked column in bold,
+    followed by paired per-item differences against the baseline series."""
+    assert leak_judge in LEAK_JUDGE_MODES
+    order, cells, base = validate_series(runs, baseline)
+    if stored_metrics:
+        versions = sorted({version for by_version in stored_metric_versions(runs).values() for version in by_version})
+        metrics_label = f"Stored metrics version{'s' if len(versions) > 1 else ''} {', '.join(versions)}"
+    else:
+        metrics_label = f"Metrics version {METRICS_VERSION}"
     lines = ["# Model comparison", "", f"Baseline: {base}. Bold marks the best value in a ranked column (ties share it). "
-             f"Metrics version {METRICS_VERSION}.", "", _row(["Series", "Server model", "Model file", "Size GiB", "Runs"]), _row(["---"] * 5)]
+             f"{metrics_label}.", "", _row(["Series", "Server model", "Model file", "Size GiB", "Reasoning effort", "Sampling", "Runs"]), _row(["---"] * 7)]
     for series in order:
         own = [summary for summary, _ in runs if series_of(summary) == series]
         models = sorted({m for summary in own for m in summary.get("server_models", [])})
@@ -336,6 +408,8 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
         sizes = sorted({f"{row['size'] / 2**30:.1f}" for summary in own for row in summary.get("served_models") or []
                         if isinstance(row.get("size"), (int, float))})
         lines.append(_row([series, ", ".join(models) or "-", ", ".join(files) or "-", ", ".join(sizes) or "-",
+                           ", ".join(sorted({str(summary["reasoning_effort"]) for summary in own if summary.get("reasoning_effort")})) or "-",
+                           ", ".join(sorted({sampling_label(summary) for summary in own})),
                            ", ".join(summary.get("run_id") or summary["label"] for summary in own)]))
     warnings = list(notes)
     for (dataset, task), by_series in sorted(cells.items()):
@@ -348,12 +422,15 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
             warnings.append(f"{task} on {dataset}: failed items ({', '.join(f'{series} {count}' for series, count in failures.items())}); "
                             "means and pooled columns cover each series' successful items only, so no best is marked, and "
                             "paired recall differences count a failed item as zero")
-        columns = [c for c in (*TASK_COLUMNS.get(task, ()), *COMMON_COLUMNS) if any(c.value(ok[series])[0] is not None for series in present)]
+        columns = [c for c in (*task_columns(task, leak_judge), *COMMON_COLUMNS) if any(c.value(ok[series])[0] is not None for series in present)]
         base_outputs = {r["item_id"]: r["output"] for r in ok.get(base, [])}
         lines += ["", f"## {task} - {dataset} ({item_count} items)", "",
                   _row(["Series", "OK/total", *(c.header + {"high": " (higher)", "low": " (lower)", None: ""}[c.better] for c in columns),
                         "Same output as baseline"]), _row(["---"] * (len(columns) + 3))]
         computed = {series: [c.value(ok[series]) for c in columns] for series in present}
+        # The LLM judge column covers only the outputs it judged; unequal coverage makes the rates incomparable.
+        judged_traps = {series: sum(r["metrics"].get("llm_judged_traps") or 0 for r in ok[series]) for series in present}
+        same_judged_traps = len(set(judged_traps.values())) == 1
         for series in present:
             row = [series, f"{len(ok[series])}/{len(by_series[series][1])}"]
             for index, column in enumerate(columns):
@@ -361,6 +438,7 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
                 ranked = [computed[other][index][0] for other in present if computed[other][index][0] is not None]
                 # No best when a series lacks the value or lost items: the rows do not cover the same thing.
                 comparable = not failures and len(ranked) == len(present) > 1 and len(set(ranked)) > 1
+                comparable = comparable and (same_judged_traps or column is not LEAKS_LLM)
                 best = (max(ranked) if column.better == "high" else min(ranked)) if column.better and comparable else None
                 row.append(f"**{shown}**" if best is not None and value == best else shown)
             shared = [r for r in ok[series] if r["item_id"] in base_outputs]
@@ -368,7 +446,7 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
                        f"{sum(r['output'] == base_outputs[r['item_id']] for r in shared)}/{len(shared)}")
             lines.append(_row(row))
         others = [series for series in present if series != base]
-        paired = PAIRED_METRICS.get(task, ())
+        paired = paired_metrics(task, leak_judge)
         paired = tuple(spec for spec in paired if base in ok and _per_item(every[base], spec[0], spec[2])
                        and any(_per_item(every[series], spec[0], spec[2]) for series in others))
         if others and paired:
@@ -393,6 +471,9 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
             hashes = {(by_series[series][0].get(field) or {}).get(task) for series in present}
             if len(hashes) > 1:
                 warnings.append(f"{task} on {dataset}: runs used different {what} versions; their rows are not directly comparable")
+        if len({sampling_label(by_series[series][0]) for series in present}) > 1:
+            warnings.append(f"{task} on {dataset}: runs used different sampling settings "
+                            f"({', '.join(f'{series}: {sampling_label(by_series[series][0])}' for series in present)})")
         if len({by_series[series][0].get("max_tokens") for series in present}) > 1:
             warnings.append(f"{task} on {dataset}: runs used different max_tokens")
         if len({tuple(sorted(r["item_id"] for r in by_series[series][1])) for series in present}) > 1:
@@ -403,7 +484,27 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
     return "\n".join(lines) + "\n"
 
 
-def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None = None, rescore: bool = True) -> str:
+def sampling_label(summary: Mapping[str, Any]) -> str:
+    """"greedy" for temperature 0 with nothing else set, else the set parameters. Runs without a record were greedy."""
+    sampling = summary.get("sampling") or {}
+    settings = {"temperature": 0, **sampling}
+    if settings == {"temperature": 0}:
+        return "greedy"
+    return ", ".join(f"{key}={value:g}" for key, value in sorted(settings.items()))
+
+
+def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None = None, rescore: bool = True,
+                 leak_judge: str = "procedural", judge: LeakJudge | None = None, allow_mixed_metrics: bool = False) -> str:
+    """Compare runs and write comparison.md plus rating sheets to out_dir.
+
+    With rescore=False the stored metrics are compared as they are; runs scored by different metrics versions
+    for the same dataset and task are refused unless allow_mixed_metrics is set, which adds a warning instead.
+
+    With leak_judge "llm" or "both", `judge` scores the compile outputs as well; its verdicts go to out_dir.
+    """
+    if leak_judge not in LEAK_JUDGE_MODES:
+        raise BenchmarkError(f"--leak-judge must be one of {', '.join(LEAK_JUDGE_MODES)}, got {leak_judge!r}")
+    assert (judge is not None) == (leak_judge != "procedural"), "a judge is supplied exactly when the mode uses one"
     resolved = [path.resolve() for path in paths]
     if len(resolved) != len(set(resolved)):
         raise BenchmarkError("Supply each results directory only once")
@@ -414,8 +515,28 @@ def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None =
         notes = [note for _, _, note in rescored if note]
         runs = [(summary, records) for summary, records, _ in rescored]
     else:
-        notes.append("Stored metrics were used; runs scored by different metric versions are not comparable")
-    table = side_by_side(runs, baseline=baseline, notes=notes)
+        notes.append("Stored metrics were used instead of re-scoring the outputs")
+        mixed = mixed_metric_versions(runs)
+        if mixed and not allow_mixed_metrics:
+            raise BenchmarkError("--stored-metrics would compare runs scored by different metrics versions (" + " | ".join(mixed)
+                                 + "). Drop --stored-metrics to re-score every output with the current metrics, or pass "
+                                 "--allow-mixed-metrics to compare them anyway")
+        notes += [f"WARNING mixed metrics versions ({line}); the scores are not strictly comparable" for line in mixed]
+    _checked = validate_series(runs, baseline)  # fails before any judge request is paid for
+    if not any(record["task"] == "compile" for _, records in runs for record in records):
+        leak_judge, judge = "procedural", None  # nothing to judge, so no judge section or key is needed
+    judged: JudgeRunSummary | None = None
+    if judge is not None:
+        runs, judged = judge_compile_runs(runs, judge, out_dir, series_of=series_of)
+        notes += judged.notes
+        if judged.errors:
+            notes.append(f"LLM leak judge: no valid verdicts for {len(judged.errors)} output(s), listed under \"LLM leak "
+                         "judge\"; the LLM judge column and its paired differences leave those outputs out")
+        if not judged.outputs:
+            notes.append("LLM leak judge: none of the compared runs has a compile output it could judge")
+    table = side_by_side(runs, baseline=baseline, notes=notes, leak_judge=leak_judge, stored_metrics=not rescore)
+    if judged is not None:
+        table += judge_section(judged, leak_judge)
     write_rating_sheets(runs, out_dir)
     _written = (out_dir / "comparison.md").write_text(table, encoding="utf-8")
     return table

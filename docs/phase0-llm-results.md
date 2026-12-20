@@ -154,8 +154,9 @@ excludes zero is suggestive, not a significance test.
   recall +0.046 to +0.053 (better on 4/6, worse on 0). Long-entry extraction recall is higher for
   Qwen4 too, but only Q8's interval excludes zero.
 - Qwen4 costs: summaries barely compress (95-97% of source length on short entries vs 81-85%;
-  51-53% vs 35-36% on long ones), long-entry extraction paraphrases far more (8-10 ungrounded
-  fields per entry vs 2, mostly inflected words), 2-3 short summaries and one extraction state a
+  51-53% vs 35-36% on long ones), long-entry extraction rewords more (2.5-3 reworded fields per
+  entry vs 0.5-0.7 under metrics v5; no field of either model is ungrounded), 2-3 short summaries
+  and one extraction state a
   value the speaker corrected away (Gemma: none), compile needs more than 3072 output tokens, and
   decode is about 15% slower at 4-bit. Q4 needs a 32 GB GPU plus about 12 GB host RAM.
 - Compile leaks do not separate the models: 1 to 2 of 31 traps each. On inspection the ones left are
@@ -174,3 +175,21 @@ planned or scheduled no longer counts as claiming it. The stricter checks (numbe
 dropped minus signs, date parts as counts, one claim per planted error, specific markers) changed
 no score on these outputs. No conclusion changed; the v2 note that Qwen4 had higher leak counts no
 longer applies.
+
+Effect of metrics v5 on this round (extraction grounding only; nothing else moves): through v4 a
+field counted as ungrounded when any one of its words was missing from the entry, which gave
+0.7-1.3 fields per short entry and 2.2-10 per long entry here. Reading all 137 fields that rule
+flagged in the Q4 runs of this round and the later Muse Glimmer and low-reasoning runs against
+their entries found no invented content in any of them: they are other forms of the entry's own
+words ("merged" for "merge", "failure" for "fail"), synonyms ("cost" for "bill"), topic labels
+and tasks framed in the model's words. v5 counts a field as ungrounded only for an unsupported
+number, date, version, identifier or name, or when no content word of it has a relative in the
+entry, and lists partly reworded fields in a separate, unranked column. Every Gemma 26B, Qwen4
+35B and Muse Glimmer extraction scores 0 ungrounded fields under v5. The older small-model runs
+keep theirs: LFM2.5 350M 34, LFM2.5 1.2B 25, Phi-4-mini 43 and Gemma E2B 1 field over 12 entries,
+of which about two in three are invented on inspection and the rest are correct labels that share
+no word with the entry. The rule is lexical, so it does not see a wrong value made of the entry's
+own words: five long-entry extractions in the audited runs list a tool or value the speaker
+corrected away (three of them, one Gemma's, keep "Looker" from "not Looker, on the Quill
+dashboard"), and only the one whose discarded value the dataset names shows up, in the
+stale-values column.

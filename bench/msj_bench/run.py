@@ -5,6 +5,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -14,9 +15,11 @@ from typing import Any, Final
 from dotenv import load_dotenv
 import httpx
 
-from .backends import LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence
+from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence,
+                       visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
 from .datasets import BENCH_ROOT, REVIEW_TRAPS, JournalItem, load_dataset, load_compile_dataset
+from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_EFFORTS, JUDGE_MODEL, JUDGE_MODELS, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
 from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
 from .runpod_client import BenchmarkError, RunPodClient
@@ -46,12 +49,38 @@ def parser() -> argparse.ArgumentParser:
                              help="openai backend: stream the response so an HTTP proxy time limit cannot cut it")
             sub.add_argument("--allow-thinking", action="store_true",
                              help="Record reasoning output as a metric instead of failing the item")
+            sub.add_argument("--reasoning-effort", choices=REASONING_EFFORTS,
+                             help="For models that cannot disable thinking: send this effort level instead of "
+                                  "enable_thinking=false; \"on\" sends enable_thinking=true for templates without effort levels (implies --allow-thinking). Reasoning consumes --max-tokens, "
+                                  "so raise it; items cut off by the cap are counted as truncated")
+            sub.add_argument("--temperature", type=float, default=0.0, help="Sampling temperature (default 0, greedy)")
+            sub.add_argument("--top-p", type=float, help="Nucleus sampling cutoff; not sent when omitted")
+            sub.add_argument("--top-k", type=int, help="Top-k cutoff (llama.cpp); not sent when omitted")
+            sub.add_argument("--min-p", type=float, help="Min-p cutoff (llama.cpp); not sent when omitted")
+            sub.add_argument("--presence-penalty", type=float, help="Presence penalty; not sent when omitted")
+            sub.add_argument("--repeat-penalty", type=float, help="Repeat penalty (llama.cpp); not sent when omitted")
     report = commands.add_parser("report", help="Compare runs and create blind rating sheets")
     report.add_argument("results_dirs", nargs="+", type=Path)
     report.add_argument("--baseline", help="Series that differences are measured against (default: the first run's)")
     report.add_argument("--stored-metrics", action="store_true",
                         help="Use the metrics stored in each run instead of re-scoring outputs with the current metrics")
+    report.add_argument("--allow-mixed-metrics", action="store_true",
+                        help="With --stored-metrics, compare runs scored by different metrics versions anyway (the report warns)")
     report.add_argument("--out-dir", type=Path, default=DEFAULT_BUILD / "results", help="Comparison root outside the source tree")
+    report.add_argument("--leak-judge", choices=LEAK_JUDGE_MODES, default="both",
+                        help="How compile outputs are checked for unfinished work stated as done: the offline token "
+                             "check (procedural), an LLM judge (llm; --judge-model, --judge-effort; paid requests to the "
+                             "Anthropic API with the key in ANTHROPIC_API_KEY for outputs not in the cache), or both side "
+                             "by side with their disagreements (both, the default)")
+    report.add_argument("--judge-model", choices=JUDGE_MODELS, default=JUDGE_MODEL, help="Model the LLM leak judge uses")
+    report.add_argument("--judge-effort", choices=JUDGE_EFFORTS, default=JUDGE_EFFORT,
+                        help="Reasoning effort of the LLM leak judge (never off: the judge always thinks adaptively)")
+    report.add_argument("--fresh-judge", action="store_true",
+                        help="Ignore cached judge verdicts and request every one again (the new verdicts replace them)")
+    report.add_argument("--judge-cache-dir", type=Path, default=DEFAULT_CACHE_DIR,
+                        help="Judge verdict cache outside the source tree")
+    report.add_argument("--judge-concurrency", type=int, default=DEFAULT_CONCURRENCY,
+                        help="Judge requests in flight at once")
     return cli
 
 
@@ -65,6 +94,31 @@ def _runpod(http: httpx.Client, config: Config, endpoint: str) -> RunPodClient:
 
 
 MIN_CONTEXT_TOKENS: Final = 8192
+
+
+SAMPLING_FLAGS: Final = {"temperature": "--temperature", "top_p": "--top-p", "top_k": "--top-k", "min_p": "--min-p",
+                         "presence_penalty": "--presence-penalty", "repeat_penalty": "--repeat-penalty"}
+
+
+def validated_sampling(args: argparse.Namespace) -> dict[str, float]:
+    """The sampling settings to send, each checked against its range; the error names the flag."""
+    sampling: dict[str, float] = {"temperature": getattr(args, "temperature", 0.0)}
+    for name in ("top_p", "top_k", "min_p", "presence_penalty", "repeat_penalty"):
+        value = getattr(args, name, None)
+        if value is not None:
+            sampling[name] = value
+    ranges = {"temperature": ("must be finite and at least 0", lambda v: v >= 0),
+              "top_p": ("must be greater than 0 and at most 1", lambda v: 0 < v <= 1),
+              "top_k": ("must be a whole number, 0 or more", lambda v: v >= 0),
+              "min_p": ("must be between 0 and 1", lambda v: 0 <= v <= 1),
+              "presence_penalty": ("must be finite", lambda v: True),
+              "repeat_penalty": ("must be greater than 0", lambda v: v > 0)}
+    for name, value in sampling.items():
+        rule, holds = ranges[name]
+        whole = name != "top_k" or isinstance(value, int) and not isinstance(value, bool)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not whole or not holds(value):
+            raise BenchmarkError(f"{SAMPLING_FLAGS[name]} {rule}, got {value!r}")
+    return {name: float(value) if name != "top_k" else value for name, value in sampling.items()}
 
 
 def _preflight(backend: OpenAIBackend, expect_model: str | None, max_tokens: int) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
@@ -117,6 +171,9 @@ def benchmark(args: argparse.Namespace) -> int:
     assert items, "dataset loading must yield at least one item"
     tasks = ("stt",)
     max_tokens = config.max_tokens
+    reasoning_effort: str | None = getattr(args, "reasoning_effort", None)
+    sampling = validated_sampling(args)
+    allow_thinking = bool(getattr(args, "allow_thinking", False)) or reasoning_effort is not None
     if args.command == "llm":
         requested = [part.strip() for part in args.tasks.split(",")]
         if not requested or len(requested) != len(set(requested)) or any(t not in TASK_NAMES for t in requested):
@@ -144,11 +201,11 @@ def benchmark(args: argparse.Namespace) -> int:
         if args.command == "stt":
             whisper = WhisperBackend(_runpod(http, config, config.stt_endpoint), args.model or config.stt_model)
         elif backend_name == "runpod":
-            llm = RunPodLLM(_runpod(http, config, config.llm_endpoint), args.model or config.llm_model)
+            llm = RunPodLLM(_runpod(http, config, config.llm_endpoint), args.model or config.llm_model, reasoning_effort, sampling)
         else:
             openai = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
                                    model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
-                                   timeout_s=config.openai_timeout_s, stream=args.stream)
+                                   timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling)
             llm = openai
             served_models, server_props = _preflight(openai, args.expect_model, max_tokens)
         requested_model = args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model)
@@ -157,7 +214,8 @@ def benchmark(args: argparse.Namespace) -> int:
             "format_version": 1, "run_id": directory.name, "label": args.label,
             "series": getattr(args, "series", None) or args.label, "metrics_version": METRICS_VERSION,
             "served_models": served_models, "server_props": server_props,
-            "stream": bool(getattr(args, "stream", False)), "thinking_allowed": bool(getattr(args, "allow_thinking", False)),
+            "stream": bool(getattr(args, "stream", False)), "thinking_allowed": allow_thinking, "reasoning_effort": reasoning_effort,
+            "sampling": sampling if args.command == "llm" else None,
             "created_at": datetime.now(timezone.utc).isoformat(), "backend": backend_name,
             "dataset": str(args.dataset), "dataset_sha256": _fingerprint(items),
             "item_ids": [item.id for item in items], "requested_tasks": list(tasks),
@@ -188,7 +246,8 @@ def benchmark(args: argparse.Namespace) -> int:
                             if task == "stt":
                                 assert whisper is not None and item.audio is not None
                                 generation = whisper.transcribe(item.audio)
-                                metrics = stt_metrics(item.raw_transcript, generation.text)
+                                answer = generation.text
+                                metrics = stt_metrics(item.raw_transcript, answer)
                             else:
                                 assert llm is not None
                                 candidate = cleanup_output if "cleanup" in tasks else getattr(item, "reference_cleaned", None)
@@ -206,16 +265,18 @@ def benchmark(args: argparse.Namespace) -> int:
                                     raise BenchmarkError(f"Server model {generation.model!r} does not match "
                                                          f"--expect-model {args.expect_model!r} (stale worker?)")
                                 evidence = thinking_evidence(generation)
-                                if evidence and not args.allow_thinking:
+                                if evidence and not allow_thinking:
                                     raise BenchmarkError(
                                         f"Reasoning output detected although enable_thinking=false was requested: {evidence}. "
                                         "The chat template ignored the switch; start the server with --jinja and "
                                         "--reasoning-budget 0 (or fix the template), or pass --allow-thinking to record it")
+                                # Only the visible answer is scored and chained; reasoning_content never reaches the text.
+                                answer = visible_answer(generation.text) if allow_thinking else generation.text
                                 if task == "cleanup":
-                                    cleanup_output = generation.text
-                                metrics = score_output(task, item, generation.text)
+                                    cleanup_output = answer
+                                metrics = score_output(task, item, answer)
                                 metrics["thinking_detected"] = evidence is not None
-                            record.update(output=generation.text, server_model=generation.model, metrics=metrics,
+                            record.update(output=answer, server_model=generation.model, metrics=metrics,
                                           performance=performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None))
                         except BenchmarkError as exc:
                             record.update(status="error", error=str(exc))
@@ -237,8 +298,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         if args.command == "report":
+            judge: LeakJudge | None = None
+            if args.leak_judge != "procedural":
+                judge = LeakJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge, concurrency=args.judge_concurrency,
+                                  model=args.judge_model, effort=args.judge_effort)
+            elif args.fresh_judge:
+                raise BenchmarkError("--fresh-judge applies to the LLM judge; use --leak-judge llm or --leak-judge both")
+            if args.allow_mixed_metrics and not args.stored_metrics:
+                raise BenchmarkError("--allow-mixed-metrics applies to --stored-metrics; without it every output is re-scored "
+                                     "with the current metrics and no versions are mixed")
             directory = _new_directory(args.out_dir, "comparison")
-            print(compare_runs(args.results_dirs, directory, baseline=args.baseline, rescore=not args.stored_metrics), end="")
+            print(compare_runs(args.results_dirs, directory, baseline=args.baseline, rescore=not args.stored_metrics,
+                               leak_judge=args.leak_judge, judge=judge,
+                               allow_mixed_metrics=args.allow_mixed_metrics), end="")
             print(f"Rating sheets and comparison: {directory}")
             return 0
         return benchmark(args)
