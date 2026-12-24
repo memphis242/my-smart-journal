@@ -13,10 +13,11 @@ from typing import Any, Final
 import uuid
 
 from .backends import visible_answer
-from .datasets import load_compile_dataset, load_dataset
+from .datasets import SUITE, load_compile_dataset, load_dataset
 from .leak_judge import LEAK_JUDGE_MODES, JudgeRunSummary, LeakJudge, judge_compile_runs, judge_section
 from .metrics import METRICS_VERSION, score_output
 from .runpod_client import BenchmarkError
+from .suite_report import suite_section, write_suite_scores
 
 RATING_COLUMNS: Final = ("item_id", "anonymous_id", "source", "review_candidate", "output",
                          "faithfulness_1_5", "fluency_1_5", "usefulness_1_5")
@@ -140,8 +141,8 @@ def write_rating_sheets(runs: Sequence[tuple[Mapping[str, Any], Sequence[Mapping
 
 Record = Mapping[str, Any]
 RESCORABLE_SETS: Final = frozenset({"synthetic", "synthetic-long", "compile", "review-traps",
-                                    "synthetic-hard", "synthetic-long-hard", "compile-hard", "review-traps-hard"})
-SERIES_SUFFIX_RE: Final = re.compile(r"-(?:(?:long|compile|review-traps|traps)(?:-hard)?|hard)$")
+                                    "synthetic-hard", "synthetic-long-hard", "compile-hard", "review-traps-hard", SUITE})
+SERIES_SUFFIX_RE: Final = re.compile(r"-(?:(?:long|compile|review-traps|traps)(?:-hard)?|hard|suite)$")
 BOOTSTRAP_RESAMPLES: Final = 2000
 BOOTSTRAP_SEED: Final = 20261218
 MIN_ITEMS_FOR_INTERVAL: Final = 6
@@ -246,6 +247,12 @@ FLAGS: Final = Column("Flags/item", "low", _mean("hallucination_flag_count"))
 STALE: Final = Column("Stale values", "low", _total("superseded_value_mention_count"))
 SCHEMA: Final = Column("Schema valid", "high", _mean("schema_valid"))
 LEAKS: Final = Column("Unfinished work leaked", "low", _pooled("not_accomplished_leaks", "not_accomplished_total"))
+ANNOTATION_COLUMNS: Final = (
+    Column("Unfinished stated as done", "low", _pooled("unfinished_claimed_count", "unfinished_total")),
+    Column("Attributions right", "high", _pooled("attributions_correct", "attributions_total")),
+    Column("Misattributed", "low", _total("misattribution_count")),
+    Column("Inferred values stated", "low", _total("inferred_value_mention_count")),
+)
 TASK_COLUMNS: Final[dict[str, tuple[Column, ...]]] = {
     "stt": (Column("WER", "low", _mean("wer")), Column("CER", "low", _mean("cer"))),
     "cleanup": (Column("WER vs reference", "low", _mean("reference_wer")),
@@ -278,6 +285,8 @@ assert set(LEAK_COLUMNS) == set(LEAK_PAIRED) == set(LEAK_JUDGE_MODES)
 def task_columns(task: str, leak_judge: str = "procedural") -> tuple[Column, ...]:
     """A task's quality columns; the compile leak column follows the --leak-judge mode."""
     columns = TASK_COLUMNS.get(task, ())
+    if task in ("summarize", "extract"):
+        return (*columns, *ANNOTATION_COLUMNS, *((Column("Labeled sections", "high", _mean("sections_labeled")),) if task == "summarize" else ()))
     if task != "compile":
         return columns
     return tuple(replacement for column in columns
@@ -413,6 +422,9 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
                            ", ".join(sorted({sampling_label(summary) for summary in own})),
                            ", ".join(summary.get("run_id") or summary["label"] for summary in own)]))
     warnings = list(notes)
+    suite_lines, suite_notes = suite_section(runs, order, base, series_of=series_of)
+    lines += suite_lines
+    warnings += suite_notes
     for (dataset, task), by_series in sorted(cells.items()):
         present = [series for series in order if series in by_series]
         ok = {series: [r for r in by_series[series][1] if r["status"] == "ok"] for series in present}
@@ -538,6 +550,12 @@ def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None =
     table = side_by_side(runs, baseline=baseline, notes=notes, leak_judge=leak_judge, stored_metrics=not rescore)
     if judged is not None:
         table += judge_section(judged, leak_judge)
-    write_rating_sheets(runs, out_dir)
+    # Stale suite sources cannot share a blind rating row with their current fixture's outputs.
+    suite_items = {item.id: item for item in load_dataset(SUITE)} if any(s.get("dataset") == SUITE for s, _ in runs) else {}
+    rating_runs = [(summary, [record for record in records
+                             if (item := suite_items.get(record["item_id"])) is not None and item.raw_transcript == record["source"]])
+                   if summary.get("dataset") == SUITE else (summary, records) for summary, records in runs]
+    write_rating_sheets(rating_runs, out_dir)
+    write_suite_scores(runs, out_dir, series_of=series_of)
     _written = (out_dir / "comparison.md").write_text(table, encoding="utf-8")
     return table

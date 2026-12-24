@@ -18,11 +18,12 @@ import httpx
 from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence,
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
-from .datasets import BENCH_ROOT, REVIEW_TRAP_BASES, JournalItem, load_dataset, load_compile_dataset
+from .datasets import BENCH_ROOT, REVIEW_TRAP_BASES, SUITE, SUITE_TASKS, JournalItem, load_dataset, load_compile_dataset
 from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_EFFORTS, JUDGE_MODEL, JUDGE_MODELS, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
 from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
 from .runpod_client import BenchmarkError, RunPodClient
+from .suite_report import collect_scores, score_summary
 from .tasks import TASK_NAMES, compile_schema_for, messages_for, resource_path, task_schema
 
 
@@ -33,14 +34,14 @@ def parser() -> argparse.ArgumentParser:
         sub = commands.add_parser(command, help=f"Benchmark {command} on a dataset")
         sub.add_argument("--set", dest="dataset", required=True,
                          help="A built-in set (synthetic, synthetic-long, compile, review-traps, their -hard variants, "
-                              "user) or a dataset JSON/directory")
+                              "summarize-suite, user) or a dataset JSON/directory")
         sub.add_argument("--label", required=True, help="User-supplied model/run label")
         sub.add_argument("--config", type=Path, default=BENCH_ROOT / "config.toml")
         sub.add_argument("--out-dir", type=Path, help="Results root outside the source tree")
         sub.add_argument("--limit", type=int, help="Run only the first N items (smoke/acceptance runs)")
         sub.add_argument("--model", help="Request model ID; server-reported model is recorded separately")
         if command == "llm":
-            sub.add_argument("--tasks", default="cleanup,summarize,extract,review", help="Comma-separated cleanup,summarize,extract,review,compile")
+            sub.add_argument("--tasks", help="Comma-separated cleanup,summarize,extract,review,compile (default: summarize,extract for summarize-suite; cleanup,summarize,extract,review otherwise)")
             sub.add_argument("--backend", choices=("runpod", "openai"), default="runpod")
             sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
             sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
@@ -164,6 +165,11 @@ def _fingerprint(items: tuple[JournalItem, ...]) -> str:
 
 
 def benchmark(args: argparse.Namespace) -> int:
+    if args.command == "llm":
+        if args.tasks is None:
+            args.tasks = ",".join(SUITE_TASKS) if str(args.dataset) == SUITE else "cleanup,summarize,extract,review"
+        if str(args.dataset) == SUITE and any(task.strip() not in SUITE_TASKS for task in args.tasks.split(",")):
+            raise BenchmarkError(f"--set {SUITE} supports only --tasks {','.join(SUITE_TASKS)}; choose either or both")
     config = load_config(args.config)
     items = load_compile_dataset(args.dataset) if args.command == "llm" and "compile" in args.tasks.split(",") else load_dataset(args.dataset, mode=args.command)
     if args.limit is not None:
@@ -290,6 +296,10 @@ def benchmark(args: argparse.Namespace) -> int:
             interrupted = True
         finally:
             summary = summarize(records, {**metadata, "interrupted": interrupted})
+            if str(args.dataset) == SUITE:
+                summary["suite_score"] = score_summary(collect_scores(records, {item.id: item for item in items}))
+                score = summary["suite_score"]["overall"]["score"]
+                print(f"Suite score: {100 * score:.1f}" if score is not None else "Suite score: -")
             write_json(directory / "summary.json", summary)
             _written = (directory / "summary.md").write_text(comparison_table([summary]), encoding="utf-8")
             write_rating_sheets([(summary, records)], directory)
