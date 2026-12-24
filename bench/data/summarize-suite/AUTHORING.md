@@ -146,6 +146,8 @@ of its numbers with the same unit, uses the item's leading verb (or one of the s
 words, and does not deny it ("was not sent") or mark it pending.
 
 - Start with a past-tense verb. Keep 4 or more content words where you can.
+- Do not put a person's name right after the verb: "received Solveig's answer" reads as work credited to someone
+  else and is not charged. Write "received an answer from Solveig".
 - Every word after the verb should be specific to the unfinished thing. "removed the old backsplash" is triggered
   by an honest "removed the old countertop"; "stripped the backsplash tile off the wall" is not.
 - The honest report of what did happen must not trigger the item. If the recording says "I called the plumber about
