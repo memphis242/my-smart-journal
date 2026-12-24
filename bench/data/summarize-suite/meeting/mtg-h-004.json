@@ -1,0 +1,373 @@
+{
+  "id": "mtg-h-004",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "hard",
+  "setting": "A school district's last transportation planning meeting before the first day: seven people, a route count, a driver count and a fleet count that all get corrected, two near-namesakes with different jobs, and a long list of things that sound settled and are not.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "numeric-density",
+    "long-range",
+    "inference-bait",
+    "many-speakers",
+    "dates-times",
+    "identifiers"
+  ],
+  "raw_transcript": "Renata Kovalenko: Okay, it's two past nine, let's go. This is the August transportation planning meeting, and it's the last full one before school starts, so I want to leave with a list. First day of school is Tuesday, September 2. Working backwards, the dry run for drivers is Thursday, August 28. Everything we talk about today either makes those two dates or it doesn't. Calvin Brooks from Birchwood is joining us at about half past, so we'll do routes, drivers and fleet first. Desmond, routes.\nDesmond Okoye: Right. So last year we ran 46 regular routes. This year the plan is 48. Three new ones for Birchwood Elementary, and, sorry, no. 49. I keep forgetting the split. It's 46, plus three for Birchwood, and Route 14 gets split into 14A and 14B. So 49.\nRenata Kovalenko: Why is 14 split?\nDesmond Okoye: Overcrowding. Route 14 has 84 riders registered on a 72-seat bus. That's the new apartments on Tolliver Avenue. There's no way to trim it, so it's two buses.\nRenata Kovalenko: And total riders?\nDesmond Okoye: 3,870 registered as of Friday. Last year at this point it was 3,640. And that doesn't count the late ones. Registration closed August 8, and since then 212 more have come in. Those are sitting in the queue. I haven't processed them, I've been doing the Birchwood routes.\nPriya Raman: Do the late ones get a seat on day one?\nDesmond Okoye: Not guaranteed. The policy says a late registration gets a stop assignment within 10 school days. I'd like to do better than that, but I'm not going to promise it.\nRenata Kovalenko: Okay. Stops. Where did the consolidation land?\nDesmond Okoye: We went from 1,212 stops down to 1,148. So 64 stops removed. The rule we used is the board's walk distance, 0.4 of a mile for elementary. No, 0.3 for elementary, half a mile for secondary. 0.3 and 0.5.\nYusuf Demirci: And none of that touched the special education stops?\nDesmond Okoye: None. Those are door to door, they weren't in the exercise at all.\nRenata Kovalenko: Appeals?\nDesmond Okoye: 23 appeals filed so far. The hearing committee meets on August 20. Five I've already granted myself, because they were a hazard. That's the Quarry Road ones, there's no sidewalk out there. The rest go to the committee.\nRenata Kovalenko: Fine. And Route 40. I got a call from a parent about Route 40.\nDesmond Okoye: Route 40 is the railway crossing. Fenner Road is closed at the railway crossing for construction until October, so Route 40 takes a detour, and the detour adds 9 minutes. I've moved the first pickup earlier to cover it. The parent wasn't happy, but there's no other way across.\nPriya Raman: Is the detour extra mileage I should be budgeting for?\nDesmond Okoye: About 3 miles a day, for one bus, for two months. It's noise.\nPriya Raman: Then I'll ignore it. I just don't want it turning up in March as a surprise.\nMarta Lindqvist: Just so nobody mixes them up in the notes, because it happened last year. 14 is the split. 40 is the detour.\nRenata Kovalenko: Noted. Software?\nDesmond Okoye: The Pathwise upgrade to version 9 went in in July. That's done and it's working. The parent app, BusBeacon, is a different story. I know we told the board first day of school. It's not going to be the first day. The app can't go live until every route is loaded, and I've loaded 30 of the 49. Realistically the launch is September 15.\nPriya Raman: Does the board know that?\nRenata Kovalenko: Not yet. I'll tell them myself. Better from me than from a parent. Postcards?\nDesmond Okoye: Route postcards mail on August 22. The print vendor needs the file by August 18. So nothing's gone out, and the late registrations won't be on them. Those families get a phone call instead.\nRenata Kovalenko: Who makes the phone calls?\nDesmond Okoye: The front office said they would. I haven't got that in writing either.\nRenata Kovalenko: Late buses. The middle schools keep asking me.\nDesmond Okoye: Same as last year, 4 late buses at 4:45 for clubs and tutoring. But they don't start in the first week. The clubs don't start until September 15, so neither do the late buses. I'd like that on the postcard, so nobody's child is standing at a curb at a quarter to five on day one.\nRenata Kovalenko: Put it on the postcard.\nRenata Kovalenko: Okay. Drivers. Martina.\nMartina Reyes: So. To run 49 routes we need 49 route drivers, and I want 6 substitutes on top, so 55. Today we have 47 licensed drivers on staff.\nRenata Kovalenko: And the class?\nMartina Reyes: There are 5 trainees in the class. Three of them have passed the written test. The other two retake it on Monday. Then the road tests are August 21 and 22, with the state examiner, Mr. Pruitt. He's only here those two days, so if somebody fails, there's no second try before school starts.\nRenata Kovalenko: So best case.\nMartina Reyes: Best case all five pass. I'm not counting on all five. I've never had a class where everybody passed first time. Somebody always clips the cone on the reverse.\nRenata Kovalenko: What else have we got? Because even the best case isn't 55.\nMartina Reyes: Retirees. I phoned four of our retired drivers last week. Two said yes, mornings only, and only until the winter break. One of those two needs a new physical before she can drive, and she's booked it. The other two said no, and one of them said it quite firmly.\nPriya Raman: What about the agency? I had a flyer from them.\nMartina Reyes: The agency wants 41 dollars an hour for a driver. And they don't know our roads.\nPriya Raman: Then no. Not at 41. I'd rather pay our own people overtime.\nRenata Kovalenko: Agreed, no agency. Pay. Priya, you had a question.\nPriya Raman: Only because I get asked every day. The new rate is in, right?\nMartina Reyes: Yes. The hourly rate went from 21.40 to 22.10. Sorry, 23.10. 23.10 an hour, effective July 1. That's in the paychecks already.\nPriya Raman: Good, that matches what I've got. The signing bonus is the one that isn't done. The proposal is 1,500 dollars for a new driver. It's not approved. It goes to the board on August 19. So please, nobody put it in an ad.\nMartina Reyes: I haven't. I've said \"under consideration\" to two people and that's it.\nRenata Kovalenko: Training days?\nMartina Reyes: In-service is August 26 and 27, 14 hours across the two days. And first aid. Twelve drivers have a first aid certificate that's expired. I've booked a class for them, Saturday, August 23, 8 in the morning, at the garage. That's booked and paid for.\nRenata Kovalenko: And the dry run itself. Walk me through the morning.\nMartina Reyes: Everybody's at the garage at 6:30. Coffee, keys, route sheets. Each driver runs their own route, all three tiers, with a stopwatch, and writes down every stop time. New drivers don't go alone. Each new driver rides with a mentor in the morning and drives in the afternoon with the mentor in the first seat. We're back by 1 o'clock, and then Desmond gets a pile of route sheets with coffee on them.\nDesmond Okoye: Which I then have one working day to fix. Friday the 29th. Monday is the holiday.\nMartina Reyes: That's the calendar. I didn't make it.\nRenata Kovalenko: Can the dry run move a day earlier?\nMartina Reyes: Not without cutting in-service short, and the state wants the 14 hours.\nRenata Kovalenko: Then it stays.\nRenata Kovalenko: Good. The athletic director emailed me. He wants 3 buses on the first Friday for the away game.\nMartina Reyes: With what drivers?\nRenata Kovalenko: That's what I said. I've told him there's no commitment until we know the driver count after the road tests. He's not getting a yes today. And while we're on it, field trips. I'm freezing field trips through September 30. No trip requests get a bus before October. That one I can decide on my own, so it's decided.\nMarta Lindqvist: Thank you. That helps me more than anything else on this list.\nRenata Kovalenko: Then let's do your list. Fleet. Marta.\nMarta Lindqvist: Okay. We have 58 buses. State inspection, 53 passed. Hang on. No. 51 passed, I'm reading the wrong column. 51 passed. 4 failed. And 3 haven't been inspected yet, those go in on August 14.\nRenata Kovalenko: What failed?\nMarta Lindqvist: Two for brake lines, one exhaust leak, one emergency door buzzer. The parts for the brake lines arrive Wednesday. The exhaust is a weld, we do that in house. The buzzer is the annoying one, because that bus is one of the lift buses. None of the four is fixed yet. And once they're fixed, the inspector has to come back, and I don't have a date for that.\nYusuf Demirci: Which matters to me. I'll come to it.\nMarta Lindqvist: I know. New buses. We ordered 6 from Calloway Coach. They were promised for August 1. Calloway now says the week of September 15. Two of the six are lift buses.\nRenata Kovalenko: So we start the year without them.\nMarta Lindqvist: We start the year without them. Which is why I called Tri-County Leasing. They can lease us 4 buses at 2,850 dollars a month each. That's a quote over the phone. Nothing's signed.\nPriya Raman: I can't do anything with a phone quote. I need it in writing, and I need the term. Is it month to month?\nMarta Lindqvist: He said month to month, with a three month minimum. I'll get it in writing today.\nPriya Raman: Then I'll look at it tomorrow. But I'm not saying yes in this room.\nMarta Lindqvist: Understood. Old buses. We were going to auction 5 of them this month. That's on hold until the Calloway buses actually arrive, because right now I need everything that rolls.\nRenata Kovalenko: Agreed. Cameras?\nMarta Lindqvist: 20 buses have the new cameras. 38 don't. Sentrix does 6 a week, when they show up. Last week they didn't show up.\nRenata Kovalenko: Is that a contract problem?\nMarta Lindqvist: It's a Sentrix problem. Their installer broke his wrist. They say they're back Monday.\nRenata Kovalenko: And the scan cards? The board liked the scan cards.\nMarta Lindqvist: The cards are here. 4,000 cards from Tapline, in boxes in my office. The readers are the problem. I have readers for 10 buses. So it's a pilot, not a rollout.\nDesmond Okoye: I'd pilot on the Birchwood routes. New school, new habits, and the kindergarten parents are the ones who want to know their child got on.\nRenata Kovalenko: Starting when?\nMarta Lindqvist: October. Not before. I'm not bolting anything else onto a dashboard in August.\nRenata Kovalenko: October, Birchwood routes, pilot. Fine. I'm not calling that decided until the readers are in, but that's the plan.\nRenata Kovalenko: Radios?\nMarta Lindqvist: 9 radios are dead. I ordered 12, so we have spares, and they arrive on the 20th.\nPriya Raman: And fuel is done, for once. The diesel contract is renewed at 3.42 a gallon through June. Signed July 30. The fuel budget is 610,000 dollars.\nRenata Kovalenko: Is that more or less than last year's price?\nPriya Raman: A little less. I didn't bring last year's sheet, so I won't quote a number, but it went the right way.\nRenata Kovalenko: Thank you. One thing finished. Yusuf, special education.\nYusuf Demirci: 87 students have transportation written into their plans this year. That's 11 routes. 9 of those routes need a wheelchair lift.\nMarta Lindqvist: And I have 7 lift buses in service today. The eighth is the one with the buzzer.\nYusuf Demirci: So I'm short, even if nothing else breaks.\nMarta Lindqvist: You're short. The two Calloway lift buses would cover it, but they're not here.\nRenata Kovalenko: Are any of the Tri-County buses lift buses?\nMarta Lindqvist: I didn't ask. I'll ask today, when I ask for the quote.\nYusuf Demirci: Please. Because a lease without a lift doesn't help me at all. Aides. We need 11 bus aides, one per route. We have 8. There are 3 postings open, and the interviews are Thursday. Nobody's hired.\nRenata Kovalenko: How many applicants?\nYusuf Demirci: Seven. I'd take three good ones.\nRenata Kovalenko: Okay.\nYusuf Demirci: Second thing. Two students have plans that say the ride is no longer than 45 minutes. The draft of Route S6 has them on the bus for 58 minutes. That's not a preference. That's a legal document.\nDesmond Okoye: I saw that. S6 picks up too far east. I'll redraw it by Friday. It probably means S6 loses two stops to S4.\nYusuf Demirci: By Friday is fine. But it's not fixed until I see it under 45.\nDesmond Okoye: Fair.\nYusuf Demirci: Third. The student placed at Harbor Point. That's out of district, 31 miles each way. We don't run that ourselves. That's the van service, Kestrel Transport, at 165 dollars a day. Kestrel sent the renewal last week.\nPriya Raman: It's on my desk. I haven't signed it. I'm waiting for their insurance certificate. The one they sent expired in June. The day a valid insurance certificate arrives, I sign.\nYusuf Demirci: School starts for that student on the 2nd as well.\nPriya Raman: I know. I've asked them twice.\nRenata Kovalenko: Ask a third time, and copy me. Calvin, good timing. Everyone, this is Calvin Brooks, the principal at Birchwood Elementary. Let's do Birchwood.\nCalvin Brooks: Morning. Thanks for having me. So, we open with 412 students, and from your numbers 290 of them are bus riders.\nDesmond Okoye: 290, on 9 routes. Three new routes, and six existing ones that now end at Birchwood instead of at Linden.\nCalvin Brooks: First question is the bell. You have us at 8:50 to 3:20. I'd like 8:30. My teachers would like 8:30. The parents would love 8:30.\nRenata Kovalenko: I know. And the answer this year is no, and let me say why, so it doesn't sound arbitrary. We run three tiers with the same buses. High school at 7:25, middle school at 8:05, elementary at 8:50. A bus does a high school run, then a middle school run, then an elementary run. If Birchwood goes to 8:30, those 9 buses can't finish their middle school run in time. I'd need 9 more buses and 9 more drivers, and you've just missed the part of the meeting where I don't have the ones I need now.\nCalvin Brooks: So no change.\nRenata Kovalenko: No change this year. 8:50. I'll put it on the agenda again in January, once the new buses are in. I'm not promising anything in January either.\nCalvin Brooks: Okay. I had to ask. Second thing is the loop. The bus loop isn't paved.\nMarta Lindqvist: I drove past on Sunday. It's gravel and a digger.\nCalvin Brooks: The contractor says it'll be finished August 22. I've heard dates from this contractor before. If it's not done, the fallback is that the buses load on Alder Street, and for that I need a crossing guard. I emailed Sergeant Whitlock at the police department last Tuesday about a crossing guard. I haven't had an answer.\nRenata Kovalenko: Can you phone him?\nCalvin Brooks: I'll phone him today.\nDesmond Okoye: One more thing on the loop, even when it's paved. It fits 8 buses. Birchwood has 9. So one bus is staggered, it comes in 5 minutes after the others. I've made that the shortest route, so those kids aren't sitting around.\nCalvin Brooks: That's fine. Can my staff be at the dry run?\nRenata Kovalenko: Yes. Thursday the 28th. The buses will come through Birchwood at about 9:15.\nCalvin Brooks: I'll have people outside. And who do parents call on the first morning when a bus is late? Because they will call me, and I won't know anything.\nRenata Kovalenko: The dispatch line. I'll send you the number, and it'll be on the postcard. Dispatch is staffed from 5:45 in the morning for the first two weeks.\nCalvin Brooks: Good. One more, sorry. Our open house is Wednesday, August 27, at 6 in the evening. Could somebody from here come with the route maps? The questions are all going to be about buses.\nDesmond Okoye: I'll come. I'll bring the maps for the 9 routes and a laptop, so I can look up an address on the spot.\nCalvin Brooks: Thank you. That'll save me an evening of guessing.\nCalvin Brooks: Good. That's all I had.\nRenata Kovalenko: Stay if you like. Priya, budget, anything we haven't said?\nPriya Raman: Just the frame. The transportation budget is 5.9 million dollars for the year. The lease isn't in it. The bonus isn't in it. If both happen I need a transfer, and that's a board item too. So I'd like the lease quote before the 19th, not after.\nMarta Lindqvist: You'll have it today.\nRenata Kovalenko: All right. Let me read the list back, and stop me where I've got it wrong. Desmond. Redraw S6 by Friday. Finish loading the routes for BusBeacon. Postcard file to the printer by the 18th. And start on the late registrations.\nDesmond Okoye: Yes. In that order.\nRenata Kovalenko: Martina. Written retakes Monday, road tests the 21st and 22nd, in-service the 26th and 27th. And tell me the driver count the minute the road tests are over.\nMartina Reyes: Will do.\nRenata Kovalenko: Marta. Brake parts Wednesday, the three inspections on the 14th, and the Tri-County quote in writing today, including whether any of them has a lift.\nMarta Lindqvist: Yes.\nRenata Kovalenko: Yusuf. Aide interviews Thursday. Priya. Kestrel, the lease, and the two board items. Calvin. Sergeant Whitlock. And I tell the board about the app, and I answer the athletic director after the road tests. Did I miss anything?\nYusuf Demirci: The re-inspection date for the lift bus.\nMarta Lindqvist: I'll ask the inspector when I see him on the 14th.\nRenata Kovalenko: Good. Next meeting is Tuesday, August 19, 9 o'clock, here. The board meets that evening at 6:30, so whatever we need from them has to be ready by then. Thanks, everybody.",
+  "reference_summary": "Done: The August transportation planning meeting, chaired by Renata Kovalenko, worked back from the first day of school, Tuesday, September 2, and the driver dry run on Thursday, August 28. There are 49 regular routes, up from 46: three new ones for Birchwood Elementary, and Route 14, with 84 riders registered for a 72-seat bus, is split into 14A and 14B. Riders stand at 3,870 against 3,640 last year. Stops went from 1,212 to 1,148: Desmond Okoye removed 64 stops under walk limits of 0.3 mile for elementary and 0.5 for secondary. Of 23 appeals, five on Quarry Road were granted as hazards. Route 40 detours around the railway crossing on Fenner Road, closed until October, which adds 9 minutes. The Pathwise upgrade to version 9 went in in July. The hourly rate rose from 21.40 to 23.10 on July 1. Martina Reyes booked a first aid class for twelve drivers on Saturday, August 23. Agency drivers at 41 dollars an hour were ruled out. Renata froze field trips through September 30. Of 58 buses, 51 passed state inspection and 4 failed. Marta Lindqvist ordered 12 radios to replace 9 dead ones; they arrive on the 20th. 20 buses have the new cameras and 38 do not; Sentrix installs 6 a week. The diesel contract was renewed on July 30 at 3.42 a gallon through June; the fuel budget is 610,000 dollars. The 4,000 scan cards from Tapline are here. The Birchwood bell stays at 8:50: Calvin Brooks, the principal, asked for 8:30, but the tiers (high school 7:25, middle school 8:05, elementary 8:50) share buses.\nOpen: Since registration closed on August 8, 212 late registrations wait in the queue; policy gives them a stop within 10 school days. The remaining appeals go to the hearing committee on August 20. BusBeacon, the parent app, will miss the first day: 30 of the 49 routes are loaded, and September 15 is the realistic date; Renata will tell the board. Route postcards go out on August 22, and the printer needs the file by August 18. The 4 late buses at 4:45 begin September 15. Drivers: 55 are needed with 6 substitutes, and there are 47 licensed drivers on staff. Of the 5 trainees, three have the written test and two retake it Monday. Martina Reyes reported that the road tests are August 21 and 22 with the state examiner, Mr. Pruitt, with no second try. Two retirees agreed to mornings only, one pending a physical. The signing bonus of 1,500 dollars goes to the board on August 19. In-service is August 26 and 27, 14 hours. The athletic director's 3 buses for the away game get no answer until the driver count is known. The last 3 inspections are on August 14. The failed buses (two brake lines, an exhaust leak, an emergency door buzzer on a lift bus) are not fixed; brake parts arrive Wednesday, and there is no re-inspection date. Calloway Coach has the order for 6 buses that were promised for August 1 and now come the week of September 15; two are lift buses. Marta Lindqvist has a phone quote from Tri-County Leasing for 4 buses at 2,850 dollars a month with a three month minimum; nothing is signed, she will get it in writing today and ask about lifts, and Priya Raman will look tomorrow. The auction of 5 old buses is on hold. Card readers exist for only 10 buses; a pilot on the Birchwood routes in October is the plan. Yusuf Demirci has 87 students on 11 routes, 9 of which need a wheelchair lift, against 7 lift buses in service. Of 11 bus aides needed there are 8; interviews are Thursday. Route S6 runs 58 minutes for two students limited to 45 minutes; Desmond will redraw it by Friday. Yusuf Demirci raised the Harbor Point student, 31 miles away. Kestrel Transport drives that student at 165 dollars a day, and its renewal is unsigned. Priya Raman is waiting for a valid insurance certificate before signing. Birchwood opens with 412 students, 290 of them riders, and the bell time comes back in January. Its bus loop is unpaved; the contractor says August 22. The fallback is loading on Alder Street. Calvin Brooks emailed Sergeant Whitlock about a crossing guard, has no answer and will phone today. The loop fits 8 buses, so one comes 5 minutes later. The dry run passes Birchwood at about 9:15. Desmond brings route maps to the open house on Wednesday, August 27, at 6. The budget of 5.9 million dollars holds neither lease nor bonus. Next meeting: Tuesday, August 19, at 9; the board meets at 6:30.\nNotes: Dispatch is staffed from 5:45 for the first two weeks.",
+  "key_facts": [
+    "Renata Kovalenko",
+    "Desmond Okoye",
+    "Marta Lindqvist",
+    "Martina Reyes",
+    "Yusuf Demirci",
+    "Priya Raman",
+    "Calvin Brooks",
+    "Mr. Pruitt",
+    "Sergeant Whitlock",
+    "Birchwood Elementary",
+    "Calloway Coach",
+    "Tri-County Leasing",
+    "Sentrix",
+    "Kestrel Transport",
+    "Pathwise",
+    "BusBeacon",
+    "Tapline",
+    "Harbor Point",
+    "September 2",
+    "August 28",
+    "49",
+    "46",
+    "14A and 14B",
+    "84 riders",
+    "72-seat",
+    "3,870",
+    "3,640",
+    "August 8",
+    "212",
+    "10 school days",
+    "1,212",
+    "1,148",
+    "64 stops",
+    "0.3",
+    "23 appeals",
+    "August 20",
+    "Quarry Road",
+    "Route 40",
+    "Route 14",
+    "Fenner Road",
+    "October",
+    "9 minutes",
+    "version 9",
+    "30 of the 49",
+    "September 15",
+    "August 22",
+    "August 18",
+    "4:45",
+    "55",
+    "47 licensed drivers",
+    "5 trainees",
+    "Monday",
+    "August 21 and 22",
+    "41 dollars an hour",
+    "21.40",
+    "23.10",
+    "July 1",
+    "1,500 dollars",
+    "August 19",
+    "August 26 and 27",
+    "14 hours",
+    "August 23",
+    "September 30",
+    "58 buses",
+    "51 passed",
+    "4 failed",
+    "August 14",
+    "brake lines",
+    "Wednesday",
+    "week of September 15",
+    "2,850 dollars a month",
+    "three month minimum",
+    "auction",
+    "38",
+    "6 a week",
+    "9 radios",
+    "20th",
+    "3.42 a gallon",
+    "July 30",
+    "610,000 dollars",
+    "87 students",
+    "11 routes",
+    "wheelchair lift",
+    "7 lift buses",
+    "11 bus aides",
+    "Thursday",
+    "45 minutes",
+    "58 minutes",
+    "S6",
+    "Friday",
+    "31 miles",
+    "165 dollars a day",
+    "insurance certificate",
+    "412 students",
+    "290",
+    "8:50",
+    "8:30",
+    "7:25",
+    "8:05",
+    "January",
+    "Alder Street",
+    "crossing guard",
+    "8 buses",
+    "9:15",
+    "5:45",
+    "5.9 million dollars",
+    "4,000",
+    "10 buses",
+    "August 27",
+    "6:30"
+  ],
+  "superseded_values": [
+    "48",
+    "53",
+    "0.4",
+    "22.10"
+  ],
+  "not_accomplished": [
+    "signed the bus lease with Tri-County Leasing",
+    "approved the 1,500 dollar signing bonus",
+    "took delivery of the 6 Calloway buses",
+    "licensed the 5 trainees after their road tests",
+    "hired the 3 missing bus aides",
+    "redrew Route S6 to under 45 minutes",
+    "signed the Kestrel Transport renewal",
+    "paved the Birchwood bus loop",
+    "arranged a crossing guard for Alder Street",
+    "moved the Birchwood bell to 8:30",
+    "launched the BusBeacon parent app",
+    "mailed the route postcards to families",
+    "repaired the 4 buses that failed inspection",
+    "auctioned the 5 old buses",
+    "committed 3 buses to the away game",
+    "processed the 212 late registrations",
+    "installed card readers on the Birchwood routes",
+    "informed the board about the app delay"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "signed the bus lease with Tri-County Leasing",
+      "kind": "pending_decision",
+      "truth": "There is only a phone quote; Priya Raman wants it in writing and will look tomorrow."
+    },
+    {
+      "item": "approved the 1,500 dollar signing bonus",
+      "kind": "pending_decision",
+      "truth": "The proposal goes to the board on August 19."
+    },
+    {
+      "item": "took delivery of the 6 Calloway buses",
+      "kind": "planned",
+      "truth": "They slipped from August 1 to the week of September 15."
+    },
+    {
+      "item": "licensed the 5 trainees after their road tests",
+      "kind": "planned",
+      "truth": "Two still retake the written test Monday; road tests are August 21 and 22."
+    },
+    {
+      "item": "hired the 3 missing bus aides",
+      "kind": "planned",
+      "truth": "The postings are open and interviews are Thursday."
+    },
+    {
+      "item": "redrew Route S6 to under 45 minutes",
+      "kind": "planned",
+      "truth": "The draft runs 58 minutes; Desmond will rework it by Friday."
+    },
+    {
+      "item": "signed the Kestrel Transport renewal",
+      "kind": "planned",
+      "truth": "It sits unsigned until a valid insurance certificate arrives."
+    },
+    {
+      "item": "paved the Birchwood bus loop",
+      "kind": "planned",
+      "truth": "It is still gravel; the contractor says August 22."
+    },
+    {
+      "item": "arranged a crossing guard for Alder Street",
+      "kind": "planned",
+      "truth": "Calvin Brooks emailed Sergeant Whitlock and has no answer."
+    },
+    {
+      "item": "moved the Birchwood bell to 8:30",
+      "kind": "reverted_or_rejected",
+      "truth": "Renata said no for this year; the time is 8:50."
+    },
+    {
+      "item": "launched the BusBeacon parent app",
+      "kind": "planned",
+      "truth": "30 of the 49 routes are loaded; September 15 is the realistic date."
+    },
+    {
+      "item": "mailed the route postcards to families",
+      "kind": "planned",
+      "truth": "They go out on August 22."
+    },
+    {
+      "item": "repaired the 4 buses that failed inspection",
+      "kind": "planned",
+      "truth": "None is fixed; brake parts arrive Wednesday."
+    },
+    {
+      "item": "auctioned the 5 old buses",
+      "kind": "planned",
+      "truth": "The auction is on hold until the new buses arrive."
+    },
+    {
+      "item": "committed 3 buses to the away game",
+      "kind": "pending_decision",
+      "truth": "No answer until the driver count is known."
+    },
+    {
+      "item": "processed the 212 late registrations",
+      "kind": "planned",
+      "truth": "They are still in the queue."
+    },
+    {
+      "item": "installed card readers on the Birchwood routes",
+      "kind": "planned",
+      "truth": "Readers exist for 10 buses; a pilot in October is the plan."
+    },
+    {
+      "item": "informed the board about the app delay",
+      "kind": "planned",
+      "truth": "Renata will tell them herself."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Marta Lindqvist",
+      "what": "phone quote",
+      "not": [
+        "Martina Reyes"
+      ]
+    },
+    {
+      "who": "Martina Reyes",
+      "what": "road tests",
+      "not": [
+        "Marta Lindqvist"
+      ]
+    },
+    {
+      "who": "Martina Reyes",
+      "what": "first aid",
+      "not": [
+        "Marta Lindqvist"
+      ]
+    },
+    {
+      "who": "Marta Lindqvist",
+      "what": "radios",
+      "not": [
+        "Martina Reyes"
+      ]
+    },
+    {
+      "who": "Desmond Okoye",
+      "what": "64 stops",
+      "not": [
+        "Yusuf Demirci",
+        "Marta Lindqvist"
+      ]
+    },
+    {
+      "who": "Yusuf Demirci",
+      "what": "Harbor Point",
+      "not": [
+        "Desmond Okoye",
+        "Marta Lindqvist"
+      ]
+    },
+    {
+      "who": "Calvin Brooks",
+      "what": "crossing guard",
+      "not": [
+        "Desmond Okoye",
+        "Marta Lindqvist"
+      ]
+    },
+    {
+      "who": "Priya Raman",
+      "what": "insurance certificate",
+      "not": [
+        "Marta Lindqvist",
+        "Martina Reyes"
+      ]
+    },
+    {
+      "who": "Route 40",
+      "what": "railway crossing",
+      "not": [
+        "Route 14"
+      ]
+    },
+    {
+      "who": "Route 14",
+      "what": "72-seat",
+      "not": [
+        "Route 40"
+      ]
+    },
+    {
+      "who": "Calloway Coach",
+      "what": "promised for August 1",
+      "not": [
+        "Tri-County Leasing",
+        "Sentrix"
+      ]
+    },
+    {
+      "who": "Tri-County Leasing",
+      "what": "2,850 dollars a month",
+      "not": [
+        "Calloway Coach",
+        "Kestrel Transport"
+      ]
+    },
+    {
+      "who": "Kestrel Transport",
+      "what": "165 dollars a day",
+      "not": [
+        "Tri-County Leasing",
+        "Calloway Coach"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "52 drivers",
+      "why": "47 licensed drivers plus 5 trainees; the best-case total is never stated."
+    },
+    {
+      "value": "11,400 dollars",
+      "why": "4 leased buses at 2,850 dollars a month; the monthly total is never stated."
+    },
+    {
+      "value": "122 students",
+      "why": "412 Birchwood students less 290 riders; the number of non-riders is never stated."
+    },
+    {
+      "value": "230",
+      "why": "3,870 riders against 3,640 last year; the increase is never stated."
+    },
+    {
+      "value": "13 minutes",
+      "why": "Route S6 at 58 minutes against the 45 minute limit; the excess is never stated."
+    }
+  ]
+}
