@@ -1,0 +1,157 @@
+{
+  "id": "mtg-p-023",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "plain",
+  "setting": "Five university chemistry colleagues discuss thin-film results, equipment availability, inventory, teaching and a methods poster at their weekly lab meeting.",
+  "challenges": [
+    "attribution",
+    "status",
+    "dates-times",
+    "numeric-density"
+  ],
+  "raw_transcript": "Aigerim Sadykova: Is that my mug under the notebook? Yes, thank you. Right, weekly meeting, Monday 2027-10-04. We can stay at this end of the bench; I don't think we need the projector. Dilshod, show us the films first, then Olena can rescue my calendar. I'm Aigerim Sadykova, principal investigator here at Larchbridge University, for the recording. We have a visitor using the notes later and apparently all my recordings begin in the middle of a sentence.\nDilshod Yuldashev: I'm Dilshod Yuldashev, doctoral researcher, and these are the Amberglass films. Please don't pick up the uncovered one. It isn't dangerous, I just finally got a photograph without a fingerprint. I prepared 18 films in series AG-24, all from batch C7. Of those, 12 films have been measured and 6 films are waiting. The coating thickness was 0.40 millimeters. They dried at 60 degrees Celsius for 3 hours. That's what the preparation sheet says, not a temperature I'm guessing from how warm the tray felt.\nNino Gelashvili: And it was before the oven problem?\nDilshod Yuldashev: Yes. Before. I finished that drying run before the display discrepancy was found. I haven't put anything else in since the notice went up.\nOlena Kravets: Good. We'll come back to that. Show the traces.\nDilshod Yuldashev: The absorption peak is at 428 nanometers. These particular repeat readings are 0.61 absorbance units, 0.63 absorbance units and 0.62 absorbance units. I recorded the mean as 0.62 absorbance units. I'm not calling that a property of every film we will ever make. This is the same batch, and the repeats are a repeatability check within that batch. The room was at 21 degrees Celsius when I measured them. The 3 blank slides were clean in the scans. There isn't a blank peak under this peak.\nAigerim Sadykova: When you say clean, you mean no feature there in the blank scans, not somebody has chemically certified the glass.\nDilshod Yuldashev: Exactly. That's all I mean. I put the blank scans beside the raw spectra in Glassbook. I haven't subtracted a made-up background or cropped the little shoulder off the plot. The raw files are there as they came from LumenScan, and the plotted view is a separate file.\nArman Beketov: Can you zoom that edge? The film in my tray had a pale strip down the side. I thought it was supposed to be uniform.\nDilshod Yuldashev: This one has a visible edge too. We haven't established whether that's coating variation or how the light hits the edge in the photograph. I can add 2 photographs of the coating edges during the next measurement slot. That would at least let us compare what we measured with what it looked like. It won't turn a photo into a thickness map.\nAigerim Sadykova: Yes, add those. And the poster needs that modest language. We have a promising observation from a batch. We don't have a stability result. No external performance claim from this meeting. We haven't done an aging series, and I don't want a title that sounds as though we have.\nArman Beketov: Is my conductivity set useful for the poster, then?\nAigerim Sadykova: Tell us what you actually have before we decide.\nArman Beketov: Arman Beketov, master's student. I took 9 conductivity measurements. I excluded 2 outliers because the clip was loose; I wrote that reason beside the readings. That leaves 7 retained measurements. I haven't calculated a final conductivity result. I wanted somebody to check the clip before I reran it, because moving it with my finger changed the reading and that didn't seem like a thing to average away.\nNino Gelashvili: It isn't. I'm Nino Gelashvili, research technician, and I can supervise the repeat. Wednesday, 2027-10-06, at 14:00. We'll inspect the clip and repeat the measurements with the setup recorded. No new synthesis for that session. You have enough material from the existing films. Bring the notebook with the rejected readings still visible, please.\nArman Beketov: I haven't deleted them.\nNino Gelashvili: Good. I wasn't accusing you. I mean bring that page, not just the tidy table. It helps to see what happened when the contact moved.\nOlena Kravets: And don't put the conductivity files over the optical files just because the sample names match. Different measurement folders under the same sample record. Glassbook can hold both. We're all using the same notebook, but that doesn't mean every instrument exports the same kind of file.\nDilshod Yuldashev: I've already made the optical folder. I'll show you where it is after the meeting, Arman. The sample ledger is linked there too, so we don't have to guess which edge photograph belongs to which film.\nAigerim Sadykova: Thanks. Olena, can we measure the remaining films tomorrow? I saw a service notice and thought we might have lost the slot.\nOlena Kravets: The notice was for Drywell, the oven. LumenScan is available. I'm Olena Kravets, instrument specialist. I completed the lamp check; it's at 312 hours, and the next service threshold is 500 hours. The interlock is functioning. I updated the booking sheet for Tuesday, 2027-10-05, starting at 09:00 and ending at 11:00. That's Dilshod's slot for the remaining films, including those edge photographs. Please don't arrive with a new batch and expect to do that as well. This slot is for finishing the existing set.\nDilshod Yuldashev: Just the remaining set. Fine. Is the blank holder still in the drawer?\nOlena Kravets: Yes, wrapped and labeled. Leave it there afterward. The service threshold isn't a claim that the lamp will fail at that hour. It's when we schedule the service. I say that because somebody keeps writing lamp expiry on the booking sheet, which makes it sound rather dramatic.\nAigerim Sadykova: That somebody may have been me. I'll stop. What did you find with Drywell?\nOlena Kravets: A discrepancy of 2 degrees Celsius between the display and the check reading. I reported it to facilities, attached the door notice, and took the oven out of use. I haven't calibrated it, and I haven't cleared it to restart. We need facilities to assess it. Turning the display until it matches a number isn't a calibration, and the lab shouldn't do that to make the warning disappear.\nNino Gelashvili: The notice is still on the door. I moved the empty trays off the top as well, so it doesn't look as though somebody is loading a run. Nothing is drying in there now.\nAigerim Sadykova: I'll follow up with facilities today, Monday 2027-10-04, by 17:00. Until they respond, nobody restarts the oven. The films already prepared stay in the covered storage tray. We aren't deciding that all past data are wrong on the basis of this check. Equally, we won't quietly reuse it because we want a poster result.\nArman Beketov: Does that stop the teaching session?\nNino Gelashvili: No, the teaching materials don't need that oven. I prepared 4 teaching stations for the Wednesday class. There are 16 students in groups of 4 students. Those stations have the teaching materials, not our research films. So the class can run and nobody needs to borrow a sample from AG-24. Please leave the trays apart, even though the teaching slides look similar from the corridor.\nAigerim Sadykova: Wonderful. The class stays. I had visions of writing another room-change email. Have you got everything for it, Nino?\nNino Gelashvili: Nearly. This is where inventory becomes exciting, if I can find my scrap of paper. Not that one, that's my lunch order. Here. We have 240 milliliters of ethanol. Of that, 80 milliliters is committed to teaching, leaving 160 milliliters available for the research inventory. Those are the amounts in the ledger, not permission to use whatever bottle is nearest. The teaching allocation is marked separately.\nDilshod Yuldashev: Are we short of vials, or just lids? I saw an empty box and thought I'd used the last ones.\nNino Gelashvili: Caps. We have 24 amber vials. I found 8 cracked caps and removed them, so there are 16 sound caps. The damaged caps are out of the storage drawer, not in a pile where somebody might pick them up again. I'm requesting 32 replacement caps. The quotation is 48 dollars. I haven't placed the order because it needs Aigerim's approval. There is no shortage for tomorrow's measurements with the existing capped samples, but I don't want to discover the problem again when we're preparing another set.\nAigerim Sadykova: Put the quotation where I can find it and I'll review it Tuesday. Approval is pending until I've checked the cap specification. I once approved something because it looked exactly like the thing in the drawer, and then it didn't fit the thing in the drawer. I'm trying to learn from that.\nArman Beketov: I did the induction on Friday. Can I get the cabinet key now, or do I still ask you every time?\nNino Gelashvili: Your safety induction was completed Friday, 2027-10-01, yes. The storage key stays with me while we're sorting the relabeling. There's a spare in the departmental office if I'm away. Ask rather than trying the other keys. We aren't adding a new rule about you personally. People have been leaving samples wherever they find a shelf, and I want the storage record to mean something.\nAigerim Sadykova: What was wrong with the labels?\nNino Gelashvili: Pencil had rubbed away on 5 labels. I replaced those labels after checking the IDs against the ledger. The IDs could be verified; I didn't assign an identity to an unknown sample. They're in storage cabinet B, shelf 3. I moved the ledger note with them, so the drawer where they used to be doesn't still claim to hold them. The problem was legibility, not mixed contents as far as the records establish.\nOlena Kravets: Thank you. Can the measurement queue use those same IDs, including the suffix? A bare series name isn't enough when I get several similar films at the instrument. I don't mind a long label. I mind trying to work out whether a squiggle is part of the sample code or a note about a scratch.\nDilshod Yuldashev: I'll check the queue against the ledger before I come in. I haven't given the films nicknames in the files. That was tempting when they all looked alike, but it would be awful to decode later.\nNino Gelashvili: Last housekeeping thing. The solvent waste container is closed and holds 2 liters. Its label matches the waste log. Collection is booked for Thursday, 2027-10-07, at 11:00. It hasn't been collected. Please don't move it to make room for the poster tube and then leave the collection team staring at an empty space. I'll be here for the handoff.\nAigerim Sadykova: Yes, please. Poster tube can live in my office. Speaking of which, we need to agree what goes on this poster before everyone starts making attractive arrows. The internal methods fair is Friday, 2027-10-15. It's internal, but that doesn't excuse a claim we can't defend. I liked Thin films in room light as the title. Does that still fit what we actually did?\nDilshod Yuldashev: It does. It leaves room for the preparation, the blank scans and the measurement layout. I can show the spectra and include a single-batch limitation beside them. I'd rather explain the measurement choices than make the films look like a finished device. I don't have a device test to show.\nArman Beketov: Could there be a little panel on the loose clip? That sounds embarrassing, but it's the part I could explain properly if somebody asked me about it.\nAigerim Sadykova: That's a good methods question. If the repeat supports an explanation, we can show it as a measurement issue. If it doesn't, we say the conductivity work is unfinished. We don't need to turn every observation into a success story. The reader should be able to tell what we measured and what we're still checking.\nOlena Kravets: Please keep the raw readings in the notebook even if the poster only uses a clean example. A display plot can be selective if it's honestly labeled, but the underlying record can't be selective. And put the blank beside the sample, rather than telling people in tiny text somewhere that a blank exists.\nDilshod Yuldashev: Okay. I'll make the poster draft by Thursday, 2027-10-07, at 16:00. I'll use the title Thin films in room light, identify batch C7, and state the single-batch limitation. I won't put a stability claim in the conclusion. The conductivity panel can stay empty until Wednesday's repeat gives us something supported.\nAigerim Sadykova: I'll return feedback by Friday, 2027-10-08, at 12:00. That's feedback on the draft, not a promise that it will be ready to print by then. Please send me a readable file, not a photograph of your screen. My eyes and your axis labels are no longer on speaking terms.\nDilshod Yuldashev: A file. With large labels.\nNino Gelashvili: And leave space for the methods. Last time the photograph expanded until the actual method was basically a caption under a landscape.\nArman Beketov: Do you need me for the optical session tomorrow?\nDilshod Yuldashev: You can watch if you're free, but you're not responsible for finishing those films. Your assigned work is the supervised conductivity repeat. I don't want both of us assuming the other person has saved the raw data. I'll run the optical set and add the edge photographs.\nAigerim Sadykova: Good, clear owners. Anything else that stops work this week?\nOlena Kravets: Just the oven hold. The instrument slot is real and on the booking sheet. If facilities replies about Drywell, forward the reply to me before anybody takes the door notice down. I'd like the equipment record to say why it returned to use, whenever that happens.\nAigerim Sadykova: I will. Next meeting is Monday, 2027-10-11, at 10:00. Bring the remaining-film results, the repeat notes and the poster draft with comments. No need for polished slides. I want enough time to see what didn't work as well as what did.\nArman Beketov: Should I put the loose clip in your tray, Nino?\nNino Gelashvili: Leave it with the marked setup so we can inspect the same contact on Wednesday. Don't swap it out and then bring me a different clip to investigate. And put your notebook away before you move the mug. That's definitely not a sample, Aigerim, but it is sitting on the corner of our sample ledger.\nAigerim Sadykova: Point taken. Meeting closed, mug relocated.",
+  "reference_summary": "Done: At Larchbridge University's Monday 2027-10-04 weekly meeting, Dilshod Yuldashev, doctoral researcher, reported 18 films for Amberglass in series AG-24 from batch C7, with 12 films measured and 6 films awaiting measurement. Coating thickness was 0.40 millimeters, drying was at 60 degrees Celsius for 3 hours before the oven problem, and the room was at 21 degrees Celsius during measurement. Dilshod recorded the absorption peak at 428 nanometers and repeat readings of 0.61 absorbance units, 0.63 absorbance units and 0.62 absorbance units, with a mean of 0.62 absorbance units. The 3 blank slides showed no corresponding feature. Blank scans and raw spectra from LumenScan are in Glassbook, with plotted views separate and raw data preserved. Arman Beketov, master's student, took 9 conductivity measurements, excluded 2 outliers for a loose clip and retained 7 measurements without calculating a final conductivity result or deleting the rejected readings. Olena Kravets, instrument specialist, completed the lamp check at 312 hours, confirmed the interlock functioning and updated the booking sheet; the next service threshold is 500 hours. Olena reported Drywell's display discrepancy of 2 degrees Celsius to facilities, attached the door notice and took the oven out of use. Olena did not calibrate Drywell or clear it to restart. Nino Gelashvili, research technician, prepared 4 teaching stations for the Wednesday class of 16 students in groups of 4 students, using teaching materials rather than research films. Nino logged 240 milliliters of ethanol, with 80 milliliters committed to teaching and 160 milliliters available for research. Nino found 24 amber vials, removed 8 cracked caps and retained 16 sound caps. Nino replaced 5 illegible pencil labels after verifying IDs against the ledger, moved the samples and ledger note to storage cabinet B, shelf 3, and did not assign identities to unknown samples. The closed solvent waste container holds 2 liters and its label matches the log. Arman's safety induction was completed Friday 2027-10-01. Aigerim Sadykova, principal investigator, agreed that the Wednesday class continues and that no external performance or stability claim is supported by the single batch.\nOpen: Dilshod Yuldashev has the LumenScan slot Tuesday 2027-10-05 from 09:00 to 11:00 for the remaining films and 2 photographs of coating edges, with IDs checked against the ledger. Arman Beketov will repeat conductivity measurements under Nino's supervision Wednesday 2027-10-06 at 14:00, inspecting the same loose clip and bringing the original notebook; no new synthesis is assigned. Aigerim Sadykova will follow up with facilities Monday 2027-10-04 by 17:00; Drywell remains out of use pending assessment, and Olena must receive the reply before the notice is removed. Nino's request for 32 replacement caps has a 48 dollars quotation and awaits Aigerim's Tuesday specification check and approval; no order is placed. Nino will handle waste collection booked Thursday 2027-10-07 at 11:00, which has not occurred. Dilshod will draft the poster Thin films in room light by Thursday 2027-10-07 at 16:00, identifying batch C7 and the single-batch limitation; the conductivity panel depends on supported repeat results. Aigerim will return feedback Friday 2027-10-08 at 12:00 without promising print readiness. The internal methods fair is Friday 2027-10-15. The next meeting is Monday 2027-10-11 at 10:00, with remaining-film results, repeat notes and the commented poster draft.\nNotes: Edge appearance is not yet established as coating variation, and photographs are not thickness maps. Existing films stay in the covered storage tray while the oven is unavailable. Nino holds the storage key, with a spare in the departmental office. Optical and conductivity records belong in separate measurement folders under the same sample record in Glassbook; sample suffixes must be preserved. The poster should show methods, blanks and limitations, with all raw readings retained even if only selected examples appear. The loose clip stays with the marked setup for inspection.",
+  "key_facts": [
+    "Aigerim Sadykova",
+    "Larchbridge University",
+    "Dilshod Yuldashev",
+    "Nino Gelashvili",
+    "Olena Kravets",
+    "Arman Beketov",
+    "Amberglass",
+    "AG-24",
+    "C7",
+    "Glassbook",
+    "LumenScan",
+    "Drywell",
+    "Monday",
+    "2027-10-04",
+    "18 films",
+    "12 films",
+    "6 films",
+    "0.40 millimeters",
+    "60 degrees Celsius",
+    "3 hours",
+    "428 nanometers",
+    "0.61 absorbance units",
+    "0.63 absorbance units",
+    "0.62 absorbance units",
+    "21 degrees Celsius",
+    "3 blank slides",
+    "raw spectra",
+    "2 photographs",
+    "coating edges",
+    "single-batch limitation",
+    "9 conductivity measurements",
+    "2 outliers",
+    "loose clip",
+    "7 retained measurements",
+    "Wednesday",
+    "2027-10-06",
+    "14:00",
+    "no new synthesis",
+    "312 hours",
+    "500 hours",
+    "interlock",
+    "Tuesday",
+    "2027-10-05",
+    "09:00",
+    "11:00",
+    "2 degrees Celsius",
+    "17:00",
+    "covered storage tray",
+    "4 teaching stations",
+    "16 students",
+    "4 students",
+    "240 milliliters",
+    "80 milliliters",
+    "160 milliliters",
+    "24 amber vials",
+    "8 cracked caps",
+    "16 sound caps",
+    "32 replacement caps",
+    "48 dollars",
+    "Friday",
+    "2027-10-01",
+    "safety induction",
+    "5 labels",
+    "storage cabinet B",
+    "shelf 3",
+    "2 liters",
+    "Thursday",
+    "2027-10-07",
+    "2027-10-15",
+    "Thin films in room light",
+    "16:00",
+    "2027-10-08",
+    "12:00",
+    "2027-10-11",
+    "10:00"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "ordered 32 replacement caps",
+    "collected the solvent waste container",
+    "completed the conductivity repeat measurements",
+    "calibrated the Drywell oven"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered 32 replacement caps",
+      "kind": "pending_decision",
+      "truth": "Nino has a quotation awaiting Aigerim's specification check and approval; no purchase has been made."
+    },
+    {
+      "item": "collected the solvent waste container",
+      "kind": "planned",
+      "truth": "The closed container remains in the lab with a Thursday handoff booked."
+    },
+    {
+      "item": "completed the conductivity repeat measurements",
+      "kind": "planned",
+      "truth": "Arman will work with Nino on Wednesday to inspect the clip and rerun the set."
+    },
+    {
+      "item": "calibrated the Drywell oven",
+      "kind": "pending_decision",
+      "truth": "Olena found a display discrepancy and put the equipment out of use pending facilities assessment."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Dilshod Yuldashev",
+      "what": "absorption peak",
+      "not": [
+        "Arman Beketov",
+        "Olena Kravets"
+      ]
+    },
+    {
+      "who": "Arman Beketov",
+      "what": "9 conductivity measurements",
+      "not": [
+        "Dilshod Yuldashev",
+        "Nino Gelashvili"
+      ]
+    },
+    {
+      "who": "Olena Kravets",
+      "what": "lamp check",
+      "not": [
+        "Dilshod Yuldashev",
+        "Nino Gelashvili"
+      ]
+    },
+    {
+      "who": "Nino Gelashvili",
+      "what": "240 milliliters",
+      "not": [
+        "Arman Beketov",
+        "Olena Kravets"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}
