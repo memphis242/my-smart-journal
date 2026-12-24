@@ -1,0 +1,127 @@
+{
+  "id": "vn-p-030",
+  "setting": "A transit agency mobile app team member records a work log about a stop-alert release.",
+  "raw_transcript": "Work log from the platform team, mostly about the stop alert screen for the Riverline app. We pushed build 2.8.4 to the internal test track at 13:10. The new screen shows the stop name and direction together, and the Hungarian and Romanian strings fit on the smaller phones. The Zulu label still wraps after the second word on one test device, so that is a visible issue, not ready to call fixed.\n\nThandi Maseko checked the screen reader flow on Android and said the alert button is announced before the route number. She filed ticket MOB-731. We changed the focus order in a local branch, but nobody has merged it. Sizwe Ndlovu reviewed the change and asked us to keep the cancel button reachable with one thumb. I added that to the notes for the next pass.\n\nFor data, the staging feed had 146 active stops at 12:00. It dropped to 141 after the agency’s import job finished, and the feed team says the five removed stops were temporary detours. I did not independently verify each stop. The Xhosa translation for “service change” came in from Lindiwe Dlamini, but the Shona version is still with the language desk. The deadline they gave us is Wednesday at 15:00.\n\nThe alert cache currently refreshes every 90 seconds. That is our current setting. Earlier in the day I saw 60 seconds in the draft issue, but that was stale. We have not tested what this refresh does on a weak connection. The product owner, Bence Farkas, asked for a demo by Friday at 11:30. He wants the demo to include a delayed bus alert and a cancelled stop, but those are demo scenarios, not outcomes we have verified in production.\n\nI also fixed the icon padding on the map card and pushed that change to my branch. The interface team has not reviewed it. The app uses the agency’s GTFS feed, and a screenshot for the release note should hide rider names. I checked the French header too, which is still the fallback text in this build. I forgot to make that screenshot. I will do it after the language strings arrive, assuming the build stays stable.",
+  "reference_summary": "Done: We pushed Riverline app build 2.8.4 to the internal test track at 13:10. Hungarian and Romanian strings fit smaller phones. Thandi Maseko found the Android screen reader announces the alert button before the route number and filed MOB-731. The staging feed went from 146 active stops at 12:00 to 141 after import; the feed team says 5 temporary detours were removed, not independently verified. Lindiwe Dlamini supplied the Xhosa translation. I fixed map card icon padding on my branch.\nOpen: The Zulu label still wraps. The focus order change is local and unmerged; Sizwe Ndlovu asked that the cancel button remain reachable with one thumb. The Shona version is due from the language desk Wednesday at 15:00. The current alert cache refresh is 90 seconds; weak-connection behavior is untested. Bence Farkas requested a demo by Friday at 11:30 with delayed bus and cancelled stop scenarios. The interface team has not reviewed my icon change, and I still need a release screenshot with rider names hidden after strings arrive.\nNotes: The app uses the agency GTFS feed. The French header still shows fallback text in this build.",
+  "key_facts": [
+    "Riverline app",
+    "2.8.4",
+    "13:10",
+    "Hungarian",
+    "Romanian",
+    "Zulu label",
+    "Thandi Maseko",
+    "Android",
+    "MOB-731",
+    "Sizwe Ndlovu",
+    "146 active stops",
+    "12:00",
+    "141",
+    "5 temporary detours",
+    "Lindiwe Dlamini",
+    "Xhosa",
+    "Shona",
+    "Wednesday at 15:00",
+    "90 seconds",
+    "Bence Farkas",
+    "Friday at 11:30",
+    "GTFS feed",
+    "French header"
+  ],
+  "superseded_values": [
+    "60 seconds"
+  ],
+  "not_accomplished": [
+    "merged the focus order change",
+    "verified each of the 5 removed stops",
+    "received the Shona version by Wednesday at 15:00",
+    "tested alert cache refresh on a weak connection",
+    "demoed the delayed bus alert and cancelled stop by Friday at 11:30",
+    "reviewed the icon padding change",
+    "made the release screenshot with rider names hidden"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "merged the focus order change",
+      "kind": "planned",
+      "truth": "The change is only in a local branch and nobody has merged it."
+    },
+    {
+      "item": "verified each of the 5 removed stops",
+      "kind": "unverified",
+      "truth": "The feed team described them as temporary detours, but the speaker did not independently verify each stop."
+    },
+    {
+      "item": "received the Shona version by Wednesday at 15:00",
+      "kind": "planned",
+      "truth": "The language desk still has the Shona version and gave Wednesday at 15:00 as its deadline."
+    },
+    {
+      "item": "tested alert cache refresh on a weak connection",
+      "kind": "planned",
+      "truth": "The cache is set to 90 seconds, but weak-connection behavior has not been tested."
+    },
+    {
+      "item": "demoed the delayed bus alert and cancelled stop by Friday at 11:30",
+      "kind": "planned",
+      "truth": "Bence asked for a demo by Friday at 11:30; the scenarios are not production outcomes."
+    },
+    {
+      "item": "reviewed the icon padding change",
+      "kind": "planned",
+      "truth": "The change is on the speaker’s branch and the interface team has not reviewed it."
+    },
+    {
+      "item": "made the release screenshot with rider names hidden",
+      "kind": "planned",
+      "truth": "The speaker forgot to make the screenshot and says it will happen after strings arrive."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Thandi Maseko",
+      "what": "MOB-731",
+      "not": [
+        "Sizwe Ndlovu"
+      ]
+    },
+    {
+      "who": "Sizwe Ndlovu",
+      "what": "cancel button",
+      "not": [
+        "Thandi Maseko"
+      ]
+    },
+    {
+      "who": "Lindiwe Dlamini",
+      "what": "Xhosa translation",
+      "not": [
+        "Bence Farkas"
+      ]
+    },
+    {
+      "who": "Bence Farkas",
+      "what": "Friday at 11:30",
+      "not": [
+        "Lindiwe Dlamini"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "5 permanent stops",
+      "why": "The feed team calls them temporary detours, and the speaker did not verify each one."
+    },
+    {
+      "value": "validated production alert",
+      "why": "Delayed bus and cancelled stop are only requested demo scenarios."
+    },
+    {
+      "value": "90 second approval",
+      "why": "The setting is stated, but weak-connection behavior has not been tested."
+    }
+  ],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}

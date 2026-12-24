@@ -1,0 +1,113 @@
+{
+  "id": "vn-p-001",
+  "setting": "A documentary editor dictates a bedtime note about tomorrow’s shoot and the current cut of a film about a coastal ferry archive.",
+  "raw_transcript": "Okay, last note before bed, because call time is early. We are making a documentary called The Quiet Crossing about the old ferry route at Njalvik, and tomorrow is our last day at the south pier before the harbor closes that section for repairs. I packed the two lav microphones, the slate, and the spare recorder into the gray case. The gray case is by the door, camera batteries are still charging on the kitchen counter, and I need to put them in the case before I leave.\n\nToday we got the interview with Edda Solberg, the retired ticket clerk, and she gave us the original brass route punch to film. It is not ours to take, obviously; Hanne Rojas logged it back into the archive box at 16:20. Edda said the winter crossing stopped in 1987, and the route map in the exhibit says 1986, so I flagged that mismatch for the fact check. We have not resolved it. The map is on loan from the Vela Maritime Room, and Hanne has the contact card for their curator.\n\nTomorrow we need the dawn establishing shot from the east seawall at 06:40, then the empty ticket booth and a clean recording of the bell. Tomas Ibarra, our sound recordist, says the wind cover should be enough if it stays under 18 knots. He has the handheld meter. If it is gustier, we will switch to the sheltered ramp, though that gives us a worse angle on the water. I said we should decide on location after the first reading, not tonight.\n\nThe museum can only keep the booth open until 09:15. Edda will be there at 08:00 to show us the ledger drawer, but she cannot appear on camera again because she has another appointment. We have permission to film the ledger pages, not to publish the names in them. Hanne reminded me to frame the shot tightly and keep the consent sheet in the production folder.\n\nFor the cut, the assembly is 42 minutes and 10 seconds right now. We want a 38 minute version for the Bay Lantern screening, but that is still a target, not a locked runtime. I marked the repeated harbor interview at 27:30 for a possible trim. No edit was made tonight. I sent a viewing link to producer Camila Pardo, and she said she would send notes by Friday at noon. I still have not received them.\n\nI bought coffee and two oat rolls for the crew. The tide table says low water is at 07:05, which gives us a narrow window for the exposed steps. That's all. Plug the batteries in again if I forget.",
+  "reference_summary": "Done: At Njalvik, we interviewed Edda Solberg, the retired ticket clerk, and she provided the brass route punch for filming. Hanne Rojas logged it back into the archive at 16:20. The winter crossing date conflicts: Edda said 1987, while the Vela Maritime Room map says 1986, and I flagged it for fact check. I packed 2 lav microphones, the slate, and spare recorder; the gray case is by the door. The Quiet Crossing assembly is 42 minutes and 10 seconds.\nOpen: Tomorrow’s east seawall establishing shot is planned for 06:40, with low water at 07:05. Tomas Ibarra, the sound recordist, will check whether the wind cover works under 18 knots; we will choose the sheltered ramp if it is gustier. Edda is due at 08:00 to show the ledger drawer, and the museum closes the booth at 09:15. We may trim the repeated harbor interview at 27:30 toward the 38 minute version target for the Bay Lantern screening; no edit is done. Producer Camila Pardo promised cut notes by Friday at noon, not yet received.\nNotes: The ledger may be filmed but names may not be published. Hanne has the curator contact card, and the consent sheet belongs in the production folder. I bought coffee and 2 oat rolls for the crew.",
+  "key_facts": [
+    "The Quiet Crossing",
+    "Njalvik",
+    "Edda Solberg",
+    "1987",
+    "1986",
+    "Vela Maritime Room",
+    "Hanne Rojas",
+    "16:20",
+    "06:40",
+    "18 knots",
+    "Tomas Ibarra",
+    "09:15",
+    "08:00",
+    "42 minutes",
+    "10 seconds",
+    "38 minute version",
+    "Bay Lantern",
+    "27:30",
+    "Camila Pardo",
+    "Friday at noon",
+    "07:05",
+    "2 lav microphones",
+    "gray case"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "put the camera batteries in the gray case",
+    "resolved the winter crossing date mismatch",
+    "recorded the dawn east seawall establishing shot",
+    "received Friday cut notes from Camila Pardo",
+    "edited the assembly to a 38 minute version"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "put the camera batteries in the gray case",
+      "kind": "planned",
+      "truth": "The batteries are still charging on the kitchen counter and need to go in the case before departure."
+    },
+    {
+      "item": "resolved the winter crossing date mismatch",
+      "kind": "pending_decision",
+      "truth": "Edda said 1987 and the map says 1986; the speaker flagged it for a future fact check."
+    },
+    {
+      "item": "recorded the dawn east seawall establishing shot",
+      "kind": "planned",
+      "truth": "The shot is scheduled for tomorrow at 06:40."
+    },
+    {
+      "item": "received Friday cut notes from Camila Pardo",
+      "kind": "planned",
+      "truth": "Camila said she would send notes by Friday at noon, and they have not arrived yet."
+    },
+    {
+      "item": "edited the assembly to a 38 minute version",
+      "kind": "planned",
+      "truth": "The assembly remains 42 minutes and 10 seconds; 38 minutes is still a target and no edit was made tonight."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Edda Solberg",
+      "what": "1987",
+      "not": [
+        "Hanne Rojas"
+      ]
+    },
+    {
+      "who": "Hanne Rojas",
+      "what": "16:20",
+      "not": [
+        "Edda Solberg"
+      ]
+    },
+    {
+      "who": "Tomas Ibarra",
+      "what": "18 knots",
+      "not": [
+        "Camila Pardo"
+      ]
+    },
+    {
+      "who": "Camila Pardo",
+      "what": "Friday at noon",
+      "not": [
+        "Tomas Ibarra"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "verified 1986",
+      "why": "The map says 1986 while Edda gives another year; nobody verified which is right."
+    },
+    {
+      "value": "38 minute master",
+      "why": "38 minutes is only a target, not a locked runtime."
+    },
+    {
+      "value": "archivist",
+      "why": "Hanne logs the object and has a curator contact card, but no job title is stated."
+    }
+  ],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}

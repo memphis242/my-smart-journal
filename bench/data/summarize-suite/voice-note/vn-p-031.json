@@ -1,0 +1,133 @@
+{
+  "id": "vn-p-031",
+  "setting": "A bicycle frame factory quality engineer records a quick status after a fatigue test attempt.",
+  "raw_transcript": "Quick quality status after the Kestrel Works fatigue run on frame lot QF-27. The test rig completed 82,000 cycles before it stopped on a pressure alarm. Our target is 100,000 cycles, so this is not a pass. We had written 28,000 in the first log line, but that was a transposed digit; the rig counter and the operator sheet both say 82,000.\n\nAigerim Sadykova, the quality technician, saw a hairline mark at the left chainstay weld after cleaning the frame. She measured it at 3.2 millimeters long. That is a surface mark; she has not confirmed a crack. Zurab Beridze, the welding lead, checked the photo and said the weld bead width is within the drawing range, but he has not examined the actual frame in person. We need to keep those two observations separate.\n\nThe pressure alarm started at 14:26. The maintenance screen showed 6.8 bar, and the calibration sticker is dated November 4. Roman Tulegen, our test engineer, suspects the seal on valve V-19 may be leaking, but the cause is not confirmed. He tagged the rig out of service and opened work order 5518. No one should restart it until maintenance checks the seal and signs the release. The replacement seal is expected Tuesday, not delivered yet.\n\nThe frame weighed 1.84 kilograms before the test. We used fixture C-6 and the standard axle spacers. The paint was not part of this fatigue test, so there is no finish assessment. Aigerim put the frame in the red hold rack and attached the photo to the lot record. I saw the image in the record, but I did not inspect the frame myself. The serial is KX-4408. The next step from quality is a second measurement with the optical comparator after maintenance clears the rig, and then we decide whether the frame goes to engineering review or gets sectioned. That decision has not been made.\n\nI asked whether production could keep building the next lot. Zurab said lot QF-28 can continue because it uses a different weld fixture, but he wants the fixture number written on every traveler. I told him I would add that note tomorrow. He has not released this frame, and we have not closed the nonconformance. The shift ends at 15:00, so I am leaving the red tag visible for the evening crew.",
+  "reference_summary": "Done: Kestrel Works frame lot QF-27 stopped at 82,000 cycles against a 100,000 cycle target, correcting a transposed first log line. Aigerim Sadykova, quality technician, found a 3.2 millimeter surface mark at the left chainstay weld, not confirmed as a crack. Zurab Beridze, welding lead, said the weld bead width is within drawing range. Zurab Beridze has not seen the frame in person. The pressure alarm began at 14:26 at 6.8 bar. Roman Tulegen, test engineer, tagged the rig out of service and opened work order 5518. The 1.84 kilogram frame, serial KX-4408, is in the red hold rack with its photo attached.\nOpen: Roman suspects valve V-19 seal leakage, unconfirmed; the replacement seal is expected Tuesday. Maintenance must check the seal and sign release before restart. After clearance, quality plans a second optical comparator measurement, then a decision on engineering review or sectioning. Zurab says lot QF-28 can continue with its different weld fixture and wants the fixture number on each traveler; I need to add the note tomorrow. This frame is not released and the nonconformance remains open.\nNotes: Fixture C-6 and standard axle spacers were used. Paint was not assessed. The calibration sticker is dated November 4. Shift ends at 15:00.",
+  "key_facts": [
+    "Kestrel Works",
+    "QF-27",
+    "82,000 cycles",
+    "100,000 cycles",
+    "Aigerim Sadykova",
+    "3.2 millimeters",
+    "left chainstay weld",
+    "Zurab Beridze",
+    "14:26",
+    "6.8 bar",
+    "November 4",
+    "Roman Tulegen",
+    "V-19",
+    "work order 5518",
+    "Tuesday",
+    "1.84 kilograms",
+    "fixture C-6",
+    "KX-4408",
+    "red hold rack",
+    "QF-28",
+    "15:00"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "passed the 100,000 cycle fatigue test",
+    "confirmed a crack at the left chainstay weld",
+    "confirmed valve V-19 seal leakage",
+    "restarted the rig before maintenance release",
+    "measured the frame with the optical comparator",
+    "released frame KX-4408",
+    "closed the nonconformance",
+    "added the fixture number to every traveler"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "passed the 100,000 cycle fatigue test",
+      "kind": "target_not_result",
+      "truth": "The rig stopped at 82,000 cycles against a target of 100,000, so this is not a pass."
+    },
+    {
+      "item": "confirmed a crack at the left chainstay weld",
+      "kind": "unverified",
+      "truth": "Aigerim saw a surface mark and has not confirmed a crack."
+    },
+    {
+      "item": "confirmed valve V-19 seal leakage",
+      "kind": "unverified",
+      "truth": "Roman suspects leakage, but the cause is not confirmed."
+    },
+    {
+      "item": "restarted the rig before maintenance release",
+      "kind": "planned",
+      "truth": "The rig is tagged out and must not be restarted until maintenance checks and signs release."
+    },
+    {
+      "item": "measured the frame with the optical comparator",
+      "kind": "planned",
+      "truth": "The second measurement is planned after maintenance clears the rig."
+    },
+    {
+      "item": "released frame KX-4408",
+      "kind": "pending_decision",
+      "truth": "Zurab has not released this frame and quality has not decided its disposition."
+    },
+    {
+      "item": "closed the nonconformance",
+      "kind": "pending_decision",
+      "truth": "The nonconformance has not been closed."
+    },
+    {
+      "item": "added the fixture number to every traveler",
+      "kind": "planned",
+      "truth": "The speaker told Zurab the note would be added tomorrow."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Aigerim Sadykova",
+      "what": "3.2 millimeters",
+      "not": [
+        "Zurab Beridze"
+      ]
+    },
+    {
+      "who": "Zurab Beridze",
+      "what": "weld bead width",
+      "not": [
+        "Aigerim Sadykova"
+      ]
+    },
+    {
+      "who": "Roman Tulegen",
+      "what": "work order 5518",
+      "not": [
+        "Zurab Beridze"
+      ]
+    },
+    {
+      "who": "Zurab Beridze",
+      "what": "QF-28",
+      "not": [
+        "Roman Tulegen"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "18,000 cycle shortfall",
+      "why": "The 100,000 cycle target and 82,000 cycle result invite subtraction, but the difference is not stated."
+    },
+    {
+      "value": "cracked frame",
+      "why": "Aigerim saw a surface mark and explicitly did not confirm a crack."
+    },
+    {
+      "value": "seal failure",
+      "why": "Roman suspects the V-19 seal, but the cause is unconfirmed."
+    },
+    {
+      "value": "1.84 kilogram maximum",
+      "why": "The frame weight is recorded without a stated weight limit."
+    }
+  ],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}
