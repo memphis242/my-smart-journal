@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Local, per-machine Claude Code notes
+CLAUDE.local.md
+
 # Python
 __pycache__/
 *.py[cod]
