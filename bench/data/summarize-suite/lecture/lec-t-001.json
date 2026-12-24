@@ -83,7 +83,6 @@
     "24 crates",
     "17 dollars",
     "cold room alarm",
-    "2027-02-25",
     "manual checks",
     "2027-02-22",
     "17:00",
@@ -96,13 +95,13 @@
     "41"
   ],
   "not_accomplished": [
-    "printed the revised Sedge Lantern labels",
+    "printed finished production labels",
     "released the quarantined pilot lot",
     "installed the cold room alarm"
   ],
   "not_accomplished_notes": [
     {
-      "item": "printed the revised Sedge Lantern labels",
+      "item": "printed finished production labels",
       "kind": "planned",
       "truth": "The artwork and printer proof are ready, but production is still ahead with a deadline of 2027-02-23 at 12:00."
     },
@@ -120,14 +119,14 @@
   "attributions": [
     {
       "who": "Selin Aksu",
-      "what": "yeast viability log",
+      "what": "keeps yeast viability log",
       "not": [
         "Derya Aksu"
       ]
     },
     {
       "who": "Céline Verhaegen",
-      "what": "seam inspection",
+      "what": "completed seam inspection",
       "not": [
         "Derya Aksu",
         "Lucien Marchal"
@@ -135,7 +134,7 @@
     },
     {
       "who": "Lucien Marchal",
-      "what": "keg washer test",
+      "what": "completed keg washer test",
       "not": [
         "Céline Verhaegen",
         "Derya Aksu"

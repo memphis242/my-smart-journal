@@ -82,7 +82,6 @@
     "floor lead",
     "1,800 dollars",
     "2,500 dollars",
-    "fabric entrance arch",
     "freestanding welcome board",
     "sound check",
     "Open Door",
@@ -209,13 +208,6 @@
       ]
     },
     {
-      "who": "Luca Venturi",
-      "what": "3 vans",
-      "not": [
-        "Chika Okoro"
-      ]
-    },
-    {
       "who": "Giulia Bellandi",
       "what": "blank handover form",
       "not": [
@@ -234,13 +226,6 @@
       "what": "emergency contact folder",
       "not": [
         "Luca Venturi"
-      ]
-    },
-    {
-      "who": "Luca Venturi",
-      "what": "doorway measurements",
-      "not": [
-        "Chika Okoro"
       ]
     }
   ],

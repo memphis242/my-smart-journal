@@ -1,0 +1,237 @@
+{
+  "id": "conv-h-003",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "hard",
+  "setting": "A homeowner walks through a half-finished kitchen remodel with the builder: an electrician and a plumber with near-identical names, three change orders in three different states, a payment that is argued over, and a finish date with two ifs.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "numeric-density",
+    "long-range",
+    "inference-bait",
+    "dates-times",
+    "uncertainty"
+  ],
+  "raw_transcript": "Me: Okay, I've got the phone recording, because I won't remember half of this by tonight. Is that all right?\nGarrett Lindhurst: Record away. I'd rather you had it than argue with me in three weeks about what I said.\nMe: That's the idea. So, where are we? Because from the hallway it looks like a room full of boxes.\nGarrett Lindhurst: It's a room full of boxes with good wiring behind it. Let me take it in order. Electrical. Mack finished the electrical rough-in last week, and the inspection passed on Tuesday. The inspector was supposed to come Monday and didn't show, so, Tuesday. That's signed off, the card's on the window.\nMe: Good. And plumbing?\nGarrett Lindhurst: Plumbing is not signed off, and it can't be yet, because of your gas line. That's the second change order, moving the gas line 40 inches. Sorry, 14 inches. Fourteen. Forty would put it in the dining room. You signed that one, 920 dollars. Mick's doing it Thursday. He couldn't come sooner, he's on a restaurant job across town. Once he's moved it, the plumbing inspection is Friday morning.\nMe: So Mack is wires and Mick is pipes. I keep mixing them up.\nGarrett Lindhurst: Everybody does. Mack, electrician. Mick, plumber. They also can't stand each other, so I never book them the same day.\nMe: And the first change order, the subfloor?\nGarrett Lindhurst: Done. That was the rot under the old sink, 1,850 dollars, you approved it, we cut it out and replaced it in week two. That's finished and paid for in the second draw.\nMe: Okay. And the third one. The lights under the cabinets.\nGarrett Lindhurst: Under-cabinet lighting, the upgrade from the puck lights to the continuous strip. I quoted you 1,140 dollars. You haven't signed that one.\nMe: I haven't signed it because I haven't decided. Does Mack need to know now?\nGarrett Lindhurst: He needs to know before the uppers go on the wall, because the wire comes out in a different place. So, soon. Not today.\nMe: I'll tell you Friday.\nGarrett Lindhurst: Friday's fine. Cabinets. This is the part you won't like. Alderwood Cabinetry delivered on Monday. 15 boxes. No, 14, I counted the hardware box as a cabinet. 14 boxes out of 17. Three are back-ordered. That's the tall pantry unit and two of the uppers.\nMe: Back-ordered until when?\nGarrett Lindhurst: Alderwood says the 22nd. I've been given dates by Alderwood before.\nMe: And the ones that came are fine?\nGarrett Lindhurst: Thirteen are fine. One base cabinet, the one left of the range, has a damaged side panel. It looks like a forklift kissed it. I've sent them photos and asked for a replacement panel. They've said yes. They haven't given me a date.\nMe: Can you install around it?\nGarrett Lindhurst: I can install it as it is and swap the panel later, it's a finished end, it comes off with six screws. I'd rather do that than wait. But I wanted you to see it first, so you don't think we did it.\nMe: I've seen it. Install it. When do the base cabinets go in?\nGarrett Lindhurst: They start Monday, after plumbing's passed. Nothing's installed yet. I'm not hanging boxes over open pipes.\nMe: Which brings me to the money, because you sent me an invoice for the third draw.\nGarrett Lindhurst: I did. The cabinets are here.\nMe: The cabinets are in my garage. The contract says the third draw is due at cabinet installation. Not delivery. I looked last night.\nGarrett Lindhurst: It does say installation. I'll be honest, I've paid Alderwood in full already, so I'm carrying that.\nMe: I understand. But three of them aren't even in the state. Here's what I'd do. The third draw is 19,350. I pay half when the 14 that are here are installed, and the other half when the last three are in.\nGarrett Lindhurst: Half and half. I can live with that. I'll write it up as an amendment so it's on paper, and we both sign it.\nMe: Send it and I'll sign it. But I'm not signing anything tonight, and I'm not paying anything until those boxes are on the wall.\nGarrett Lindhurst: Understood. So no payment today.\nMe: No payment today. Just so I have the whole picture. The contract is 64,500. I've paid the deposit, 12,900, and the second draw, 19,350. Then this third one, and the last 12,900 at completion.\nGarrett Lindhurst: That's right. Plus the change orders, which are billed separately as they're done.\nMe: And while we're on paper. I asked you for lien waivers from the subcontractors for what's been paid so far.\nGarrett Lindhurst: You did. I have Mack's, it's in the truck, I'll give it to you before I leave. I don't have Mick's. He says he'll bring it Thursday. He said that last Thursday too.\nMe: Then I'd like it Thursday.\nGarrett Lindhurst: I'll stand over him.\nMe: Countertops.\nGarrett Lindhurst: Stonebridge Surfaces can't template until the base cabinets are in and level. I've pencilled the template visit for the 27th. That's pencil. If the cabinets slip, it slips. And after the template it's 10 business days to fabricate. That's their number, and they don't move on it.\nMe: And the slab I picked?\nGarrett Lindhurst: The one with the grey vein. Your allowance for countertops is 5,200 dollars. The quote for that slab came back at 5,600. Sorry, 5,900, I'm reading last week's. 5,900 dollars, installed.\nMe: So I'm over.\nGarrett Lindhurst: You're over. You can pick the plainer one and be under, or keep it and pay the difference. I don't need to know until the template.\nMe: I'm keeping it. I've looked at that plain one and it looks like a bus station.\nGarrett Lindhurst: Then I'll tell Stonebridge. That's a decision, I'll write it down. Appliances. Those are yours, you're supplying them. The range came and it's in the garage. Where's everything else?\nMe: The fridge comes on the 20th. The dishwasher is back-ordered, and the store won't give me a date. I ask every week.\nGarrett Lindhurst: I can leave the opening and slide it in whenever. It's the hood I need a decision on. The vent can go out through the wall or up through the roof. Through the roof is the better run, shorter and straighter. It adds 600 dollars, because I need a roofer for the flashing.\nMe: And through the wall?\nGarrett Lindhurst: Through the wall is in the price. It comes out above your side door. You'll see it from the driveway. Some people mind.\nMe: I lean wall. But let me look at where it comes out. When do you need to know?\nGarrett Lindhurst: Monday. Mack runs the hood circuit either way, but the framing's different.\nMe: Monday, then. I haven't decided.\nGarrett Lindhurst: Tile. Have you picked the backsplash?\nMe: No. I've got four samples on the windowsill and I hate all of them in the morning and two of them at night.\nGarrett Lindhurst: Here's your deadline. Ignacio, my tile setter, has one opening, the week of November 3. He can only take it if the tile is here, on site, by the 30th. If it isn't, his next opening is in December. And your allowance is 12 dollars a square foot, for 38 square feet. The two you like at night, are they in the allowance?\nMe: One is. One is 19 a foot.\nGarrett Lindhurst: Naturally.\nMe: I'll order by the weekend. I haven't ordered anything yet.\nGarrett Lindhurst: Floor. Where the wall came out, we patched the oak, you've seen that. It's patched, it's not sanded and it's not finished. Sanding and finishing happen last, after the cabinets and the counters, and it's three days when nobody walks in here. Not you, not the dog.\nMe: The dog will be thrilled. And the beam? I never asked.\nGarrett Lindhurst: The beam's in, the engineer's letter is in the permit folder, and that framing was inspected with the electrical on Tuesday. That's closed.\nMe: Good. The dumpster. My neighbour, Mrs. Abernethy, caught me this morning. It's blocking her side of the shared driveway.\nGarrett Lindhurst: She caught me too. I'm having it swapped for a smaller one on Wednesday, and they'll set it closer to your garage. Also, the street permit for it runs out on the 20th. The renewal's 45 dollars. I'll renew it. I haven't yet, it's on my list for tomorrow.\nMe: Please don't let it lapse. She'll call the city, she's told me she will.\nGarrett Lindhurst: She told me too.\nMe: So, the big one. We said eight weeks. We said done by November 14.\nGarrett Lindhurst: We did. I'm now telling you November 21. And that's if Alderwood's three boxes really come on the 22nd, and if the template really happens on the 27th. If either of those moves, it moves.\nMe: So one week late, with two ifs.\nGarrett Lindhurst: One week late with two ifs. I won't dress it up.\nMe: I appreciate that. Paint is still me, by the way. I'm doing it myself.\nGarrett Lindhurst: Yes, and you've had the 1,400 credit for that since the contract. Do it after the tile and before the floor finish, and I'll tell you the week.\nMe: Okay. What happens next, exactly?\nGarrett Lindhurst: Thursday, Mick moves the gas line and brings his waiver. Friday morning, plumbing inspection. Friday at 4:30 you and I walk through again, and you tell me about the lighting. Monday you tell me wall or roof, and the base cabinets start. And you order tile by the weekend.\nMe: And you send me the amendment and renew the permit.\nGarrett Lindhurst: And I send you the amendment and renew the permit. And I get you Mack's waiver out of the truck right now, before I forget.\nMe: Thank you. Friday at 4:30.",
+  "reference_summary": "Done: Walked through the kitchen remodel with Garrett Lindhurst. Mack finished the electrical rough-in, and that inspection passed on Tuesday, along with the framing for the beam. The first change order, the subfloor repair at 1,850 dollars, is finished. I signed the second change order, 920 dollars for shifting the range connection 14 inches. Alderwood Cabinetry delivered 14 boxes of 17, one with a damaged side panel. The range is in the garage. I am keeping the slab quoted at 5,900 dollars against a countertop allowance of 5,200 dollars. We agreed to split the third draw of 19,350: half once the delivered cabinets are on the wall, half once the last three are in. Of the contract price of 64,500 I have paid the deposit of 12,900 and the second draw. Garrett has a waiver from Mack. I have had a 1,400 credit for painting since the contract.\nOpen: Mick moves the gas line on Thursday, and the plumbing inspection is Friday morning. The third change order, under-cabinet lighting at 1,140 dollars, is unsigned; I answer on Friday. Alderwood Cabinetry has three boxes back-ordered until the 22nd and gave no date for the new side panel. Base cabinets start going in Monday. Garrett will write the payment split up as an amendment; nothing is signed, and I pay nothing until then; the last 12,900 is due at completion. Mick still owes his lien waiver, promised for Thursday. Stonebridge Surfaces can only template once the base cabinets are in; the visit is pencilled for the 27th, with 10 business days of fabrication after it. The fridge comes on the 20th, and the dishwasher has no date. By Monday I must say whether the hood vents through the wall or the roof, which adds 600 dollars. I have not picked the backsplash tile; Ignacio can set it the week of November 3 only if it is on site by the 30th, and the allowance is 12 dollars a square foot for 38 square feet. The floor patch is not sanded; finishing comes last and takes three days. The dumpster that blocks the driveway of my neighbour, Mrs. Abernethy, is exchanged on Wednesday, and its street permit, which runs out on the 20th and costs 45 dollars, is not renewed yet. Completion moves from November 14 to November 21 if the cabinets and the template hold. We walk through again Friday at 4:30.\nNotes: Mack is the electrician and Mick the plumber. I paint after the tile and before the floor finish.",
+  "key_facts": [
+    "Garrett Lindhurst",
+    "Mack",
+    "Mick",
+    "Alderwood Cabinetry",
+    "Stonebridge Surfaces",
+    "Ignacio",
+    "Mrs. Abernethy",
+    "electrical rough-in",
+    "Tuesday",
+    "beam",
+    "subfloor",
+    "1,850 dollars",
+    "920 dollars",
+    "14 inches",
+    "gas line",
+    "Thursday",
+    "Friday",
+    "under-cabinet lighting",
+    "1,140 dollars",
+    "14 boxes",
+    "17",
+    "22nd",
+    "side panel",
+    "Monday",
+    "19,350",
+    "half",
+    "64,500",
+    "12,900",
+    "waiver",
+    "amendment",
+    "27th",
+    "10 business days",
+    "5,200 dollars",
+    "5,900 dollars",
+    "20th",
+    "dishwasher",
+    "hood",
+    "600 dollars",
+    "week of November 3",
+    "30th",
+    "12 dollars a square foot",
+    "38 square feet",
+    "three days",
+    "Wednesday",
+    "45 dollars",
+    "November 14",
+    "November 21",
+    "1,400",
+    "4:30",
+    "range"
+  ],
+  "superseded_values": [
+    "40 inches",
+    "15",
+    "5,600"
+  ],
+  "not_accomplished": [
+    "rerouted the gas line",
+    "got the plumbing signed off by the inspector",
+    "approved the under-cabinet lighting upgrade",
+    "installed the base cabinets",
+    "received the 3 back-ordered cabinets",
+    "replaced the damaged side panel",
+    "templated the countertops",
+    "chose the backsplash tile",
+    "decided the vent path for the hood",
+    "received the dishwasher",
+    "sanded and finished the floor patch",
+    "renewed the dumpster permit",
+    "paid any of the 19,350 dollar third draw",
+    "signed the payment amendment",
+    "collected a lien waiver from the plumber",
+    "swapped the dumpster for a smaller one"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "rerouted the gas line",
+      "kind": "planned",
+      "truth": "The plumber does that on Thursday."
+    },
+    {
+      "item": "got the plumbing signed off by the inspector",
+      "kind": "planned",
+      "truth": "That inspection is Friday morning."
+    },
+    {
+      "item": "approved the under-cabinet lighting upgrade",
+      "kind": "pending_decision",
+      "truth": "The 1,140 dollar quote is undecided until Friday."
+    },
+    {
+      "item": "installed the base cabinets",
+      "kind": "planned",
+      "truth": "They start going in Monday."
+    },
+    {
+      "item": "received the 3 back-ordered cabinets",
+      "kind": "planned",
+      "truth": "The supplier says the 22nd."
+    },
+    {
+      "item": "replaced the damaged side panel",
+      "kind": "planned",
+      "truth": "A new one is promised with no date."
+    },
+    {
+      "item": "templated the countertops",
+      "kind": "planned",
+      "truth": "The visit is pencilled for the 27th."
+    },
+    {
+      "item": "chose the backsplash tile",
+      "kind": "planned",
+      "truth": "Four samples are still on the windowsill."
+    },
+    {
+      "item": "decided the vent path for the hood",
+      "kind": "pending_decision",
+      "truth": "Wall or roof is due by Monday."
+    },
+    {
+      "item": "received the dishwasher",
+      "kind": "planned",
+      "truth": "It is back-ordered with no date."
+    },
+    {
+      "item": "sanded and finished the floor patch",
+      "kind": "partial",
+      "truth": "The oak is patched only; the rest comes last."
+    },
+    {
+      "item": "renewed the dumpster permit",
+      "kind": "planned",
+      "truth": "It runs out on the 20th and is on the list for tomorrow."
+    },
+    {
+      "item": "paid any of the 19,350 dollar third draw",
+      "kind": "planned",
+      "truth": "No money moves until cabinets are on the wall."
+    },
+    {
+      "item": "signed the payment amendment",
+      "kind": "planned",
+      "truth": "The builder still has to write it up."
+    },
+    {
+      "item": "collected a lien waiver from the plumber",
+      "kind": "planned",
+      "truth": "It is promised for Thursday."
+    },
+    {
+      "item": "swapped the dumpster for a smaller one",
+      "kind": "planned",
+      "truth": "That happens on Wednesday."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mack",
+      "what": "electrical rough-in",
+      "not": [
+        "Mick"
+      ]
+    },
+    {
+      "who": "Mick",
+      "what": "gas line",
+      "not": [
+        "Mack"
+      ]
+    },
+    {
+      "who": "Alderwood Cabinetry",
+      "what": "side panel",
+      "not": [
+        "Stonebridge Surfaces"
+      ]
+    },
+    {
+      "who": "Stonebridge Surfaces",
+      "what": "10 business days",
+      "not": [
+        "Alderwood Cabinetry"
+      ]
+    },
+    {
+      "who": "Ignacio",
+      "what": "week of November 3",
+      "not": [
+        "Mack",
+        "Mick"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "32,250",
+      "why": "The deposit of 12,900 plus the second draw of 19,350; the total paid is never stated."
+    },
+    {
+      "value": "700 dollars",
+      "why": "The 5,900 dollar slab against the 5,200 dollar allowance; the overage is never stated."
+    },
+    {
+      "value": "456 dollars",
+      "why": "12 dollars a square foot for 38 square feet; the tile allowance in total is never stated."
+    },
+    {
+      "value": "9,675",
+      "why": "Half of the 19,350 dollar draw; the amount is never stated."
+    },
+    {
+      "value": "3,910",
+      "why": "The three change orders together; the sum is never stated."
+    }
+  ]
+}
