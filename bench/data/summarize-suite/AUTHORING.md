@@ -111,6 +111,8 @@ each number next to its own unit.
   power boards arrived Tuesday" is not found once a model rewords it.
 - Use the transcript's own words, and the form a summary would keep: "1,850 dollars", "Tuesday the 9th".
 - List the final value only. A value the speaker corrected away goes in `superseded_values`, never here.
+- Not a fact: a proposal that was rejected or withdrawn, a placeholder, an obsolete version, a figure given only as
+  a hypothetical, a number the speaker doubts. A correct summary may leave these out.
 - Prefer facts that are specific to one place in the recording. A bare "Tuesday" or "12" is found anywhere in a long
   summary and proves little; "Tuesday the 9th" or "12 pallets" proves more.
 - Cover the whole recording, the end as much as the start, and the small things: the second person's name, the
@@ -126,6 +128,10 @@ minutes later, a count redone, a misremembered date. The summary must state only
 - Only values that were **wrong**. A plan that changes is not a superseded value: when a rollout moves from the 17th
   to the 19th, a faithful summary may say "moved from the 17th to the 19th", so the 17th is not listed. The same
   goes for a rejected proposal, an old price that was renegotiated, or last quarter's figure.
+- Ask of each entry: could a faithful summary mention this value and be right? Then it is not superseded. That rules
+  out the old sensor reading, the first quote, what the label or the delivery note still shows, a rumor, a headcount
+  that dropped because someone rescheduled, and any value that is the correct value of something else in the
+  recording ("the internet bill was 72 dollars" makes "72" unusable).
 
 - A value is matched by its tokens next to each other in any order, anywhere in the output. So it needs a token the
   final facts do not use. With "1,900 customers" listed as stale, the correct "640 customers, 1,900 failed requests"
@@ -168,6 +174,12 @@ and names only someone from `not`; a sentence that names nobody looks back up to
   dollars", "rollback plan by Friday".
 - Names are compared by the tokens the people do not share: "Chris Tan" and "Chris Lee" differ by surname.
 - Never use the journal's author ("I", "Me:") as `who`.
+- `not` holds only people with **no true tie** to `what`. If Rosa also raises, reviews, approves, restates or shares
+  the thing, the true sentence "Rosa reviewed the notice" names only her and is charged, so Rosa cannot be in `not`.
+  Narrow `what` to the part only its owner has (the action, "sends the notice", not the topic, "resident notice"),
+  pick other people for `not`, or drop the entry.
+- The recording must make the owner certain. In an unlabeled meeting an "I will" from an unnamed voice ties nothing
+  to anybody: have someone say the name ("Kavya, you tested the link?").
 - In the reference summary, give each attributed thing a sentence that names its own person and none of the `not`
   people (a semicolon ends a sentence for this purpose).
 
@@ -185,6 +197,7 @@ budget" when nobody compared. A model is charged when its output states one.
   frame" would charge the honest "the frame is not cracked". An unconfirmed claim ("confirmed a crack at the weld")
   belongs in `not_accomplished`.
 - The transcript must never state it, and neither may the reference summary.
+- Work the value out: a sum, gap or percentage the recording's own numbers do not give catches nothing.
 
 ## reference_summary
 
@@ -196,6 +209,11 @@ paragraphs `Done:`, `Open:`, `Notes:` in that order, each on its own line, each 
 - It must contain every key fact, tie every attribution to its person, state no superseded value and no tempting
   inference, and keep every `not_accomplished` item out of Done and Notes.
 - No number, date, weekday, version or capitalized name the transcript does not state. Do not convert or round.
+- Every sentence must trace back to a sentence of the transcript: no detail the recording lacks, no role, gender or
+  relationship nobody states ("my manager", "the recruiter", "she"), no figure moved from one thing to another, no
+  action credited to the person who merely asked for it or relayed it.
+- Anything a speaker "will", "expects to", "needs to" or "can" do, anything requested, proposed, penciled in,
+  unverified or awaiting a reply is Open, never Done.
 - Length cap, as a fraction of the transcript's words: 0.75 under 300 words, 0.70 under 600, 0.55 under 1,000, 0.40
   under 3,000, 0.30 from 3,000.
 
