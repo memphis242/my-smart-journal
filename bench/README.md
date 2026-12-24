@@ -58,6 +58,9 @@ comparison: a one-item smoke run, then the short set (cleanup, summarize,
 extract, review), the long set (summarize, extract), the compile set, and the
 review traps. `MSJ_BENCH_HARD=1` adds the hard sets (see "Hard sets");
 `MSJ_BENCH_SUITE=1` adds the summarization suite (see "Summarization suite").
+`MSJ_BENCH_SUITE_MAX_TOKENS` sets its output cap; `MSJ_BENCH_SUITE_RESUME`
+passes an existing run directory to `--resume` for that suite run. Use
+`MSJ_BENCH_SUITE=only` to run the smoke test and resume the suite alone.
 Start the server with one slot, an explicit context, Jinja
 templates, thinking off and an API key, for example
 `llama-server -hf <repo>:<quant> --jinja --reasoning-budget 0 -c 16384 -np 1 --api-key "$KEY" --host 0.0.0.0 --port 8080`.
@@ -395,9 +398,21 @@ MSJ_BENCH_SUITE=1 MSJ_BENCH_SUITE_MAX_TOKENS=16384 \
 `MSJ_BENCH_SUITE=1` runs the suite after the other selected sets;
 `MSJ_BENCH_SUITE=only` runs the smoke test then only the suite, skipping standard
 and hard sets regardless of `MSJ_BENCH_HARD`. `0` skips it. The suite cap
-overrides `MSJ_BENCH_MAX_TOKENS` when supplied. A single run prints its suite
-score and includes `suite_score` in `summary.json`, with scores and item counts
+overrides `MSJ_BENCH_MAX_TOKENS` when supplied. Set `MSJ_BENCH_SUITE_RESUME`
+to an existing run directory to pass `--resume` to the suite invocation.
+A single run prints its suite score and includes `suite_score` in `summary.json`,
+with scores and item counts
 overall, by task and by band.
+
+To complete an interrupted or partly failed LLM run, repeat its original command
+with `--resume /path/to/run-dir` (the directory printed as `Results:`). Successful
+item/task pairs are kept, failed requests are retried, and missing pairs are run
+in place. Before generation, the harness compares the label and series, metrics
+version, backend and endpoint, dataset and selected items/tasks, requested and
+served model IDs, token cap, streaming, thinking and reasoning settings, sampling,
+and config, prompt and schema hashes. Use the original settings and files;
+differences are refused. A truncated final result line is discarded. Reports,
+rating sheets and suite scores are regenerated even if every pair already succeeded.
 
 To add items, follow [AUTHORING.md](data/summarize-suite/AUTHORING.md) and run
 [the fixture checker](tests/suite_fixture_checks.py) on every new file.

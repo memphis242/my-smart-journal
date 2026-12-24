@@ -17,6 +17,7 @@
 #   standard sets); the server context must hold the longest prompt plus that cap (see "Hard sets" in the README).
 #   MSJ_BENCH_SUITE=1 also runs summarize-suite; only runs smoke then just the suite, regardless of MSJ_BENCH_HARD.
 #   MSJ_BENCH_SUITE_MAX_TOKENS overrides its output cap (see "Summarization suite" in the README).
+#   MSJ_BENCH_SUITE_RESUME resumes the summarize-suite run in the given run directory, retrying failed requests.
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
 if [[ $# -ne 3 ]]; then
@@ -82,6 +83,7 @@ fi
 if [[ "$suite" != "0" ]]; then
   suite_extra=()
   if [[ -n "${MSJ_BENCH_SUITE_MAX_TOKENS:-}" ]]; then suite_extra+=(--max-tokens "$MSJ_BENCH_SUITE_MAX_TOKENS"); fi
+  if [[ -n "${MSJ_BENCH_SUITE_RESUME:-}" ]]; then suite_extra+=(--resume "$MSJ_BENCH_SUITE_RESUME"); fi
   run --set summarize-suite --tasks summarize,extract --label "$series-suite" --series "$series" "${suite_extra[@]}" || failed+=("summarize-suite")
 fi
 if [[ ${#failed[@]} -gt 0 ]]; then

@@ -433,15 +433,18 @@ def test_round_script_suite_modes(tmp_path, hard, suite, expected):
     env = {**os.environ, "OPENAI_API_KEY": "fake", "MSJ_BENCH_HARD": hard, "MSJ_BENCH_SUITE": suite,
            "MSJ_BENCH_MAX_TOKENS": "2048", "MSJ_BENCH_HARD_MAX_TOKENS": "8192",
            "MSJ_BENCH_SUITE_MAX_TOKENS": "16384", "MSJ_BENCH_PYTHON": str(interpreter), "ROUND_LOG": str(log)}
+    env["MSJ_BENCH_SUITE_RESUME"] = str(tmp_path / "suite run")
     result = subprocess.run(["bash", str(BENCH_ROOT / "scripts" / "model_round_openai.sh"), "series", "fake", "http://fake/v1"],
                             env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     calls = [json.loads(line) for line in log.read_text().splitlines()]
     assert [call[call.index("--set") + 1] for call in calls] == expected
+    assert all("--resume" not in call for call in calls[:-1])
     last = calls[-1]
     for flag, value in (("--label", "series-suite"), ("--series", "series"), ("--tasks", "summarize,extract"), ("--max-tokens", "16384")):
         index = max(index for index, argument in enumerate(last) if argument == flag)
         assert last[index + 1] == value
+    assert last[last.index("--resume") + 1] == env["MSJ_BENCH_SUITE_RESUME"]
 
 
 def test_round_script_rejects_invalid_suite_mode():

@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 from typing import Any, Final
 
 from dotenv import load_dotenv
@@ -41,6 +42,7 @@ def parser() -> argparse.ArgumentParser:
         sub.add_argument("--limit", type=int, help="Run only the first N items (smoke/acceptance runs)")
         sub.add_argument("--model", help="Request model ID; server-reported model is recorded separately")
         if command == "llm":
+            sub.add_argument("--resume", type=Path, help="Complete an existing run in place, keeping successful requests and retrying errors")
             sub.add_argument("--tasks", help="Comma-separated cleanup,summarize,extract,review,compile (default: summarize,extract for summarize-suite; cleanup,summarize,extract,review otherwise)")
             sub.add_argument("--backend", choices=("runpod", "openai"), default="runpod")
             sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
@@ -164,7 +166,96 @@ def _fingerprint(items: tuple[JournalItem, ...]) -> str:
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+RESUME_FIELDS: Final = (
+    "label", "series", "metrics_version", "backend", "dataset", "dataset_sha256", "item_ids", "requested_tasks",
+    "requested_model", "endpoint_id", "max_tokens", "stream", "thinking_allowed", "reasoning_effort", "sampling",
+    "config_sha256", "prompt_sha256", "schema_sha256",
+)
+
+
+def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Read external run files without including their contents in diagnostics."""
+    if not directory.is_dir() or not all((directory / name).is_file() for name in ("run.json", "results.jsonl")):
+        raise BenchmarkError(f"Cannot resume {directory}: expected an existing run directory with run.json and results.jsonl")
+    try:
+        metadata = json.loads((directory / "run.json").read_text(encoding="utf-8"))
+        lines = (directory / "results.jsonl").read_bytes().splitlines(keepends=True)
+    except (OSError, UnicodeError, ValueError):
+        raise BenchmarkError(f"Cannot resume {directory}: check readable files and valid UTF-8 JSON in run.json") from None
+    if not isinstance(metadata, dict):
+        raise BenchmarkError(f"Cannot resume {directory}: run.json must contain an object")
+    for field in ("item_ids", "requested_tasks"):
+        if not isinstance(metadata.get(field), list) or not all(isinstance(value, str) for value in metadata[field]):
+            raise BenchmarkError(f"Cannot resume {directory}: invalid {field} in run.json")
+    pairs = {(item_id, task) for item_id in metadata["item_ids"] for task in metadata["requested_tasks"]}
+    if not isinstance(metadata.get("resumed_at", []), list) or not all(isinstance(t, str) for t in metadata.get("resumed_at", [])):
+        raise BenchmarkError(f"Cannot resume {directory}: resumed_at must be a list of timestamps")
+    kept: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for number, line in enumerate(lines, 1):
+        try:
+            record = json.loads(line)
+        except (ValueError, UnicodeError):
+            if number == len(lines) and not line.endswith(b"\n"):
+                print(f"Resume: dropping incomplete final line {number} in {directory / 'results.jsonl'}", file=sys.stderr, flush=True)
+                continue
+            raise BenchmarkError(f"Cannot resume {directory}: invalid JSON in results.jsonl at line {number}") from None
+        if not isinstance(record, dict) or not all(isinstance(record.get(k), str) for k in ("item_id", "task", "source", "status")):
+            raise BenchmarkError(f"Cannot resume {directory}: invalid result structure at line {number}")
+        pair = (record["item_id"], record["task"])
+        if pair not in pairs:
+            raise BenchmarkError(f"Cannot resume {directory}: unknown item_id or task at line {number}")
+        if pair in seen:
+            raise BenchmarkError(f"Cannot resume {directory}: duplicate item/task pair at line {number}")
+        seen.add(pair)
+        match record["status"]:
+            case "ok":
+                if not isinstance(record.get("output"), str) or not all(isinstance(record.get(k), dict) for k in ("metrics", "performance")):
+                    raise BenchmarkError(f"Cannot resume {directory}: invalid output, metrics or performance at line {number}")
+                kept.append(record)
+            case "error":
+                pass
+            case _:
+                raise BenchmarkError(f"Cannot resume {directory}: invalid status at line {number}")
+    return metadata, kept
+
+
+def _check_resume_metadata(stored: dict[str, Any], expected: dict[str, Any]) -> None:
+    differences = [field for field in RESUME_FIELDS if field not in stored or stored[field] != expected[field]]
+    model_ids: list[set[str] | None] = []
+    for metadata in (stored, expected):
+        models = metadata.get("served_models")
+        if models is None:
+            model_ids.append(None)
+        elif isinstance(models, list) and all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in models):
+            model_ids.append({row["id"] for row in models})
+        else:
+            raise BenchmarkError("Cannot resume: invalid served_models in run.json")
+    if "served_models" not in stored or model_ids[0] != model_ids[1]:
+        differences.append("served_models")
+    if differences:
+        raise BenchmarkError(f"Cannot resume: run settings differ in {', '.join(differences)}; use the original settings or start a fresh run")
+
+
+def _rewrite_results(path: Path, records: list[dict[str, Any]]) -> None:
+    """Replace the result log atomically using a private file on the same filesystem."""
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".results-", delete=False) as handle:
+            temporary = Path(handle.name)
+            for record in records:
+                _written = handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
+            handle.flush()
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def benchmark(args: argparse.Namespace) -> int:
+    resume: Path | None = getattr(args, "resume", None)
+    if resume is not None and args.command != "llm":
+        raise BenchmarkError("--resume applies only to the llm command")
     if args.command == "llm":
         if args.tasks is None:
             args.tasks = ",".join(SUITE_TASKS) if str(args.dataset) == SUITE else "cleanup,summarize,extract,review"
@@ -198,6 +289,13 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError(f"--set {args.dataset} holds prepared review candidates; run it with --tasks review only")
         if args.stream and args.backend == "runpod":
             raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
+    stored_metadata: dict[str, Any] | None = None
+    records: list[dict[str, Any]] = []
+    ordered_pairs = [(item.id, task) for item in items for task in tasks]
+    pairs = {pair: index for index, pair in enumerate(ordered_pairs)}
+    if resume is not None:
+        resume = output_root(resume)
+        stored_metadata, records = _load_resume(resume)
     # A missing .env is valid when credentials are supplied through the environment.
     _loaded = load_dotenv(BENCH_ROOT.parent / ".env", override=False)
     backend_name = "runpod" if args.command == "stt" else args.backend
@@ -215,9 +313,9 @@ def benchmark(args: argparse.Namespace) -> int:
                                    model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
                                    timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling)
             llm = openai
-            served_models, server_props = _preflight(openai, args.expect_model, max_tokens)
+            served_models, server_props = _preflight(openai, args.expect_model if resume is None else None, max_tokens)
         requested_model = args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model)
-        directory = _new_directory(args.out_dir or config.out_dir, args.label)
+        directory = resume if resume is not None else _new_directory(args.out_dir or config.out_dir, args.label)
         metadata: dict[str, Any] = {
             "format_version": 1, "run_id": directory.name, "label": args.label,
             "series": getattr(args, "series", None) or args.label, "metrics_version": METRICS_VERSION,
@@ -236,17 +334,30 @@ def benchmark(args: argparse.Namespace) -> int:
             "schema_sha256": {task: hashlib.sha256(json.dumps(schema, sort_keys=True).encode()).hexdigest()
                               for task in tasks if (schema := task_schema(task)) is not None},
         }
+        results_path = directory / "results.jsonl"
+        if stored_metadata is not None:
+            _check_resume_metadata(stored_metadata, metadata)
+            if backend_name == "openai" and args.expect_model:
+                verified = served_models is not None and any(args.expect_model.casefold() in row["id"].casefold() for row in served_models)
+                if not verified:
+                    raise BenchmarkError("Cannot resume: served_models does not verify --expect-model; check the server's loaded model and the expectation")
+            metadata = {**stored_metadata, "resumed_at": [*stored_metadata.get("resumed_at", []), datetime.now(timezone.utc).isoformat()]}
+            _rewrite_results(results_path, records)
+            print(f"Resume: keeping {len(records)} successful records; {len(pairs) - len(records)} requests remain", flush=True)
         write_json(directory / "run.json", metadata)
         print(f"Results: {directory}", flush=True)
-        records: list[dict[str, Any]] = []
-        results_path = directory / "results.jsonl"
+        kept = {(record["item_id"], record["task"]): record for record in records}
         interrupted = False
         try:
-            with results_path.open("x", encoding="utf-8") as handle:
+            with results_path.open("a" if resume is not None else "x", encoding="utf-8") as handle:
                 results_path.chmod(0o600)
                 for item in items:
                     cleanup_output: str | None = None
                     for task in tasks:
+                        if (item.id, task) in kept:
+                            if task == "cleanup":
+                                cleanup_output = kept[(item.id, task)]["output"]
+                            continue
                         source_text = item.source if task == "compile" else item.raw_transcript
                         record: dict[str, Any] = {"item_id": item.id, "task": task, "source": source_text,
                                                   "reference_cleaned": getattr(item, "reference_cleaned", None), "status": "ok"}
@@ -295,6 +406,9 @@ def benchmark(args: argparse.Namespace) -> int:
         except KeyboardInterrupt:
             interrupted = True
         finally:
+            if resume is not None:
+                records.sort(key=lambda record: pairs[(record["item_id"], record["task"])])
+                _rewrite_results(results_path, records)
             summary = summarize(records, {**metadata, "interrupted": interrupted})
             if str(args.dataset) == SUITE:
                 summary["suite_score"] = score_summary(collect_scores(records, {item.id: item for item in items}))

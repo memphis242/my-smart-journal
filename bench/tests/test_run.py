@@ -209,3 +209,143 @@ def test_sampling_flags_are_range_checked_and_named(flag, value, bad):
         validated_sampling(argparse.Namespace(**{flag: value}))
     ok = validated_sampling(argparse.Namespace(temperature=1.0, top_p=1.0, top_k=0, min_p=0.0, repeat_penalty=1.1))
     assert ok == {"temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.1}
+
+
+@pytest.mark.parametrize("truncated", [False, True])
+def test_resume_interrupted_run_keeps_successes_and_rebuilds_reports(tmp_path, monkeypatch, capsys, truncated):
+    args = [*_one_item(tmp_path), "--tasks", "cleanup,summarize"]
+    dataset = tmp_path / "one.json"
+    first = json.loads(dataset.read_text())
+    dataset.write_text(json.dumps([first, {**first, "id": "two", "raw_transcript": "Mira tested v3."}]))
+    phase = "initial"
+    def chat(request):
+        if phase == "initial" and len(bodies) == 2:
+            raise KeyboardInterrupt
+        if phase == "resume" and len(bodies) == 3:
+            # The incomplete tail is removed before any new generation.
+            assert (directory / "results.jsonl").read_text() == kept_text
+        return _reply("Mira tested v2 at 3.5 V.")
+    bodies = _serve(monkeypatch, chat)
+    assert main(args) == 130
+    directory, = (tmp_path / "out").iterdir()
+    metadata = json.loads((directory / "run.json").read_text())
+    kept_text = (directory / "results.jsonl").read_text()
+    kept_record = json.loads(kept_text)
+    if truncated:
+        with (directory / "results.jsonl").open("ab") as handle:
+            handle.write(b'{"item_id":"one","output":"private tail \xe2')
+    phase = "resume"
+    # Volatile served-model details are not part of the identity check.
+    metadata["served_models"][0]["size"] = 1
+    (directory / "run.json").write_text(json.dumps(metadata))
+    assert main([*args, "--resume", str(directory)]) == 0
+    assert len(bodies) == 5
+    records = [json.loads(line) for line in (directory / "results.jsonl").read_text().splitlines()]
+    assert records[0] == kept_record
+    assert [(record["item_id"], record["task"]) for record in records] == [
+        ("one", "cleanup"), ("one", "summarize"), ("two", "cleanup"), ("two", "summarize")]
+    resumed = json.loads((directory / "run.json").read_text())
+    assert {key: value for key, value in resumed.items() if key != "resumed_at"} == metadata
+    assert len(resumed["resumed_at"]) == 1
+    summary = json.loads((directory / "summary.json").read_text())
+    assert not summary["interrupted"] and summary["tasks"]["summarize"]["successes"] == 2
+    assert len(json.loads((directory / "ratings-summarize-key.json").read_text())) == 2
+    assert "summarize" in (directory / "summary.md").read_text()
+    captured = capsys.readouterr()
+    assert "keeping 1 successful records; 3 requests remain" in captured.out
+    assert ("dropping incomplete final line" in captured.err) == truncated
+    assert "private tail" not in captured.err
+    # A completed run still refreshes its reports and records another resume.
+    (directory / "summary.json").unlink()
+    assert main([*args, "--resume", str(directory)]) == 0
+    assert len(bodies) == 5
+    assert len(json.loads((directory / "run.json").read_text())["resumed_at"]) == 2
+    assert json.loads((directory / "summary.json").read_text())["tasks"] == summary["tasks"]
+
+
+def test_resume_retries_errors_and_restores_order_even_when_interrupted(tmp_path, monkeypatch):
+    args = [*_one_item(tmp_path), "--tasks", "cleanup,summarize,review"]
+    phase = "initial"
+    def chat(request):
+        match phase:
+            case "initial":
+                return httpx.Response(500) if len(bodies) == 1 else _reply("Mira tested v2.")
+            case "interrupted" if len(bodies) == 4:
+                raise KeyboardInterrupt
+            case _:
+                if len(bodies) == 3:
+                    on_disk = [json.loads(line) for line in (directory / "results.jsonl").read_text().splitlines()]
+                    assert [record["task"] for record in on_disk] == ["summarize"]
+                return _reply("Mira tested v2 at 3.5 V.")
+    bodies = _serve(monkeypatch, chat)
+    assert main(args) == 1
+    directory, = (tmp_path / "out").iterdir()
+    phase = "interrupted"
+    assert main([*args, "--resume", str(directory)]) == 130
+    records = [json.loads(line) for line in (directory / "results.jsonl").read_text().splitlines()]
+    assert [record["task"] for record in records] == ["cleanup", "summarize"]
+    assert all(record["status"] == "ok" for record in records)
+    phase = "complete"
+    assert main([*args, "--resume", str(directory)]) == 0
+    assert len(bodies) == 5
+    candidate = json.loads(bodies[-1]["messages"][-1]["content"])["candidate"]
+    assert candidate == records[0]["output"]
+    assert [json.loads(line)["task"] for line in (directory / "results.jsonl").read_text().splitlines()] == ["cleanup", "summarize", "review"]
+
+
+def test_resume_refuses_all_changed_settings_without_modifying_run(tmp_path, monkeypatch, capsys):
+    models = ["model-Q8_0"]
+    bodies = _serve(monkeypatch, lambda request: _reply("Mira tested v2."), models=models)
+    args = [*_one_item(tmp_path), "--expect-model", "Q8_0"]
+    assert main(args) == 0
+    directory, = (tmp_path / "out").iterdir()
+    original = {path.name: path.read_bytes() for path in directory.iterdir()}
+    assert main([*args, "--resume", str(directory), "--max-tokens", "42", "--temperature", "1", "--label", "changed"]) == 1
+    error = capsys.readouterr().err
+    assert all(field in error for field in ("max_tokens", "sampling", "label"))
+    assert "changed" not in error and "Mira" not in error
+    assert len(bodies) == 1
+    assert {path.name: path.read_bytes() for path in directory.iterdir()} == original
+    models[0] = "different-model"
+    assert main([*args, "--resume", str(directory)]) == 1
+    error = capsys.readouterr().err
+    assert "served_models" in error and "different-model" not in error
+    assert len(bodies) == 1
+
+
+@pytest.mark.parametrize("damage, message", [
+    ("middle", "invalid JSON"), ("duplicate", "duplicate"), ("unknown_item", "unknown item_id or task"),
+    ("unknown_task", "unknown item_id or task"), ("status", "invalid status"), ("output", "invalid output"),
+    ("missing_results", "run.json and results.jsonl"),
+])
+def test_resume_rejects_invalid_result_files_without_generation(tmp_path, monkeypatch, capsys, damage, message):
+    bodies = _serve(monkeypatch, lambda request: _reply("Mira tested v2."))
+    args = _one_item(tmp_path)
+    assert main(args) == 0
+    directory, = (tmp_path / "out").iterdir()
+    path = directory / "results.jsonl"
+    original = path.read_text()
+    record = json.loads(original)
+    match damage:
+        case "middle":
+            path.write_text('{"private transcript":\n' + original)
+        case "duplicate":
+            path.write_text(original * 2)
+        case "unknown_item" | "unknown_task" | "status" | "output":
+            field = {"unknown_item": "item_id", "unknown_task": "task", "status": "status", "output": "output"}[damage]
+            record[field] = None if damage == "output" else "private transcript"
+            path.write_text(json.dumps(record) + "\n")
+        case "missing_results":
+            path.unlink()
+    assert main([*args, "--resume", str(directory)]) == 1
+    error = capsys.readouterr().err
+    assert message in error and "private transcript" not in error
+    assert len(bodies) == 1
+
+
+def test_resume_missing_directory_is_rejected_before_preflight(tmp_path, monkeypatch, capsys):
+    def unexpected_client(**kwargs):
+        pytest.fail("Invalid resume directory must be rejected before constructing a client")
+    monkeypatch.setattr("msj_bench.run.httpx.Client", unexpected_client)
+    assert main([*_one_item(tmp_path), "--resume", str(tmp_path / "missing")]) == 1
+    assert "run.json and results.jsonl" in capsys.readouterr().err
