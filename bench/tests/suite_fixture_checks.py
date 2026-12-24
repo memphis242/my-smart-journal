@@ -181,7 +181,7 @@ def _trap_problems(raw: str, summary: str, facts: Sequence[str], stale: Sequence
         for name in (attribution.who, *attribution.others):
             if not set(canonical_tokens(name)) <= set(raw_tokens):
                 problems.append(f"{label}: the transcript never states the name {name!r}")
-        if not set(canonical_tokens(attribution.who)) - {token for name in attribution.others for token in canonical_tokens(name)}:
+        if not set(canonical_tokens(attribution.who)) - STOPWORDS - {token for name in attribution.others for token in canonical_tokens(name)}:
             problems.append(f"{label}: the name shares every token with the other names, so the check cannot tell them apart")
         if not fact_present(attribution.what, raw_tokens):
             problems.append(f"{label}: the transcript does not state the thing (all tokens within one window)")

@@ -262,6 +262,9 @@ def _unsupported_names(output: str, source_words: set[str]) -> set[str]:
     found: set[str] = set()
     for match in WORD_RE.finditer(output):
         shown = POSSESSIVE_RE.sub("", match.group())
+        # An identifier the source prints the same way ("unit 4C", "flat 2B") is the source's own word.
+        if shown.casefold() in source_words:
+            continue
         prefix = NUMERIC_PREFIX_RE.match(shown)
         token = shown[prefix.end():].lstrip(".-/") if prefix else shown
         if not token or not any(c.isupper() for c in token) or supported(token):
@@ -886,8 +889,9 @@ def attribution_metrics(attributions: Sequence[Any], units: Sequence[str], *, lo
     correct = 0
     wrong: list[str] = []
     for attribution in attributions:
-        rivals = {token for name in attribution.others for token in canonical_tokens(name)}
-        own = set(canonical_tokens(attribution.who)) - rivals
+        # A joining word inside a name ("Harlan and Daughters") names nobody.
+        rivals = {token for name in attribution.others for token in canonical_tokens(name)} - STOPWORDS
+        own = set(canonical_tokens(attribution.who)) - STOPWORDS - rivals
         rivals -= set(canonical_tokens(attribution.who))
         verdicts: set[bool] = set()
         for index, unit in enumerate(tokenized):

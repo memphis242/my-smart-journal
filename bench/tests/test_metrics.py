@@ -87,6 +87,12 @@ def test_guard_ignores_possessives_and_sentence_initial_words() -> None:
     assert names == ["Morgan"]
 
 
+def test_guard_accepts_identifiers_the_source_prints() -> None:
+    source = "Unit 1D signed a plan. 3C is complaining about noise from 4C, and 2B was sold."
+    assert faithfulness_guard(source, "Unit 1D has a plan; 3C complains about 4C; 2B was sold.")["hallucination_flags"] == []
+    assert faithfulness_guard(source, "Unit 1E has a plan.")["hallucination_flags"] == ["1E"]
+
+
 def test_guard_number_formatting_and_words() -> None:
     from msj_bench.metrics import faithfulness_guard
     source = "At 115200 baud we saw 2 errors in 10000 bytes. Nineteen reconnects passed."
