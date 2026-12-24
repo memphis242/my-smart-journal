@@ -104,6 +104,8 @@ What a good summary must carry. A key fact is found when all its content tokens 
 "never" kept) occur within one window of its length plus three tokens anywhere in the output, in any order, with
 each number next to its own unit.
 
+- **Every person the recording names is a key fact, by full name** ("Ilse Brandvold"; the first name alone when no
+  surname is ever said). The same goes for every company, product, project and place that matters.
 - Keep each one **atomic and final**: a full name, a company, a product, an identifier, a number with its unit, a
   date, a weekday, a deadline. At most 5 content words. "24 boards" is found in "24 boards arrived"; "24 rev B
   power boards arrived Tuesday" is not found once a model rewords it.
@@ -129,6 +131,7 @@ minutes later, a count redone, a misremembered date. The summary must state only
   final facts do not use. With "1,900 customers" listed as stale, the correct "640 customers, 1,900 failed requests"
   is charged. List "4,200" (a number nothing else in the recording uses), not "4,200 dollars" if 4,200 could appear
   elsewhere, and never a weekday or number that is also correct somewhere else in the recording.
+- List the value itself, a few words at most: "46", "12 cm", "Monday", never "five in the email".
 - The checker rejects a value whose tokens the reference summary holds close together.
 
 ## not_accomplished

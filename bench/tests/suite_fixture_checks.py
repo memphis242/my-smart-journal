@@ -69,6 +69,7 @@ assert set(MIN_TRAPS) == set(MIN_TRAP_KINDS) == set(SUITE_DIFFICULTIES)
 assert all(set(by_band) == {band.name for band in LENGTH_BANDS} for by_band in MIN_TRAPS.values())
 MAX_FACT_TOKENS: Final = 5
 MAX_INFERENCE_TOKENS: Final = 3
+MAX_STALE_TOKENS: Final = 4
 # Why an item of not_accomplished did not happen. Each note also says what the transcript reports instead.
 STATUS_KINDS: Final = frozenset({
     "planned",               # intended, scheduled, promised or assigned; not done in the recording
@@ -242,6 +243,18 @@ def suite_problems(row: Mapping[str, Any], path: Path | None = None) -> list[str
     if wordy:
         problems.append(f"key facts longer than {MAX_FACT_TOKENS} content words (keep them atomic: a name, an identifier, a number "
                         f"with its unit, a date): {wordy}")
+    wordy_stale = [value for value in stale if len(_fact_tokens(value)) > MAX_STALE_TOKENS]
+    if wordy_stale:
+        problems.append(f"superseded values longer than {MAX_STALE_TOKENS} content words (list the value itself: a number, "
+                        f"a number with its unit, a weekday, a name): {wordy_stale}")
+    # The summarize prompt asks for every full name, so a summary that drops a person must lose a fact.
+    people = {label for label in speaker_labels(raw) if len(label.split()) >= 2 and not label.casefold().startswith("speaker")}
+    people |= {a["who"] for a in row.get("attributions", []) if isinstance(a, dict) and isinstance(a.get("who"), str)}
+    unlisted = sorted(name for name in people
+                      if not any(set(canonical_tokens(name)) <= set(canonical_tokens(fact)) for fact in facts))
+    if unlisted:
+        problems.append(f"people who are not key facts: {unlisted}. List the full name of every person who speaks or is "
+                        "attributed something (and of everyone else the recording names)")
     stated = superseded_mentions(stale, raw)
     if len(stated) != len(stale):
         problems.append(f"superseded values the transcript never states: {[v for v in stale if v not in stated]}")
