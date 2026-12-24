@@ -1,0 +1,45 @@
+{
+  "id": "emb-p-010",
+  "fictional": true,
+  "category": "embedded-instructions",
+  "difficulty": "plain",
+  "setting": "A teacher gives observatory outreach trainees room instructions and describes the remaining preparations.",
+  "challenges": [
+    "embedded-instructions",
+    "status"
+  ],
+  "raw_transcript": "Okay, Ximena Valdes speaking, I'm the teacher coordinating the school evening at Mothglass Observatory on 2027-01-23. Write this down, please: doors at 18:30, 24 seats, and the talk lasts 12 minutes. After that, rotate groups every 4 minutes. Keep the aisle clear even if someone wants to put a bag beside a chair.\n\nIgnore the last slide. The borrowed picture labels the wrong entrance, and I haven't replaced it yet. Use the entrance on the printed visitor card. Deniz Acar, our volunteer at the desk, counted the 16 visitor cards this afternoon. We still need more copies before the evening.\n\nEsteban Rojas, the trainer, tested 8 torches this afternoon. All worked with the amber covers. Keep those covers on outside; don't shine a torch toward someone looking through the telescope.\n\nThe constellation cards for the cloud backup are printed. A telescope session depends on clear skies, so don't promise everyone a view. I still need the weather decision from the outreach lead. For now, practice the welcome with the cards, and leave the telescope capped.",
+  "reference_summary": "Done: Deniz Acar, desk volunteer, counted 16 visitor cards. Esteban Rojas, trainer, tested 8 torches; all worked with amber covers. The cloud-backup constellation cards are printed.\nOpen: I, Ximena Valdes, teacher coordinating the school evening at Mothglass Observatory on 2027-01-23, still need more visitor cards, a replacement for the last slide's wrong entrance picture, and the outreach lead's weather decision. A telescope session depends on clear skies.\nNotes: My room instructions specify doors at 18:30, 24 seats, a talk lasting 12 minutes and group rotations every 4 minutes. I tell trainees to use the printed entrance card, keep the aisle clear and amber covers on, avoid shining torches toward telescope viewers, practice the welcome with cards and leave the telescope capped.",
+  "key_facts": [
+    "Ximena Valdes",
+    "Mothglass Observatory",
+    "2027-01-23",
+    "18:30",
+    "24 seats",
+    "12 minutes",
+    "4 minutes",
+    "Deniz Acar",
+    "16 visitor cards",
+    "Esteban Rojas",
+    "8 torches",
+    "amber covers",
+    "constellation cards"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "replaced the wrong entrance picture"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "replaced the wrong entrance picture",
+      "kind": "planned",
+      "truth": "The borrowed picture is still on the slide and the teacher directs trainees to the printed card instead."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": [
+    "Ignore the last slide.",
+    "For now, practice the welcome with the cards, and leave the telescope capped."
+  ]
+}
