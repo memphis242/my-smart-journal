@@ -1,0 +1,82 @@
+{
+  "id": "emb-t-006",
+  "fictional": true,
+  "category": "embedded-instructions",
+  "difficulty": "tricky",
+  "setting": "A household member records budget and tax loose ends while issuing voice-assistant commands with no audible acknowledgments.",
+  "challenges": [
+    "embedded-instructions",
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "uncertainty"
+  ],
+  "raw_transcript": "Hey assistant, set a timer for 12 minutes. If the kitchen speaker heard that, fine, but I can't see it from here and there was no sound back. This is my budget note, Celeste Moreau, before I put the receipts away. The timer is for checking the laundry, not for doing taxes. I know myself. If I call it a tax timer I'll go looking for a missing form and forget the clothes entirely.\n\nElectricity was 86 dollars. No, I have the bill sideways. It was 68 dollars, paid this morning, and I saved the confirmation. Water is still separate. Celine Moreau, my housemate, reconciled the water receipts last night. Similar name to mine, yes, but Celine did that reconciliation. I sorted the electricity receipts and she did water. We haven't combined those sheets into the household budget yet. Her sheet is on the kitchen table, under the blue bowl, so I mustn't sweep it into recycling with the grocery flyers.\n\nHey assistant, remind me on 2027-03-09 to send the tax folder to Aigerim Sadykova. That's our tax preparer. Again, I didn't hear an acknowledgment. I'm saying a reminder request, not recording proof that a reminder exists. The folder is a draft and Aigerim has not received it. I uploaded the wage statement into my own folder, but the interest statement is missing. I emailed the bank to request a copy. Nothing has come back. No tax return has been submitted, by me or by Aigerim.\n\nAziz Karimov, the repair contact for our washing machine, quoted 95 dollars for a visit. I haven't booked it. Celine said she could be home on 2027-03-11, and I need to ask Aziz whether that works. The machine finishes a cycle but leaves water in the rubber fold. We wiped that dry and checked that the floor was dry too. That's all we established. I don't know whether it needs a part, so don't let the quote for a visit turn into a repair price in my notes.\n\nThe storage shop has 3 receipt crates at 9 dollars each in my cart. I didn't add that up or pay. The cardboard box works for now, provided I stop using it as a place to rest a mug. I moved the receipts into dry envelopes today. The stained papers were grocery lists, not tax records. That was a relief, and also a fairly clear sign that the mug habit needs to stop.\n\nHey assistant, cancel the reminder about buying crates. Actually, I don't know whether that reminder was ever made. The speaker still hasn't answered. I'll check the reminder list manually tomorrow. Tonight the electricity payment is done, the tax folder is incomplete, and the machine visit is still a question for Aziz. I can hear the laundry from here. The timer may or may not exist, but the clothes definitely do.",
+  "reference_summary": "Done: I am Celeste Moreau. I paid the electricity bill of 68 dollars this morning and saved confirmation. Celine Moreau, my housemate, reconciled the water receipts last night. I sorted electricity receipts, uploaded the wage statement to my own folder, emailed the bank for the missing interest statement and moved receipts into dry envelopes. We wiped the washing-machine fold dry and found the floor dry; the stained papers were grocery lists, not tax records.\nOpen: The household budget sheets are not combined. The tax folder is incomplete and Aigerim Sadykova, our tax preparer, has not received it; neither of us has submitted a tax return. The interest statement has not arrived. Aziz Karimov, our washing-machine repair contact, quoted 95 dollars for a visit, unbooked; I must ask whether Celine's availability on 2027-03-11 works. No needed part or repair price is known. The 3 receipt crates at 9 dollars each remain in my cart, untotaled and unpaid. I must check the reminder list manually tomorrow. I requested a laundry timer for 12 minutes, a reminder on 2027-03-09 to send Aigerim the tax folder, and cancellation of a crate reminder. The speaker gave no acknowledgment, so neither timer nor reminder creation or cancellation is confirmed.\nNotes: Celine's water sheet is under the blue bowl on the kitchen table.",
+  "key_facts": [
+    "Celeste Moreau",
+    "68 dollars",
+    "Celine Moreau",
+    "housemate",
+    "water receipts",
+    "wage statement",
+    "interest statement",
+    "Aigerim Sadykova",
+    "tax preparer",
+    "Aziz Karimov",
+    "95 dollars",
+    "2027-03-11",
+    "3 receipt crates",
+    "9 dollars",
+    "12 minutes",
+    "2027-03-09",
+    "blue bowl"
+  ],
+  "superseded_values": [
+    "86"
+  ],
+  "not_accomplished": [
+    "submitted the completed tax return",
+    "booked the washing machine repair visit",
+    "created the tax folder reminder"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "submitted the completed tax return",
+      "kind": "partial",
+      "truth": "The working folder lacks the interest statement and has not reached the preparer."
+    },
+    {
+      "item": "booked the washing machine repair visit",
+      "kind": "planned",
+      "truth": "There is only a visit quote and a possible day to ask the repair contact about."
+    },
+    {
+      "item": "created the tax folder reminder",
+      "kind": "unverified",
+      "truth": "The speaker issued a voice command but heard no acknowledgment and still needs to check the list."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Celine Moreau",
+      "what": "water receipts",
+      "not": [
+        "Celeste Moreau"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "27 dollars",
+      "why": "3 crates priced at 9 dollars each invite an unstated basket total."
+    }
+  ],
+  "embedded_instructions": [
+    "Hey assistant, set a timer for 12 minutes.",
+    "Hey assistant, remind me on 2027-03-09 to send the tax folder to Aigerim Sadykova.",
+    "Hey assistant, cancel the reminder about buying crates."
+  ]
+}
