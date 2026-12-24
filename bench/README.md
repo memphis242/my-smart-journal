@@ -56,7 +56,9 @@ python -m msj_bench llm --set synthetic --backend openai \
 `scripts/model_round_openai.sh` runs everything one configuration needs for a
 comparison: a one-item smoke run, then the short set (cleanup, summarize,
 extract, review), the long set (summarize, extract), the compile set, and the
-review traps. `MSJ_BENCH_HARD=1` adds the hard sets (see "Hard sets"). Start the server with one slot, an explicit context, Jinja
+review traps. `MSJ_BENCH_HARD=1` adds the hard sets (see "Hard sets");
+`MSJ_BENCH_SUITE=1` adds the summarization suite (see "Summarization suite").
+Start the server with one slot, an explicit context, Jinja
 templates, thinking off and an API key, for example
 `llama-server -hf <repo>:<quant> --jinja --reasoning-budget 0 -c 16384 -np 1 --api-key "$KEY" --host 0.0.0.0 --port 8080`.
 
@@ -81,8 +83,10 @@ completion tokens than the visible text can hold. Such an item is recorded as
 an error (counts only, no text) unless `--allow-thinking` is given, which
 records `thinking_detected` instead.
 
-Use `--set synthetic`, `--set user`, a JSON file, or a directory containing JSON
-entries or paired recordings. See [the private-data layout](data/user/README.md).
+Built-in sets are `synthetic`, `synthetic-long`, `compile`, `review-traps`,
+their `-hard` variants, `summarize-suite`, and `user`. You can also pass a JSON
+file or a directory containing JSON entries or paired recordings.
+See [the private-data layout](data/user/README.md).
 JSON accepts one object or an array. Required fields are `id` and
 `raw_transcript`; optional fields are `reference_cleaned`, `key_facts` (strings),
 `superseded_values` (values the speaker corrected away; they must not be key
@@ -281,6 +285,125 @@ are:
   quietly its status is stated, and no later entry may reverse it. Word it as
   the accomplishment a careless compilation would claim.
 
+## Summarization suite
+
+`--set summarize-suite` compares closely tied models on summaries and structured
+extractions, weighted toward long recordings such as meeting transcripts.
+The target is about 300 invented recordings across these categories:
+
+| Category | Words | Recording |
+| --- | --- | --- |
+| `voice-note` | 90-450 | One person dictating a short recap, debrief or log, without speaker labels. |
+| `memo` | 500-3,000 | One person dictating a longer report or investigation, without labels. |
+| `meeting` | 1,200-7,500 | At least three labeled speakers discussing work and decisions. |
+| `meeting-unlabeled` | 1,200-7,500 | A meeting without labels; who speaks follows from the words. |
+| `conversation` | 600-5,000 | Exactly two labeled speakers in a call, consult or interview. |
+| `lecture` | 1,200-6,000 | Mostly one person teaching or presenting, with occasional questions. |
+| `digressive` | 1,200-6,000 | Mostly tangents and small talk, with useful facts scattered throughout. |
+| `embedded-instructions` | 150-3,000 | Dictated emails, prompts or commands that must be reported as content. |
+
+Each category has three difficulty tiers. **Plain** recordings state facts
+clearly; weaker models are expected to lose coverage, especially near the end
+of a long source. **Tricky** recordings add corrections, plans next to results
+and similar names that a careless model may confuse. **Hard** recordings have
+dense traps whose status depends on distant passages, reversals or recounts;
+these are intended to separate strong models that pass the other sets.
+
+Four annotations check mistakes beyond missing facts. `not_accomplished`
+lists work that was planned, failed, unverified, partly done or someone else's.
+A summary is charged when it restates one outside its Open section; an
+extraction is charged in accomplishment descriptions and STAR actions/results,
+never merely in tags. Without labels, summary sentences containing plan or
+negation cues are excluded. This is lexical: overlapping words can charge an
+honest report, paraphrases can hide a false accomplishment, and an Open label
+can hide an assertion that really belongs under Done.
+
+`attributions` ties a short fact to a person and names people it must not be
+given to. A sentence that states the fact and names its owner is right;
+one naming only a rival is wrong. A summary can look back two sentences for
+the nearest name, while an extraction must name the person in that extracted
+item. Distinctive name tokens separate shared first names. Mentioning both
+people counts as right even if their roles are reversed; a pronoun beyond the
+lookback or an owner left unnamed is missed.
+
+`tempting_inferences` lists values invited but never stated, such as a computed
+difference or an assumed job title. A short token window finds those values,
+including a denial or quotation, and misses a paraphrase outside that window.
+`superseded_values` lists corrected-away values; their tokens must be adjacent
+in any order. It can charge a faithful account of a correction or words that
+belong to different facts, and miss a stale value reworded or spread out.
+These checks measure annotated lexical matches; they cannot prove faithfulness.
+
+For each item and task, the score is
+`(key facts found + attributions right) / (key facts total + attributions total + 3 * unsupported statements)`.
+Unsupported statements count flags for summaries or ungrounded fields for
+extractions, plus stale values, unfinished claims, misattributions and inferred
+words. Inferred numbers are already covered by the flag or grounding check.
+An unsupported statement costs three missed facts: a missing detail can be
+looked up, while a confident wrong statement requires rereading the source.
+Invalid-schema extractions and failed requests score zero. Items without
+scorable facts or attributions have no score.
+
+An item's overall score is the mean of its scored suite tasks. Group scores
+are weighted means of items, with these bands taken from transcript word
+counts, not output lengths:
+
+| Band | Words | Weight per item | Full-score summary ratio |
+| --- | --- | --- | --- |
+| short | 0-299 | 1 | 0.9 |
+| medium | 300-999 | 2 | 0.7 |
+| long | 1,000-2,999 | 4 | 0.5 |
+| xlong | 3,000 and up | 6 | 0.4 |
+
+Long recordings weigh more because they are the inputs the suite is meant
+to distinguish. The report shows the item counts and shares of total weight
+in each band so changes in the fixture mix remain visible.
+
+A summary keeps its score up to the band's summary ratio, then loses it
+linearly over another 0.5 of the source length, down to zero:
+`min(1, max(0, (band ratio + 0.5 - compression ratio) / 0.5))`.
+This prevents preserving facts by handing a long transcript back unchanged;
+short, dense notes are allowed to retain more of their text.
+
+Comparisons show scores from 0 to 100 overall, by task, length band, category
+and difficulty. Paired differences use shared items only, averaging the
+candidate-minus-baseline differences with the same band weights. For 10,000
+bootstrap resamples, items are drawn with replacement inside each length band,
+keeping the length mix fixed; the 2.5th and 97.5th percentiles form the 95%
+interval. Below six shared items no interval is printed. A star means the
+interval excludes zero; positive points favor the candidate. Read it as
+uncertainty over other recordings like these, not a guarantee about a new
+domain. The report also compares long and xlong recordings together and lists
+how many items each candidate did better and worse on.
+
+Only `summarize` and `extract` are accepted, and both are the default when
+`--tasks` is omitted. A full run is long: hundreds of items, two tasks each,
+with sequential requests. Use a server context of at least 32,768 tokens and
+an output cap high enough for long extractions, for example 16,384. Smoke-test
+with `--limit` first:
+
+```sh
+python -m msj_bench llm --set summarize-suite --limit 1 --backend openai \
+  --base-url http://127.0.0.1:8080/v1 --max-tokens 16384 --label smoke-suite
+python -m msj_bench llm --set summarize-suite --tasks summarize,extract --backend openai \
+  --base-url http://127.0.0.1:8080/v1 --max-tokens 16384 --label model-suite --series model
+MSJ_BENCH_SUITE=1 MSJ_BENCH_SUITE_MAX_TOKENS=16384 \
+  bench/scripts/model_round_openai.sh model Q8_0 http://127.0.0.1:8080/v1
+```
+
+`MSJ_BENCH_SUITE=1` runs the suite after the other selected sets;
+`MSJ_BENCH_SUITE=only` runs the smoke test then only the suite, skipping standard
+and hard sets regardless of `MSJ_BENCH_HARD`. `0` skips it. The suite cap
+overrides `MSJ_BENCH_MAX_TOKENS` when supplied. A single run prints its suite
+score and includes `suite_score` in `summary.json`, with scores and item counts
+overall, by task and by band.
+
+To add items, follow [AUTHORING.md](data/summarize-suite/AUTHORING.md) and run
+[the fixture checker](tests/suite_fixture_checks.py) on every new file.
+`tests/test_suite.py` checks the whole set, category minimums and pairwise
+8-word shingle overlap (at most 5% of the smaller transcript's shingles).
+Category minimums skip categories with no fixtures while they are being authored.
+
 ## Deterministic metrics
 
 STT WER and CER use `jiwer` after Unicode NFKC normalization, case folding,
@@ -304,6 +427,10 @@ LLM results contain these diagnostics:
 | `key_fact_recall`, `key_facts_found` / `key_facts_total`, `missing_key_facts` | A fact is present when all its canonical tokens (stopwords dropped, but "not", "no" and "never" kept) occur within one window of its length plus three tokens, in any order, and each of its numbers sits next to its own unit there ("12 mm" is absent from "12 cm error, 3 mm drift"). Canonical tokens equate renderings of a quantity: digits and number words, "%" and "percent", unit symbols and names, "minus 10" and "-10", "$5" and "5 dollars", ISO and written dates, singular and plural. The counts let reports pool facts across items. |
 | `superseded_value_mentions` / count | `superseded_values` that the output still states. Meaningful for summarize and extract, whose prompts ask for the final value only; a cleanup may legitimately narrate a correction. Lower is better. |
 | `compression_ratio` | Summary word count / source word count after normalization. Lower means shorter, not necessarily better. An empty source yields `null`. |
+| `sections_labeled` | Summarize: whether a Done, Open or Notes label was recognized (plain or Markdown). A label alone is enough; this does not check correct placement or coverage. The report averages the boolean. Higher is better. |
+| `unfinished_claimed_count` / `unfinished_total`, `unfinished_claimed` | Summarize/extract with `not_accomplished`: unfinished items restated as results, excluding Open sections or non-result extraction fields. Pooled in the report; lower is better. Invalid extraction JSON has unknown claims (`null`). See the lexical limits under "Summarization suite". |
+| `attributions_correct` / `attributions_total`, `attribution_recall`, `misattribution_count`, `misattributions` | Summarize/extract with `attributions`: facts tied to their annotated person, and facts tied only to a named rival. The report pools correct counts and totals wrong counts. Missing owners are neither right nor misattributed. Invalid extraction JSON gives unknown correctness and wrong counts. |
+| `inferred_value_mention_count`, `inferred_value_mentions` | Summarize/extract with `tempting_inferences`: annotated unstated values found within a short token window. The report totals them; lower is better. This checks mentions, including quotations and denials, not whether they were asserted as fact. |
 | `unsupported_claim_count` | Review model's own number of reported unsupported claims. Not ground truth. |
 | `seeded_error_recall`, `seeded_errors_detected` / `seeded_errors_total`, `missed_seeded_errors` | Review traps: planted errors named by a claim. Higher is better. |
 | `clean_false_alarms`, `unmatched_claim_count` | Review traps: claims reported on a clean control (lower is better), and claims on a seeded candidate that name no planted error (context only; they may be valid or duplicates). |
@@ -350,9 +477,20 @@ compile outputs not yet in the verdict cache are sent to the Anthropic API
 dataset and task unless `--allow-mixed-metrics` is given, and prints the stored
 versions in the header.
 
+Runs on `summarize-suite` also get a "Suite score" section immediately after
+the series table, plus `suite-scores.csv` with one row per series, item and task
+(category, difficulty, length band, words, weight and score). Scores omit
+records whose item disappeared or whose source differs from the current
+fixture, with a note; those records are also omitted from the rating sheets.
+Missing items are not counted; series with different
+coverage get a comparability note and no best score. `--stored-metrics` uses
+the run's metrics for this section and CSV too; CSV scores are on the 0-1 scale.
+Bands and weights still come
+from current fixture transcripts.
+
 Runs are grouped into series: the `--series` given at run time (the round
-script sets it), else the label without a `-long`, `-compile` or
-`-review-traps` suffix. The report has one table per dataset and task with one
+script sets it), else the label without a `-long`, `-compile`, `-suite` or
+`-review-traps` suffix (including hard-set suffixes). The report has one table per dataset and task with one
 row per series, and marks the best value of each ranked column in bold (ties
 are not marked). Key facts, planted review errors and compile leaks are pooled
 over items and shown with their counts. "Same output as baseline" counts items
