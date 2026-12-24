@@ -116,7 +116,6 @@
       "who": "Wenxi Luo",
       "what": "printed run sheets",
       "not": [
-        "Akosua Nyamekye",
         "Sena Agbeko"
       ]
     },
@@ -124,15 +123,13 @@
       "who": "Sena Agbeko",
       "what": "stem availability",
       "not": [
-        "Wenxi Luo",
-        "Akosua Nyamekye"
+        "Wenxi Luo"
       ]
     },
     {
       "who": "Chun-kit Leung",
       "what": "weather decision",
       "not": [
-        "Akosua Nyamekye",
         "Yaw Asare"
       ]
     }
