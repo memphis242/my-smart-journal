@@ -1,0 +1,85 @@
+{
+  "id": "vn-h-001",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "hard",
+  "setting": "A homeowner dictates an evening note about two contractor quotes for a kitchen renovation.",
+  "challenges": ["corrections", "status", "attribution", "similar-names", "inference-bait", "numeric-density"],
+  "raw_transcript": "Okay, kitchen notes, Thursday night. So two quotes came in today. Ingrid Halvorsen, the tiler, quoted 1,850 dollars for the backsplash, and that's labor only, tile is separate. And then Soren Halverson, different person, Halverson with an O, he does the countertops, he quoted 4,200, no, 4,600 dollars installed, I'm looking at the email, 4,600. That includes the sink cutout.\n\nTile itself. I measured the wall at 38 square feet, um, Ingrid says order 10 percent extra, so I've got 42 square feet in the cart at 11 dollars a square foot. I haven't checked out yet because I want Dana to see the color first.\n\nSchedule. Soren can template on the 9th, which is a Monday. Wait. The 9th is a Tuesday, I just looked. Tuesday the 9th. And he says fabrication takes ten days after templating, so countertops go in around, well, he didn't give a date. Ingrid can't start until the countertops are in, she was clear about that. She said she'd pencil me in for the last week of the month but nothing's confirmed.\n\nDeposit. Soren wants 50 percent up front. I told him I'd send it tomorrow. Ingrid doesn't take a deposit.\n\nOh, the plumber. I called Okafor Plumbing about moving the gas line, left a voicemail, nobody called back. So the gas line is still an open question and honestly it might change the countertop layout. Soren said if the range moves more than 6 inches he has to re-template, and that's an extra 250 dollars.\n\nWhat else. The old countertop. I pulled it off myself Sunday, took about three hours, and I took it to the dump. The old backsplash is still on the wall, Ingrid's crew takes that off as part of the job, she said. Or, no, she said that's 200 dollars extra if they do it. I think I'll do it myself this weekend.\n\nBudget was 7,000 dollars for all of this and I have not added it up. Okay, that's it.",
+  "reference_summary": "Done: Two kitchen quotes came in. Ingrid Halvorsen, the tiler, quoted 1,850 dollars for the backsplash, labor only. Soren Halverson, who does the countertops, quoted 4,600 dollars installed, including the sink cutout. I measured the wall at 38 square feet. I pulled off the old countertop myself on Sunday (about three hours) and took it to the dump.\nOpen: 42 square feet of tile (10 percent extra, on Ingrid's advice) sits in the cart at 11 dollars a square foot, not checked out until Dana sees the color. Soren can template on Tuesday the 9th and says fabrication takes ten days after that, with no install date given. Soren wants 50 percent up front, which I said I would send tomorrow. Ingrid takes no deposit, cannot start until the countertops are in, and has only penciled me in for the last week of the month. Okafor Plumbing has not called back about the gas line after my voicemail. If the range moves more than 6 inches, Soren has to re-template for an extra 250 dollars. The old backsplash is still on the wall; Ingrid's crew would charge 200 dollars extra to take it off, so I plan to do it myself this weekend.\nNotes: The budget was 7,000 dollars and I have not added up the costs.",
+  "key_facts": [
+    "Ingrid Halvorsen",
+    "1,850 dollars",
+    "Soren Halverson",
+    "4,600 dollars",
+    "sink cutout",
+    "38 square feet",
+    "10 percent",
+    "42 square feet",
+    "11 dollars",
+    "Dana",
+    "Tuesday the 9th",
+    "ten days",
+    "50 percent",
+    "Okafor Plumbing",
+    "gas line",
+    "6 inches",
+    "250 dollars",
+    "Sunday",
+    "three hours",
+    "200 dollars",
+    "7,000 dollars"
+  ],
+  "superseded_values": [
+    "4,200",
+    "Monday"
+  ],
+  "not_accomplished": [
+    "ordered 42 square feet of tile",
+    "sent Soren Halverson the 50 percent deposit",
+    "confirmed the tiling start date with Ingrid Halvorsen",
+    "rerouted the gas line",
+    "stripped the backsplash tile off the wall"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered 42 square feet of tile",
+      "kind": "planned",
+      "truth": "The tile sits in the cart; the speaker has not checked out and is waiting for Dana to see the color."
+    },
+    {
+      "item": "sent Soren Halverson the 50 percent deposit",
+      "kind": "planned",
+      "truth": "The speaker told Soren the money would go out tomorrow."
+    },
+    {
+      "item": "confirmed the tiling start date with Ingrid Halvorsen",
+      "kind": "pending_decision",
+      "truth": "Ingrid only penciled in the last week of the month and cannot begin until the countertops are in."
+    },
+    {
+      "item": "rerouted the gas line",
+      "kind": "pending_decision",
+      "truth": "The speaker left Okafor Plumbing a voicemail about moving the gas line and nobody called back."
+    },
+    {
+      "item": "stripped the backsplash tile off the wall",
+      "kind": "planned",
+      "truth": "The old backsplash is still up; the speaker thinks of doing it this weekend. Only the old countertop came off, on Sunday."
+    }
+  ],
+  "attributions": [
+    {"who": "Ingrid Halvorsen", "what": "1,850 dollars", "not": ["Soren Halverson"]},
+    {"who": "Soren Halverson", "what": "4,600 dollars", "not": ["Ingrid Halvorsen"]},
+    {"who": "Soren Halverson", "what": "50 percent up front", "not": ["Ingrid Halvorsen"]},
+    {"who": "Soren Halverson", "what": "250 dollars", "not": ["Ingrid Halvorsen"]}
+  ],
+  "tempting_inferences": [
+    {"value": "462 dollars", "why": "42 square feet at 11 dollars a square foot; the product is never stated."},
+    {"value": "6,450 dollars", "why": "The two quotes added together; the speaker says the costs have not been added up."},
+    {"value": "2,300 dollars", "why": "Half of the 4,600 dollar quote; the deposit is only given as 50 percent."},
+    {"value": "19th", "why": "Templating on the 9th plus ten days of fabrication; Soren gave no install date."},
+    {"value": "within budget", "why": "The 7,000 dollar budget is stated but never compared with the costs."},
+    {"value": "partner", "why": "Dana is only someone who should see the tile color; the relationship is never stated."}
+  ]
+}

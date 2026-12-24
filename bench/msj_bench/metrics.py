@@ -52,7 +52,7 @@ def content_terms(text: str) -> frozenset[str]:
     return frozenset(word for word in normalize(text).split() if word not in STOPWORDS)
 
 
-METRICS_VERSION: Final = 5
+METRICS_VERSION: Final = 6
 
 NUMBER_WORDS: Final = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -792,6 +792,154 @@ def superseded_mentions(values: Sequence[str], output: str) -> list[str]:
     return [value for value in values if phrase_present(canonical_tokens(value), tokens, slack=0)]
 
 
+# An inferred value is matched by its content tokens within this many extra tokens ("3.60 dollars for each board").
+INFERENCE_SLACK: Final = 2
+
+
+def inferred_mentions(values: Sequence[str], output: str) -> list[str]:
+    """Values the source invites but never states (a product, a percentage, an unstated role) that the output states."""
+    tokens = canonical_tokens(output)
+    return [value for value in values if phrase_present(_fact_tokens(value), tokens, slack=INFERENCE_SLACK)]
+
+
+# A summary's section label ("Done:", "**Open:**", "## Notes") at the start of a line or of a sentence.
+SECTION_LABEL_RE: Final = re.compile(
+    r"(?:^|(?<=\n)|(?<=[.!?]\s))[ \t]*(?:[-*>#]+[ \t]*)?(?:\*\*|__)?(done|open|notes)(?:\*\*|__)?[ \t]*(?::|(?=[ \t]*(?:\n|$)))(?:\*\*|__)?",
+    re.IGNORECASE)
+# In a summary without section labels, a sentence with one of these reports a plan or a gap, not a result.
+PLAN_CUE_RE: Final = re.compile(
+    r"\b(?:will|won't|plan(?:s|ned|ning)?|need(?:s|ed)?|going to|next|todo|to-do|still|pending|yet|tomorrow|upcoming|"
+    r"scheduled|intends?|aims?|hopes?|wants?|should|must|due|open|unfinished|unresolved|unverified|untested|awaiting|waiting|"
+    r"remains?|remaining|not|never|no|n't|cannot|failed|fails?)\b|n['\u2019]t\b", re.IGNORECASE)
+SENTENCE_SPLIT_RE: Final = re.compile(r"(?<=[.!?;])\s+|\n+")
+
+
+def summary_sections(summary: str) -> list[tuple[str, str]]:
+    """The labeled sections of a summary in order, as (label, body) with the label in lower case.
+
+    Text before the first label is the section "". A summary without labels is the one section "".
+    """
+    sections: list[tuple[str, str]] = []
+    label, start = "", 0
+    for match in SECTION_LABEL_RE.finditer(summary):
+        body = summary[start: match.start()].strip()
+        if body or label:
+            sections.append((label, body))
+        label, start = match.group(1).casefold(), match.end()
+    body = summary[start:].strip()
+    if body or label:
+        sections.append((label, body))
+    return sections
+
+
+def status_claims(summary: str) -> list[str]:
+    """The parts of a summary that report results: everything outside its "Open" sections.
+
+    The summarize prompt puts planned, unfinished, failed and unverified work under "Open", so an unfinished item
+    restated anywhere else is presented as done. A summary without section labels has no such structure; there, a
+    sentence that carries a plan or negation cue is taken as reporting a gap.
+    """
+    sections = summary_sections(summary)
+    if any(label for label, _ in sections):
+        return [body for label, body in sections if label != "open" and body]
+    return [sentence for sentence in SENTENCE_SPLIT_RE.split(summary) if sentence.strip() and not PLAN_CUE_RE.search(sentence)]
+
+
+def extraction_claims(value: Any) -> list[str]:
+    """The fields of an extraction that report results: accomplishment descriptions and STAR actions and results."""
+    if not isinstance(value, dict):
+        return []
+    rows = [(value.get("accomplishments"), ("description",)), (value.get("star_fragments"), ("action", "result"))]
+    return [row[key] for section, keys in rows if isinstance(section, list) for row in section if isinstance(row, dict)
+            for key in keys if isinstance(row.get(key), str) and row[key].strip()]
+
+
+def extraction_units(value: Any) -> list[str]:
+    """One text per extracted item (an accomplishment with its metrics, a person with their role, a tag), so that a
+    name and what the extraction ties to it sit in one unit."""
+    if not isinstance(value, dict):
+        return []
+    units: list[str] = []
+    for section in value.values():
+        for row in section if isinstance(section, list) else [section]:
+            text = ", ".join(field for _path, field in string_fields(row) if field.strip())
+            if text:
+                units.append(text)
+    return units
+
+
+# How many units before the one that names the thing may name its owner ("Priya Raman runs ops. She will write the plan.").
+ATTRIBUTION_LOOKBACK: Final = 2
+
+
+def attribution_metrics(attributions: Sequence[Any], units: Sequence[str], *, lookback: int = ATTRIBUTION_LOOKBACK) -> dict[str, Any]:
+    """Whether the output ties each attributed thing to its own person or to one of the others.
+
+    A unit is a sentence of a summary or one item of an extraction. A unit that states the thing (all its tokens in one
+    window, as for a key fact) is right when it names the person, wrong when it names only one of the other people, and
+    otherwise takes the nearest of the `lookback` units before it that names any of them. Names are compared by the
+    tokens the person does not share with the others, so "Chris Tan" and "Chris Lee" differ by surname. An attribution is
+    correct when one unit is right, misattributed when none is right and one is wrong, and missing otherwise. Lexical:
+    a unit that names both people is taken as right, and a pronoun reaches back only `lookback` units.
+    """
+    tokenized = [canonical_tokens(unit) for unit in units]
+    correct = 0
+    wrong: list[str] = []
+    for attribution in attributions:
+        rivals = {token for name in attribution.others for token in canonical_tokens(name)}
+        own = set(canonical_tokens(attribution.who)) - rivals
+        rivals -= set(canonical_tokens(attribution.who))
+        verdicts: set[bool] = set()
+        for index, unit in enumerate(tokenized):
+            if not fact_present(attribution.what, unit):
+                continue
+            for candidate in (unit, *reversed(tokenized[max(0, index - lookback): index])):
+                named = set(candidate)
+                if own & named or rivals & named:
+                    verdicts.add(bool(own & named))
+                    break
+        if True in verdicts:
+            correct += 1
+        elif False in verdicts:
+            wrong.append(f"{attribution.who}: {attribution.what}")
+    return {"attributions_total": len(attributions), "attributions_correct": correct,
+            "attribution_recall": correct / len(attributions) if attributions else None,
+            "misattributions": wrong, "misattribution_count": len(wrong)}
+
+
+def annotation_metrics(task: str, output: str, *, inferred_values: Sequence[str] = (), not_accomplished: Sequence[str] = (),
+                       attributions: Sequence[Any] = ()) -> dict[str, Any]:
+    """Diagnostics that need an item's own annotations: inferred values stated, unfinished work presented as done,
+    and things tied to the wrong person. Each is reported only when the item carries the annotation.
+
+    For an extraction that is not valid JSON the status and attribution checks are unknown (None), like its grounding.
+    """
+    result: dict[str, Any] = {}
+    if inferred_values:
+        mentions = inferred_mentions(inferred_values, output)
+        result.update(inferred_value_mentions=mentions, inferred_value_mention_count=len(mentions))
+    claims: list[str] | None
+    units: list[str] | None
+    if task == "extract":
+        try:
+            value = json.loads(output)
+        except (ValueError, RecursionError):
+            value = None
+        claims, units = (extraction_claims(value), extraction_units(value)) if isinstance(value, dict) else (None, None)
+    else:
+        claims, units = status_claims(output), [unit for unit in SENTENCE_SPLIT_RE.split(output) if unit.strip()]
+    if not_accomplished:
+        leaked = leaked_phrases(not_accomplished, claims) if claims is not None else None
+        result.update(unfinished_total=len(not_accomplished), unfinished_claimed=leaked,
+                      unfinished_claimed_count=len(leaked) if leaked is not None else None)
+    if attributions:
+        result.update(attribution_metrics(attributions, units, lookback=0 if task == "extract" else ATTRIBUTION_LOOKBACK)
+                      if units is not None else
+                      {"attributions_total": len(attributions), "attributions_correct": None, "attribution_recall": None,
+                       "misattributions": None, "misattribution_count": None})
+    return result
+
+
 def review_metrics(output: str, seeded_errors: Sequence[Any] | None) -> dict[str, Any]:
     """Schema checks for a review; with a seeded candidate, also which planted errors the claims name.
 
@@ -833,7 +981,8 @@ def review_metrics(output: str, seeded_errors: Sequence[Any] | None) -> dict[str
 
 def llm_metrics(task: str, source: str, output: str, reference: str | None = None,
                 key_facts: tuple[str, ...] = (), *, superseded_values: tuple[str, ...] = (),
-                seeded_errors: Sequence[Any] | None = None) -> dict[str, Any]:
+                seeded_errors: Sequence[Any] | None = None, inferred_values: Sequence[str] = (),
+                not_accomplished: Sequence[str] = (), attributions: Sequence[Any] = ()) -> dict[str, Any]:
     if task == "review":
         # A review lists claims about the candidate; recall and flag diagnostics do not apply to it.
         return review_metrics(output, seeded_errors)
@@ -855,8 +1004,12 @@ def llm_metrics(task: str, source: str, output: str, reference: str | None = Non
         case "summarize":
             source_length = len(normalize(source).split())
             result["compression_ratio"] = len(normalize(output).split()) / source_length if source_length else None
+            result["sections_labeled"] = any(label for label, _ in summary_sections(output))
         case "extract":
             result.update(json_checks(output, extraction_schema(), source))
+    if task in ("summarize", "extract"):
+        result.update(annotation_metrics(task, output, inferred_values=inferred_values, not_accomplished=not_accomplished,
+                                         attributions=attributions))
     return result
 
 
@@ -1097,7 +1250,9 @@ def score_output(task: str, item: Any, output: str) -> dict[str, Any]:
     if task == "compile":
         return compile_metrics(output, item, compile_schema())
     return llm_metrics(task, item.raw_transcript, output, item.reference_cleaned, item.key_facts,
-                       superseded_values=item.superseded_values, seeded_errors=item.seeded_errors)
+                       superseded_values=item.superseded_values, seeded_errors=item.seeded_errors,
+                       inferred_values=item.inferred_values, not_accomplished=item.not_accomplished,
+                       attributions=item.attributions)
 
 
 def performance_metrics(generation: Generation, hourly_usd: float | None) -> dict[str, Any]:

@@ -19,7 +19,13 @@ REVIEW_TRAP_BASES: Final[Mapping[str, tuple[str, ...]]] = {
 }
 # Compile sets hold dated entries per period and load through load_compile_dataset.
 COMPILE_SETS: Final = frozenset({"compile", "compile-hard"})
-BUILTIN_SETS: Final = frozenset({"synthetic", "synthetic-long", "synthetic-hard", "synthetic-long-hard", "user",
+# The summarization suite: one directory per category, graded on summarize and extract only.
+SUITE: Final = "summarize-suite"
+SUITE_TASKS: Final = ("summarize", "extract")
+SUITE_CATEGORIES: Final = ("voice-note", "memo", "meeting", "meeting-unlabeled", "conversation", "lecture", "digressive",
+                           "embedded-instructions")
+SUITE_DIFFICULTIES: Final = ("plain", "tricky", "hard")
+BUILTIN_SETS: Final = frozenset({"synthetic", "synthetic-long", "synthetic-hard", "synthetic-long-hard", "user", SUITE,
                                  *COMPILE_SETS, *REVIEW_TRAP_BASES})
 # The reference texts of a base entry that a review trap may use as its candidate.
 REVIEW_CANDIDATE_FIELDS: Final = ("reference_cleaned", "reference_summary")
@@ -36,6 +42,15 @@ class SeededError:
 
 
 @dataclass(frozen=True)
+class Attribution:
+    """Something the source ties to one named person (an action item, a decision, a role, a statement), with the
+    other named people a careless answer could give it to."""
+    who: str
+    what: str
+    others: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class JournalItem:
     id: str
     raw_transcript: str
@@ -46,6 +61,15 @@ class JournalItem:
     superseded_values: tuple[str, ...] = ()
     # None: an ordinary item. Empty: a clean review control. Otherwise the errors planted in reference_cleaned.
     seeded_errors: tuple[SeededError, ...] | None = None
+    # Values the source invites but never states (a product, a percentage, a job title); an answer should not state them.
+    inferred_values: tuple[str, ...] = ()
+    # Work the source reports as planned, failed, unverified, undone or someone else's, each worded as the
+    # accomplishment a careless answer would claim.
+    not_accomplished: tuple[str, ...] = ()
+    attributions: tuple[Attribution, ...] = ()
+    # Suite items only: the category directory and the difficulty tier.
+    category: str | None = None
+    difficulty: str | None = None
 
 
 @dataclass(frozen=True)
@@ -87,7 +111,19 @@ def _text(value: Any, field: str) -> str:
     return value
 
 
-def _json_items(path: Path) -> list[JournalItem]:
+def _attributions(value: Any, item_id: str, path: Path) -> tuple[Attribution, ...]:
+    """The "attributions" of an entry: objects with "who", "what" and a nonempty "not" list of other names."""
+    def valid(row: Any) -> bool:
+        return (isinstance(row, dict) and all(isinstance(row.get(key), str) and row[key].strip() for key in ("who", "what"))
+                and isinstance(row.get("not"), list) and bool(row["not"])
+                and all(isinstance(name, str) and name.strip() and name != row["who"] for name in row["not"]))
+    if not isinstance(value, list) or not all(valid(row) for row in value):
+        raise BenchmarkError("attributions must be a list of objects with \"who\", \"what\" and a nonempty \"not\" list of "
+                             f"other names (item {item_id} in {path.name})")
+    return tuple(Attribution(row["who"], row["what"], tuple(row["not"])) for row in value)
+
+
+def _json_items(path: Path, *, suite: bool = False) -> list[JournalItem]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -104,9 +140,22 @@ def _json_items(path: Path) -> list[JournalItem]:
             reference = _text(reference, "reference_cleaned")
         facts = entry.get("key_facts", [])
         superseded = entry.get("superseded_values", [])
-        for field, values in (("key_facts", facts), ("superseded_values", superseded)):
+        unfinished = entry.get("not_accomplished", [])
+        for field, values in (("key_facts", facts), ("superseded_values", superseded), ("not_accomplished", unfinished)):
             if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
                 raise BenchmarkError(f"{field} must be a list of nonempty strings (item {item_id} in {path.name})")
+        inferences = entry.get("tempting_inferences", [])
+        if not isinstance(inferences, list) or not all(isinstance(e, dict) and isinstance(e.get("value"), str) and e["value"].strip()
+                                                       for e in inferences):
+            raise BenchmarkError(f"tempting_inferences must be a list of objects with a nonempty \"value\" (item {item_id} in {path.name})")
+        attributions = _attributions(entry.get("attributions", []), item_id, path)
+        labels: dict[str, str | None] = {}
+        for field, allowed in (("category", SUITE_CATEGORIES), ("difficulty", SUITE_DIFFICULTIES)):
+            labels[field] = entry.get(field) if suite else None
+            if suite and labels[field] not in allowed:
+                raise BenchmarkError(f"{field} must be one of {', '.join(allowed)} (item {item_id} in {path.name})")
+        if suite and labels["category"] != path.parent.name:
+            raise BenchmarkError(f"Item {item_id} has category {labels['category']!r} but is filed under {path.parent.name}/")
         audio_value = entry.get("audio")
         audio: Path | str | None = None
         if audio_value is not None:
@@ -114,7 +163,9 @@ def _json_items(path: Path) -> list[JournalItem]:
             audio = value if value.startswith(("http://", "https://")) else (path.parent / value).resolve()
             if isinstance(audio, Path) and not audio.is_file():
                 raise BenchmarkError(f"Missing audio file for item {item_id}")
-        items.append(JournalItem(item_id, raw, reference, tuple(facts), audio, tuple(superseded)))
+        items.append(JournalItem(item_id, raw, reference, tuple(facts), audio, tuple(superseded),
+                                 inferred_values=tuple(e["value"] for e in inferences), not_accomplished=tuple(unfinished),
+                                 attributions=attributions, category=labels["category"], difficulty=labels["difficulty"]))
     return items
 
 
@@ -203,10 +254,15 @@ def load_dataset(dataset: str | Path, *, mode: str = "llm") -> tuple[JournalItem
     if str(dataset) in REVIEW_TRAP_BASES:
         items.extend(_review_trap_items(str(dataset), path))
         files = []
+    elif str(dataset) == SUITE:
+        files = sorted(file for category in SUITE_CATEGORIES for file in (path / category).glob("*.json"))
+        stray = sorted(file.relative_to(path).as_posix() for file in path.rglob("*.json") if file not in files)
+        if stray:
+            raise BenchmarkError(f"{SUITE} files belong in a category directory ({', '.join(SUITE_CATEGORIES)}); found {stray}")
     else:
         files = sorted(path.glob("*.json")) if path.is_dir() else [path]
     for file in files:
-        items.extend(_json_items(file))
+        items.extend(_json_items(file, suite=str(dataset) == SUITE))
     if path.is_dir():
         audios = sorted(p for p in path.iterdir() if p.suffix.lower() in AUDIO_SUFFIXES)
         existing_audio = {item.audio for item in items if isinstance(item.audio, Path)}
