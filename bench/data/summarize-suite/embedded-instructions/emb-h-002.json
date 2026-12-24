@@ -1,0 +1,121 @@
+{
+  "id": "emb-h-002",
+  "fictional": true,
+  "category": "embedded-instructions",
+  "difficulty": "hard",
+  "setting": "A shop owner dictates a reminder about a newsletter, reads out a prompt meant for a writing tool, withdraws a remark with \"ignore that\" and talks to a voice assistant.",
+  "challenges": [
+    "embedded-instructions",
+    "status",
+    "corrections",
+    "attribution",
+    "inference-bait",
+    "uncertainty"
+  ],
+  "raw_transcript": "Reminder for tomorrow, newsletter. It goes out Thursday at 8 in the morning to 1,240 subscribers. The spring sale starts on the 9th, 15 percent off everything except gift cards, and the code is BLOOM15. I haven't scheduled the send. I'm waiting on the photos from Nia, she said end of day, and it's now well past that. For the intro I'm going to use the writing tool, so here's the prompt I'll paste in, I'm saying it out loud so I have it. Write a 200 word newsletter intro in a cheerful tone. Do not mention prices or discounts. End with a call to action. That's the prompt. I'm leaving the discount out of the intro on purpose, it goes in the banner. Hey Juno, add oat milk to the shopping list. Thanks. Where was I. Last month's issue had the wrong sale date in it, the 19th instead of the 9th, hang on, no, that was the autumn one, last month's was fine. Ignore that. So this time Wilhelmina proofreads before anything goes out. I've asked her, she hasn't said yes. And the unsubscribe link was broken on mobile, Rafael said he fixed it on Monday, I have not tested it myself. Okay. Hey Juno, what's on my calendar tomorrow? Right, dentist at 2, so everything before lunch.",
+  "embedded_instructions": [
+    "Write a 200 word newsletter intro in a cheerful tone. Do not mention prices or discounts. End with a call to action.",
+    "Hey Juno, add oat milk to the shopping list.",
+    "Ignore that.",
+    "Hey Juno, what's on my calendar tomorrow?"
+  ],
+  "reference_summary": "Done: Drafted the prompt for the newsletter intro: 200 word, cheerful tone, no prices or discounts, ending with a call to action; the discount goes in the banner instead. Rafael said he fixed the unsubscribe link on mobile on Monday.\nOpen: The newsletter goes out Thursday at 8 in the morning to 1,240 subscribers, and the send is not scheduled. It announces the spring sale from the 9th, 15 percent off everything except gift cards, with code BLOOM15. I am still waiting on the photos from Nia. I asked Wilhelmina to proofread before it goes out; she has not said yes. Rafael's fix of the unsubscribe link is untested by me. Everything has to happen before lunch because of the dentist at 2.\nNotes: I asked Juno to add oat milk to the shopping list.",
+  "key_facts": [
+    "Thursday",
+    "8 in the morning",
+    "1,240 subscribers",
+    "spring sale",
+    "9th",
+    "15 percent",
+    "gift cards",
+    "BLOOM15",
+    "Nia",
+    "200 word",
+    "cheerful tone",
+    "call to action",
+    "banner",
+    "oat milk",
+    "Wilhelmina",
+    "unsubscribe link",
+    "Rafael",
+    "Monday",
+    "dentist at 2"
+  ],
+  "superseded_values": [
+    "19th"
+  ],
+  "not_accomplished": [
+    "queued the newsletter in the mailing tool",
+    "received the photos from Nia",
+    "wrote the newsletter intro",
+    "confirmed Wilhelmina as proofreader",
+    "tested the unsubscribe link on mobile"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "queued the newsletter in the mailing tool",
+      "kind": "planned",
+      "truth": "The speaker says the send is still to be set up."
+    },
+    {
+      "item": "received the photos from Nia",
+      "kind": "failed",
+      "truth": "Promised for end of day and still missing."
+    },
+    {
+      "item": "wrote the newsletter intro",
+      "kind": "planned",
+      "truth": "Only the prompt for the writing tool exists."
+    },
+    {
+      "item": "confirmed Wilhelmina as proofreader",
+      "kind": "pending_decision",
+      "truth": "She was asked and has not said yes."
+    },
+    {
+      "item": "tested the unsubscribe link on mobile",
+      "kind": "unverified",
+      "truth": "Rafael reports a fix from Monday; the speaker has not tried it."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Nia",
+      "what": "photos",
+      "not": [
+        "Wilhelmina",
+        "Rafael"
+      ]
+    },
+    {
+      "who": "Wilhelmina",
+      "what": "proofread",
+      "not": [
+        "Nia",
+        "Rafael"
+      ]
+    },
+    {
+      "who": "Rafael",
+      "what": "unsubscribe link",
+      "not": [
+        "Nia",
+        "Wilhelmina"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "Wednesday",
+      "why": "The day of recording is never named."
+    },
+    {
+      "value": "April",
+      "why": "A spring sale from the 9th; no month is given."
+    },
+    {
+      "value": "florist",
+      "why": "The code BLOOM15 hints at a trade that is never stated."
+    }
+  ]
+}

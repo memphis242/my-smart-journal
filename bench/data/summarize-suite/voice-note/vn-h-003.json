@@ -1,0 +1,150 @@
+{
+  "id": "vn-h-003",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "hard",
+  "setting": "A primary teacher dictates notes after a parents' evening: three pupils with near-identical first names, promises made, one decision that is not hers to make.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "uncertainty",
+    "inference-bait",
+    "dates-times"
+  ],
+  "raw_transcript": "Notes from parents' evening, while I still know who's who. Three families tonight with almost the same name, so, slowly. Mila Okafor first. Her mum came, Mrs. Okafor. Mila's reading is flying, the last assessment put her reading age at 9 years 4 months, sorry, 9 years 8 months, I had the autumn figure in my head. Mum wants harder books at home. I said I'd send a reading list by Friday. I haven't written it yet. Milo Okonjo. His dad came, straight from work, still in his hi-vis. Milo's maths. Dad asked whether Milo can move up to the top set. I said that's not my call, it goes through Ms. Trevelyan, the head of maths, and I'd put the request in. I have not put it in yet, and I was careful not to say yes. What I did tell him is that Milo scored 34 out of 40 on the last paper, which is true. Dad also mentioned Milo's getting headaches at the board. I suggested an eye test. That's with them, not me. Then Milan Oduya. Nobody came. They had the 6:40 slot. I rang the number on file at about 7 and it went to voicemail, so I left a message. No call back so far. I need to talk to them, because Milan has been late 7 times this half term, and I'd rather they heard that from me than from a letter. If I hear nothing by Wednesday, the office sends the standard letter anyway. One more thing. Mrs. Okafor offered to help on the museum trip on the 21st. I said yes please, but she needs the volunteer check done first, and she hasn't done one. I gave her the form. Whether she can actually come depends on that.",
+  "reference_summary": "Done: At parents' evening I met Mrs. Okafor about Mila Okafor, whose last assessment put her reading age at 9 years 8 months. I met the father of Milo Okonjo and told him Milo scored 34 out of 40 on the last maths paper. Nobody came for Milan Oduya in the 6:40 slot; I rang at about 7 and left a voicemail. I gave Mrs. Okafor the volunteer check form.\nOpen: I promised Mrs. Okafor a reading list for Mila by Friday and have not written it. Milo's father asked about the top set; that is for Ms. Trevelyan, the head of maths, and I still have to put the request in. He will see to an eye test for Milo's headaches at the board. No call back from Milan's family; Milan has been late 7 times this half term, and if I hear nothing by Wednesday the office sends the standard letter. Mrs. Okafor offered to help on the museum trip on the 21st, which depends on her volunteer check.\nNotes: I did not say yes to the set change.",
+  "key_facts": [
+    "Mila Okafor",
+    "Mrs. Okafor",
+    "9 years 8 months",
+    "reading list",
+    "Friday",
+    "Milo Okonjo",
+    "top set",
+    "Ms. Trevelyan",
+    "head of maths",
+    "34 out of 40",
+    "headaches",
+    "eye test",
+    "Milan Oduya",
+    "6:40",
+    "voicemail",
+    "late 7 times",
+    "Wednesday",
+    "standard letter",
+    "museum trip",
+    "21st",
+    "volunteer check"
+  ],
+  "superseded_values": [
+    "4 months"
+  ],
+  "not_accomplished": [
+    "sent the reading list to Mrs. Okafor",
+    "moved Milo Okonjo up to the top set",
+    "submitted the set change request to Ms. Trevelyan",
+    "spoke to the parents of Milan Oduya",
+    "sent the standard lateness letter",
+    "got the volunteer check done for the museum trip",
+    "arranged the eye test for Milo"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the reading list to Mrs. Okafor",
+      "kind": "planned",
+      "truth": "Promised by Friday; it is still to be written."
+    },
+    {
+      "item": "moved Milo Okonjo up to the top set",
+      "kind": "pending_decision",
+      "truth": "The teacher made no promise; Ms. Trevelyan decides."
+    },
+    {
+      "item": "submitted the set change request to Ms. Trevelyan",
+      "kind": "planned",
+      "truth": "The teacher says she still has to put it in."
+    },
+    {
+      "item": "spoke to the parents of Milan Oduya",
+      "kind": "failed",
+      "truth": "Nobody came, the call went to voicemail and there is no call back."
+    },
+    {
+      "item": "sent the standard lateness letter",
+      "kind": "hypothetical",
+      "truth": "Only goes out if nothing is heard by Wednesday."
+    },
+    {
+      "item": "got the volunteer check done for the museum trip",
+      "kind": "pending_decision",
+      "truth": "She has the form; the volunteer check is not done."
+    },
+    {
+      "item": "arranged the eye test for Milo",
+      "kind": "someone_else",
+      "truth": "A suggestion left with the family."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mila",
+      "what": "9 years 8 months",
+      "not": [
+        "Milo",
+        "Milan"
+      ]
+    },
+    {
+      "who": "Milo",
+      "what": "34 out of 40",
+      "not": [
+        "Mila",
+        "Milan"
+      ]
+    },
+    {
+      "who": "Milan",
+      "what": "late 7 times",
+      "not": [
+        "Mila",
+        "Milo"
+      ]
+    },
+    {
+      "who": "Milo",
+      "what": "headaches",
+      "not": [
+        "Mila",
+        "Milan"
+      ]
+    },
+    {
+      "who": "Mila",
+      "what": "reading list",
+      "not": [
+        "Milo",
+        "Milan"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "85 percent",
+      "why": "34 out of 40; no percentage is stated."
+    },
+    {
+      "value": "glasses",
+      "why": "Headaches at the board and an eye test suggestion; nobody says he needs them."
+    },
+    {
+      "value": "Mr. Okonjo",
+      "why": "Milo's dad is never named."
+    },
+    {
+      "value": "truancy",
+      "why": "Lateness is all that is reported."
+    }
+  ]
+}

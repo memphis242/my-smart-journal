@@ -1,0 +1,125 @@
+{
+  "id": "vn-h-002",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "hard",
+  "setting": "A driver dictates a log note after a garage visit: two tradesmen with similar names, work done, work only quoted and a warning light that was cleared, not fixed.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "numeric-density",
+    "inference-bait",
+    "units"
+  ],
+  "raw_transcript": "Car's back, note for the log. Took it to Brindle Motors this morning. Anselm did the oil change and swapped the cabin filter, so those two are done, 142 dollars, paid by card. He did not do the brakes. He says the front pads are down to 3 millimeters and I should do them within about a month. His quote for that is 260 dollars. Not booked. He also found a nail in the rear left tyre. He didn't touch it, they don't do tyres, he sent me round to Anders at Tread Lane. Different guy, Anders, not Anselm. Anders looked at it in the car park and said it can be plugged for 25 dollars, but he was closing, so I'm to come back Saturday before noon. So the nail is still in there. Pressure was 31 this afternoon, it should be 35, no, 36, the door sticker says 36. I'll keep an eye on it. The engine light, the one that came on last week. Anselm read the code and says it's probably an oxygen sensor. He cleared it. If it comes back within a week, the sensor needs replacing, and if it doesn't, it was a glitch. So that's cleared, it's not fixed. Odometer was 84,210. Next oil change, he wrote it on the windscreen sticker, 92,210. No, that's not right, 94,210. And the inspection is due in November, which I haven't booked either.",
+  "reference_summary": "Done: At Brindle Motors this morning Anselm did the oil change and swapped the cabin filter for 142 dollars, paid by card. Anselm read the engine light code, thinks it is probably an oxygen sensor, and cleared it. Odometer 84,210; next oil change at 94,210.\nOpen: The front pads are at 3 millimeters and should be done within about a month; Anselm quoted 260 dollars and nothing is booked. The nail is still in the rear left tyre: Anders at Tread Lane says it can be plugged for 25 dollars, and I go back Saturday before noon. Tyre pressure was 31 against the 36 on the door sticker. If the engine light returns within a week, the sensor needs replacing. The inspection due in November is not booked.\nNotes: Brindle Motors does not do tyres.",
+  "key_facts": [
+    "Brindle Motors",
+    "Anselm",
+    "oil change",
+    "cabin filter",
+    "142 dollars",
+    "3 millimeters",
+    "260 dollars",
+    "rear left tyre",
+    "Anders",
+    "Tread Lane",
+    "25 dollars",
+    "Saturday before noon",
+    "31",
+    "36",
+    "oxygen sensor",
+    "within a week",
+    "84,210",
+    "94,210",
+    "November"
+  ],
+  "superseded_values": [
+    "35",
+    "92,210"
+  ],
+  "not_accomplished": [
+    "replaced the front brake pads",
+    "plugged the rear left tyre",
+    "replaced the oxygen sensor",
+    "fixed the engine light fault",
+    "booked the November inspection"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "replaced the front brake pads",
+      "kind": "planned",
+      "truth": "Only quoted at 260 dollars; nothing is booked."
+    },
+    {
+      "item": "plugged the rear left tyre",
+      "kind": "planned",
+      "truth": "Anders was closing; the nail stays in until Saturday."
+    },
+    {
+      "item": "replaced the oxygen sensor",
+      "kind": "hypothetical",
+      "truth": "Only needed if the engine light comes back within a week."
+    },
+    {
+      "item": "fixed the engine light fault",
+      "kind": "unverified",
+      "truth": "The code was cleared; whether it was a glitch is not known yet."
+    },
+    {
+      "item": "booked the November inspection",
+      "kind": "planned",
+      "truth": "The speaker says it is still to be arranged."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Anselm",
+      "what": "260 dollars",
+      "not": [
+        "Anders"
+      ]
+    },
+    {
+      "who": "Anders",
+      "what": "25 dollars",
+      "not": [
+        "Anselm"
+      ]
+    },
+    {
+      "who": "Anselm",
+      "what": "oxygen sensor",
+      "not": [
+        "Anders"
+      ]
+    },
+    {
+      "who": "Anders",
+      "what": "Saturday before noon",
+      "not": [
+        "Anselm"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "402 dollars",
+      "why": "Today's 142 dollars plus the brake quote; no total is stated."
+    },
+    {
+      "value": "285 dollars",
+      "why": "The two outstanding quotes together; never stated."
+    },
+    {
+      "value": "10,000",
+      "why": "The gap between the odometer and the next oil change; the interval is never stated."
+    },
+    {
+      "value": "5 psi",
+      "why": "31 against 36; neither the shortfall nor a unit is stated."
+    }
+  ]
+}
