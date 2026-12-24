@@ -65,8 +65,7 @@
     "handoff note"
   ],
   "superseded_values": [
-    "18 modules",
-    "9 roof anchors"
+    "18 modules"
   ],
   "not_accomplished": [
     "commissioned the practice roof system",
@@ -121,14 +120,14 @@
       "who": "Ivana Radić",
       "what": "electrical isolation demonstration",
       "not": [
-        "Eleni Markou"
+        "Petar Kovačević"
       ]
     },
     {
       "who": "Petar Kovačević",
       "what": "roof access assessment",
       "not": [
-        "Eleni Markou"
+        "Nikos Vuković"
       ]
     }
   ],
