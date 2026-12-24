@@ -114,8 +114,12 @@ each number next to its own unit.
 
 ## superseded_values
 
-Values the recording states and then replaces: a slip corrected at once, a figure revised later, a count redone, a
-decision reversed, a date somebody else corrects. The summary must state only the final value.
+Values the recording states and then shows to be wrong: a slip corrected at once, a figure somebody corrects ten
+minutes later, a count redone, a misremembered date. The summary must state only the final value.
+
+- Only values that were **wrong**. A plan that changes is not a superseded value: when a rollout moves from the 17th
+  to the 19th, a faithful summary may say "moved from the 17th to the 19th", so the 17th is not listed. The same
+  goes for a rejected proposal, an old price that was renegotiated, or last quarter's figure.
 
 - A value is matched by its tokens next to each other in any order, anywhere in the output. So it needs a token the
   final facts do not use. With "1,900 customers" listed as stale, the correct "640 customers, 1,900 failed requests"
