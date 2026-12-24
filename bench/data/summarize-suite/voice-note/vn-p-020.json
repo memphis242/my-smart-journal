@@ -1,0 +1,74 @@
+{
+  "id": "vn-p-020",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A baker records a sourdough experiment update after a phone call.",
+  "challenges": [],
+  "raw_transcript": "After my call with Luc Moreau: Batch Cobalt is behaving. Fed at 07:00 yesterday with 40 grams flour and 40 grams water; it peaked after 5 hours at 24 degrees, not the 6 hours in my first note. I baked 2 small loaves at 19:10, 72 percent hydration. Crumb is open but gummy near the bottom. Amira Benali says wait 90 minutes for cooling next time; I waited 60 minutes this round. Kitchen was 21 degrees. The blue enamel pot loaf sprang higher than the stone loaf. Luc asked me to save 30 grams starter, not packed yet. I still need to label the jar with Tuesday's feeding date. Second jar smells sharper, not spoiled; I'll keep it in the fridge. I will clean the bench after breakfast.",
+  "reference_summary": "Done: Batch Cobalt fed at 07:00 with 40 grams flour and 40 grams water; it peaked after 5 hours at 24 degrees. I baked 2 loaves at 19:10, 72 percent hydration. I used the blue enamel pot; its loaf sprang higher than the stone loaf. Kitchen was 21 degrees.\nOpen: Luc Moreau requested 30 grams starter, not packed. I need to label the jar with Tuesday's feeding date. Amira Benali advised 90 minutes cooling next time; I waited 60 minutes.\nNotes: Crumb was open but gummy. The second jar smells sharper, not spoiled.",
+  "key_facts": [
+    "Luc Moreau",
+    "Batch Cobalt",
+    "07:00",
+    "40 grams flour",
+    "40 grams water",
+    "5 hours",
+    "24 degrees",
+    "2 loaves",
+    "19:10",
+    "72 percent",
+    "21 degrees",
+    "blue enamel pot",
+    "stone",
+    "Amira Benali",
+    "90 minutes",
+    "60 minutes",
+    "Tuesday",
+    "30 grams",
+    "second jar"
+  ],
+  "superseded_values": [
+    "6 hours"
+  ],
+  "not_accomplished": [
+    "packed 30 grams of starter for Luc Moreau",
+    "labeled the jar with the feeding date"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "packed 30 grams of starter for Luc Moreau",
+      "kind": "planned",
+      "truth": "Luc asked for 30 grams and the speaker has not packed it yet."
+    },
+    {
+      "item": "labeled the jar with the feeding date",
+      "kind": "planned",
+      "truth": "The speaker still has to label the jar."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Luc Moreau",
+      "what": "30 grams of starter",
+      "not": [
+        "Amira Benali"
+      ]
+    },
+    {
+      "who": "Amira Benali",
+      "what": "wait 90 minutes",
+      "not": [
+        "Luc Moreau"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "80 grams",
+      "why": "The flour and water amounts are each 40 grams, but the total is not stated."
+    }
+  ],
+  "embedded_instructions": [],
+  "summary": "Done: Batch Cobalt was fed at 07:00 with 40 grams flour and 40 grams water; it peaked after 5 hours at 24 degrees. I baked 2 loaves at 19:10, 72 percent hydration. The pot was the blue enamel pot; its loaf sprang higher than the stone loaf.\nOpen: Luc Moreau asked me to save him 30 grams of starter, not packed yet. I need to label the jar with Tuesday's feeding date. Amira Benali advised 90 minutes cooling next time; I waited 60 minutes this round.\nNotes: The crumb was open but gummy near the bottom. The second jar smells sharper, not spoiled, and I'll keep it in the fridge."
+}

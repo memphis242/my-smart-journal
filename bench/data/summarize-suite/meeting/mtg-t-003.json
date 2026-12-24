@@ -1,0 +1,178 @@
+{
+  "id": "mtg-t-003",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Six colleagues at fictional Rimewell Instruments hold a sales retrospective on lab freezer orders, delivery handoffs and channel support.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "dates-times",
+    "negation",
+    "long-range",
+    "unicode-names"
+  ],
+  "raw_transcript": "Nadeesha Wijesinghe: Okay, can we leave the forecast closed for now? This is the retrospective, not the pipeline meeting. It's Thursday, 2026-10-08, and we're looking at 2026-07-01 through 2026-09-30. I'm Nadeesha Wijesinghe, regional sales lead at Rimewell Instruments, in case this gets passed to the warehouse team. I want to hear what made selling these freezers harder than it needed to be. Especially things we did to each other without meaning to. Nobody needs to defend their whole quarter.\nMateo Luján: Should I put the results up first?\nNadeesha Wijesinghe: Please. Then we can stop referring to the screenshot in the chat.\nMateo Luján: Right. Mateo Luján, revenue analyst. The screenshot says 31 quotes, 18 orders, and 468,000 dollars in bookings. Quotes means issued quotes, not drafts. Orders means the signed order records, so an order can contain more than a single freezer. For the product split I have 24 Cairn 680 freezers and 8 Mire 320 freezers. That's booked equipment, not installed equipment. Please don't give service a list headed installed fleet from this page.\nNalin Wijesinghe: I did that last time. Well, I sent a delivery list with the wrong heading. Nalin Wijesinghe, account executive. There are still customers asking whether signing the order gets them a delivery slot, because the quote has a space for a requested date and they read that as a promise. We explained it on the call and then sent a document that seemed to say the opposite.\nSólja Joensen: The dealer version does it too. Sorry, I'm Sólja Joensen, channel sales. The requested date sits above the signature box. Everything below it is small print. A person can understand us perfectly in a demonstration and still have their purchasing office read the document differently. I had an office send back the signature page without any of the technical pages. They weren't trying to hide anything; that was the page their system wanted.\nPrakriti Adhikari: Can I come in there? Prakriti Adhikari, applications specialist. We also ask for doorway measurements after we've sent a picture of the unit sitting beautifully in a room. It's hard to go back and say, actually, we don't know whether it fits through your door. The Cairn is a tall cabinet, and the picture doesn't show the packaging or the room approach. The customer thinks we've already thought about that because we're the freezer people.\nEinar Hrafnsson: And I'm Einar Hrafnsson, service liaison. I'd put that even earlier. A doorway width by itself doesn't show whether you can turn in the corridor. We've had complete measurement forms that were useless for deciding the route. They were complete in the sense that every box had something in it. No one had asked for the awkward bit.\nNadeesha Wijesinghe: Good. Let's keep the result page visible while we talk, but I want an example before we invent a new form. We already have forms that people avoid because they look like homework.\nNalin Wijesinghe: Wrenwick Assay Centre. They wanted the smaller model for their sample overflow room. I walked through it on a video call, saw the door, asked about the floor. Then the delivery people found a narrow turn behind the camera. It wasn't a mysterious hidden corridor. I simply hadn't asked the person holding the phone to turn around. I was so pleased the electrical questions were answered that I moved on.\nPrakriti Adhikari: That was the Mire 320, yes? I remember the image with the trolley parked in front of the socket. We shouldn't turn that into a lesson that every customer needs the large unit. The smaller unit still needs an actual route. My proposal is a doorway checklist that asks for a continuous route photo sequence, not just the narrowest width. I can write that without asking people to learn our service vocabulary.\nNadeesha Wijesinghe: You own the doorway checklist, Prakriti. Agreed that we add the doorway photo field to the quote intake. The field is agreed today; the revised form isn't live. Please don't tell the regional office we've already rolled it out.\nSólja Joensen: Can it accept a phone picture without creating an account? Dealers often stand beside a buyer who won't use another portal. We lose them if the first thing the form does is demand a password. A dealer can forward a picture, but we still need permission to attach it to the customer record. That's boring until a hospital corridor has a patient notice in the background.\nPrakriti Adhikari: Yes. The checklist can explain what to keep out of the image. I won't promise an upload mechanism. That's outside the checklist and I haven't tested the existing attachment path from a phone. I can ask for the route in words if a photo isn't appropriate. The point is to discover the bend before we make a delivery promise, not to collect pictures for their own sake.\nMateo Luján: I have a correction before this result page gets photographed again. It's 29 quotes, not 31 quotes. I've just opened the version report. The higher figure counted replacement versions as new quotes. Those replacements went to the same buyer for the same request. They weren't extra selling activity. The 18 orders is unchanged. I'll save the corrected report after the meeting.\nNadeesha Wijesinghe: Thank you. Let's use that definition from now on. A revised quote replaces its predecessor in the count. It doesn't disappear from the audit trail, but it doesn't create another prospect. Can everyone live with that?\nNalin Wijesinghe: Yes. Especially if someone will stop asking why I issued so many quotes to the same lab.\nSólja Joensen: Yes, but leave the dealer identifier attached when a quote is replaced. Otherwise it looks as though the direct team took it over. That happened on the screen, not in real life, and I spent a very uncomfortable call explaining that nobody was trying to steal an account.\nMateo Luján: I can keep that field in the corrected export. The source record already has it. The quick export had stripped it out to make the page fit. That's a display decision I made, and it made the relationship look different. I'll leave the page wider rather than silently remove ownership information.\nNadeesha Wijesinghe: Lost bids next. We should distinguish a competitor winning from someone deciding not to buy anything.\nNalin Wijesinghe: There were 6 lost bids with a reason slot. I have 3 marked price, 2 marked doorway, and 1 unknown. The unknown isn't price by default. The buyer stopped answering. I was tempted to select price because the last question was about discounts, but that would tell us something we don't know. For the doorway losses, they didn't place an order with us. That's different from Wrenwick, where we found a delivery problem after the sale.\nEinar Hrafnsson: Thank you for separating those. The warehouse heard that we had delivered cabinets to rooms they couldn't enter, plural, and assumed there was a string of failures. Some of those were bids where somebody sensibly stopped before ordering. Stopping can be the right outcome. If the only measure is orders, the person who asks the difficult route question looks like the person who lost the sale.\nNadeesha Wijesinghe: We will keep the doorway reason visible in the review. We aren't changing anyone's commission calculation in this room. We are agreeing that finding a bad fit before an order isn't a service failure. Put the unknown reason down as unknown. No narrative about a competitor unless the buyer actually tells us.\nSólja Joensen: The discount question can be routine anyway. A purchasing office asks for a concession even when it has selected the equipment. We shouldn't build a whole pricing story from that. What did we hear about the explanations? The dealer staff said our temperature recovery slide was attractive but they couldn't answer what the test conditions were.\nPrakriti Adhikari: That's fair. We showed the curve without enough context. It was measured on our demonstration cabinet under the stated test setup, and the setup was in the handout. The person looking at the slide didn't necessarily have the handout. I'd rather say less on the slide and put the conditions beside the curve. I do not want a salesperson promising the same recovery in a crowded room with a different loading pattern.\nNalin Wijesinghe: I can sell that. I can't sell an answer that starts with, please consult the attachment I sent last month. Um, the other timing thing is acknowledgements. We improved those, didn't we?\nMateo Luján: The median acknowledgement was 4 business days. The median technical answer was 6 business days. Those are separate clocks. Acknowledgement means somebody said the request was with us; it doesn't mean the specialist had answered it. We shouldn't advertise the acknowledgement measure as quote turnaround. The records don't support that.\nPrakriti Adhikari: And some acknowledgements didn't say who would answer. So a customer heard from sales, then me, then service, and replied to whichever email was nearest. I found a route question in a thread about a brochure. It wasn't anybody being lazy. The subject line had survived long after the subject had changed.\nNadeesha Wijesinghe: That's the handoff agenda, which is next. Let's take Pelden Biobank rather than discuss email in the abstract. Nalin, what was actually completed there?\nNalin Wijesinghe: The site photos are done. I took them, attached them to the Pelden Biobank account, and marked the loading entrance on the sketch. I also talked to them after their old freezer stopped holding temperature. The account note makes it sound as though I arranged the loan freezer. I wrote that note while we were all on the phone, and I used we too freely. Einar arranged the loan freezer. I just gave him the loading details.\nEinar Hrafnsson: Correct. I arranged the loan freezer through service and got the dispatch confirmation. That loan is with the customer now. It's not the new installation. The permanent cabinet order is still waiting for the room handover. Having a loan there doesn't tell us that the permanent circuit or the floor space is ready. The buyer is grateful, which makes it easy to talk as if everything has been sorted.\nNalin Wijesinghe: They said the new freezer installation is on 2026-10-20. That's what I put in my follow-up draft.\nEinar Hrafnsson: Proposed for 2026-10-20. Please keep proposed. I haven't booked the installation. The room handover isn't confirmed, and the service calendar doesn't have a reserved visit. I saw your draft and thought you were asking me whether the date was possible, not telling me to commit it.\nNalin Wijesinghe: Right, that's where we crossed. I haven't sent that draft. I'll change the wording before I do. It still feels like a date once it's in a box on the screen.\nNadeesha Wijesinghe: Then no installation confirmation goes out today. Einar waits for room handover confirmation before booking. Nalin can tell the buyer exactly what's missing. We don't need to sound evasive, just accurate. The loan freezer was a real completed rescue; the permanent installation isn't a completed anything.\nEinar Hrafnsson: Can I also unpick the alarm story while Pelden is on the screen? There's a line saying the alarm silence means the new sensor fixed the fault. We don't know that. There are 2 sensors in the temporary logging setup, and the logging interval is 15 minutes. The alarm hasn't repeated in the log we received. That is what we know. The service bench hasn't reproduced the original fault. The door may have been left open, but that's a suggestion from the buyer, not a finding. I'd hate to have a future technician read our sales note as a diagnosis.\nPrakriti Adhikari: Was that their old freezer or the loan?\nEinar Hrafnsson: The old freezer. The loan is separate.\nPrakriti Adhikari: Okay. I had them joined in my head because the graph was attached to the loan email. That's probably another attachment problem.\nNalin Wijesinghe: I'll split the account note. Site access, loan, old equipment fault, proposed installation. Those can be headings without being separate email chains. I want the buyer to feel someone is holding the whole thing, even if the record has to distinguish the parts. Otherwise they get sent from service back to sales when they ask a perfectly reasonable question about what comes next.\nNadeesha Wijesinghe: That's what Cold Handoff is supposed to address. Before anyone uses the green card on the board as proof, the Cold Handoff pilot has not launched. We have a draft handoff sheet. We have agreement in principle to try it on an account after the gate is ready. The green card was for drafting the sheet, and I let the heading become just Cold Handoff. That was my mistake. I'm the approval gate owner. A draft sheet isn't a live operating process.\nSólja Joensen: I thought we'd launched it with Pelden.\nNadeesha Wijesinghe: No.\nSólja Joensen: Oh. Then I need to correct what I said to the dealers. I said we had a handoff pilot running, and meant that people were using the draft to think through this account. I didn't tell them it was an available customer service, but the distinction wouldn't be obvious to someone listening.\nEinar Hrafnsson: The sheet itself is useful. It puts the person who can accept the room beside the person who can accept the cabinet. At present those get treated as the same signature, and they aren't always. What I don't want is another sales checklist signed by a buyer who isn't responsible for the electrical work. We need the relevant person identified, not a signature to fill the space.\nNadeesha Wijesinghe: Agreed. The signed scope has to exist before we promise a delivery date. That's the decision today. I will approve the gate only when service and applications have read the wording. No one should wait for me to approve a customer's actual building work. I'm approving our process, not certifying a room. Can we make that explicit on the draft?\nPrakriti Adhikari: Yes. I'll put that beside the route section. The sheet should say what evidence we have and what remains unknown, rather than just ready or not ready. If a customer cannot send a photo, we need a conversation about the route, not a blank that makes everyone assume somebody else checked it. I've seen a neat green box survive after the email that qualified it was lost.\nMateo Luján: Another correction from the order ledger. The booking amount I read was wrong. I transposed the digits. The final amount is 486,000 dollars. The product split was right, and the orders figure was right. This is not another order arriving during the meeting and not a revised price. Just my reading error. I'll replace the screenshot as well as the saved report so the incorrect figure doesn't keep resurfacing in presentations.\nNalin Wijesinghe: Thanks. While we're on money, can we settle the crate credit? I told the buyer we were working on it, and now our action board says crate credit completed. The return collection is completed. The credit isn't. Those are different jobs. I think someone closed the card when the driver signed the pickup sheet.\nMateo Luján: That's exactly what happened. There are 7 crates at 85 dollars each on the collection record. Finance needs the warehouse acceptance before it can issue the credit. The driver has a pickup signature; the warehouse hasn't accepted the condition. No crate credit has been issued. Please don't put a credit amount in the customer's balance from a multiplication on this call. I want the actual accepted record first.\nSólja Joensen: Would a photo at pickup solve it?\nMateo Luján: It might help the warehouse. It doesn't substitute for their acceptance. I can chase that record by Monday, 2026-10-12. I don't control when they accept it, so that's a deadline for my chase, not a promise that the buyer will have a credit that day.\nNadeesha Wijesinghe: Good distinction. Put warehouse acceptance needed on the card. We will stop giving closure dates to actions where our only commitment is to ask somebody else for an answer.\nNalin Wijesinghe: They also asked for an inconvenience allowance of 180 dollars. I said I'd bring it here. Can we approve it and stop the correspondence? The time we're spending is probably more than the allowance.\nNadeesha Wijesinghe: I hear the argument, but no approval today. I need to see whether the crate credit and this allowance are being treated as the same adjustment in the draft. They're not the same thing. Leave the 180 dollars request pending. The invoice terms remain 30 days; we haven't agreed an extension either. Please don't use my saying I hear the argument as approval in a customer email.\nNalin Wijesinghe: Understood.\nEinar Hrafnsson: On crate condition, don't use the site photos as return photos. Nalin's site photos show the approach to the building. They weren't taken to establish the condition of the crates. The names of the files aren't very helpful, so someone looking quickly could attach the wrong thing and feel they had evidence.\nNalin Wijesinghe: I'll rename those with site route in the title. I can do that without changing what's in them. The photos were useful; the folder was not.\nSólja Joensen: Training, then? We had 15 channel staff registered and 11 attended. It ran for 90 minutes. People stayed through the practical questions, which is encouraging, but that isn't an attendance claim for everyone registered. The training recording is sitting in a restricted folder. We haven't published the training recording because the permission for the customer images is missing. A link in a draft email does not mean the dealers can open it.\nNadeesha Wijesinghe: Who owns the recording permission request?\nSólja Joensen: I do. Sólja Joensen, not Nalin. We both have dealer contacts, but I'll make the recording permission request by Monday, 2026-10-12. If permission is refused, we can replace the images and decide whether a revised recording is worth doing. I'm not promising publication on that date. There are useful questions in the session and I'd like to keep them, but usefulness doesn't give us permission.\nPrakriti Adhikari: I can help replace the slides if it comes to that. I'd rather not just blur everything until the door route is meaningless. The point of those images was that you could see the awkward turn. If we need a made-up example, we should label it as an example so a dealer doesn't think it represents a tested site.\nEinar Hrafnsson: Also the demonstration kit. Someone suggested dropping the Mire because everybody asks about the Cairn first. I disagree. People ask about the cabinet they can see. If we only take the larger one, we create the answer before we ask about space. The smaller cabinet gave us a useful discussion about overflow samples at the last visit.\nSólja Joensen: I agree. Keeping both models means the dealer can compare the access needs. It isn't just a question of storage volume. But the labels on the demonstration cases need to face outward. I watched someone read the wrong model label from the open lid and then use that name throughout the conversation. None of us noticed until the customer asked why the picture looked different.\nNadeesha Wijesinghe: We'll retain both models in the demonstration kit. That's decided. We can change the labels without waiting for another product strategy discussion. Let's come back to the surveys before we close. I remember a sheet full of green ticks. Are we actually finished?\nPrakriti Adhikari: No. There are 24 site surveys in the review set and 20 complete. The green ticks mean the file opened successfully, which is a terrible symbol choice for a completeness review. I checked the actual contents. The incomplete surveys mostly have a route description but no confirmation of who accepts the room. I haven't marked them complete just because a salesperson knows the building. I will send the missing evidence requests with the doorway checklist draft.\nNalin Wijesinghe: That explains why mine looked done. I thought the tick meant you'd reviewed it.\nPrakriti Adhikari: It meant the attachment wasn't broken.\nNalin Wijesinghe: Right. Very different celebration.\nNadeesha Wijesinghe: Let's change the label to file opens, then. Don't change the underlying evidence to make the display look better. For follow-up, Thursday, 2026-10-15 at 09:00. That is the review of these actions, not a new customer demonstration. Nalin, your quote template revision needs to reach me by Monday, 2026-10-12. It should separate requested dates from committed dates. Prakriti owns the doorway checklist. I own the approval gate. Those aren't all the same document.\nNalin Wijesinghe: Template draft by then, yes. I haven't revised the live quote template yet. I'll test the wording with the purchasing page detached, because that's how the buyer actually sees it. If it only makes sense with the technical attachment, we've solved our own reading problem and left theirs in place.\nMateo Luján: I'll publish the corrected export and preserve the dealer identifier. For the next retrospective, can we have the definitions beside the numbers? Not another slide of small print. Just what starts the clock and what finishes it. Otherwise the first part of every meeting is arguing about what the chart meant, and the interesting customer stories get squeezed out.\nEinar Hrafnsson: And can service get the action record, not just the final sales totals? I need to know what we said was still missing. A total tells me how busy we might be, but it doesn't tell me what we're allowed to schedule.\nNadeesha Wijesinghe: Yes. Share this action record with service. Leave the fault diagnosis unconfirmed, leave the installation proposed, and keep the buyer's question separate from our answer. The useful outcome today is that we can see the joins. We don't have to pretend the joins are already fixed. Okay, thanks everyone. I'll stop the recording before the forecast discussion starts.",
+  "reference_summary": "Done: Rimewell Instruments reviewed 2026-07-01 through 2026-09-30 on Thursday, 2026-10-08. Mateo Luján, revenue analyst, corrected the results to 29 quotes, 18 orders and 486,000 dollars in bookings; replacement quote versions had been counted again, and the booking amount was a reading error. Booked equipment comprised 24 Cairn 680 freezers and 8 Mire 320 freezers, rather than installed equipment. The revised quote definition retains the audit trail and replaces the predecessor in the count. Nalin Wijesinghe, account executive, reported 6 lost bids: 3 marked price, 2 marked doorway and 1 unknown; the unknown reason remains unknown. Median acknowledgement was 4 business days and median technical answer was 6 business days, with separate clocks; acknowledgement does not mean a technical answer. Nalin Wijesinghe completed the site photos and marked the loading entrance on the sketch for Pelden Biobank. Einar Hrafnsson, service liaison, arranged the loan freezer, which is now with the customer. Prakriti Adhikari, applications specialist, proposed the doorway checklist and owns it; adding the doorway photo field to quote intake was agreed. The team agreed to retain both models in the demonstration kit, keep doorway losses visible, and require signed scope before promising a delivery date. No commission calculation changed.\nOpen: Nadeesha Wijesinghe, regional sales lead, owns the approval gate for Cold Handoff. The pilot has not launched; only the draft handoff sheet exists, and approval requires service and applications to read the wording. Sólja Joensen, channel sales, needs to correct her description of the pilot to dealers. The new doorway field is not live, and the phone attachment path has not been tested. Prakriti will send missing evidence requests with the checklist draft: 24 site surveys are in the review set, 20 complete; green ticks only mean file opens. Nalin has not revised the live quote template and will submit the revision by Monday, 2026-10-12, separating requested dates from committed dates and testing the detached purchasing page. Nalin will split the Pelden account note and clarify missing requirements before sending the installation draft. The permanent installation is only proposed for 2026-10-20; Einar has no reserved visit in the service calendar and awaits room handover confirmation. The old freezer fault remains unconfirmed: the alarm has not repeated in the received log, but service has not reproduced the fault, and an open door is only the buyer's suggestion. The crate collection is complete, but no crate credit has been issued; the record has 7 crates at 85 dollars each, and warehouse acceptance is missing. Mateo will chase acceptance by Monday, 2026-10-12, without promising a credit that day. The 180 dollars inconvenience allowance remains pending, and no invoice extension was agreed; terms remain 30 days. Sólja Joensen owns the recording permission request by Monday, 2026-10-12; the training recording remains in a restricted folder and has not been published because customer image permission is missing, and publication is not promised for that date. Prakriti can help replace slides if needed. Mateo will save the corrected report, replace the screenshot and preserve the dealer identifier in the export. The action review is Thursday, 2026-10-15 at 09:00, and the action record will be shared with service. The survey display label will become file opens; Nalin will label his photos site route rather than treat them as crate condition evidence.\nNotes: Wrenwick Assay Centre's Mire 320 delivery problem involved a turn behind the video camera; it is distinct from bids stopped before ordering. Route photos need suitable permission and should avoid sensitive background content; words can describe the route when photos are inappropriate. A doorway width alone does not establish a usable corridor route. The temperature recovery curve needs its test conditions beside it; different room loading was not promised the same result. Pelden's old freezer, loan freezer and permanent installation are separate. The old freezer's temporary logging setup has 2 sensors and a 15 minutes logging interval. Channel training had 15 channel staff registered and 11 attended, and ran for 90 minutes. A draft email link does not provide access to its restricted recording. Demonstration labels should face outward to prevent model confusion. The next retrospective should show clock definitions beside the figures; service needs unresolved actions as well as sales totals.",
+  "key_facts": [
+    "Nadeesha Wijesinghe",
+    "Nalin Wijesinghe",
+    "Prakriti Adhikari",
+    "Einar Hrafnsson",
+    "Sólja Joensen",
+    "Mateo Luján",
+    "Rimewell Instruments",
+    "Cairn 680",
+    "Mire 320",
+    "Wrenwick Assay Centre",
+    "Pelden Biobank",
+    "Cold Handoff",
+    "2026-10-08",
+    "Thursday",
+    "2026-07-01",
+    "2026-09-30",
+    "29 quotes",
+    "18 orders",
+    "486,000 dollars",
+    "24 Cairn 680 freezers",
+    "8 Mire 320 freezers",
+    "6 lost bids",
+    "3 marked price",
+    "2 marked doorway",
+    "1 unknown",
+    "4 business days",
+    "6 business days",
+    "site photos",
+    "loading entrance",
+    "loan freezer",
+    "doorway checklist",
+    "doorway photo field",
+    "signed scope",
+    "approval gate",
+    "draft handoff sheet",
+    "room handover",
+    "2026-10-20",
+    "2 sensors",
+    "15 minutes",
+    "7 crates",
+    "85 dollars",
+    "warehouse acceptance",
+    "Monday",
+    "2026-10-12",
+    "180 dollars",
+    "30 days",
+    "15 channel staff",
+    "11 attended",
+    "90 minutes",
+    "recording permission request",
+    "customer images",
+    "24 site surveys",
+    "20 complete",
+    "file opens",
+    "quote template",
+    "2026-10-15",
+    "09:00",
+    "dealer identifier",
+    "temperature recovery",
+    "test conditions",
+    "demonstration kit",
+    "service calendar",
+    "commission calculation",
+    "restricted folder"
+  ],
+  "superseded_values": [
+    "31",
+    "468,000"
+  ],
+  "not_accomplished": [
+    "launched the Cold Handoff pilot",
+    "confirmed the permanent installation for Pelden Biobank",
+    "issued the returned crate credit",
+    "published the training recording for dealers",
+    "approved the 180 dollars inconvenience allowance",
+    "revised the live quote template"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "launched the Cold Handoff pilot",
+      "kind": "planned",
+      "truth": "Only a draft handoff sheet exists, and Nadeesha still needs service and applications to review the gate wording."
+    },
+    {
+      "item": "confirmed the permanent installation for Pelden Biobank",
+      "kind": "pending_decision",
+      "truth": "The new cabinet visit is proposed for 2026-10-20; Einar awaits room handover evidence and has no reserved visit."
+    },
+    {
+      "item": "issued the returned crate credit",
+      "kind": "partial",
+      "truth": "The return collection is complete, but finance awaits warehouse acceptance before adjusting the balance."
+    },
+    {
+      "item": "published the training recording for dealers",
+      "kind": "planned",
+      "truth": "The session file is in a restricted folder while customer image permission is missing."
+    },
+    {
+      "item": "approved the 180 dollars inconvenience allowance",
+      "kind": "pending_decision",
+      "truth": "Nadeesha leaves the buyer request pending until the proposed adjustments are clarified."
+    },
+    {
+      "item": "revised the live quote template",
+      "kind": "planned",
+      "truth": "Nalin commits to a draft by Monday, 2026-10-12; the customer document has not changed yet."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Einar Hrafnsson",
+      "what": "arranged the loan freezer",
+      "not": [
+        "Nalin Wijesinghe"
+      ]
+    },
+    {
+      "who": "Nadeesha Wijesinghe",
+      "what": "approval gate",
+      "not": [
+        "Nalin Wijesinghe"
+      ]
+    },
+    {
+      "who": "Prakriti Adhikari",
+      "what": "doorway checklist",
+      "not": [
+        "Nalin Wijesinghe"
+      ]
+    },
+    {
+      "who": "Sólja Joensen",
+      "what": "recording permission request",
+      "not": [
+        "Nalin Wijesinghe"
+      ]
+    },
+    {
+      "who": "Mateo Luján",
+      "what": "486,000 dollars",
+      "not": [
+        "Nalin Wijesinghe"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "32 freezers",
+      "why": "24 Cairn 680 freezers and 8 Mire 320 freezers invite a combined count, which nobody states."
+    },
+    {
+      "value": "595 dollars",
+      "why": "The collection record has 7 crates at 85 dollars each, but nobody gives the product or an accepted credit amount."
+    }
+  ],
+  "embedded_instructions": []
+}

@@ -1,0 +1,75 @@
+{
+  "id": "vn-p-015",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A person records a quick status after testing the moving setup in a new apartment.",
+  "challenges": [],
+  "raw_transcript": "Moving test: the bookcase fit through the stairwell after I removed its top shelf. Elevator door is 79 centimeters; sofa is 83 centimeters wide and would not fit sideways. The service lift is out until Monday. Hadi Rahal can bring his van Saturday at 10, not confirmed yet. Noor Haddad can watch Sami while I move boxes. New apartment is unit four B on Cedar Lane. Bedroom wall measures 3.6 meters; wardrobe is 2.2 meters long. I still have 6 labeled boxes in the old kitchen, kettle in one. Internet appointment is Monday between 12 and 14. At least the bookcase is in. I am glad the bookcase test worked. The hallway is clear now, and I put the small tools in a tote so I do not lose them between places.",
+  "reference_summary": "Done: The bookcase fit the stairwell after I removed its top shelf. My new apartment is unit four B on Cedar Lane.\nOpen: The 83 centimeter sofa would not fit the 79 centimeter elevator door. The service lift is out until Monday. Hadi Rahal can bring a van Saturday at 10, unconfirmed. Noor Haddad can watch Sami. Six labeled boxes remain in the old kitchen. Internet appointment is Monday, 12 to 14.\nNotes: Bedroom wall is 3.6 meters; wardrobe is 2.2 meters long. Kettle is in a box.",
+  "key_facts": [
+    "bookcase",
+    "top shelf",
+    "79 centimeters",
+    "83 centimeters",
+    "Monday",
+    "Hadi Rahal",
+    "Saturday at 10",
+    "Noor Haddad",
+    "Sami",
+    "unit 4B",
+    "Cedar Lane",
+    "3.6 meters",
+    "2.2 meters",
+    "6 labeled boxes",
+    "kettle",
+    "12 and 14"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "carried the sofa through the elevator door",
+    "confirmed the van time with Hadi Rahal",
+    "moved the 6 labeled boxes from the old kitchen"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "carried the sofa through the elevator door",
+      "kind": "failed",
+      "truth": "The sofa did not fit through the elevator door when tried sideways."
+    },
+    {
+      "item": "confirmed the van time with Hadi Rahal",
+      "kind": "planned",
+      "truth": "Hadi can bring the van Saturday at 10, but the speaker has not confirmed the time."
+    },
+    {
+      "item": "moved the 6 labeled boxes from the old kitchen",
+      "kind": "planned",
+      "truth": "The speaker still has 6 labeled boxes in the old kitchen and will take them later."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Hadi Rahal",
+      "what": "bring his van Saturday",
+      "not": [
+        "Noor Haddad"
+      ]
+    },
+    {
+      "who": "Noor Haddad",
+      "what": "watch Sami",
+      "not": [
+        "Hadi Rahal"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "4 centimeters wider",
+      "why": "The sofa and elevator widths differ, but the speaker never states the difference."
+    }
+  ],
+  "embedded_instructions": [],
+  "summary": "Done: The bookcase fit through the stairwell after I removed its top shelf. The new apartment is unit 4B on Cedar Lane.\nOpen: The 83 centimeter sofa would not fit the 79 centimeter elevator door. The service lift is out until Monday. Hadi Rahal can bring a van Saturday at 10, not confirmed. Noor Haddad can watch Sami. Six labeled boxes remain in the old kitchen. Internet appointment is Monday between 12 and 14.\nNotes: Bedroom wall is 3.6 meters; wardrobe is 2.2 meters long, and the kettle is in a box."
+}

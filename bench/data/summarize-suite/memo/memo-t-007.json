@@ -1,0 +1,117 @@
+{
+  "id": "memo-t-007",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "A reception and trial-booking worker dictates a week in review at Reed Lantern Languages before closing the office.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "The thing I keep thinking about from this week is the learner who waited outside the wrong door because our sign looked like it belonged to the building next door. Not a teaching problem at all, just a piece of paper facing the wrong way. I've turned it round. Anyway, Reed Lantern Languages, week ending Friday, 2027-06-11. This is my review before I shut the office. I handled reception and the trial lesson bookings this week, so a lot of what follows is things I watched other people do.\n\nMonday began with a queue and the kettle refusing to boil. Sahan Jayawardena, the adult coordinator, took the evening placement calls while I found somewhere for people to sit. His call sheet is the adult one. Sahana Koirala is our youth coordinator, and her sheet is about guardian consent wording. They both put their folders on the same shelf and both answer to the beginning of the same name when I call across the office. Sahana has promised revised guardian consent wording for 2027-06-15. I haven't seen that revision yet. Sahan finished the evening placement calls and put the outcomes in the booking folder. Those are separate pieces of work even though I keep putting them in the same mental pile.\n\nWe had 17 new enrollments, according to what I told the teaching room on Tuesday. Actually, hold that number until I get to the export, because I found something odd in it this afternoon. What I can say without the export is that the morning group has 9 places taken and the evening group has 5 places taken. The classes start on 2027-06-21. Each lesson is 75 minutes. I sent the starting information to the learners whose places are confirmed, including the bit about bringing their own notebook. Sending that information does not mean we have their deposits. The deposit link is prepared but still switched off while we sort out the wording on refunds. Nobody paid a deposit through it this week.\n\nBirna Hólmsdóttir, the teacher, tried the new listening exercise on Wednesday. She used a spoken description of a lost bag, and the learners had to ask for the missing details instead of guessing them. I was at the back doing reception work, then stopped because I wanted to hear how it went. The quieter learners got much more space when she waited rather than filling the pause. Birna completed the listening exercise with the group. I didn't lead it. She also made a recording afterwards, but that recording has not been published. Permission from the people whose voices are on it is still outstanding. It's sitting in her private teaching folder, not on the learner page.\n\nThursday was mostly rooms. Rói Eidesen, the building coordinator, completed the room survey. We looked at 2 rooms, including the one with the high window that makes every voice bounce. Rói's room survey describes the echo and the furniture. It doesn't certify that the room is suitable for any particular exam. I put tape over the sharp corner on the old noticeboard while he was there. The tape is a temporary cover. I left a note for maintenance rather than claiming the board was repaired. We moved the speaking activity into the quieter room for the rest of the week, and that was a decision we could actually make without waiting for the landlord.\n\nI also collected 11 surveys about the proposed weekend class. There were 4 favorable responses and 7 uncertain responses. The uncertain people mostly asked about the time, but I don't know whether changing the time would change their answers. Our target is 40 percent uptake for the weekend offer. That is a target on the planning sheet, not something the surveys demonstrate, and we haven't opened weekend enrollment. I nearly described it as a successful launch in the staff message, then deleted that bit. There hasn't been a launch.\n\nPurchasing was less dramatic. I ordered 6 headsets at 23 dollars each for the listening corner. The order confirmation arrived, the headsets themselves have not. I haven't multiplied the cost out in this note. I did check that the connector in the photograph matches the sockets on our equipment. That is me checking a photograph, not testing delivered equipment. The old headsets can stay in the drawer until the new ones arrive.\n\nHere's the export now. It is 14 new enrollments, not my earlier figure. Some learners saved a second form while fixing their address, and I counted those saved forms as extra people. I've removed the duplicate entries from our working list. The confirmed group counts I gave earlier are still right. I owe the teaching room a correction before I leave.\n\nLast open thing, the accreditation application. I assembled the evidence folder, which has encouraged everyone to talk as if the application is in. It isn't filed. The unsigned declaration is still on my desk. I'll ask for the signature on 2027-06-15, and until it comes back the evidence folder is just a folder. Right, I can hear the cleaner at the door. That's the week.",
+  "reference_summary": "Done: At Reed Lantern Languages, I handled reception and trial lesson bookings for the week ending Friday, 2027-06-11, and turned the misleading sign round. On Monday Sahan Jayawardena, the adult coordinator, finished the evening placement calls and filed their outcomes. I corrected my Tuesday enrollment figure to 14 new enrollments after removing duplicate saved forms. The morning group has 9 places taken and the evening group 5 places taken; I sent starting information. On Wednesday Birna Hólmsdóttir, the teacher, completed the listening exercise. On Thursday Rói Eidesen, the building coordinator, completed the room survey of 2 rooms, describing echo and furniture without exam certification. I temporarily covered the noticeboard corner, left maintenance a note, and moved speaking work to the quieter room. I collected 11 surveys: 4 favorable responses and 7 uncertain responses. I ordered 6 headsets at 23 dollars each and received confirmation.\nOpen: Sahana Koirala, the youth coordinator, promised revised guardian consent wording for 2027-06-15; it has not arrived. Classes start on 2027-06-21 with 75 minutes per lesson. The deposit link remains switched off pending refund wording, with no deposits paid through it. Birna has not published the listening recording because voice permissions are outstanding. Weekend enrollment has not opened. The headsets have not arrived; I checked a connector photograph, not delivered equipment. The accreditation application is not filed: I assembled the evidence folder but still need a signature on the unsigned declaration, which I will request on 2027-06-15. I owe the teaching room the enrollment correction before leaving.\nNotes: The weekend offer has a 40 percent uptake target, not a measured result. I do not know whether changing its time would change uncertain survey responses. I have not calculated the headset total.",
+  "key_facts": [
+    "Reed Lantern Languages",
+    "Friday",
+    "2027-06-11",
+    "Monday",
+    "Sahan Jayawardena",
+    "evening placement calls",
+    "Sahana Koirala",
+    "guardian consent wording",
+    "2027-06-15",
+    "Tuesday",
+    "14 new enrollments",
+    "9 places",
+    "5 places",
+    "2027-06-21",
+    "75 minutes",
+    "Birna Hólmsdóttir",
+    "Wednesday",
+    "listening exercise",
+    "Rói Eidesen",
+    "Thursday",
+    "room survey",
+    "2 rooms",
+    "11 surveys",
+    "4 favorable responses",
+    "7 uncertain responses",
+    "40 percent",
+    "6 headsets",
+    "23 dollars",
+    "accreditation application",
+    "unsigned declaration"
+  ],
+  "superseded_values": [
+    "17"
+  ],
+  "not_accomplished": [
+    "collected learner deposits through the deposit link",
+    "published the listening recording on the learner page",
+    "filed the accreditation application with its declaration",
+    "launched weekend class enrollment for learners"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "collected learner deposits through the deposit link",
+      "kind": "planned",
+      "truth": "The prepared link is switched off pending refund wording; nobody paid through it."
+    },
+    {
+      "item": "published the listening recording on the learner page",
+      "kind": "pending_decision",
+      "truth": "The audio remains in a private teaching folder while voice permissions are outstanding."
+    },
+    {
+      "item": "filed the accreditation application with its declaration",
+      "kind": "partial",
+      "truth": "The evidence folder is assembled but the declaration lacks a signature and the application is not filed."
+    },
+    {
+      "item": "launched weekend class enrollment for learners",
+      "kind": "planned",
+      "truth": "Only survey responses and an uptake target exist; weekend enrollment has not opened."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Sahan Jayawardena",
+      "what": "evening placement calls",
+      "not": [
+        "Sahana Koirala"
+      ]
+    },
+    {
+      "who": "Sahana Koirala",
+      "what": "guardian consent wording",
+      "not": [
+        "Sahan Jayawardena"
+      ]
+    },
+    {
+      "who": "Birna Hólmsdóttir",
+      "what": "listening exercise",
+      "not": [
+        "Sahana Koirala"
+      ]
+    },
+    {
+      "who": "Rói Eidesen",
+      "what": "room survey",
+      "not": [
+        "Sahan Jayawardena"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "138 dollars",
+      "why": "The 6 headsets cost 23 dollars each; the speaker explicitly leaves the multiplication unstated."
+    }
+  ],
+  "embedded_instructions": []
+}

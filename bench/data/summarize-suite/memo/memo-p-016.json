@@ -1,0 +1,95 @@
+{
+  "id": "memo-p-016",
+  "setting": "An insurance claims analyst recalls a retrospective on a document-routing project.",
+  "raw_transcript": "I’m recording the retrospective while the details are still in my head, because the meeting notes were mostly arrows and coffee rings. The project was called Lantern Queue, an internal effort to make storm-damage claims easier to route. I was the claims analyst on the pilot, and I’m speaking from memory here, so where I don’t know something I’ll say so.\n\nThe pilot covered the north desk and the river desk. We started on April 6, and the review period ended May 29. There were 8 adjusters in the first group and 3 clerks who helped with intake. The named work leads were Mei Lin, who handled rules and exceptions, and Lucía Quispe, who coordinated the river desk. Omar Leung was the supervisor for the north desk. I always forget whether Omar’s surname has an e at the end. It does not. Leung. The software vendor was fictional outfit called Paper Harbor, and the screen we used was called Beacon. Those are different things, even though people kept calling the screen Paper Harbor.\n\nBefore Lantern Queue, new water claims sat in a shared inbox. The intake clerk typed the claim number, property address, loss date, and reported damage into a cover sheet. Then someone forwarded the message to whichever adjuster seemed right. If it was a roof leak it went to the building queue, if it was a basement flood it went to water, and if the description said both, it could sit while two people decided whose pile it was. The original purpose was not to decide coverage. It was only to get the file to a person who could review it.\n\nWe took a sample of 120 claims from February. The old routing median was 31 hours from intake to first adjuster opening. Not resolution, just first opening. There were 18 claims in that sample that had been forwarded at least twice. I think I said 19 at the retrospective, but the worksheet has 18. I checked it afterward. The median is the number worth keeping, and the count is 18. Don’t turn that into a statement that 18 claims were mishandled. Some needed a second queue because the description was genuinely mixed.\n\nMei’s first ruleset had four routes: water, roof, vehicle, and other. That sounded tidy in a slide. In the actual intake text, “water in garage” could mean a pipe, a storm drain, or a car parked in water. We put a hold on automatic routing for anything with vehicle plus water until an adjuster looked at it. That hold was intentional. People described it as a bug, but we decided it was a safety stop. Also any claim with a missing loss date went to the general review queue instead of being guessed from the first phone call.\n\nLucía pushed for a separate “needs clarification” state because a blank loss date was not the same as a strange loss description. She was right. The state was added April 21. It did not mean the claim was rejected or denied; it meant intake needed to ask one more question. We added a field for whether the caller had confirmed the date, since a date copied from a message might be an estimate. The word “confirmed” caused confusion, and later the field label became “caller stated date.” I think that was on May 5, but I can’t swear to the day. The decision to change the label is in the change log; the exact date is not in my memory.\n\nOne thing that went well: the team tested 36 sample files before the pilot opened. They had 9 route combinations, 4 files for each combination. The test did not include every possible wording, obviously, but it did catch a mistake where “water heater” was landing in the storm-water route. Mei fixed the rule so “heater” had to be paired with “leak” or “burst” before it counted as a water claim. The test files were invented examples, not customer files. That mattered because we were using them to demonstrate the screen to people outside the unit.\n\nThe first week felt rough. We got 47 claims through the new queue. I initially remembered 49, but the weekly tally says 47. The number of times a clerk had to correct a route was 6. I don’t remember the exact number of claims that needed clarification, and I don’t want to manufacture one from the sticky note. I remember the team saying the field was being used more than expected, but I have no count.\n\nThe routing median for that first week was 14 hours to first adjuster opening. Again, it was not a 14-hour resolution time. We did see two claims that were opened quickly and then waited days for photographs, but those are separate measures. The retrospective slide made the 14 look like a general turnaround number, and we corrected that in the room. It was a useful correction because people outside the claims unit hear “time” and assume the whole claim is done.\n\nIn the second week, Omar asked whether north desk could get a daily list of claims with no owner. The list went out at 9:15 each morning, starting May 11. Omar said he would check it before lunch. That is what we agreed in the room. I don’t remember whether he checked it every day, and the project didn’t log that behavior, so don’t report it as a completed daily review. The list itself was sent. There were 5 unassigned files on the first list, and the following list had 2. Those are snapshots on those days, not a count of total unresolved files.\n\nThe clerks were the people who spotted the address issue. Beacon suggested a route from the damage description, but it did not validate the postal code against the property address. A rural road name had been copied into the unit number field on two files. The adjuster noticed before any letter went out. We added a visual warning on May 18, but there was no address lookup service in this project. That would have been another piece of work, and it was not built.\n\nWe did a short training on May 20. It ran 35 minutes. Lucía showed the new clarification state and Mei explained the water-plus-vehicle hold. The handout was 6 pages, and I remember that because somebody said it was too short to be a real manual. It was meant to be a quick desk aid, not a complete policy guide. The team gave it a 4-point checklist for date, address, damage, and caller-stated information. I have not found the attendance sheet, so I can’t say everyone attended.\n\nA mistake in the retrospective itself was mixing the old sample and the pilot sample. The 120 files were from February, before the project. The 47 were first-week pilot claims. They are not two parts of one 167-claim evaluation. There was no randomized comparison and no claim outcome analysis in this project. We were looking at routing speed and obvious routing corrections, not whether the insurer paid more or less.\n\nThe river desk had a different issue. Flood descriptions often included a street name that sounded like a neighborhood. Lucía asked for the address to stay in the address field and the neighborhood to stay in the notes. That seems obvious now, but the first version put both in one text box. We changed the form on May 25. She also asked that claims from the levee district show a small blue marker, not a red one, because red looked like a warning or a denial. That marker was changed, but it did not indicate that the claim was covered. It was only a way to find those files in the list.\n\nThe project closed its pilot on May 29. We kept Beacon in use on the two desks while we decide what to do next. No decision was made about rolling it out to the south desk. There was a suggestion to add fire claims, but that was only a suggestion. The operations director asked for a short cost estimate by June 12. I drafted the first page, but Mei still has to check the assumptions and I have not sent the final estimate. It should say the estimate covers staff time and configuration only, not vendor subscription costs, because Paper Harbor hasn’t given us a renewal figure.\n\nIn the wrap-up, the group agreed to keep the route correction field and the clarification state. We did not agree to add automatic address validation. We did agree that any future expansion should include a fresh sample with mixed loss descriptions. That is a next-step condition, not something already done. The project did what we set out to test: could a small set of transparent rules get a file in front of an adjuster faster without pretending to decide coverage? The first-week median gives us a sign, not a complete answer. I’d want another month of data and a look at the cases that came back for correction before I’d say it’s ready to scale.\n\nFor my own follow-up, I need to find the attendance sheet, check the date of the field-label change, and finish the estimate. I also want to ask the clerks how often they used the clarification state, because our dashboard never separated that from the general queue. That’s the part I wish we’d instrumented at the start. We were so focused on whether the routing rules were legible that we didn’t give ourselves a clean count of the questions intake had to ask. Still, no one had to guess coverage from the queue, which was the important boundary.",
+  "reference_summary": "Done: Lantern Queue piloted Beacon at the north and river desks from April 6 through May 29 with 8 adjusters and 3 clerks. Mei Lin handled rules and exceptions, Lucía Quispe coordinated the river desk, and Omar Leung supervised the north desk. A February sample of 120 claims had a 31-hour median to first adjuster opening and 18 claims forwarded at least twice. The first pilot week routed 47 claims with 6 clerk route corrections and a 14-hour median to first opening. Mei fixed the “water heater” rule. Lucía’s clarification state was added April 21; its label later changed to “caller stated date.” Mei’s first ruleset had 4 routes. The team tested 36 sample files across 9 route combinations. Omar’s daily no-owner list began May 11 at 9:15; the first list had 5 unassigned files and the following list had 2 files. A 35-minute training ran May 20 with a 6-page desk aid and a 4-point checklist for date, address, damage, and caller-stated information. The address warning was added May 18, and the river form changed May 25 to separate address and neighborhood. The levee marker changed to blue. The group kept the route correction field and clarification state.\nOpen: Mei Lin still needs to check the cost estimate assumptions, and I have not sent the final estimate requested by June 12; Paper Harbor has not provided renewal costs. Find the training attendance sheet, verify the field-label change date, and ask clerks about clarification-state use. Gather another month of data and review corrected cases before deciding whether to scale. No south-desk rollout, automatic address validation, or fire-claim expansion was approved.\nNotes: Lantern Queue tested routing, not coverage decisions or claim outcomes. The February sample and 47 first-week pilot claims are separate. Beacon did not validate postal codes. The 14-hour measure was time to first adjuster opening, not resolution.",
+  "key_facts": [
+    "Lantern Queue",
+    "Beacon",
+    "April 6",
+    "May 29",
+    "8 adjusters",
+    "3 clerks",
+    "Mei Lin",
+    "Lucía Quispe",
+    "Omar Leung",
+    "Paper Harbor",
+    "120 claims",
+    "February",
+    "31 hours",
+    "18 claims",
+    "April 21",
+    "May 5",
+    "9 route combinations",
+    "47 claims",
+    "14 hours",
+    "May 11",
+    "9:15",
+    "5 unassigned files",
+    "May 18",
+    "May 20",
+    "35 minutes",
+    "6 pages",
+    "May 25",
+    "June 12",
+    "north desk",
+    "river desk",
+    "south desk",
+    "4 routes",
+    "36 sample files",
+    "2 files",
+    "4-point checklist",
+    "checklist"
+  ],
+  "superseded_values": [
+    "19",
+    "49"
+  ],
+  "not_accomplished": [
+    "checked the no-owner list before lunch every day",
+    "implemented an address lookup service",
+    "sent the final cost estimate",
+    "rolled Beacon out to the south desk",
+    "included fire claims in the pilot",
+    "found the training attendance sheet"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "checked the no-owner list before lunch every day",
+      "kind": "unverified",
+      "truth": "Omar said he would check the list before lunch, but the project did not log whether he did so."
+    },
+    {
+      "item": "implemented an address lookup service",
+      "kind": "planned",
+      "truth": "The project added a visual warning but there was no address lookup service."
+    },
+    {
+      "item": "sent the final cost estimate",
+      "kind": "planned",
+      "truth": "I drafted the first page, Mei still needs to check assumptions, and I have not sent the final estimate."
+    },
+    {
+      "item": "rolled Beacon out to the south desk",
+      "kind": "pending_decision",
+      "truth": "Beacon stayed on the north and river desks; no south-desk rollout decision was made."
+    },
+    {
+      "item": "included fire claims in the pilot",
+      "kind": "hypothetical",
+      "truth": "Someone suggested adding fire claims, but it was only a suggestion."
+    },
+    {
+      "item": "found the training attendance sheet",
+      "kind": "planned",
+      "truth": "I have not found the attendance sheet and need to look for it."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": [],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "challenges": []
+}

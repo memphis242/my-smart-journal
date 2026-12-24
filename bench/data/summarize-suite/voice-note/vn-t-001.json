@@ -1,0 +1,73 @@
+{
+  "id": "vn-t-001",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A volunteer dictates a note after a phone call about the upcoming Marshlight Survey birdwatching season.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Right, phone's finally stopped buzzing. Marshlight Survey stuff before I forget it. Nalin Chantarat, our route coordinator, called about the east gate. Nalin Chansok is the checklist verifier, the other Nalin, and I kept answering the wrong question because their messages landed together.\n\nI've downloaded the route map. Chantarat says the gate key is still with the landowner, so that isn't permission to enter yet. I said I'd collect it tomorrow if permission comes through. We have 8 east stations and 6 west stations on that map. I'll leave the counting for when I'm less hungry.\n\nMy notebook says 17 species from the practice walk. Hang on, the voice message corrects that. I accidentally skipped the back page. It's 19 species, that's the count to carry forward. Nothing about nesting success, we weren't measuring that.\n\nChansok has submitted her own woodland checklist. Mine is still on paper beside the kettle; I promised to upload it tonight, haven't touched the form. Haejin Moon, the equipment volunteer, calibrated her own recorder and offered to look at mine. Mine still has that hiss. I nearly wrote recorder ready on the bag, which would be optimistic. Need to ask Haejin about a repair slot tomorrow. Okay, food first, then the checklist.",
+  "reference_summary": "Done: I downloaded the Marshlight Survey route map with 8 east stations and 6 west stations. The practice walk count is 19 species, with no nesting success measurement. Nalin Chansok, the checklist verifier, submitted her own woodland checklist. Haejin Moon, the equipment volunteer, calibrated her own recorder.\nOpen: Nalin Chantarat, the route coordinator, says east gate permission is pending; the landowner still has the key, which I would collect tomorrow if permission comes through. My woodland checklist is still on paper; I promised to upload it tonight. My recorder still hisses; I need to ask Haejin about a repair slot tomorrow.",
+  "key_facts": [
+    "Marshlight Survey",
+    "Nalin Chantarat",
+    "Nalin Chansok",
+    "Haejin Moon",
+    "8 east stations",
+    "6 west stations",
+    "19 species",
+    "nesting success",
+    "woodland checklist",
+    "tonight",
+    "tomorrow"
+  ],
+  "superseded_values": [
+    "17 species"
+  ],
+  "not_accomplished": [
+    "collected the east gate key",
+    "uploaded my woodland checklist"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "collected the east gate key",
+      "kind": "planned",
+      "truth": "The landowner still has the key, and permission to enter is pending."
+    },
+    {
+      "item": "uploaded my woodland checklist",
+      "kind": "planned",
+      "truth": "The speaker has only a paper record beside the kettle and promised to use the form tonight."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Nalin Chansok",
+      "what": "submitted her own woodland checklist",
+      "not": [
+        "Nalin Chantarat"
+      ]
+    },
+    {
+      "who": "Haejin Moon",
+      "what": "calibrated her own recorder",
+      "not": [
+        "Nalin Chantarat",
+        "Nalin Chansok"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "14 stations",
+      "why": "The map lists 8 east stations and 6 west stations; nobody states the combined count."
+    }
+  ],
+  "embedded_instructions": []
+}

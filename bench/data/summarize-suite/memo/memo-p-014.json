@@ -1,0 +1,54 @@
+{
+  "id": "memo-p-014",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "setting": "A rooftop solar installer dictates notes after a full-day crew workshop.",
+  "challenges": [],
+  "raw_transcript": "Okay, notes from the full-day rooftop solar workshop at Solmere Installations, Monday, October 5. We were in the warehouse classroom from 8:30 until 4:00, with a break for the roof walk. I went in thinking we needed a new checklist. We came out with three changes to test and a list of things we still need to verify. This is for our crew, not the customer handout.\n\nThe first session was site intake. Leila Bekele showed the current form and the photos from the Alder Row job. The form asks for roof pitch, but the crew often writes a guess from the ground. We agreed the pitch should be marked measured, estimated, or unknown. On Alder Row, the note says 24 degrees, but the inclinometer photo reads 22 degrees. We should use 22 for that example, and Leila will update the training slide. She said the form should also record the direction the roof faces. We did not decide on a compass convention, so the north arrow in the sketch needs to stay until someone confirms whether we want degrees or words.\n\nIbrahim Abdi walked us through the shade survey. The sample roof had partial shade from a chimney between 3:00 and 4:30 in the afternoon. Our old note just says afternoon shade, which isn't enough to decide where panels go. The new draft asks for start and end times plus the object causing shade. Ibrahim wants to use a phone compass for orientation, but we have not checked whether the metal roof affects it. He is going to compare it with the handheld compass on the next survey, scheduled for October 12 at the Wren Street house. That appointment is not confirmed with the homeowner yet.\n\nThe roof safety part took longer than expected. Greta van Dijk said the anchor spacing on the demo roof was 8 feet, not 10 feet as the printed card says. We measured it together. The card is wrong. We will replace it before the next crew training. The fall protection kit had 4 harnesses, 4 lanyards, and 2 anchors. The inventory sheet showed 3 anchors, because it included one that was sent out for inspection last month. That one is still away. We have 2 usable anchors in the room. Nobody should assume the third is back.\n\nWe tested the new cable route with a mock panel and found the bend at the ridge was too tight. The cable needs a wider curve so the insulation doesn't press against the metal edge. Greta suggested a 6-inch clearance. That is a suggestion only, not an approved standard. We need the manufacturer's installation sheet before we put a number in the crew card. Ibrahim will ask the supplier for the current sheet. He asked by Friday, October 9. The cable itself was 14 feet in the mock-up. That is not a standard length; it was just what we had cut.\n\nAt lunch, we talked about customer handoff. The inverter label should be photographed after commissioning, not before, because the serial number can be hard to read until the cover is in place. Leila has been collecting those photos in the job folder. We want a second photo of the breaker panel with the circuit label visible. That is a proposed checklist item. No one reviewed it with the electricians yet. I asked whether the handoff packet could be emailed the same day. Greta said only if the inspection result is already in the file. We often get the inspection note the following morning, so same-day isn't a promise.\n\nThe afternoon exercise used the Solmere S7 inverter and the SunMap portal. Those are the product and tool names. The demo account showed 5.4 kilowatts at noon, but the array in the training room is simulated. It isn't a field production reading. We found the portal had the old site name, Alder Road, when the project folder is Alder Row. Leila corrected the folder label on her laptop. She did not change the portal account because she doesn't have admin access.\n\nWe walked through the shutdown sequence. First isolate the AC, then the DC, and verify the screen is dark. The order was on the laminated card, but one copy has the arrows reversed. Greta took that card away to replace it. We did not test the procedure on a live system. The training rig was powered from the classroom supply. I don't want that distinction lost if someone writes this up as a field test.\n\nWe agreed to trial a two-person photo review for the next three jobs. One installer takes the photos and another checks that the serial label, breaker panel, and roof overview are present. The trial is not assigned to a named pair yet. I can coordinate it, but I didn't volunteer to own the review process permanently. Leila will put the draft list in the shared folder by October 8. The next safety huddle is October 13 at 7:15 in the warehouse.\n\nThere are two open questions I need to bring back to the team. Can the photo review happen before the crew leaves site, and what exact cable clearance does the manufacturer specify? We also need to check the compass reading at Wren Street and get the inspection workflow clarified. We made useful progress today, especially on replacing guesses with measured or explicitly unknown values. We did not approve a new customer handout or change the live installation procedure. That's the honest version.\n",
+  "reference_summary": "Done: Solmere Installations held its workshop Monday, October 5, from 8:30 until 4:00. Leila Bekele's Alder Row example should use a measured 22 degrees. Ibrahim Abdi's shade example was 3:00 to 4:30 from a chimney. Greta van Dijk measured 8 feet anchor spacing; the printed anchor card is wrong. The kit had 4 harnesses, 4 lanyards, and 2 usable anchors; a third is away for inspection. The demo cable was 14 feet and its route at the ridge bent too tightly. Leila Bekele corrected the Alder Row folder label. The training used a simulated Solmere S7 inverter and SunMap; its 5.4 kilowatts at noon was not field production. The shutdown sequence was discussed on a classroom supply, not a live system.\nOpen: Leila Bekele will update the training slide; confirm compass convention and compare phone and handheld compass at Wren Street on October 12, pending homeowner confirmation. Ibrahim Abdi will request the manufacturer sheet by October 9 before any cable clearance is put in the crew card. Greta van Dijk took the reversed arrow card away to replace it. Review the proposed breaker panel photo with electricians. Confirm the inspection workflow before promising same-day handoff. Assign the two-person photo review for the next three jobs; Leila Bekele will put the draft list in the shared folder by October 8. Safety huddle is October 13 at 7:15. No new customer handout or live procedure was approved.",
+  "key_facts": [
+    "Solmere Installations",
+    "Monday, October 5",
+    "8:30",
+    "4:00",
+    "Leila Bekele",
+    "Alder Row",
+    "22 degrees",
+    "Ibrahim Abdi",
+    "3:00",
+    "4:30",
+    "Greta van Dijk",
+    "4 harnesses",
+    "4 lanyards",
+    "2 anchors",
+    "Wren Street",
+    "October 12",
+    "October 9",
+    "Solmere S7",
+    "SunMap",
+    "5.4 kilowatts",
+    "October 8",
+    "October 13",
+    "7:15",
+    "8 feet",
+    "14 feet",
+    "classroom supply"
+  ],
+  "superseded_values": [
+    "10 feet"
+  ],
+  "not_accomplished": [
+    "approved a new customer handout"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "approved a new customer handout",
+      "kind": "pending_decision",
+      "truth": "The workshop did not approve a new customer handout."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

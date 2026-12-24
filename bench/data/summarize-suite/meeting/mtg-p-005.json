@@ -1,0 +1,88 @@
+{
+  "id": "mtg-p-005",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "plain",
+  "setting": "Budget review meeting for Rivermark Water control room operations.",
+  "challenges": [],
+  "raw_transcript": "Nermin Aydin: All right, this is the Rivermark Water operations budget review. It is Tuesday, March 10, 2026. We have the control room, treatment, maintenance, and finance in here, and the point is to settle what goes into the revised operating request before it goes to the board on Friday. I have the version from last week open. Please stop me if a figure has moved.\nLuc Moreau: Quick housekeeping, the recorder is on the table by the radio charger. I am Luc Moreau, finance partner for the utility. Nermin is control room supervisor. Selin Demir has the treatment shift. Pieter Van den Berg runs maintenance planning. And Amina Haddad is our safety coordinator. Did I get everybody? Amina is on the line, right?\nAmina Haddad: Yes, sorry, muted. I am here. I can stay through the safety section, then I have the afternoon inspection at North Gate.\nPieter Van den Berg: Before we get into totals, the pump room fan is doing that little rattle again. Not an emergency, just so nobody hears it and thinks the building is coming apart.\nNermin Aydin: Thank you, Pieter. And yes, the building is still standing. The main number in this sheet is 2.84 million dollars for the year. That includes power, chemicals, scheduled maintenance, and the control room staffing line. It does not include the two capital requests, those are separate. Luc, can you walk us through the split?\nLuc Moreau: Sure. Power is forecast at 812,000 dollars. That is based on the tariff notice we got in February and our actual use through January. The February invoice is not closed, so we are not pretending it is. Chemicals are 436,000 dollars. Maintenance is 291,000 dollars in the operating plan, and staffing is 1.01 million dollars. Then there is 291,000 dollars for contracted lab work and compliance supplies. Those add to 2.84 million, if I have not betrayed arithmetic in public.\nSelin Demir: You have 291,000 twice. Maintenance is 264,000 dollars. Lab and compliance is 291,000. I sent you the revised maintenance sheet on Monday.\nLuc Moreau: Right, I am looking at the earlier tab. Thank you. Maintenance 264,000 dollars. Then the total is 2.813 million dollars, not 2.84. I will correct the total in the file after this call. I should say the sheet was at 2.84 million, and the corrected total with the maintenance change is 2.813 million dollars.\nNermin Aydin: Good catch. So we have that. On power, we had talked about installing the demand controller at the east pumping station. Is that still in the operating budget?\nPieter Van den Berg: No, that is capital. The quote from Orsa Controls is 118,000 dollars installed, but the electrician's conduit estimate is still missing. We can show it as a capital request, not here. No purchase order, no installation date.\nNermin Aydin: Fine. For operating, what can we actually change before Friday? The board asked us to identify savings of 75,000 dollars without making the water quality numbers worse.\nSelin Demir: On polymer, I can make a case for 18,000 dollars. We ran the jar test on the new blend from Belrive Chemicals last Thursday, and it held the same turbidity result at the lower dose. But we have only tested one source-water condition. I do not want that entered as a reduction we already achieved. It is a proposal for the next quarter, with a weekly check.\nNermin Aydin: Is the 18,000 in this year's numbers or a full-year estimate?\nSelin Demir: Full-year estimate. If the second test holds, I can start the controlled change on April 6. I have not started it. We need the lab to verify the metals panel first.\nAmina Haddad: Also, the chemical handling note has to be updated before the new blend comes to the bulk room. The current sheet says the old dilution rate. It is not a big rewrite, but I need a sign-off from treatment and safety.\nNermin Aydin: Who owns that?\nAmina Haddad: I will draft the safety section by Thursday, March 12. Selin can review it, and then I will send the final page to the shift leads. I have not sent it yet. Please keep the budget entry marked pending until we finish the second test and the handling note.\nLuc Moreau: We can put 18,000 dollars in a candidate savings column. Not in the approved total. If I subtract it now, everyone will carry it forward as if it were settled.\nNermin Aydin: Agreed, candidate only. Any other savings with actual support?\nPieter Van den Berg: We can reduce the standby generator service from four visits to three. I checked the maintenance log, and there were no load faults last year. The service contract is 32,400 dollars for four visits. The vendor, Tessel Service, offered a three-visit version at 26,700 dollars. That is a 5,700 dollar reduction if we choose it. The electrical inspection remains annual either way.\nAmina Haddad: I am not signing off on fewer visits until I see the risk note. No load faults is useful, but it is not the whole safety case. The generator starts automatically when the utility feed drops, and we had two short feed interruptions in October. They were under a minute, but they count.\nPieter Van den Berg: Right. I forgot those. I can bring the interruption log and the vendor's inspection scope tomorrow. I am not saying the reduction is approved.\nNermin Aydin: Then leave the 5,700 as an option, not a savings. Pieter, bring the log by Wednesday, March 11. Amina, no need to decide today.\nLuc Moreau: There's another line that people sometimes look at: overtime. We budgeted 96,000 dollars, and the actual through February is 71,500 dollars. That is not a saving yet because March is not closed, and the spring thaw schedule will add coverage. The forecast remains 96,000 unless Nermin has a staffing plan that changes it.\nNermin Aydin: No change. The overnight desk needs two operators during the reservoir maintenance window, and one person is on training leave in May. We have no approved backfill. I do not want a reduction based on a quiet February.\nSelin Demir: The lab line might be lower if we bring the weekly nitrate samples in-house. We already have the analyzer. It is 14,600 dollars in outside fees for the year, but the analyzer needs calibration and the staff need the method refresher. The instrument service quote is 3,200 dollars, and that is not in the 291,000 lab number yet.\nLuc Moreau: Is that 3,200 a one-time cost or recurring?\nSelin Demir: One-time for this year, according to the quote. I have not booked it. If the validation passes, the outside lab would still do quarterly confirmation. We would not eliminate the outside account.\nNermin Aydin: So potential net savings, but not yet. What is the validation date?\nSelin Demir: The lab can run it March 18. I will know after that, not before. I can send Luc the result and a revised fee estimate by March 20.\nLuc Moreau: Put the 14,600 dollars in the candidate column and keep the 3,200 dollars setup cost next to it. We cannot call the gross amount savings.\nNermin Aydin: Agreed. Now the maintenance lines. Pieter, the west intake gate actuator was listed for replacement at 46,000 dollars. Did that work happen?\nPieter Van den Berg: No. We got the actuator inspected, not replaced. The shaft is within tolerance. The 46,000 dollars is still a contingency, and we have not issued the order. I want it in the risk register but not counted as completed maintenance.\nLuc Moreau: It is currently in planned maintenance. If it stays there, the budget total includes it. Is there a reason to remove it?\nPieter Van den Berg: I would keep it. We need a replacement on hand if the corrosion measurement goes above 2.4 millimeters. The reading last week was 1.7 millimeters. We will inspect it again in June. I do not know the lead time because the supplier has not confirmed stock.\nNermin Aydin: Keep the 46,000 in the plan and show the trigger. No order yet, and June inspection is open.\nAmina Haddad: I want to separate that from the fall safety work. The north stairs need new anti-slip strips. We have three quotes, and the lowest is 8,900 dollars from Meraud Fabrication. I checked the product sheet. It meets the wet-area rating, but the actual site measurement is not done. If the landings need extra strips, the quote changes.\nPieter Van den Berg: I can measure the landings with facilities. I can do it next Tuesday, March 17.\nAmina Haddad: That is okay, but that is a measurement, not the install. We need the final quote and the permit check before we book the work.\nNermin Aydin: We will carry 8,900 dollars as a preliminary estimate. Pieter owns measurement by March 17. Amina owns the permit check after we get the dimensions. Is there a budget line for the permit?\nLuc Moreau: 1,150 dollars is the allowance in the safety line. It is a placeholder, not a fee paid. The city has not told us whether the work needs a permit because we have not submitted the scope.\nSelin Demir: I have a small operations item too. The control room printer has been streaking, and the log sheets are hard to read. We got a quote for 2,480 dollars to replace it with a unit that takes the sealed paper tray. The current printer still works if you feed it one page at a time. We have not ordered the new one.\nNermin Aydin: Is the sealed tray needed for water quality logs or just convenient?\nSelin Demir: It keeps the paper from curling near the wash sink. We keep the log sheets in the room for the shift handoff. I am not saying it is a safety failure, just a recurring nuisance. The team requested it in January.",
+  "reference_summary": "Done: We reviewed Rivermark Water’s budget Tuesday, March 10, 2026. The sheet showed 2.84 million dollars, then Selin Demir corrected maintenance to 264,000 dollars. Luc Moreau corrected the total to 2.813 million dollars. Power is 812,000 dollars, chemicals 436,000 dollars, staffing 1.01 million dollars, and lab and compliance 291,000 dollars. Orsa Controls quoted 118,000 dollars for the demand controller.\nOpen: Nermin Aydin asked for 75,000 dollars in supported savings. Selin Demir proposed 18,000 dollars from Belrive Chemicals blend use, pending a second test before April 6 and lab verification by March 20. Amina Haddad will draft the handling safety section by March 12. Pieter Van den Berg will bring the generator log Wednesday, March 11 and measure stair landings March 17. Generator service is quoted at 32,400 dollars for four visits or 26,700 dollars for three, a 5,700 dollar option awaiting review. The nitrate plan has 14,600 dollars outside fees and 3,200 dollars calibration, with validation March 18. The 46,000 dollars actuator remains a contingency; its corrosion trigger is 2.4 millimeters, against a 1.7 millimeters reading, with inspection again in June. The stair estimate is 8,900 dollars from Meraud Fabrication. The 1,150 dollars permit allowance is only a placeholder. The printer request came from the team in January. Selin Demir’s 2,480 dollars printer request is not ordered.\nNotes: Overtime is budgeted at 96,000 dollars; actual through February is 71,500 dollars. The generator option is not approved.",
+  "key_facts": [
+    "Nermin Aydin",
+    "Luc Moreau",
+    "Selin Demir",
+    "Pieter Van den Berg",
+    "Amina Haddad",
+    "Rivermark Water",
+    "Tuesday, March 10, 2026",
+    "2.84 million dollars",
+    "812,000 dollars",
+    "436,000 dollars",
+    "264,000 dollars",
+    "2.813 million dollars",
+    "1.01 million dollars",
+    "291,000 dollars",
+    "Orsa Controls",
+    "118,000 dollars",
+    "75,000 dollars",
+    "18,000 dollars",
+    "Belrive Chemicals",
+    "April 6",
+    "March 12",
+    "32,400 dollars",
+    "26,700 dollars",
+    "5,700 dollar",
+    "Wednesday, March 11",
+    "96,000 dollars",
+    "71,500 dollars",
+    "14,600 dollars",
+    "3,200 dollars",
+    "March 18",
+    "March 20",
+    "46,000 dollars",
+    "2.4 millimeters",
+    "1.7 millimeters",
+    "June",
+    "8,900 dollars",
+    "Meraud Fabrication",
+    "March 17",
+    "1,150 dollars",
+    "2,480 dollars",
+    "January"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [],
+  "not_accomplished_notes": [],
+  "attributions": [
+    {
+      "who": "Luc Moreau",
+      "what": "2.813 million dollars",
+      "not": [
+        "Nermin Aydin"
+      ]
+    },
+    {
+      "who": "Selin Demir",
+      "what": "264,000 dollars",
+      "not": [
+        "Luc Moreau"
+      ]
+    },
+    {
+      "who": "Amina Haddad",
+      "what": "safety section",
+      "not": [
+        "Selin Demir"
+      ]
+    },
+    {
+      "who": "Pieter Van den Berg",
+      "what": "landings",
+      "not": [
+        "Luc Moreau"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

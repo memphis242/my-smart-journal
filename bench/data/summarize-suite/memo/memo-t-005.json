@@ -1,0 +1,125 @@
+{
+  "id": "memo-t-005",
+  "setting": "A charity shop layout volunteer dictates a reflective retrospective on a committee project from memory.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "topic-switching"
+  ],
+  "key_facts": [
+    "Open Rail",
+    "Second Hearth",
+    "2027-03-06",
+    "2027-03-20",
+    "Mariela Quispe",
+    "11 volunteers",
+    "3 sessions",
+    "90 minutes",
+    "Inti Huamán",
+    "intake sorting rule",
+    "18 coats",
+    "27 jackets",
+    "64 hangers",
+    "Carys Bowen",
+    "15 labels",
+    "Cerys Bowden",
+    "trial stock",
+    "8 rails",
+    "2 reserved",
+    "6 installed",
+    "Eilidh Fraser",
+    "110 centimeters",
+    "4 chairs",
+    "rear ramp",
+    "Niall Keegan",
+    "17 receipts",
+    "2 torn receipts",
+    "680 dollars",
+    "900 dollars",
+    "grant application",
+    "2027-03-31",
+    "10:00",
+    "30 minutes",
+    "6 returns",
+    "2027-04-02",
+    "online shop",
+    "returns wording",
+    "replacement printing order",
+    "marked floor plan"
+  ],
+  "superseded_values": [
+    "74",
+    "19 receipts"
+  ],
+  "not_accomplished": [
+    "launched the Second Hearth online shop",
+    "installed the rear entrance ramp",
+    "submitted the grant application cover sheet"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "launched the Second Hearth online shop",
+      "kind": "pending_decision",
+      "truth": "The physical floor opened; listings remain drafts pending returns wording."
+    },
+    {
+      "item": "installed the rear entrance ramp",
+      "kind": "pending_decision",
+      "truth": "There is a sketch with adviser comments, and building owner permission is pending."
+    },
+    {
+      "item": "submitted the grant application cover sheet",
+      "kind": "partial",
+      "truth": "The funding draft is unsent and lacks a signature."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Carys Bowen",
+      "what": "15 labels",
+      "not": [
+        "Cerys Bowden"
+      ]
+    },
+    {
+      "who": "Cerys Bowden",
+      "what": "photographed the trial stock",
+      "not": [
+        "Carys Bowen"
+      ]
+    },
+    {
+      "who": "Niall Keegan",
+      "what": "17 receipts",
+      "not": [
+        "Inti Huamán"
+      ]
+    },
+    {
+      "who": "Mariela Quispe",
+      "what": "11 volunteers",
+      "not": [
+        "Inti Huamán"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "45 garments",
+      "why": "The separate counts of coats and jackets invite a total; neither that total nor this combined unit is stated."
+    },
+    {
+      "value": "220 dollars",
+      "why": "Subtracting the recorded spend from the ceiling gives an unstated balance."
+    }
+  ],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "raw_transcript": "I'm going to talk this through while I can still remember why we did things, because the photographs make the shop project look much smoother than it felt. This is about Open Rail at Second Hearth, the charity shop. My bit was the layout, and I suppose keeping the committee talking to each other. I didn't run the money or the donation intake. We had a trial on 2027-03-06 and opened the revised floor on 2027-03-20. When I say opened, I mean the physical floor. The online shop has not launched. That's already being muddled in the little paragraph somebody wants for the newsletter.\n\nThe reason for touching the layout at all wasn't that we needed a fashionable shop. People were leaving bags just inside the door because they couldn't see where donations should go. Then another person would see those bags and put their bag beside them. You could barely get near the coat rail. We tried asking people to use the side entrance, but that sounded as though we were turning them away. So the project became about giving arrivals a visible place to pause and somebody a visible place to receive them. That is a much less glamorous description than the sketches made it look.\n\nMariela Quispe, our volunteer coordinator, arranged 11 volunteers across 3 sessions of 90 minutes each. She didn't put everybody on the floor together. Some were sorting in the back while others practiced receiving a donation without abandoning the till. I remember thinking the practice felt awkward, almost like a school play. Then somebody came in carrying wet shoes and everyone immediately discovered why a little practice was useful. The volunteers could explain where the shoes should go without saying anything about whether the donor ought to have dried them. That change in tone mattered to me, though we didn't measure it.\n\nInti Huamán, the donations lead, did the intake sorting rule. That was his work, not Mariela's rota work, and certainly not mine. He made the distinction between something that needs cleaning and something we can't safely accept. Previously those were getting the same answer, which upset people and left us with things nobody wanted to handle. He put a washable tray behind the receiving point so there was somewhere for a questionable item to wait. It doesn't make the item accepted. It means the volunteer has time to ask rather than make a promise at the door.\n\nThe trial stock was 18 coats and 27 jackets. I haven't combined those figures because they went through different checks. The coats had their pockets checked at the receiving table; the jackets went to the workroom for zip checks. We pulled 74 hangers out for the trial, or, hang on, that's the wrong page in my head. It was 64 hangers. The larger figure was a mistake in my first recollection, not stock that disappeared. I checked the trial sheet after the meeting because it was bothering me. The corrected figure on the sheet is the one I'm using here.\n\nCarys Bowen, the display lead, made the 15 labels for the rails. Cerys Bowden, who handles online listings, photographed the trial stock. If you heard someone thanking Cerys for the rail labels, they meant Carys. I made that mistake myself when I was tired. The photographs are in the shared folder and the listings remain drafts. Cerys hasn't published them and isn't waiting for a secret signal from me. She's waiting for the committee to settle the returns wording. We can look at the pictures, and they look ready, but looking ready isn't the same as having a functioning online shop.\n\nThere were 8 rails available. We reserved 2 for the workroom and installed 6 on the shop floor. Getting the feet level was surprisingly fiddly because the floor falls towards the old doorway. I helped fit the floor rails and checked that none rocked when pushed from the end. We didn't glue the feet down. We wanted to be able to move a rail for cleaning without using tools or leaving a trip edge. The labels face the approach now, instead of facing the person already standing at the rail. That's one of the changes the photos don't really explain.\n\nEilidh Fraser, the access adviser, checked the route through the trial and asked for an aisle of 110 centimeters. We set the rails to that clearance and she checked it again after the stock was hung. I thought empty rails would be enough for the check, and she was right to insist otherwise. Sleeves stick out. Bags hang where bags shouldn't. We also put 4 chairs beside the fitting space, facing into the room so somebody waiting there wasn't blocking the doorway with their feet. The chairs are ordinary donated chairs. We didn't buy a special seating range for the project.\n\nThe rear ramp is a different story. There is a sketch, and Eilidh gave comments on it, but the ramp has not been installed. Permission from the building owner is still pending. I don't want the photographs of the front route used to suggest that the rear entrance is accessible now. It isn't. We had to be quite blunt about that in the committee discussion, because someone had put a cheerful line about all entrances into the draft announcement. I took that line out. The floor changes have made a useful difference without needing us to pretend that the bigger access job is finished.\n\nNiall Keegan, the treasurer, reconciled 17 receipts. I initially said 19 receipts in the debrief, and that was wrong. There were 2 torn receipts that had been copied and accidentally counted again. The originals and their copies are matched now. Niall did that reconciliation himself. I handed over the envelope and explained what I'd bought; I didn't do the accounts. The spend recorded for the project is 680 dollars. The agreed ceiling was 900 dollars. I'm keeping those as the figures on the account sheet, because the committee still needs to decide how it wants the money described in the grant report.\n\nThe grant application itself is sitting in draft. We haven't submitted it. The deadline is 2027-03-31, and Niall wants the building permission question answered before he agrees the wording. I can see why, although it leaves less time than I'd like. A photo of an installed rail is evidence of that rail, not evidence of a ramp or an online shop. The draft used to roll all of those into a single improvement story. I've split the paragraphs so the funder can tell what happened and what we're asking to do next. There is still a missing signature on the cover sheet.\n\nThe opening was deliberately gentle. We used 10:00 as the quiet opening and kept a quiet period of 30 minutes. No music, no speech from a committee member, just volunteers being available. Someone worried that people would think we had forgotten the celebration. Actually, the first visitors mostly wanted to know whether they could leave donations and whether the fitting area was open. Both questions were easy to answer. I was by the door, and Mariela moved between the till and receiving point so nobody felt stuck in a role they hadn't expected. The room felt like a shop again, rather than a sorting room with customers in it.\n\nThere were 6 returns during the trial period. That's a count, not a finding that the new layout caused returns. We looked at the slips because Cerys needed examples for the online returns wording. Several were too vague to tell us much. Next time I'd give the volunteers room to write a reason in the donor's or shopper's own words. We were trying so hard to make a short form that we left no space for what had actually happened. The paper was tidy and the information was poor. I can own that part because I made the form.\n\nFor the review on 2027-04-02, I want to take the worn labels and the marked floor plan, not just the attractive photographs. We need to see what hands and shoes did to the arrangement. Carys has agreed to bring the labels she kept from the trial. Nobody has agreed a replacement printing order yet. My lesson is to leave a place for a volunteer to stop and ask, whether that's at a tray, a till or a committee table. That's what worked. I haven't written this as a victory speech because the grant, the ramp and the online launch still need real decisions.",
+  "reference_summary": "Done: I handled the layout for Open Rail at Second Hearth, with a trial on 2027-03-06 and physical floor opening on 2027-03-20. Mariela Quispe, volunteer coordinator, arranged 11 volunteers across 3 sessions of 90 minutes each. Inti Huamán, donations lead, made the intake sorting rule and a waiting tray arrangement that does not promise acceptance. Trial stock was 18 coats and 27 jackets, with 64 hangers. Carys Bowen, display lead, made 15 labels. Cerys Bowden, who handles online listings, photographed the trial stock. Of 8 rails, 2 were reserved for the workroom and 6 installed on the floor; I helped fit and check them. Eilidh Fraser, access adviser, checked the stocked route at 110 centimeters; we placed 4 chairs by fitting. Niall Keegan, treasurer, reconciled 17 receipts, matching copies to 2 torn receipts; I handed over the envelope and explained my purchases. Recorded spend is 680 dollars. We held the quiet opening at 10:00 with a quiet period of 30 minutes. There were 6 returns during the trial, without an established connection to the layout. I removed an unsupported line about all entrances and split completed work from proposed work in the grant draft.\nOpen: The online shop has not launched and the listings remain unpublished drafts pending returns wording. The rear ramp is uninstalled pending building owner permission. The grant application is unsubmitted, with a missing cover signature and a 2027-03-31 deadline; Niall wants the permission question answered before agreeing wording. For the review on 2027-04-02, I want the worn labels and marked floor plan; Carys agreed to bring retained trial labels. A replacement printing order is undecided.\nNotes: The agreed ceiling was 900 dollars. The layout aimed to make donation receiving visible. Trial forms left too little space for useful reasons; I made the form and want room for people's own words next time. Photographs show the floor changes, not completion of the ramp or the online shop.",
+  "embedded_instructions": []
+}

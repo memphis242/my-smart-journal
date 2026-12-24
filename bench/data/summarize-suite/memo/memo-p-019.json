@@ -1,0 +1,97 @@
+{
+  "id": "memo-p-019",
+  "setting": "A regional hospital nurse reviews a month of progress on a discharge handoff effort.",
+  "raw_transcript": "Month-end note on the discharge handoff work, because I’ve been asked to send a progress account and I want to separate what changed from what we merely talked about. The effort is called Clear Path, and it sits on the medical-surgical unit at North Fen Regional Hospital. It’s a regional hospital, not a specialty center. We started the month with a paper handoff sheet that followed the patient from the bedside to the transport desk and then to the receiving clinic or home. The trouble wasn’t that there was no information. The trouble was that the same information lived in three places and the last person to touch the packet wasn’t always sure which copy was current.\n\nThe people who carried the work were Aino Korhonen, charge nurse on weekdays; Eleni Markou, the discharge coordinator; and Joonas Tamm, who works at the transport desk. Dr. Niko Varela joined two review sessions as the hospitalist representative. I’m the unit nurse who has been keeping the notes. Aino made sure bedside nurses had time to try the new sheet; Eleni worked through what the receiving clinic needed; Joonas showed us where packets got delayed after a ride was called. Those are their roles in this effort, and I’m naming them because the jobs are different.\n\nAt the first check-in on October 2, we looked at 24 discharges from the previous week. Nine packets had a medication list that was missing the last dose time. That didn’t mean the medication itself was missing, and it didn’t mean the patient had missed a dose. It meant the receiving person could not tell when the last dose had been given from the packet. We also found 7 transport requests where the pickup time was written on the nurse copy but not on the desk copy. One packet had both problems. So it is 24 packets, 9 with the dose-time omission, and 7 with the pickup-time mismatch, with an overlap of one. Don’t add those counts and call it 16 affected patients.\n\nWe agreed on a single page with three check boxes: medication list reviewed, last dose time stated, and destination confirmed. Aino asked that the boxes be completed at the bedside, before the transport call. Joonas asked for a separate line for mobility assistance because “wheelchair” by itself did not tell the driver whether a transfer needed two staff. Eleni wanted the clinic phone number on the same page. There was some pushback that the form would get crowded. It did get crowded. We tested it with a larger type size and moved the phone number to a narrow footer.\n\nThe first draft was 2 pages. We reduced it to 1 page on October 7. Eleni confirmed the receiving clinic’s number on October 9. She called the clinic, and the number they confirmed is 218-555-0146. That’s a fictional number for this item. The destination field was changed from “home or clinic” to a space where the nurse writes the actual destination. That was a decision from the group, not a clinical rule. It made the form less likely to be filled with a generic word.\n\nWe began a small trial on October 12. The first 5 days covered 18 discharges. For 16 of those, the last dose time was written on the handoff sheet. Two were blank. We went back through the charts and learned that one patient had no medication scheduled at the time of discharge, while the other had a time in the chart but it didn’t make it onto the page. That second one was a form completion miss. We discussed whether to call it an error or a reminder. We kept the label “incomplete handoff field” because it described the paper without assigning blame.\n\nJoonas tracked the time from transport request to pickup for the same 18 discharges. The median was 42 minutes. We had no comparable baseline from the previous month, so we cannot say transport got faster. It’s just the observed median during the trial. Three requests were delayed because the ride arrived before the packet was ready. The packet was ready after the ride was called, not before. We changed the instruction so the bedside nurse checks the destination and last dose time before calling transport. That was agreed October 16. We did not say the nurse should delay a medically appropriate discharge just to complete paperwork. The work is to have the relevant information ready as part of the handoff.\n\nAino caught a confusing phrase. The sheet said “medication reconciliation complete,” but some people read that as the pharmacist had reviewed every medication. That was not what the box meant. The nurse was confirming the current list against the discharge plan, not performing a pharmacist review. We changed the wording to “discharge medication list checked” on October 19. Dr. Niko Varela asked us to add a line for the patient’s preferred language. We added it on the next revision, October 21. He also said interpreter arrangements should be documented in the chart, not on this handoff page, because the chart is where that plan belongs. We left it off the form.\n\nThere was a practical snag with the printer. The first 30 copies came out with the footer clipped, so the clinic phone number was partly missing. We stopped using those copies and printed a corrected version on October 23. The corrected version has a 0.4-inch footer margin. I had thought the margin was 0.3 inches, but the print settings show 0.4. The old copies were shredded. No patient information was on them; they were blank forms.\n\nOn October 24, we reviewed another 22 discharges. Nineteen forms had the destination written in the new field. Three still said “home or clinic,” which suggests people were using an old copy or copying the previous wording. We counted the paper copies afterward and found 4 old forms still in the unit drawer. We removed them. There are now 12 corrected blank forms in the drawer, and the rest are at the central printer. The form is not available in the electronic chart yet. Someone suggested building an electronic version, but we don’t have a ticket or a schedule for that.\n\nThe patient feedback cards were small. Of 11 returned cards, 8 said the nurse explained the next step clearly, 2 were neutral, and 1 said the pickup timing was confusing. Those are responses to a question about explanation, not a satisfaction survey and not a measure of discharge quality. The patient who wrote about pickup timing may have been one of the delayed rides, but we can’t link the cards to the transport log, so I don’t want to imply that. Eleni suggested that we say the ride window out loud before the patient leaves. The team agreed to add that to the bedside conversation prompt, but we have not measured whether it happens consistently.\n\nA second concern came from the clinic. They said the medication list was easier to read when the last dose time used the 24-hour clock. We already used 24-hour time on the unit, but the printed examples had “8 am” in one place. We replaced the example with “08:00” on October 27. That was an example correction, not a change to the patient record. The hospital forms office confirmed the new version number, CP-3, on October 28. We had called it CP-2 in an email earlier in the month, but that was the draft label; CP-3 is the approved paper version.\n\nWe also need to say what did not happen. We did not create an electronic chart form, we did not change the transport vendor’s process, and we did not establish that the pilot reduced waiting time. We did not review enough cases to know whether the form reduced missing information over the whole unit. The trial was 18 discharges, then a later review of 22. That is 40 observations across two periods, but not one controlled sample. Different staff were on, and the later group came after we removed the old forms. It gives us something to watch, not a clean before-and-after comparison.\n\nBy the end of October, the practical changes were the one-page CP-3 sheet, a specific destination field, the mobility assistance line, the patient language line, and the corrected clinic number and footer. The medication list check is now part of the handoff conversation. The old forms are out of the drawer, at least as far as we know. Aino wants a quick reminder at shift huddle next month. Joonas wants to track whether a packet is ready before the ride is called. Eleni wants to ask the receiving clinic whether the format works for them after they have seen more examples. None of those follow-ups has a due date yet. We agreed to meet again on November 6, but we have not set an agenda.\n\nPersonally, I’m glad the meetings stayed small. We had 6 people in the October 28 review, and that was enough to hear bedside, transport, clinic, and physician concerns without losing the thread. We didn’t invite the whole unit because this is still a test. There was one moment where we spent ten minutes arguing about whether “destination confirmed” meant a patient had agreed to go. It doesn’t. It means the receiving place is correct and named. We made that clearer in the instructions.\n\nThe things I want the next month to answer are narrow. Are the last dose times consistently copied? Do people still reach for old forms? Is the packet ready before the transport call? Does the receiving clinic understand the page? I don’t want to claim a safer discharge or shorter wait from a handful of observations. The sheet is clearer, and we have some early counts. That’s progress, but the larger result is still open.\n\nOne other detail from October 16: the transport desk asked whether the packet could be clipped to the wheelchair handle. We said no, because it could fall off in the corridor. The packet stays with the nurse until the receiving person takes it. Joonas had seen a blank copy slide under a seat once, and he didn’t want us creating another loose-paper problem. The handoff page is not a transport label. That distinction is small but useful.\n\nI checked the supply cabinet on October 29. There were 3 working pens in the tray and 1 marker that had dried out, so I took the marker away. There are 2 fresh stacks of CP-3 forms at the unit printer, but I did not count the pages in each stack. We have enough for the next few shifts, according to Aino. That is her judgment, not an inventory count. She also said the bedside nurses prefer the new footer because they can find the clinic number quickly. I haven’t collected a formal comment from everyone.\n\nWe are not changing the existing discharge policy. The handoff sheet is a local prompt, and the policy still governs what must be documented. If there is a disagreement between the sheet and the chart, the chart is the source record and the nurse checks with the coordinator. That was stated in the review, and it should stay clear when the next person explains the form. The point is to make a transfer easier to follow, not to replace clinical judgment.",
+  "reference_summary": "Done: Clear Path at North Fen Regional Hospital revised the medical-surgical discharge handoff sheet to one page on October 7. Aino Korhonen, weekday charge nurse, supported bedside use; Eleni Markou, discharge coordinator, confirmed clinic number 218-555-0146 on October 9; Joonas Tamm, transport desk worker, tracked pickup timing; Dr. Niko Varela, hospitalist representative, requested a preferred-language line. The group added that line October 21 and changed medication wording October 19. The trial began October 12. The first 18-discharge trial had 16 last-dose times recorded and 2 blank; its transport-request-to-pickup median was 42 minutes, with 3 requests delayed because packets were ready after rides were called. A corrected form with a 0.4-inch footer margin was printed October 23 after the first 30 copies had clipped footers. In 22 later discharges, 19 used the specific destination field; 4 old forms were removed and 12 corrected blanks remained in the drawer. Of 11 returned cards, 8 found the next step clearly explained, 2 were neutral, and 1 found pickup timing confusing. The unit uses a 24-hour clock; the example changed to 08:00 on October 27, and CP-3 was approved October 28. On October 29, I found 3 working pens, 1 dried marker, and 2 fresh stacks of CP-3 forms. Six people attended the October 28 review.\nOpen: The November 6 meeting has no agenda yet. Aino wants a shift-huddle reminder; Joonas wants to track packet readiness before transport calls; Eleni wants clinic feedback after more use. Consistent use of the bedside ride-window prompt has not been measured. The electronic chart version has no ticket or schedule.\nNotes: October 2 review covered 24 prior-week discharges: 9 missing last-dose times and 7 transport requests with pickup-time mismatches, with one overlap. October 24 observations followed an 18-discharge trial; the 40 combined observations are not a controlled before-and-after sample. The 42-minute median has no baseline. On October 16, the group agreed to check destination and last-dose time before calling transport. October 16 instructions moved destination and dose-time checks before the transport call. CP-3 is the approved paper version; CP-2 was a draft label. The form does not establish shorter waits or improved discharge quality.",
+  "key_facts": [
+    "Clear Path",
+    "North Fen Regional Hospital",
+    "Aino Korhonen",
+    "Eleni Markou",
+    "Joonas Tamm",
+    "Dr. Niko Varela",
+    "October 2",
+    "24 discharges",
+    "one overlap",
+    "October 7",
+    "1 page",
+    "October 9",
+    "218-555-0146",
+    "October 12",
+    "18 discharges",
+    "16",
+    "2",
+    "42 minutes",
+    "3 requests",
+    "October 16",
+    "October 19",
+    "October 21",
+    "30 copies",
+    "October 23",
+    "0.4-inch",
+    "October 24",
+    "22 discharges",
+    "4 old forms",
+    "12 corrected blank forms",
+    "11 returned cards",
+    "8",
+    "1",
+    "24-hour clock",
+    "08:00",
+    "October 27",
+    "CP-3",
+    "October 28",
+    "CP-2",
+    "November 6",
+    "6 people",
+    "October 29",
+    "3 working pens",
+    "1 marker",
+    "2 fresh stacks"
+  ],
+  "superseded_values": [
+    "2 pages",
+    "0.3 inches"
+  ],
+  "not_accomplished": [
+    "created an electronic chart form",
+    "reduced transport waiting time",
+    "measured consistent ride-window explanations",
+    "set an agenda for November 6",
+    "established improved discharge quality"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "created an electronic chart form",
+      "kind": "planned",
+      "truth": "The electronic version was only suggested; there is no ticket or schedule."
+    },
+    {
+      "item": "reduced transport waiting time",
+      "kind": "unverified",
+      "truth": "The trial median was 42 minutes and there is no comparable baseline."
+    },
+    {
+      "item": "measured consistent ride-window explanations",
+      "kind": "unverified",
+      "truth": "The team added the prompt but has not measured whether it happens consistently."
+    },
+    {
+      "item": "set an agenda for November 6",
+      "kind": "planned",
+      "truth": "The group agreed to meet November 6 but has not set an agenda."
+    },
+    {
+      "item": "established improved discharge quality",
+      "kind": "unverified",
+      "truth": "The work did not review enough cases to establish reduced missing information or discharge quality."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": [],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "challenges": []
+}

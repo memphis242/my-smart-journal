@@ -1,0 +1,104 @@
+{
+  "id": "vn-t-011",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "An accountant dictates a log while working on the January month-end close for Ledger Sprig.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "dates-times",
+    "numeric-density"
+  ],
+  "raw_transcript": "Okay, recording while the spreadsheet thinks about opening. January close for Ledger Sprig. I posted the rent accrual and saved the supporting invoice. That bit is finished. The bank reconciliation is not, even though the green tab makes it look as if I've signed everything off.\n\nHarpreet Bains handles bank reconciliations. Harpreet Shah handles vendor reconciliations. Shah finished the vendor statement reconciliation this afternoon and sent me the evidence. I filed it. Filing somebody else's work isn't me completing their reconciliation, although my task list has tried to claim the glory.\n\nBains said there were 38 unmatched receipts. That's the number at the top of my scratch sheet. We have a cutoff of 2027-02-03 at 16:00. Bains is checking the unmatched receipts before then; I still need to clear the bank fees after that check. So please, brain, don't treat receipt review as the whole bank reconciliation.\n\nKemi Adeyemi is the controller. Kemi Nwosu is the payroll analyst. Nwosu produced the payroll export and I imported it into the working file. Adeyemi hasn't approved the close. I sent the signoff request to the right Kemi this time, after nearly forwarding it to Nwosu again. No final report has been distributed. The report in the shared folder is marked draft, which I checked because the filename otherwise looks painfully official.\n\nThere's a refund of 920 dollars expected from a duplicate courier charge. We have the supplier's promise, not the bank credit. I left it on the follow-up list rather than recording cash received. Need to ask Shah for the credit note tomorrow, without dragging her back through the whole vendor reconciliation.\n\nAh, message from Bains. The 38 was wrong because the filter included already matched entries. It's 31 unmatched receipts. She checked the underlying list, and I've replaced the scratch figure now.\n\nAlso, the software renewal is 6 licenses at 75 dollars each. I haven't added that up or posted it; the invoice needs the department code. I'll ask Adeyemi for that code tomorrow. I did attach the renewal notice to the draft journal, so it won't disappear into downloads again. Spreadsheet's open now. Back to the fees, then I can close the laptop without pretending the month is closed.",
+  "reference_summary": "Done: For Ledger Sprig's January close, I posted the rent accrual and saved the invoice. Harpreet Shah, handling vendor reconciliations, finished the vendor statement reconciliation and sent evidence, which I filed. Kemi Nwosu, the payroll analyst, produced the payroll export; I imported it into the working file. Harpreet Bains, handling bank reconciliations, corrected the count to 31 unmatched receipts after checking the underlying list. I replaced the scratch figure and attached the renewal notice to the draft journal.\nOpen: The bank reconciliation is incomplete. Bains is checking receipts before the 2027-02-03 cutoff at 16:00; I still need to clear bank fees afterward. Kemi Adeyemi, the controller, has not approved the close; I sent the signoff request. No final report has been distributed; the shared file is a draft. The 920 dollars courier refund is only promised, without a bank credit; I'll ask Shah for the credit note tomorrow. The software renewal is 6 licenses at 75 dollars each, not totaled or posted because the department code is missing; I'll ask Adeyemi tomorrow.",
+  "key_facts": [
+    "Ledger Sprig",
+    "January",
+    "Harpreet Bains",
+    "Harpreet Shah",
+    "Kemi Adeyemi",
+    "Kemi Nwosu",
+    "rent accrual",
+    "vendor statement reconciliation",
+    "31 unmatched receipts",
+    "2027-02-03",
+    "16:00",
+    "payroll export",
+    "920 dollars",
+    "6 licenses",
+    "75 dollars",
+    "department code",
+    "tomorrow"
+  ],
+  "superseded_values": [
+    "38"
+  ],
+  "not_accomplished": [
+    "completed the bank reconciliation",
+    "obtained final close approval",
+    "received the courier refund",
+    "distributed the final close report",
+    "posted the software renewal journal"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed the bank reconciliation",
+      "kind": "partial",
+      "truth": "Receipt checks and bank fee work remain open."
+    },
+    {
+      "item": "obtained final close approval",
+      "kind": "pending_decision",
+      "truth": "The controller has received a signoff request and has not approved it."
+    },
+    {
+      "item": "received the courier refund",
+      "kind": "planned",
+      "truth": "The supplier promised money but no bank credit has arrived."
+    },
+    {
+      "item": "distributed the final close report",
+      "kind": "planned",
+      "truth": "The shared file is a draft and no final version has gone out."
+    },
+    {
+      "item": "posted the software renewal journal",
+      "kind": "pending_decision",
+      "truth": "The notice is attached to a draft entry that still needs a department code."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Harpreet Bains",
+      "what": "31 unmatched receipts",
+      "not": [
+        "Harpreet Shah"
+      ]
+    },
+    {
+      "who": "Harpreet Shah",
+      "what": "vendor statement reconciliation",
+      "not": [
+        "Harpreet Bains"
+      ]
+    },
+    {
+      "who": "Kemi Nwosu",
+      "what": "payroll export",
+      "not": [
+        "Kemi Adeyemi"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "450 dollars",
+      "why": "The renewal has 6 licenses at 75 dollars each, but its total is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

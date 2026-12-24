@@ -1,0 +1,92 @@
+{
+  "id": "vn-p-014",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A personal work log recorded while restoring a vintage motorcycle.",
+  "challenges": [],
+  "raw_transcript": "Okay, shop log, the old motorcycle is a Darvaz 1978, and I'm at the bench with it. I got the fuel tank off this morning and drained 4.5 liters into the approved can. The inside has surface rust, no flakes came out, so I rinsed it twice with warm water and left it to dry. I have not sealed it. Farid Mehr, who runs the parts counter at Saffron Wheel, found a petcock gasket in the drawer, part number DW-27, and I picked it up for 18 dollars. I thought it was 16 dollars, but the receipt says 18 dollars. The gasket fits, though I haven't installed it because I want the tank fully dry first. On the carburetor, I cleaned the pilot jet with solvent and air, and the brass screw is still set at 1.5 turns out. The service sheet says 1.25 turns, but that's for the later model, so I left mine where it was. Rina Putri, my neighbor who has the torque wrench, said I can borrow it Saturday. I still need to check the float height against the manual before I close the bowl. The seat strap is frayed; I measured 32 centimeters, and I ordered nothing yet. I sanded the left side cover to 400 grit and stopped before primer because the garage was getting damp. Tomorrow I can mask it if humidity drops below 60 percent. The battery is on a tender, reading 12.6 volts. I should label the cables before they come off. That's enough for tonight, my tea's gone cold.",
+  "reference_summary": "Done: I removed the Darvaz 1978 fuel tank and drained 4.5 liters. It had surface rust but no flakes, and I rinsed it twice with warm water. Farid Mehr at Saffron Wheel found gasket DW-27, which I picked up for 18 dollars. I cleaned the carburetor pilot jet with solvent and air; the brass screw remains at 1.5 turns out. I sanded the left side cover to 400 grit. The battery tender reads 12.6 volts.\nOpen: The tank is drying and not sealed; I have not installed the gasket. Rina Putri said I can borrow her torque wrench Saturday. I still need to check float height against the manual. The 32-centimeter seat strap is frayed and I have not ordered a replacement. I stopped before primer because the garage was damp; tomorrow I can mask the cover if humidity drops below 60 percent. I should label the cables before removing them.",
+  "key_facts": [
+    "Darvaz 1978",
+    "4.5 liters",
+    "Farid Mehr",
+    "Saffron Wheel",
+    "DW-27",
+    "18 dollars",
+    "pilot jet",
+    "solvent",
+    "air",
+    "1.5 turns",
+    "Rina Putri",
+    "Saturday",
+    "float height",
+    "32 centimeters",
+    "400 grit",
+    "primer",
+    "60 percent",
+    "12.6 volts"
+  ],
+  "superseded_values": [
+    "16",
+    "1.25"
+  ],
+  "not_accomplished": [
+    "sealed the fuel tank",
+    "installed gasket DW-27",
+    "checked the float height against the manual",
+    "ordered a replacement seat strap",
+    "primed the left side cover",
+    "marked the cable ends before removal"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sealed the fuel tank",
+      "kind": "planned",
+      "truth": "The tank has surface rust and was rinsed twice; it is left to dry and has not been sealed."
+    },
+    {
+      "item": "installed gasket DW-27",
+      "kind": "planned",
+      "truth": "The gasket fits, but the speaker has not installed it because the tank needs to dry."
+    },
+    {
+      "item": "checked the float height against the manual",
+      "kind": "planned",
+      "truth": "The speaker still needs to check float height before closing the bowl."
+    },
+    {
+      "item": "ordered a replacement seat strap",
+      "kind": "planned",
+      "truth": "The seat strap is frayed and the speaker has ordered nothing yet."
+    },
+    {
+      "item": "primed the left side cover",
+      "kind": "planned",
+      "truth": "The speaker sanded the cover to 400 grit and stopped before primer because the garage was damp."
+    },
+    {
+      "item": "marked the cable ends before removal",
+      "kind": "planned",
+      "truth": "The speaker says the cables should be labeled before they come off."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Farid Mehr",
+      "what": "DW-27",
+      "not": [
+        "Rina Putri"
+      ]
+    },
+    {
+      "who": "Rina Putri",
+      "what": "torque wrench",
+      "not": [
+        "Farid Mehr"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

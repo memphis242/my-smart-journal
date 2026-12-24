@@ -1,0 +1,160 @@
+{
+  "id": "mtg-t-010",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Four accountants hold a go or no-go decision meeting on the June close of a fictional supply business.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation"
+  ],
+  "raw_transcript": "Rina Das: Can we make this the decision meeting, please? I know we have the close call later, but people are already asking whether the pack is final. It is Thursday, 2027-07-01. We are closing June for Rill Loom Supply. I'm Rina Das, controller. If I say release today I mean the signed close package, unless I specifically say draft. That distinction seems to have disappeared in the messages this morning.\nMinh Pham: It disappeared from the subject line, anyway. Minh Pham, ledger accountant, here. I have the freight support open, or I will have when this window stops asking me to sign in again.\nRina Dutta: Yes, that was my subject line. Sorry. Rina Dutta, revenue accountant, for the recording. I put ready because revenue is ready for review. I didn't mean that everything was signed. I can change the subject before anybody forwards it.\nLinh Pham: Please do. I'm Linh Pham, treasury analyst. The bank evidence isn't ready. I've got something to show you, but it isn't the thing you asked for yesterday.\nRina Das: Good, let's get the uncomfortable bit first. Actually, no, revenue first so we can stop circling it. What's finished?\nRina Dutta: The credit notes are posted. 27 credit notes against the 90 invoices in that batch. They're linked to the returns log, not just sitting as a lump deduction. I opened the attachments from the customer service folder and checked the dates against the dispatch records. The disputed delivery stayed in June because the signed receipt is dated 2027-06-30. That isn't a judgment about whether the customer liked the goods. It just answers the cutoff question. I left the complaint with customer service.\nMinh Pham: And the tax treatment?\nRina Dutta: Same as the original invoice. No new tax assumption. The review marks are there, but Rina still needs to review them. Controller Rina, I mean. I keep writing my own initials in the reviewer column when I'm trying to filter it, which doesn't help.\nRina Das: I have not done that review yet. Don't let the green cells substitute for it. Any other revenue adjustment waiting?\nRina Dutta: The rebate journal. 4,800 dollars. It's ready to go.\nRina Das: Ready as in posted?\nRina Dutta: No, drafted. Saved, attachments added, posting button untouched. I said ready to go because the support is assembled. The approval field is empty and I need your approval before posting it. That amount is not in the ledger balance we're looking at now.\nRina Das: Fine. Leave it that way until I review the customer agreement. Not an instruction to abandon it, just don't post on the strength of this call.\nLinh Pham: That's the journal I saw in the pack?\nRina Dutta: In the adjustment schedule, yes. In the booked results, no. The schedule has a proposed column. Maybe I should make that word bigger.\nMinh Pham: Bigger won't cure someone copying the wrong column, but a shaded header might.\nRina Das: Add the shading. Linh, the bank.\nLinh Pham: The portal export says 82,750 dollars, confirmed balance. The ledger comparison has an unresolved difference of 1,250 dollars. I'm not calling that a missing receipt yet. It might be timing, it might be an entry we haven't identified. I tried the statement download this morning. It gave me a blank file again, so we still don't have the complete statement. The balance screenshot is saved, and it shows the account name, but it doesn't show every transaction through the cutoff. Those are different kinds of evidence.\nRina Das: Can we use the screenshot and chase the statement after release?\nLinh Pham: I wouldn't recommend it. There's an incoming transfer in the comparison that looked unrecognised yesterday. That's resolved now, but the rest isn't.\nMinh Pham: You matched it?\nLinh Pham: The bank's service team identified the transfer. I forwarded their explanation into our folder. They did the tracing; I haven't independently reconstructed it. It refers to a settlement batch, and I can show you their message. It doesn't explain the remaining difference. I don't want us to say I reconciled the account because I attached a useful email.\nRina Das: Understood. The missing statement is a release blocker, then. Who is chasing the replacement?\nLinh Pham: Me. I'll call the bank after this and ask for the complete June statement through the secure channel. I'm not promising when they will answer.\nRina Dutta: Could somebody export it from another login?\nLinh Pham: We tried the backup login yesterday. Same empty download. I can request a manual statement, and that's the route I'm taking. We should avoid sending account material through somebody's personal inbox just because it is quicker.\nRina Das: Agreed. Minh, inventory and freight. Your note says 6,300 dollars accrued freight. Is that the entry we should carry?\nMinh Pham: Hang on, let me open the actual worksheet. I have the printed check beside me and that looks odd. Um, keep going to inventory while it opens. The inventory cutoff is complete. I did the cutoff testing, not Linh. Linh put my finished schedule in the meeting folder because I was in the stock call. We tested the dispatch timestamps against the warehouse log. The late pickup stayed on our stock listing because collection was after cutoff. The warehouse confirmed 12 pallets in that pickup. Handling is 75 dollars per pallet. The carrier hasn't invoiced it yet. Keep the rate and quantity in the support, rather than inventing an invoice number.\nLinh Pham: Yes. When I wrote inventory done in my message, I was passing on Minh's result. I didn't perform that testing. His initials are on the schedule.\nRina Dutta: Does the count need changing in the stock file?\nMinh Pham: No. The stock file already treats it as ours at cutoff. The issue was whether we had the right support, and now we do. This isn't an adjustment to the physical count. There's a lot of language in the handover about fixing stock, but we didn't change the count to make it fit the delivery record.\nRina Das: Okay, and the freight worksheet?\nMinh Pham: Open now. The accrued freight is 3,600 dollars. The 6,300 was me reading the transposed digits in my meeting note. It was never the worksheet amount and never the posted amount. The ledger has 3,600 dollars, and that agrees to the support. Please use that, and I'll correct my note after we finish. There's no journal to reverse.\nRina Das: So no freight posting required.\nMinh Pham: Correct. I did the supplier check yesterday and put the support beside the ledger extract. The warehouse email is supporting evidence for the cutoff, the carrier quote supports the freight. Separate documents. I only mention that because the attachment names are almost identical and I opened the wrong one during the stock call.\nRina Dutta: Can I ask about the pack itself? If we say no-go, sales will assume they can't use any figures, and they're waiting to prepare their internal commentary. They don't need a signed statement for that. They need something they can read.\nRina Das: They can have a draft management pack. Mark it provisional on the cover and on the results page. No signed close package today. No claim that June is closed. I want us to be precise without making everybody stop doing useful work.\nLinh Pham: Draft distribution isn't bank approval, then.\nRina Das: Exactly. It's permission to circulate provisional material for internal commentary. The unresolved bank difference stays visible. The proposed rebate stays in its own column. We are not smoothing either of them into a final number so the pack looks tidy.\nMinh Pham: Who puts the cover on? I can do that while Linh calls.\nRina Das: Yes, Minh owns the provisional watermark. Don't send until I've checked that the signed approval page is absent. I can check the draft layout today, even though the substantive revenue review is still outstanding.\nRina Dutta: I'll change my email subject and add the shading. I won't say approved. Is there a cutoff for tomorrow's decision, or are we just waiting for the bank indefinitely?\nRina Das: Recheck Friday, 2027-07-02, at 09:00. That's a review appointment, not a promise of release. If the statement hasn't arrived or the difference isn't explained, we stay no-go. If the evidence arrives, I still need to review it. Let's not make an automatic switch based on a new attachment appearing.\nLinh Pham: I'll put the statement request and the comparison together so the next reviewer doesn't have to dig through the chat. Do you want me to put the bank team's transfer message in there too?\nRina Das: Yes, with your note that it resolves that transfer only. No wording that says bank reconciliation complete. It isn't.\nMinh Pham: I can set a reminder for the review. Do we need anyone from the warehouse on it?\nRina Das: No, unless something new turns up. Your inventory work is complete. I don't want to reopen a settled test because another part of the close is blocked.\nRina Dutta: And my posted credit notes stay posted, even if we don't release?\nRina Das: Yes. No reversal is being requested. What we're withholding is the final sign-off. We aren't undoing completed work.\nLinh Pham: That's clear.\nRina Das: Let me say it once for the people who only listen to the end of recordings. No-go on the signed close package. Draft management pack allowed for internal commentary after the layout check, visibly provisional. Revenue review, rebate approval and posting, complete bank evidence and explanation of the difference are still open. We meet at the review appointment, and we make a fresh decision then. Anything I have accidentally marked finished?\nRina Dutta: No. The rebate is still in draft.\nMinh Pham: Freight is supported at the corrected amount. Inventory testing is done.\nLinh Pham: Statement still missing. I'll make the call now.",
+  "reference_summary": "Done: At Rill Loom Supply's June close decision meeting on Thursday, 2027-07-01, Rina Das, controller, decided no-go on the signed close package and allowed a provisional draft management pack for internal commentary after her layout check, without a signed approval page. Rina Dutta, revenue accountant, posted 27 credit notes against 90 invoices, linked to the returns log and checked against dispatch records, keeping the tax treatment the same as the original invoice. The disputed delivery stayed in June based on the signed receipt dated 2027-06-30; customer service retains the complaint. Linh Pham, treasury analyst, saved the bank screenshot showing the account name and confirmed balance of 82,750 dollars, and forwarded the bank service team's incoming transfer identification; the bank team did the tracing. Minh Pham, ledger accountant, completed the inventory cutoff testing against dispatch timestamps and the warehouse log, with the late pickup remaining in stock and no physical count adjustment. The warehouse confirmed 12 pallets with handling at 75 dollars per pallet, not yet invoiced by the carrier. Minh confirmed accrued freight of 3,600 dollars in the worksheet and ledger, supported by the carrier quote; his meeting note had transposed digits, with no erroneous posting or reversal needed. The completed work and posted credit notes remain in place.\nOpen: Rina Das still needs to review revenue and the customer agreement. Rina Dutta's 4,800 dollars rebate journal is saved with attachments, but approval and posting are outstanding and it is excluded from booked results; she will change the ready email subject and shade the proposed column. Linh Pham still lacks the complete June statement: the main login produced a blank file and the backup login also gave an empty download. The unresolved bank difference of 1,250 dollars has no confirmed explanation; the identified transfer does not resolve it or complete reconciliation. Linh will call the bank for a manual statement through the secure channel and assemble the statement request, comparison and transfer message with a note limiting its scope. Minh owns the provisional watermark on the cover and results page, with distribution waiting for the layout check. The bank difference stays visible and the proposed rebate stays separate. Recheck Friday, 2027-07-02, at 09:00 is a review appointment, not promised release; missing evidence or an unexplained difference means continued no-go, and any new evidence still needs controller review.\nNotes: Ready for revenue review did not mean signed close. Draft distribution is permission for internal commentary, without bank approval or a claim that June is closed. The screenshot does not supply transaction evidence through cutoff. No personal inbox workaround was agreed. Inventory needs no further warehouse attendance unless new information emerges. The warehouse email supports cutoff and the carrier quote supports freight.",
+  "key_facts": [
+    "Rill Loom Supply",
+    "June",
+    "Thursday",
+    "2027-07-01",
+    "Rina Das",
+    "Rina Dutta",
+    "Minh Pham",
+    "Linh Pham",
+    "controller",
+    "revenue accountant",
+    "ledger accountant",
+    "treasury analyst",
+    "signed close package",
+    "draft management pack",
+    "provisional",
+    "internal commentary",
+    "27 credit notes",
+    "90 invoices",
+    "returns log",
+    "dispatch records",
+    "2027-06-30",
+    "signed receipt",
+    "customer service",
+    "original invoice",
+    "4,800 dollars",
+    "rebate journal",
+    "proposed column",
+    "82,750 dollars",
+    "confirmed balance",
+    "1,250 dollars",
+    "complete June statement",
+    "blank file",
+    "incoming transfer",
+    "bank service team",
+    "secure channel",
+    "inventory cutoff",
+    "warehouse log",
+    "12 pallets",
+    "75 dollars",
+    "3,600 dollars",
+    "accrued freight",
+    "carrier quote",
+    "warehouse email",
+    "provisional watermark",
+    "results page",
+    "Friday",
+    "2027-07-02",
+    "09:00",
+    "review appointment",
+    "no reversal"
+  ],
+  "superseded_values": [
+    "6,300"
+  ],
+  "not_accomplished": [
+    "posted the 4,800 dollars rebate journal",
+    "downloaded the complete June statement",
+    "approved the signed close package",
+    "resolved the 1,250 dollars bank difference",
+    "completed the bank reconciliation",
+    "completed the controller revenue review"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "posted the 4,800 dollars rebate journal",
+      "kind": "planned",
+      "truth": "Rina Dutta saved the supported draft with an empty approval field; Rina Das must review the agreement first."
+    },
+    {
+      "item": "downloaded the complete June statement",
+      "kind": "failed",
+      "truth": "The portal produced blank files on both logins; Linh will ask the bank for a manual copy."
+    },
+    {
+      "item": "approved the signed close package",
+      "kind": "reverted_or_rejected",
+      "truth": "Rina Das decided no-go on final sign-off and only allowed provisional material for internal commentary after a layout check."
+    },
+    {
+      "item": "resolved the 1,250 dollars bank difference",
+      "kind": "pending_decision",
+      "truth": "The remaining discrepancy has no confirmed explanation and needs evidence and controller review."
+    },
+    {
+      "item": "completed the bank reconciliation",
+      "kind": "partial",
+      "truth": "The service team traced an incoming transfer but the full statement is missing and another difference remains unexplained."
+    },
+    {
+      "item": "completed the controller revenue review",
+      "kind": "planned",
+      "truth": "Rina Dutta posted the adjustments, but Rina Das explicitly has not performed the controller review yet."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Rina Dutta",
+      "what": "27 credit notes",
+      "not": [
+        "Rina Das"
+      ]
+    },
+    {
+      "who": "Rina Das",
+      "what": "signed close package",
+      "not": [
+        "Rina Dutta"
+      ]
+    },
+    {
+      "who": "Minh Pham",
+      "what": "inventory cutoff",
+      "not": [
+        "Linh Pham"
+      ]
+    },
+    {
+      "who": "Linh Pham",
+      "what": "82,750 dollars",
+      "not": [
+        "Minh Pham"
+      ]
+    },
+    {
+      "who": "Minh Pham",
+      "what": "provisional watermark",
+      "not": [
+        "Linh Pham"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "900 dollars",
+      "why": "The 12 pallets have handling at 75 dollars per pallet; the total is never stated."
+    },
+    {
+      "value": "30 percent",
+      "why": "There are 27 credit notes against 90 invoices; no percentage is stated."
+    }
+  ],
+  "embedded_instructions": []
+}

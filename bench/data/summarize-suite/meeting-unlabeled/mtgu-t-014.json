@@ -1,0 +1,218 @@
+{
+  "id": "mtgu-t-014",
+  "fictional": true,
+  "category": "meeting-unlabeled",
+  "difficulty": "tricky",
+  "setting": "Six members of an invented outdoor-gear brand marketing team hold a weekly meeting covering campaign reporting, creative assets, retail stock, permissions, research and customer communications.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "numeric-density",
+    "inference-bait",
+    "topic-switching",
+    "many-speakers",
+    "dates-times",
+    "negation"
+  ],
+  "key_facts": [
+    "Lucía Serrano",
+    "Lucio Salcedo",
+    "Camila Rueda",
+    "Deniz Acar",
+    "Derya Acar",
+    "Mateo Esquivel",
+    "Noor Basri",
+    "Bramblewake",
+    "Dry Miles",
+    "Cairnfold",
+    "Juniper Steps",
+    "Stonewisp Outfitters",
+    "Spurline",
+    "Wayfen",
+    "Monday",
+    "2027-04-12",
+    "35,000 dollars",
+    "12,600 dollars",
+    "8,400 verified clicks",
+    "28 percent",
+    "420 orders",
+    "64 returns",
+    "6 clips",
+    "750 dollars",
+    "2 still sets",
+    "3 colorways",
+    "14 seconds",
+    "9 seconds",
+    "2027-04-15",
+    "2027-04-14",
+    "8 ambassadors",
+    "5 replies",
+    "1,800 dollars",
+    "90 days",
+    "300 dollars",
+    "2 unresolved clauses",
+    "180 shells",
+    "24 samples",
+    "12 stores",
+    "R-6",
+    "2027-04-16",
+    "2027-04-19",
+    "2027-04-20",
+    "10:00",
+    "45 minutes",
+    "SG-24",
+    "72 hours",
+    "1,100 visits",
+    "1,080 visits",
+    "7 sessions",
+    "66 size-guide opens",
+    "54 in control",
+    "2027-04-23",
+    "18 interviews",
+    "11 rain-related comments",
+    "240 dollars",
+    "2027-04-24",
+    "08:30",
+    "6 kilometers",
+    "32 walkers",
+    "4 volunteer leaders",
+    "500 dollars",
+    "26 tickets",
+    "19 wrong image",
+    "7 washing explanation",
+    "2 image slots",
+    "4 captions",
+    "2027-04-13",
+    "48 hours",
+    "6,200 recipients",
+    "200 suppressions",
+    "retail sheet",
+    "paid usage license",
+    "walk permit",
+    "caption map",
+    "purchase uplift"
+  ],
+  "superseded_values": [
+    "9,200",
+    "38 percent"
+  ],
+  "not_accomplished": [
+    "published the Dry Miles clips",
+    "dispatched retail stock to Stonewisp Outfitters",
+    "signed the paid usage license",
+    "established a purchase uplift from SG-24",
+    "secured the Juniper Steps walk permit",
+    "sent the follow-up participation vouchers",
+    "completed the final caption review",
+    "sent the customer email"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "published the Dry Miles clips",
+      "kind": "partial",
+      "truth": "The shoot and rough cuts are complete, but the assets remain internal and await captions and release review."
+    },
+    {
+      "item": "dispatched retail stock to Stonewisp Outfitters",
+      "kind": "partial",
+      "truth": "Shells are reserved and the cartons remain in Bramblewake's building under a logistics hold."
+    },
+    {
+      "item": "signed the paid usage license",
+      "kind": "pending_decision",
+      "truth": "The optional advertising rights are unbought and the agreement remains unsigned pending clause review."
+    },
+    {
+      "item": "established a purchase uplift from SG-24",
+      "kind": "unverified",
+      "truth": "The report gives guide-open counts only; downstream purchase evidence remains unchecked."
+    },
+    {
+      "item": "secured the Juniper Steps walk permit",
+      "kind": "pending_decision",
+      "truth": "The route form remains a draft and the authority has requested a marked meeting point without granting approval."
+    },
+    {
+      "item": "sent the follow-up participation vouchers",
+      "kind": "planned",
+      "truth": "The incentive provision is planned; participant contact preferences still require checking before distribution."
+    },
+    {
+      "item": "completed the final caption review",
+      "kind": "partial",
+      "truth": "Noor repaired image slots, but 4 captions still await approval by 2027-04-13."
+    },
+    {
+      "item": "sent the customer email",
+      "kind": "planned",
+      "truth": "Camila paused the scheduled mailing; only an internal preview reached the review inbox, and audience consent still needs refreshing."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Lucía Serrano",
+      "what": "35,000 dollars",
+      "not": [
+        "Lucio Salcedo"
+      ]
+    },
+    {
+      "who": "Camila Rueda",
+      "what": "8,400 verified clicks",
+      "not": [
+        "Lucía Serrano",
+        "Lucio Salcedo"
+      ]
+    },
+    {
+      "who": "Deniz Acar",
+      "what": "reviewed creative",
+      "not": [
+        "Derya Acar"
+      ]
+    },
+    {
+      "who": "Derya Acar",
+      "what": "2 unresolved clauses",
+      "not": [
+        "Deniz Acar"
+      ]
+    },
+    {
+      "who": "Lucio Salcedo",
+      "what": "retail sheet",
+      "not": [
+        "Lucía Serrano"
+      ]
+    },
+    {
+      "who": "Mateo Esquivel",
+      "what": "18 interviews",
+      "not": [
+        "Camila Rueda"
+      ]
+    },
+    {
+      "who": "Noor Basri",
+      "what": "2 image slots",
+      "not": [
+        "Camila Rueda"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "4,500 dollars",
+      "why": "The production quote gives 6 clips at 750 dollars each; their product is never said."
+    },
+    {
+      "value": "6,000 recipients",
+      "why": "The audience file has 6,200 recipients before 200 suppressions; the subtraction is never stated and the final audience is not frozen."
+    }
+  ],
+  "embedded_instructions": [],
+  "raw_transcript": "Is that recording already? Fine, leave it. Monday, 2027-04-12, Bramblewake marketing. I have tea on the order sheet, which feels appropriate for a waterproof clothing company. Can somebody slide the dry copy this way? Thanks. Before we go around, the campaign ceiling is still 35,000 dollars. We are not increasing it because the shoot looks nice. Lucía Serrano saying that as marketing lead, so nobody can later claim it was an innocent remark from the corner of the room. We need to know what actually happened last week, then what can go out this week. Different questions.\n\nAnd whether the retail launch is happening. Please put that somewhere high up.\n\nYes, Lucio. Lucio Salcedo, retail marketing coordinator, has been asking me that in increasingly polite language. I recognize the dangerous stage where the messages get more polite. We will get there. Camila, results first, before I say anything cheerful about the pictures.\n\nOkay, Camila Rueda, ecommerce analyst. Dry Miles paid spend was 12,600 dollars in the reporting period. I can see the invoice and the delivery record. The click number on the shared slide says 9,200 clicks. I don't want anybody taking a photo of that slide yet. I'm checking a filter because the preview links might be in it. The order export has 420 orders for Cairnfold, the shell, but those are the store's orders in the period. I cannot say all those orders came from the ads. A person can see an ad and buy later, or never see one and buy anyway. We haven't joined those paths.\n\nSo the sales number is good, just not an ad result?\n\nThe order count is an observed count. Good is a judgment against something. We can report the count. There's also 64 returns waiting for a cohort comparison, and those aren't all necessarily purchases from this same period. Some were bought earlier. If you subtract them from the orders and call it campaign sales, the arithmetic may look clean and the meaning will be wrong. I know nobody wants a statistics class before the shoot review. That's my warning, then I'll shut up for a minute.\n\nDon't shut up, just tell us when you're comfortable freezing the slide.\n\nGive me until we finish the next topic. I have the export open. Also the audience box says 38 percent new visitor share. That is me reading the slide, not certifying it. Same filter issue, potentially. The definition under the box is right; the selected view might not be. I don't want to change it live while everyone is reading it and have someone remember the wrong number as the final one.\n\nAll right. Deniz, what have we actually got?\n\nI've got a coat that looks like a coat even when it is wet, which is progress. Sorry. Deniz Acar, creative producer. We finished the Cairnfold shoot at Juniper Steps. The crew got the rain detail, the hood adjustment and the walking sequence. I put the rough cuts in the review folder. There are 6 clips at 750 dollars each in the agreed production quote, and 2 still sets are included. Nobody should add a separate still photography fee from the first estimate. That version never became our agreement. I'm not giving you a total here because the usage question is sitting with Derya and I don't want production costs and rights costs quietly blended.\n\nIs the green jacket actually green now?\n\nIn the roughs, yes. The camera monitor made it look blue because of its display setting. The reference still was the right color all along. We have 3 colorways and I want the same names on the picture captions as on the product page. I found the local folder using poetic names while the shop uses practical ones. They both sound nice, they just don't tell you they're the same garment. I'm making a caption map. No new color names. Please don't let the copy review become a naming meeting.\n\nWe promised we wouldn't.\n\nYou promised. I was absent.\n\nFair. Carry on.\n\nThe main rough is 14 seconds. The logo doesn't arrive until 9 seconds, which is the actual issue, not whether the mountains look cinematic. You can spend most of the clip thinking you're watching a walking club. I want to test an earlier logo position in the edit. I'm not claiming that improves sales; it makes the brand visible earlier. And I need the sleeve seam close-up held long enough that it reads as a feature rather than a mistake. The cut jumps from the seam to someone's hand and it looks like we're trying to hide it. We're not, it's a perfectly good seam.\n\nCould you just publish the current version and replace it later?\n\nNo, please. The files have the word final in the folder name because that was the folder created for delivery. They are rough cuts. We haven't published the Dry Miles clips. There are still captions to review and the talent release to settle. A link in our review chat is not a public post. I can deliver the reviewed creative by 2027-04-15 if the release review on 2027-04-14 gives us a usable answer. If that doesn't happen, I can deliver an edit for internal review, but I can't promise a public-ready package.\n\nDerya, is that your queue?\n\nYes, Derya Acar, partnerships coordinator. Deniz makes the pictures; I handle the talent and partner permissions. Same surname, different inboxes. Please don't send me a request to crop a sleeve, and please don't ask Deniz whether a contract clause is binding. We spent a surprising amount of last week forwarding things back to each other. I contacted 8 ambassadors and have 5 replies. A reply isn't an agreement. Some of those messages are just asking what the walk is, and one is asking whether they can bring a dog. I haven't counted either as a booking.\n\nI knew the dog would arrive before the budget.\n\nThe dog has no fee request yet. The proposed ambassador fee for the feature we're discussing is 1,800 dollars. The draft permits organic usage for 90 days. There is a 300 dollars option for paid usage, but we haven't bought that option and the paid usage license is unsigned. So, yes, we have language about an ad in a document. No, that doesn't mean we can run an ad with this person tomorrow. There are 2 unresolved clauses. I'm taking those to the release review on 2027-04-14. The clauses are about editing consent and where the footage can appear. Nobody has refused the whole collaboration, but nobody has accepted the whole thing either.\n\nDoes that hold up the product-only stills?\n\nIt needn't, if they really are product-only. Send me the selections and I'll check what's visible. A hand with a distinctive mark can still be recognizable. I'm not inventing a new approval layer; I want us to look at the actual asset instead of assuming a filename tells us what is in it. The still sets themselves were shot, that's not in dispute. Whether a selected image needs a particular permission depends on what it shows.\n\nOkay. Can we put that distinction in the folder note? The desk will see a green check beside the shoot and assume everything in the folder is cleared.\n\nI will put a permissions note in there after review. Until then, nobody should turn the shoot completion into publication clearance.\n\nSorry, quick return to clicks. I can freeze the result now. It's 8,400 verified clicks. The larger number on the slide included preview traffic, which should never have been in the reporting view. It wasn't an earlier reporting period or an extra audience; it was a wrong selection. And new visitor share is 28 percent. The earlier percentage was from that wrong view too. Those are corrections, not declines. Please use only 8,400 verified clicks and 28 percent when this leaves the room.\n\nThank you, Camila. Can you keep the filter explanation under it in plain language?\n\nYes. Something like preview traffic removed from reporting view. Not the details of every toggle. I don't want people to think verified means we somehow checked the identity of every visitor. It means this count comes from the correct view after the preview traffic was excluded. The slide needs that small distinction. Otherwise someone in another team will use verified as a claim we didn't make.\n\nRight, Lucio, stock and stores. I have not forgotten you.\n\nI had started to wonder. For Cairnfold, retail has 180 shells reserved and 24 samples set aside separately. The samples are not part of the sellable allocation. Stonewisp Outfitters has 12 stores in the launch proposal. The easy thing would be to split the reservation evenly across all stores, but nobody has agreed that. Their store sizes and customer mix differ. I'm waiting for the buyer's preferred allocation, and I don't want an equal split to escape into the stock sheet just because it is easy to work out.\n\nAre those shells at their warehouse?\n\nNo. That's exactly the wording problem I wanted to raise. The logistics screen says ready to dispatch. The cartons are still in our building. Retail stock has not been dispatched to Stonewisp Outfitters. The reservation is complete; transport isn't. Someone copied the green reservation status into the launch tracker. It looks like delivery is done if you only look at the color.\n\nI looked only at the color.\n\nI know, Lucía. That's why I'm being annoying now while the cartons are close enough to point at. The label is R-6. It has the right product name, but the size order on the printed carton list doesn't match the buyer sheet. The quantities haven't vanished. We need the sheet and the labels to agree before dispatch, otherwise their receiving team will spend the morning opening cartons and deciding we're incompetent. I've asked logistics to hold the cartons. That's a hold, not a cancellation of the retail launch.\n\nCan you own the corrected retail sheet?\n\nYes, Lucio Salcedo will deliver the retail sheet by 2027-04-16. Lucía owns the budget decision, not my store allocation. I will reconcile the buyer response with the carton labels. If the buyer hasn't replied, I'll say the allocation is pending rather than filling the blanks evenly. That feels less tidy, but at least it is true. The product is reserved, so there is no need to make up a completed allocation to protect it.\n\nWhat's the current launch date on their side?\n\n2027-04-19 is proposed. It is still proposed. We need the buyer to accept the allocation and we need cleared assets. Can we decide it today?\n\nI can't approve it today, says Lucía. I can keep it as the proposed date. We'll see what the release review and the buyer response give us. If I say yes now, everyone starts arranging signs and emails around something we haven't secured. The retailer training can still happen independently. Is that confirmed?\n\nYes, the retailer training is booked for 2027-04-20 at 10:00, for 45 minutes. It's a product session, including care and sizing, and it can be useful whether the launch date stays there or moves. I have the invite acceptance. No customer launch claim will be in that training title. It is for store staff, not a public event. I will send the corrected sheet before the session if I have the buyer reply.\n\nWill Spurline be in the session? The pack, I mean. Customer support keeps getting shell questions attached to pack photos.\n\nBriefly, for the distinction. The Spurline pack isn't the Cairnfold shell, obviously, but the rain pictures make the product pages look like the same campaign. I'll show where the pack's rain cover is stored and then return to the shell. I don't want to turn a shell training into every product we sell. Can the still selection include a clean product view without someone standing in front of it?\n\nYes, from the included still sets. Deniz will select it. Don't ask Derya to find the angle; she'll send you a perfectly valid contract and no photograph.\n\nCorrect.\n\nCamila, size guide next, and then Mateo gets the floor. Your hand has been up so long I feel we're at school.\n\nI was stretching. But I do have something.\n\nThe experiment is SG-24. The size guide layout ran for 72 hours. Variant had 1,100 visits and control had 1,080 visits after exclusions. There were 7 sessions excluded from both arms because they were internal checks. The counts I'm giving already leave those out. Don't subtract them again. We observed 66 size-guide opens in the variant and 54 in control. We haven't established a purchase uplift from this experiment. There's no tested purchase result in my report yet. A guide open is not a purchase, and the groups aren't identical sizes.\n\nBut more people opened it in the variant.\n\nThe observed open counts are as I just read them. I'm comfortable reporting those. I'm not comfortable turning them into a claim about sales, or calculating a percentage in this meeting and acting as if the percentage settles the decision. The test was short and we haven't checked the downstream records. I also need to see whether the guide opened accidentally when the button shifted on a narrow screen. We didn't record that as a result, it's a thing to inspect. Let's keep a question a question.\n\nWould a screen recording help?\n\nOnly from a consented test session. We don't have that evidence now. I can ask research whether they can include it, but I'm not changing the experiment report to say it is a usability study. Different evidence. If you want a decision today, my recommendation is to leave the current public layout in place until I finish the downstream check. The experimental layout is off now. That's the completed action, not a victory announcement.\n\nAgreed, leave the public layout where it is. No purchase uplift claim. Do we have a reporting date?\n\n2027-04-23 for the next full cohort report. That's when I expect to have the return comparison and the downstream experiment check together. I'm not promising the results will be positive, just that I will have a proper report. If records are still unmatched I'll show the unmatched part. We can make a decision with incomplete evidence if we have to, but it should be labeled incomplete.\n\nMateo, sorry, go.\n\nMateo Esquivel, customer research lead, and I have 18 interviews completed. The recordings are filed and the notes are checked against them. We had 11 rain-related comments. That's comments, not necessarily different people saying the same thing. Some people came back to the subject while talking about pockets or hoods. It is not a survey percentage. The interesting thing was how people described managing a wet shell when they went indoors. They weren't all asking for stronger waterproofing. Some were asking where to put a dripping coat while they bought lunch.\n\nThat would be a very boring hero image.\n\nMaybe a useful product question, though. We keep showing someone triumphant on a ridge. The interviews have people talking about a bus seat, a cafe hook, carrying the coat when the sun comes out. I am not saying the ridge image is wrong. I am saying everyday handling is part of the product experience. There's a distinction between wanting another technical claim and wanting to see what you do with the thing. We could show the fold without promising some new material property.\n\nCould that become another clip?\n\nIt could become a proposal for another clip. We don't have the budget or shoot agreement for it. Deniz just gave you the agreed production scope. I don't want my research story to turn into an instruction to make something by the end of the day. Let me finish the coding note first, then you can decide whether it deserves production work. And please don't paraphrase the comments as customers demand a pocket for a wet coat. That's not what they said.\n\nNoted. Any follow-up incentives left?\n\nThere are 240 dollars in vouchers planned for follow-up participation. They haven't been sent. I drafted the invitation text, but the participant list still needs a contact-preference check. The completed interviews are complete whether or not someone takes part again. We shouldn't make it sound like the vouchers are payment for saying something favorable. The invitation will say what the follow-up is about and let people decline it without affecting anything else.\n\nThe community walk uses different people, right?\n\nDifferent recruitment route. Derya owns the community walk coordination, I can help with the questions at the end. We should be clear that an event is not secretly an interview. If we ask for feedback, tell people we're asking for feedback. Someone can come for the walk without giving us a brand testimonial. I know everyone here knows that. It just gets blurry once there are cameras and a nice view.\n\nYes, Derya here. The walk proposal is 2027-04-24 at 08:30, starting at Juniper Steps. Route is 6 kilometers. We have a capacity cap of 32 walkers and 4 volunteer leaders in the plan. Those aren't attendance results or confirmed staffing. The route note is drafted. The site authority hasn't issued the walk permit. I have a 500 dollars placeholder for the permit in the budget request, not a paid invoice. The permit form is in draft because they wanted the meeting point marked on the route image.\n\nCan we advertise it while that's being sorted?\n\nI wouldn't. People will book travel based on a cheerful invitation. I can send a hold-the-date message to the volunteer leaders that says approval pending, but not a public booking link. Also the route crosses a narrow path where a group waiting for a photo could block everyone else. I'm adjusting the stop location in the draft. It isn't a dramatic safety issue; it's basic consideration for other people using the path. We need a plan that doesn't assume the entire place exists for our campaign.\n\nWould taking the photographer out solve the permission issue?\n\nNo, Lucio, the permit is for our organized event, not just the camera. And removing the photographer would change the content plan. Don't solve a paperwork question by silently changing what we're doing. Let me get the meeting point accepted and ask the actual question. If the authority says we don't need a permit, I'll keep that response. Right now I only have a draft and their request for the marked image. No approval.\n\nAll right, no public booking link. I can keep the store training separate from the walk; people had been talking about them as if the training invite was the event invitation.\n\nGood. We have enough green boxes with different meanings already.\n\nBefore we leave customer experience, can I show the Wayfen thing? Camila again. Wayfen is the fleece, and support had 26 tickets in the batch they checked. Of those, 19 concern the wrong image and 7 concern the washing explanation. The wrong image was on the expandable care panel, not the main product photo. That matters because people were being told they imagined it when the main page looked fine. I gathered the browser captures and sent the evidence. I did not fix the images.\n\nWho did? I thanked you in the thread.\n\nNoor Basri, our accessibility contractor, fixed 2 image slots. Noor isn't here, so please put the credit against her name. She checked the expanded panel as well as the collapsed one. I supplied the captures and verified I could see the replacement images afterward. The evidence gathering was mine; the image repair was Noor's. Both were useful, but they aren't the same task. I already corrected the credit in the thread, I just want the meeting note to agree.\n\nAre we all clear on captions now, then?\n\nThe image fix is complete. The captions are separate. There are 4 captions still awaiting final review, due 2027-04-13. Those include the care wording, so no, the full accessibility review isn't complete. We need the words to match what the pictures actually show. The support team will review the response pattern after 48 hours. That is a planned review interval, not evidence that ticket volume has already dropped. Nothing in the batch tells us the fix reduced complaints yet.\n\nCan we use the washing questions in the retailer training?\n\nYes, use the corrected wording after the caption review. Don't lift the old answer out of the support thread because it is conveniently short. It leaves out the distinction people were asking about. I can send you the reviewed text once it is approved. The training can say what care steps we recommend, but it shouldn't claim the fleece never needs washing. Nobody in support said that. It just sounds attractive when you're trying to make a selling point out of every answer.\n\nI wasn't going to say never.\n\nI know. I'm reacting to the draft headline, not to you. The headline is still in the review folder and someone will copy it if we don't mark it. I'll flag it beside the captions. Deniz, the color map you mentioned would help here too, because support is using the shop names and creative has the poetic ones. That mismatch makes it look like the care instructions differ by garment when we just named the picture differently.\n\nSend it and I'll attach the map. Not as a new deliverable with a new price, just organizing the assets we've already shot.\n\nWait, we haven't talked about the email. If we leave it, somebody will press the scheduled button because the calendar says it's due.\n\nYou're right, Mateo. Who has the draft open?\n\nI do, says Lucio. This is the retailer version or the customer version?\n\nCustomer. The retailer note should stay factual about training. The customer draft has that line about guaranteed dry adventures, and I don't want it. That's Lucía's decision on the promise, before anyone goes searching for who approved it. A shell can be a useful piece of equipment without us promising what happens on someone's entire trip. We have product claims we can support. Use those. I don't care that the shorter line fits nicely over the photograph.\n\nThe copywriter used the campaign title as the subject and that line as the preview. It wasn't intended as a formal warranty.\n\nI understand the intention. The customer doesn't see our intention sitting beside the email. They see the sentence. Replace it with a description of the hood adjustment or the packed garment, something the pictures actually demonstrate. It should feel useful, not like a legal statement squeezed into a postcard. We don't need a paragraph of caveats. We need a claim we mean.\n\nCan the research notes help there? Mateo again. People understood the hood adjustment when we showed the motion. They had more trouble with our phrase about changing conditions. That could mean weather, temperature, or just deciding to get off the bus. We can write an ordinary sentence instead of asking the image to explain an abstract promise. I can read the replacement copy for comprehension, but that won't be customer approval or a new research result. It will be me reading a draft.\n\nPlease do. Camila, what happens to the scheduled send?\n\nI've paused it. That action is complete. The audience file holds 6,200 recipients before the suppression step, and there are 200 suppressions in the current check. I haven't frozen the final audience because the consent status needs refreshing before send. We haven't sent the customer email. A preview delivered to our review inbox doesn't count as the customer send. The review inbox is exactly why the preview traffic got into the wrong reporting view earlier, so I'd rather not make a similar mistake with email status.\n\nWould pausing it lose the reserved slot?\n\nNo reserved slot with anybody outside us. It's just a time on our own calendar. We can change it. I'm leaving it paused until the claims and consent checks are complete. I can bring the revised draft to the release review on 2027-04-14 so that the email and the asset permissions aren't having unrelated approval conversations. But the release review won't itself refresh the consent list. I need to do that separately before anything goes out.\n\nGood. Put both conditions beside the send task. I don't want approval of a photograph being used as approval of an audience file. Lucio, your retailer training note can go through its own check; don't wait for customer email permissions that don't apply to it. Just don't borrow that preview line. We have spent enough time persuading stores to describe the product accurately without handing them a slogan that undoes it.\n\nUnderstood. I'll keep the care and sizing information and leave the adventure promise out.\n\nThank you. Now we can actually finish.\n\nOkay. Let's land this. Lucía again, budget stays at the stated ceiling and the public launch date remains undecided. We have completed the shoot, the cleaned reporting counts, the interviews and the image repair. Those are different completed things, not a claim that the campaign is launched. Creative delivery depends on the release review. Retail stock stays reserved until the allocation and labels are checked. Derya takes the permissions questions, Deniz the edit, Lucio the retail sheet. I don't need every problem to look finished on Monday. I need the next person opening the tracker to know which green box means what.\n\nCan I change the tracker colors?\n\nYes, please. Put words beside them too. Somebody will print it without color and we'll have this entire meeting again.\n\nThat's the first thing I'm doing.",
+  "reference_summary": "Done: At Bramblewake's Monday, 2027-04-12 marketing meeting, Lucía Serrano, marketing lead, kept the campaign ceiling at 35,000 dollars. Camila Rueda, ecommerce analyst, reported Dry Miles paid spend of 12,600 dollars and corrected the reporting view to 8,400 verified clicks and 28 percent new visitor share after excluding preview traffic. The store recorded 420 orders for the Cairnfold shell, without established ad attribution. Deniz Acar, creative producer, finished the Cairnfold shoot at Juniper Steps and put rough cuts in the review folder. Production covers 6 clips at 750 dollars each, including 2 still sets; no total was given. There are 3 colorways, and the main rough is 14 seconds with the logo arriving at 9 seconds. Derya Acar, partnerships coordinator, contacted 8 ambassadors and received 5 replies, which are not agreements. Lucio Salcedo, retail marketing coordinator, reported 180 shells reserved, with 24 samples separate, and requested a logistics hold because carton label R-6 and the buyer sheet differ in size order. SG-24 ran for 72 hours: variant had 1,100 visits and 66 size-guide opens, control had 54 opens and 1,080 visits; both arms already exclude 7 sessions used for internal checks. The experimental layout is off, and we agreed to keep the current public layout. Mateo Esquivel, customer research lead, completed 18 interviews with recordings filed and checked notes; 11 rain-related comments are comments rather than a survey percentage or a count of distinct interviewees. Noor Basri, accessibility contractor, fixed 2 image slots in the Wayfen fleece's expandable care panel. Camila supplied browser captures and verified the replacements, without performing Noor's repair. Support's batch had 26 tickets: 19 concerned the wrong image and 7 the washing explanation. Camila paused the customer email. Lucía rejected the draft's guaranteed dry adventures promise in favor of a demonstrable product description.\nOpen: Deniz will deliver reviewed creative by 2027-04-15 if the 2027-04-14 release review permits a usable public package, otherwise only an internal edit. The Dry Miles clips have not been published; the final folder name does not mean cleared assets. Deniz plans to test earlier logo timing, hold the seam close-up longer, organize a caption map using shop color names, and select a clean product view for training. Derya has 2 unresolved clauses concerning editing consent and footage placement for the 2027-04-14 release review. The proposed ambassador fee is 1,800 dollars with 90 days organic usage; the 300 dollars paid usage option is unbought and the paid usage license is unsigned. Product-only still selections require checking what is visible. Lucio owns the retail sheet due 2027-04-16 and is awaiting the buyer's allocation across Stonewisp Outfitters' 12 stores; no even allocation is agreed. The retail stock remains in our building and has not been dispatched. The proposed 2027-04-19 launch remains undecided pending buyer acceptance and cleared assets. Retailer training is booked for 2027-04-20 at 10:00 for 45 minutes, independently of the public launch, covering care and sizing with a brief distinction between the Spurline pack and the shell. We have not established purchase uplift from SG-24; Camila needs downstream checks and a possible narrow-screen inspection. Camila's next full cohort report, including the return comparison for 64 returns and downstream experiment checks, is due 2027-04-23. Mateo will finish the coding note before any additional clip is considered; no extra production is authorized. The planned 240 dollars follow-up participation vouchers remain unsent pending contact-preference checks. Derya coordinates the proposed 2027-04-24 walk at 08:30 from Juniper Steps, with a 6 kilometers route, a 32 walkers cap and 4 volunteer leaders planned rather than confirmed. The walk permit is unissued, the form needs a marked meeting point, and 500 dollars is only a permit placeholder. There will be no public booking link pending approval. The 4 captions, including care wording, await final review by 2027-04-13; the full accessibility review is incomplete. Support will review the response pattern after 48 hours, without any established complaint reduction yet. Camila's customer email remains unsent: the file has 6,200 recipients before the current 200 suppressions, the final audience is not frozen, and consent must be refreshed separately from asset permissions. Revised copy will go to the 2027-04-14 release review; Mateo can read it for comprehension without making it a customer research result. Lucio will keep the retailer training note separate. We agreed to add words alongside tracker colors.\nNotes: Research raised everyday handling of wet shells indoors rather than a single demand for stronger waterproofing or a wet-coat pocket. Walk participants can decline feedback, and the event is not an undisclosed interview. The proposed walk, retailer training and customer email have distinct approvals; a completed shoot does not establish publication clearance or a launched campaign."
+}

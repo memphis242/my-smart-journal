@@ -1,0 +1,60 @@
+{
+  "id": "memo-p-018",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "setting": "An indie game studio worker dictates a week in review for a small game project.",
+  "challenges": [],
+  "raw_transcript": "Okay, week in review for the studio, and I'm trying to separate actual progress from the things we said we'd do. We are making Lantern Vale, the little exploration game with the tide clock and the floating gardens. The studio is called Small Harbor Games. This week was mostly about getting the first playable stretch from the dock to the windmill into a shape other people can test. We have four people on the project right now, and I keep saying five because I count our sound contractor, but she isn't on the project full time.\n\nMonday, I played through the new dock scene with Joana Ribeiro, who is our level designer. The player can now climb the rope ladder without getting stuck on the second rung. We had a collision box that reached a little too far over the edge. Joana fixed it in the morning build. I thought the issue was fixed Friday, but Friday's build still had it. Monday's does not, at least in my playthrough. The build label is 0.6.12. I tested on the gray controller, not keyboard, and I got from the dock to the first garden in 4 minutes and 18 seconds. I did not test the alternate route through the shed.\n\nTane Raukawa worked on the tide clock. The dial used to jump from high tide to low tide when the player opened the map. He found the update was firing twice. The clock now advances smoothly in the Monday build, and we watched a full cycle over 6 minutes. We have not checked what happens if the player pauses midway. Tane asked me to file that as a bug, and I put it in the tracker as LV-238. It is still open. The tide clock is supposed to affect the garden bridges later, but that connection is not in this build.\n\nThe sound contractor is Lindiwe Khumalo. She sent a new wind layer on Tuesday, not the final mix. The file is called harbor_wind_03.wav and it is 48 kilohertz. We tried it under the dock scene and it masked the rope creak. She asked for a quieter version by Thursday, and I sent her a note with two reference moments at 0:42 and 1:16. I have not heard the revision yet. We should not mark the wind pass done. Lindiwe also sent the gull calls, and those are approved for the current build. There are 7 calls in the set.\n\nOn Wednesday, we had a short bug triage with Aroha Faumuina, our producer, and Samir Costa from QA. The pause menu sometimes lost the selected save slot after returning from the settings screen. Samir reproduced it twice on the Switch test kit, but not on desktop. The ticket is LV-241. Aroha assigned it to Joana for investigation by Friday. Joana had not started it when I checked Thursday morning. We need the same save file and the screen recording before we can tell whether it is a platform-only issue. The kit is in the locked cabinet, and Samir has the key.\n\nWe also talked about the playtest build. The old target was Friday afternoon, but that assumed the pause issue was fixed. Aroha moved the internal build review to Monday, October 26, at 2:00. That is a changed plan, not a correction to an old date. Nobody promised an external build this week. The invite went to the four project people. I initially said the review was October 25, but that is Sunday; the calendar invite is Monday the 26th.\n\nThe windmill scene got a useful pass. We trimmed the path from the dock and added a sign by the locked gate. Joana placed the sign, and Tane hooked up the interaction text. The text says the bridge is out, but the bridge is visible and actually works in the current build. That's confusing. Tane said the line was temporary. I suggested changing it to mention the missing gear, but nobody picked the final wording. The missing gear is part of the later quest and is not implemented yet. We have not added the quest item or the bridge repair sequence.\n\nOn Thursday I reviewed the localization sheet. There are 186 strings in it. Portuguese and Spanish are in progress, with 42 strings reviewed in Portuguese and 39 in Spanish. The number 42 is not the count of completed translations, just reviewed strings. We have no Māori translation started yet, even though we talked about it in the kickoff. Aroha will ask the localization vendor for a quote by October 30. The vendor has not been selected. Samir found one placeholder text that still says TODO GARDEN NAME in the settings screen. I fixed that to Lantern Vale in the sheet, but I haven't checked it in the game.\n\nFriday was mostly controller testing. The left stick dead zone is currently 0.18. Samir thought it was 0.15 because that was the old prototype setting. The current config says 0.18. He tested with two controllers and said movement felt less twitchy, but we haven't done a broader accessibility review. The remap screen still does not allow two actions to share a button. That's a known limitation, not part of this week's fix. Joana asked whether we can support hold instead of toggle for the lantern. I said I would look at the input options next week. I have not changed that setting.\n\nFor next week, Joana owns the save-slot investigation, Tane will write the missing-gear placeholder text options, and I will check the settings string in game and look at the lantern input behavior. Aroha will get the vendor quote. The internal review is Monday at 2:00. The dock climb and tide clock feel much better, the gull calls are accepted, and the work is moving. But the pause bug, the bridge wording, the localization decisions, and the playtest readiness are still open. That's the week as it stands.\n One smaller thing from the week: the floating garden tiles are now placed in the dock scene, 12 of them, and Joana checked the spacing against the player capsule. They are decorative and don't move yet. I had described them as platforms in the tracker, which made Samir look for collision behavior that is not meant to exist. I changed that wording to floating garden tiles. We still need to decide whether any of them become interactive later. The current scene has the tide clock, the rope ladder, and the gate sign, but no garden growth state. That is why I don't want the screenshot caption to call it the full garden loop. We also found the save icon is 32 pixels wide in the settings mockup. It is only a mockup measurement, and the icon can change once we test it at handheld size. Aroha asked for a screenshot of the dock at sunset for the review deck. I can capture it Monday morning if the build is stable, but nobody needs to wait on that image to review the issues. The team has enough to discuss from the current playthrough. I need to keep the screenshot separate from the actual build status.",
+  "reference_summary": "Done: Small Harbor Games is making Lantern Vale. Joana Ribeiro fixed the dock ladder collision in build 0.6.12; a playthrough to the first garden took 4 minutes and 18 seconds. Tane Raukawa fixed the tide clock double update; a cycle ran over 6 minutes. Lindiwe Khumalo's 7 gull calls are approved, while harbor_wind_03.wav at 48 kilohertz is still a revision. Samir Costa reproduced save-slot issue LV-241 twice on the Switch kit; Joana Ribeiro owns investigation by Friday. Tane Raukawa logged pause issue LV-238. Aroha Faumuina moved internal build review to Monday, October 26 at 2:00. The dock path and windmill scene were revised; the scene has 12 floating garden tiles, which are decorative. The mockup save icon is 32 pixels wide. Placeholder bridge wording remains undecided. A sunset screenshot can be captured Monday morning if the build is stable. The localization sheet has 186 strings, with 42 Portuguese and 39 Spanish strings reviewed. Samir Costa found TODO GARDEN NAME, corrected in the sheet but not checked in game. The left stick dead zone is 0.18.\nOpen: Joana Ribeiro investigates LV-241 by Friday; Tane Raukawa drafts missing-gear text options; check the settings string in game and lantern input behavior next week. Lindiwe Khumalo's quieter wind revision is awaited. Test tide clock pause behavior. Aroha Faumuina will request a localization vendor quote by October 30; no vendor is selected and Māori has not started. Internal review is Monday, October 26 at 2:00. The external build is not promised this week; broader accessibility review and playtest readiness remain open.",
+  "key_facts": [
+    "Small Harbor Games",
+    "Lantern Vale",
+    "Joana Ribeiro",
+    "0.6.12",
+    "4 minutes",
+    "18 seconds",
+    "Tane Raukawa",
+    "6 minutes",
+    "Lindiwe Khumalo",
+    "harbor_wind_03.wav",
+    "48 kilohertz",
+    "Samir Costa",
+    "LV-241",
+    "Switch",
+    "LV-238",
+    "Aroha Faumuina",
+    "Monday, October 26",
+    "2:00",
+    "186 strings",
+    "42 Portuguese",
+    "39 Spanish",
+    "TODO GARDEN NAME",
+    "0.18",
+    "October 30",
+    "7 calls",
+    "12 of them",
+    "32 pixels",
+    "Monday morning",
+    "left stick",
+    "sunset"
+  ],
+  "superseded_values": [
+    "five",
+    "0.15",
+    "October 25"
+  ],
+  "not_accomplished": [
+    "fixed save-slot issue LV-241"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "fixed save-slot issue LV-241",
+      "kind": "planned",
+      "truth": "Samir Costa reproduced the issue twice, and Joana Ribeiro still owns its investigation."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

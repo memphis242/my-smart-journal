@@ -1,0 +1,141 @@
+{
+  "id": "memo-t-012",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "A drone maker test lead dictates a decision about retaining or repeating hardware lab evidence after a questionable vibration setup.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "identifiers",
+    "units",
+    "long-range"
+  ],
+  "raw_transcript": "All right. I need to make the call on the Myna S4 test package before I go home, and I keep opening the schedule as if the schedule will answer an engineering question. It won't. It's Monday, 2027-06-07, in the hardware lab at Kestrel Loom. The choice is whether to use the vibration sweep as it stands or repeat the affected work. There is perfectly useful thermal work sitting beside it, which makes throwing out the entire package feel wasteful. But keeping everything because some of it is good is just the same bad shortcut facing the other direction. I want a decision with a boundary I can explain.\n\nThe dashboard says 64 valid runs. That sounds substantial when I say it out loud. I haven't checked its counting rule against the capture folder yet, so keep that as the dashboard reading for the moment. The thermal group contains 18 modules. The vibration group contains 12 modules, separate hardware, not the same modules moved across after the thermal cycles. I checked the serial lists for that because the first draft slide made them look like a single cohort. Nobody should use these results to claim how a thermally cycled module then behaved under vibration. We didn't run that sequence on the same hardware.\n\nThe thermal work was 40 cycles. The chamber log stayed at the stated 22 degrees during the observation segment I'm carrying into the package. I reviewed the log against the operator sheet and there isn't a missing segment there. The vibration sweep was at 4 g for 90 seconds. Its telemetry has a gap of 7 minutes in the session surrounding the sweep. I'm not saying the sweep itself lasted for the length of that gap. The gap belongs to the session record. We still have the local instrument file, so this isn't a story about all the evidence vanishing. It is a story about evidence that has to be aligned before we say exactly what it establishes.\n\nThere are 3 suspect vibration modules. Suspect means their records need review, not that I've declared the hardware failed. I went through the photographs and couldn't find visible damage on those modules. I also couldn't see every contact surface from the angles available. A photograph without a visible crack doesn't certify a hidden surface. We have kept the modules on the review shelf with their existing labels. They have not been put back into available stock. The stock system has a hold note that points to the test record, rather than a defect code we haven't justified. I do not want someone quietly treating a review hold as a failure rate.\n\nThe fixture is the Saffron cradle. Kavin Arulvel is the fixture engineer. Kavya Arumolu is the instrumentation engineer. They both helped during the session, which makes the account in the chat thread a bit slippery. Kavin performed the retorque after we stopped the run. Kavya wrote the witness log and checked the channel names. Kavya didn't retorque the fixture. I watched them work but I didn't perform either action myself. If I write that I fixed the cradle, that's me taking credit for work I observed and also making a claim about the outcome that we haven't verified. We have a retorque record, not a demonstrated cure.\n\nThe as found shim was 1.6 mm. The approved drawing calls for 1.2 mm. The thicker shim really was in the cradle; I'm not revising the drawing requirement. I measured the loose shim with Kavin after removal, and we photographed its position before taking it out. He says it came from the fixture drawer, where different thicknesses share a compartment. I haven't established who selected it. A drawer that allows confusion is worth changing whether or not we ever identify that person. But the difference in thickness isn't automatically the cause of the telemetry gap or of every odd trace. There are separate links to prove.\n\nThe power plot looked worrying on the dashboard. The lowest label I copied was 2.8 volts. I have to check that against the exported channel, because the dashboard labels were edited while we were discussing the screenshot. Kavya says the screenshot in the slide deck was captured before the label refresh. The underlying local file hasn't been edited. We have an original and a marked copy, and the marked copy has a big annotation saying which channel the arrow points to. I don't want an arrow someone drew over lunch becoming more authoritative than the capture. We'll use the local file for the value and keep the screenshot only to explain the confusion.\n\nThanya Srisuk, the test scheduler, found a possible repeat slot on Wednesday, 2027-06-09, at 13:00. Thana Srisuk is the safety coordinator, and Thana owns the safety latch check. The similar names have already produced an email asking Thanya to sign the latch sheet. I corrected the recipient before it went anywhere. The slot is provisional and depends on the cradle inspection. A scheduler finding time doesn't mean safety has released the fixture. Thana hasn't signed that check. The calendar square has a hold label, and I would rather have an ugly hold label than a beautiful booking that somebody mistakes for permission to start.\n\nThe package is due 2027-06-10 at 16:00. That's the delivery deadline for our internal evidence package, not a date for aircraft release. No aircraft has been released on the strength of these tests. This package feeds another review. I'm mentioning it because the slide template has a box called release readiness, and filling in that box can make a progress report look like a flight authorization. I have left that box blank. There is an internal delivery to make, and it would be satisfying to send a completely green page. Satisfaction isn't a measurement, unfortunately. I can deliver a package with an explicit limitation if that is what the evidence supports.\n\nSopheak Dara, our quality engineer, owns the exception memo. I can draft the technical decision, but I cannot approve my own exception on Sopheak's behalf. Sopheak asked for a list of evidence that remains usable and evidence that needs repeating. That seems the right dividing line. The thermal log can stand on its own. The vibration interpretation depends on the cradle state and the aligned files. I have not sent Sopheak a final draft yet. There are notes in the document, including a sentence I've crossed out that said all modules passed. We haven't established that, and leaving a cheerful sentence in a draft is how it turns into a remembered result.\n\nI considered a very narrow shortcut: take the clean looking parts of the suspect traces, paste them beside the unaffected records, and call that a reduced sweep. No. We didn't define a reduced sweep before testing, and a set assembled by picking the nice looking sections wouldn't answer the original question. That option is rejected. It wasn't run and it isn't an alternate qualification method waiting for a name. I don't need to invent another analysis route just because the repeat slot is awkward. If we do a repeat, it needs the intended setup and the full relevant capture. Then we can compare complete observations instead of selecting what helps the deadline.\n\nCost makes the shortcut tempting. The cradle inspection quote is 620 dollars. The courier quote is 180 dollars. Mali Chan handles purchasing and has both quotes, but has placed no order. There's a 900 dollars authorization ceiling for this decision, not an approved spend. I haven't asked Mali to convert the quotes into a purchase yet because the inspection scope still needs to say whether the latch check is included. We shouldn't tell purchasing we have a complete price when a necessary task might sit outside it. I haven't added the quoted figures into a total here. A tidy arithmetic total could conceal an untidy scope.\n\nWe have 5 spare inserts in the cabinet, and 2 of those are reserved for another line. They aren't all available just because they're physically in our room. Kavin checked the markings but hasn't fitted a replacement insert to the cradle. The inspection needs to happen before we decide which parts to use. There was a suggestion in the chat to take an insert from the reserved bag and tell the other line later. I rejected that. Borrowing something without telling the owner is not a resource plan, and if we damage the insert we would turn a lab delay into somebody else's unexplained delay. The bag remains sealed and tagged for the other line.\n\nAmara Okeke is the configuration librarian. Amara archived 11 original files and put 2 screenshots in a separate explanatory folder. Those screenshots aren't counted among the original files. The originals are preserved under the session identifier in the archive; I checked that the links open from the test record. The requirement is to retain the source for 48 hours at minimum, and that retention setting is already applied. It doesn't mean we delete the source when the review finishes. It means the automated cleanup can't remove it before that point. Amara hasn't issued a final package version, because we're still deciding what the package is entitled to claim.\n\nI want to distinguish calibration from setup before I forget again. The instrument's routine calibration label is current according to the equipment register. We have not certified the assembled cradle after the retorque. Those are different statements. Kavin can make an adjustment and Kavya can witness the reading without either act creating a fixture certification. Thana's latch check is still needed, and the inspection scope needs to cover the seating surfaces. I looked at the existing checklist and it has a box for shim identity but no place to attach a photograph. I've proposed adding a photograph field. I haven't changed the controlled checklist or trained operators on a new version.\n\nRight, the channel export is open now. Correction to the voltage I copied earlier: 2.6 volts is the final minimum for that plotted channel. The earlier label was my bad copy from the dashboard screenshot. It isn't another measured point in the run. Kavya has put the corrected minimum in the witness log. That tells us a value in the capture; it does not tell us why the value occurred. The local file and the session telemetry have different clocks, and the alignment still needs checking. I'm not going to label it a power interruption caused by the shim just because that would connect the loose ends elegantly.\n\nThe run count also needs correction. There are 58 valid runs. The dashboard count included 6 setup captures, which should not have been described as valid runs. I checked the capture tags against the operator sheet just now. The setup captures are still useful for reconstructing what the operators saw, so keep them in the archive, but they don't belong in the valid result count. This doesn't change the separate module groups or turn the suspect vibration modules into passed ones. It changes the headline count. I'll replace that number in the package before it leaves the lab, and the old dashboard view should remain marked as a source of the counting error.\n\nI rang Sopheak to ask whether retaining the thermal results while repeating the affected vibration sweep was a reasonable package boundary. Sopheak said the boundary was understandable, and asked for the written exception memo before approving it. That's advice on my proposed boundary, not quality approval. The call didn't move the draft into an approved state. I have a habit of hearing reasonable as yes when I'm under pressure, so I'm recording the exact distinction now. Sopheak will still need to see which files support each retained result and how we label anything that remains unresolved at delivery.\n\nSo here's my decision as test lead. Repeat the affected vibration sweep after the cradle inspection and safety check. Retain the thermal measurements. Keep the vibration records as investigation evidence rather than acceptance evidence until that work is done. I have made that decision; I have not carried out the repeat. If the provisional slot falls through, the package can go out with the vibration section explicitly incomplete. I won't silently replace it with the rejected reduced sweep. The deadline doesn't entitle me to change the question after seeing the answers, even if I can make the slides look convincingly complete.\n\nBefore I stop, the immediate jobs are practical. Thanya needs confirmation that the held slot can become a booking. Thana needs the latch check arranged against the inspected cradle. Kavin needs the agreed inspection scope before touching the inserts. Kavya needs the clock alignment work on the local and session files. Mali needs a purchase decision. Sopheak needs my exception draft. Amara will need the final boundary before issuing a package version. Those are people doing distinct things, not a cloud of engineering that I can summarize as sorted. None of them has promised that the deadline can override a failed check.\n\nI'll write the technical decision tonight while the boundary is clear in my head. That writing is still ahead of me as I talk. I did review the logs, check the serial lists, preserve the hold and make the repeat decision. I didn't cure the fixture by deciding to inspect it. The good news is there is a route through this without discarding evidence or pretending it says more than it does. The less pleasant news is I need to close the schedule window and do the actual exception draft. Okay, stopping there.",
+  "reference_summary": "Done: On Monday, 2027-06-07, I reviewed the Myna S4 package at Kestrel Loom and decided as test lead to retain the thermal measurements and repeat the affected vibration sweep after cradle inspection and the safety check. I checked serial lists: 18 modules underwent thermal work and a separate 12 modules underwent vibration work. Thermal work covered 40 cycles, with the chamber log at 22 degrees during the observation segment and no missing segment there. The vibration sweep was 4 g for 90 seconds; its surrounding session telemetry has a gap of 7 minutes, with the local instrument file retained. There are 3 suspect vibration modules held for review, without a failure finding or visible damage in the available photographs. The corrected count is 58 valid runs, excluding 6 setup captures retained as evidence. The corrected channel minimum is 2.6 volts. Kavin Arulvel, the fixture engineer, performed the retorque on the Saffron cradle. Kavya Arumolu, the instrumentation engineer, wrote the witness log and checked channel names; she did not retorque it. I measured the removed shim with Kavin: the as found shim was 1.6 mm against the approved 1.2 mm drawing requirement. Amara Okeke, the configuration librarian, archived 11 original files and separately stored 2 screenshots; the minimum 48 hours source retention setting is applied and I checked archive links. I rejected the reduced sweep shortcut and taking a reserved insert without informing its owner.\nOpen: Thanya Srisuk, the test scheduler, found a provisional slot on Wednesday, 2027-06-09, at 13:00, dependent on cradle inspection. Thana Srisuk, the safety coordinator, owns the safety latch check and has not signed it. The evidence package is due 2027-06-10 at 16:00, an internal delivery deadline. No aircraft has been released on these tests, and the repeat has not occurred. Sopheak Dara, the quality engineer, owns the exception memo and wants a written draft before approval; calling my boundary understandable was advice, not approval. My technical decision draft and final package changes are still ahead. Mali Chan handles purchasing and holds the 620 dollars inspection quote and 180 dollars courier quote, with no order placed; inspection scope must clarify latch coverage before a purchase decision. The 900 dollars authorization ceiling is not approved spending, and I have not totaled the quotes. There are 5 spare inserts, including 2 reserved for another line; markings were checked, but no replacement was fitted and the reserved bag remains sealed. Cradle certification, seating surface inspection, latch check and clock alignment of the local and session files remain open. A proposed photograph field has not changed the controlled checklist or led to training. Amara has not issued a final package version. If the slot fails, the package will show the vibration section as incomplete.\nNotes: Both shim thicknesses are valid facts, and neither establishes a cause for the gap or traces. The current routine instrument calibration label does not certify the assembled cradle after retorque. The dashboard screenshot had a copied voltage label error, while the original local file was unedited. The run count error came from including setup captures. The module groups do not establish performance under sequential thermal and vibration testing. The vibration records remain investigation evidence rather than acceptance evidence pending the required work. No established cause links the shim to the plotted voltage. The release readiness box remains blank.",
+  "key_facts": [
+    "Myna S4",
+    "Kestrel Loom",
+    "Monday",
+    "2027-06-07",
+    "18 modules",
+    "12 modules",
+    "40 cycles",
+    "22 degrees",
+    "4 g",
+    "90 seconds",
+    "7 minutes",
+    "3 suspect vibration modules",
+    "Saffron cradle",
+    "Kavin Arulvel",
+    "Kavya Arumolu",
+    "retorque",
+    "witness log",
+    "1.6 mm",
+    "1.2 mm",
+    "2.6 volts",
+    "Thanya Srisuk",
+    "Thana Srisuk",
+    "Wednesday",
+    "2027-06-09",
+    "13:00",
+    "safety latch check",
+    "2027-06-10",
+    "16:00",
+    "Sopheak Dara",
+    "exception memo",
+    "thermal measurements",
+    "reduced sweep",
+    "620 dollars",
+    "180 dollars",
+    "Mali Chan",
+    "900 dollars",
+    "5 spare inserts",
+    "2 reserved",
+    "Amara Okeke",
+    "11 original files",
+    "2 screenshots",
+    "48 hours",
+    "58 valid runs",
+    "6 setup captures",
+    "clock alignment",
+    "release readiness",
+    "controlled checklist"
+  ],
+  "superseded_values": [
+    "64",
+    "2.8 volts"
+  ],
+  "not_accomplished": [
+    "completed the repeat vibration sweep",
+    "obtained quality approval for the exception memo",
+    "placed the cradle inspection purchase order",
+    "certified the assembled cradle after retorque"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed the repeat vibration sweep",
+      "kind": "planned",
+      "truth": "The test lead decided on a rerun, but the held slot still depends on inspection and a safety check."
+    },
+    {
+      "item": "obtained quality approval for the exception memo",
+      "kind": "pending_decision",
+      "truth": "Sopheak called the proposed boundary understandable and asked for a written draft before deciding."
+    },
+    {
+      "item": "placed the cradle inspection purchase order",
+      "kind": "planned",
+      "truth": "Mali has quotes and awaits a decision after the scope clarifies latch coverage."
+    },
+    {
+      "item": "certified the assembled cradle after retorque",
+      "kind": "unverified",
+      "truth": "Only the routine instrument calibration label is current; fixture inspection and the safety check remain open."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Kavin Arulvel",
+      "what": "performed the retorque",
+      "not": [
+        "Kavya Arumolu"
+      ]
+    },
+    {
+      "who": "Kavya Arumolu",
+      "what": "witness log",
+      "not": [
+        "Kavin Arulvel"
+      ]
+    },
+    {
+      "who": "Thanya Srisuk",
+      "what": "provisional slot",
+      "not": [
+        "Thana Srisuk"
+      ]
+    },
+    {
+      "who": "Thana Srisuk",
+      "what": "safety latch check",
+      "not": [
+        "Thanya Srisuk"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "800 dollars",
+      "why": "The inspection and courier quotes are 620 dollars and 180 dollars, but the total is never stated and scope is incomplete."
+    },
+    {
+      "value": "0.4 mm",
+      "why": "The measured shim is 1.6 mm and the drawing specifies 1.2 mm; their difference is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

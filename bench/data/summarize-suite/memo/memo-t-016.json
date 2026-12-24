@@ -1,0 +1,146 @@
+{
+  "id": "memo-t-016",
+  "setting": "A firmware contributor dictates a month of bench progress and unresolved release work at a fictional pump manufacturer.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "identifiers",
+    "units"
+  ],
+  "key_facts": [
+    "August",
+    "Quiet Restart",
+    "2027-08-31",
+    "RillDrive",
+    "Vela Forge",
+    "0.8.4",
+    "0.8.5",
+    "58 restarts",
+    "Seo-jin Han",
+    "restart log audit",
+    "Seo-yun Han",
+    "release checklist",
+    "factory image",
+    "36 cold starts",
+    "24 warm starts",
+    "Otieno Ouma",
+    "2 rigs",
+    "10 minutes",
+    "Wanjiru Kamau",
+    "3 boards",
+    "12 volts",
+    "9 volts",
+    "40 milliseconds",
+    "7 captures",
+    "5 clean traces",
+    "2 inconclusive traces",
+    "96 bytes",
+    "320 bytes",
+    "2027-09-07",
+    "15 degrees",
+    "35 degrees",
+    "4 hours",
+    "210 dollars",
+    "2027-09-03",
+    "Asha Mwinyi",
+    "6 pumps",
+    "4 pumps",
+    "2027-09-02",
+    "site communication",
+    "2027-09-10",
+    "16:00",
+    "stop acknowledgment",
+    "run sheets",
+    "field noise"
+  ],
+  "superseded_values": [
+    "63 restarts",
+    "240"
+  ],
+  "not_accomplished": [
+    "signed the factory firmware release",
+    "flashed the production pump image",
+    "completed the environmental chamber session",
+    "started the customer field trial",
+    "ordered the replacement fixture cable"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "signed the factory firmware release",
+      "kind": "pending_decision",
+      "truth": "Seo-yun awaits accepted evidence and stated limitations before considering a signature."
+    },
+    {
+      "item": "flashed the production pump image",
+      "kind": "planned",
+      "truth": "Only bench work in the test build is reported; no factory rollout has happened."
+    },
+    {
+      "item": "completed the environmental chamber session",
+      "kind": "planned",
+      "truth": "The booking is unconfirmed and the calendar entry does not reserve the facility."
+    },
+    {
+      "item": "started the customer field trial",
+      "kind": "planned",
+      "truth": "Asha has some permissions and is collecting feedback; no site testing has begun."
+    },
+    {
+      "item": "ordered the replacement fixture cable",
+      "kind": "pending_decision",
+      "truth": "A written quote awaits purchase review; existing equipment was used for the bench checks."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Seo-jin Han",
+      "what": "restart log audit",
+      "not": [
+        "Seo-yun Han"
+      ]
+    },
+    {
+      "who": "Seo-yun Han",
+      "what": "release checklist",
+      "not": [
+        "Seo-jin Han"
+      ]
+    },
+    {
+      "who": "Otieno Ouma",
+      "what": "36 cold starts",
+      "not": [
+        "Wanjiru Kamau"
+      ]
+    },
+    {
+      "who": "Wanjiru Kamau",
+      "what": "supply clamp",
+      "not": [
+        "Otieno Ouma"
+      ]
+    },
+    {
+      "who": "Asha Mwinyi",
+      "what": "site communication",
+      "not": [
+        "Seo-yun Han"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "60 starts",
+      "why": "The cold and warm start matrix invites a total that is never stated and is distinct from the corrected restart log."
+    }
+  ],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "raw_transcript": "Right, August progress for Quiet Restart. It's 2027-08-31 and I'm recording this beside the test folder because if I do it on the train I'll remember all the good bits and none of the qualifications. This is the embedded firmware work on RillDrive at Vela Forge, the pump manufacturer. My contribution was the restart logging and the bench state change. A lot of the useful work was done by other people, and the folder makes that less obvious than it should because I uploaded the files. Uploading a trace doesn't make it my measurement. I'll try to keep the people attached to what they actually did.\n\nAt the start of the month the complaint was described as a pump that forgot it had stopped. That was a useful description from the field, but it wasn't yet a description of a software fault. We agreed to investigate the restart path without promising a field fix. Quiet Restart is the project name for that effort. It isn't a release name. The test build is 0.8.4. The branch called 0.8.5 is a candidate branch and has not been built. Seeing the branch in the folder is not evidence that we have another tested image ready to hand over.\n\nThe repeat count needs correcting before it goes anywhere. I said we had 63 restarts in the initial bench set. The reviewed log has 58 restarts. My first count was wrong because I treated reopened log segments as fresh runs. Seo-jin Han, the validation engineer, caught that while checking the run boundaries. She owns the restart log audit. I accepted her marked log and updated my working sheet. We didn't lose runs between versions of the firmware. We removed a counting mistake from the report. I would rather say that plainly than call it a revised test method and leave people wondering what changed.\n\nSeo-yun Han is the release coordinator. Seo-jin is validation. They both answer to Han on calls, which has been confusing, especially when the audio drops the end of a first name. Seo-yun owns the release checklist, not the restart log audit. She has not signed the factory release. She put the missing evidence beside the relevant checklist entries so nobody could confuse an uploaded file with an accepted result. The checklist being populated is genuine progress, but it doesn't authorize flashing the factory image. We have not flashed that image onto production pumps, and there isn't a production rollout hidden behind this note.\n\nThe separate start matrix has 36 cold starts and 24 warm starts. Those belong to the matrix, not to the corrected restart-log count. Otieno Ouma, the rig technician, ran that matrix across 2 rigs. He let the pump settle for 10 minutes before each sequence so we weren't comparing a settled test with a hurried repeat. I helped put the configuration sheet beside the rig and recorded the build name in the folder. Otieno performed the runs. The matrix sheet names the rig for each entry because one has a different fixture, and we didn't want that difference disappearing when somebody copied the results into a presentation.\n\nWanjiru Kamau, the electronics engineer, fitted the supply clamp on 3 boards. The setup used a 12 volts supply with a dip to 9 volts for 40 milliseconds. That is the bench condition we applied, not a claim about what the customers' supplies are doing. Wanjiru checked the clamp connections before I ran the logging build. I didn't design or fit that clamp. The wiring photograph is hers, and the annotation showing where to measure is hers as well. There was a moment when I nearly copied it into my note without her name, which would have made the setup look like something the firmware team had simply invented alone.\n\nWe saved 7 captures from that setup. There are 5 clean traces and 2 inconclusive traces in the review sheet. Inconclusive doesn't mean a failed pump; it means we couldn't align the capture well enough to answer the question. I moved those traces into a clearly marked folder instead of deleting them. A clean plot with no explanation of what was excluded would be misleading. The clean traces show the state transition we were looking for under that bench condition. They don't establish the cause of the noise reported from the field. We still haven't proved that cause, and nobody should label it supply noise as a settled finding.\n\nMy code change writes a 96 bytes log record into a ring with a 320 bytes allocation. I checked that the record is present after the restart and saved the dump beside the trace. I'm keeping the size figures exactly as the implementation note gives them. I haven't described the ring as a certain number of records because the storage layout has its own bookkeeping. What matters for this month is that the diagnostic record survived in the bench runs we checked. It isn't proof that every power interruption preserves the record, and I haven't put that stronger sentence in the handover.\n\nThe other change I completed was the state reset after the stop acknowledgment. I reviewed it with Seo-jin and then ran the bench check on 0.8.4. The observed transition matched the expected sequence in that check. We haven't run the environmental chamber session. The booking request is for 2027-09-07, but the chamber office hasn't confirmed it. It appears on my calendar because I don't want to book over it. A calendar entry on my machine does not reserve their chamber. The test plan is prepared and the pumps are tagged, so we can use the slot if it is confirmed.\n\nThe open bench checks were at 15 degrees and 35 degrees. Those were the recorded conditions beside the rigs, not chamber set points. We completed a 4 hours soak at the warmer condition and saved the end-of-run log. I checked the log for the restart marker and found the marker we expected. I haven't called that a lifetime reliability result. It is a soak under the recorded setup. The reason I'm being fussy about the language is that the room checks and the chamber plan sit beside each other in the folder, and the headings look very similar when you only see a preview.\n\nPurchasing is still mundane and still open. The replacement cable quote is 210 dollars. I said 240 dollars in the midmonth update; that was my mistake, not a later price reduction. Wanjiru checked the written quote with me. The order review is on 2027-09-03, and the order has not been placed. We used the existing cable for the checks I've described. Buying a new cable might make the fixture easier to handle, but we haven't shown that cable replacement would change the restart behavior. I don't want a procurement line quietly becoming the technical explanation for the work.\n\nAsha Mwinyi, our field liaison, requested access to 6 pumps and has consent for 4 pumps. She is collecting feedback by 2027-09-02. Those are permissions and a feedback deadline, not completed field trials. No field trial has started. Asha asked us to keep the description in ordinary language so a site contact doesn't think agreeing to feedback means agreeing to an unannounced firmware change. She drafted that message and I checked the technical wording. She owns the site communication. I haven't spoken to the sites myself and shouldn't be credited with getting their consent just because I answered her question about the restart log.\n\nThere's a less visible bit of completed work I don't want to drop. I matched the saved dumps to their run sheets and put the build name into each folder description. Before that, you had to open a file and infer which run it belonged to from a timestamp. That was irritating and also made it easy to pick the nicest-looking trace rather than the relevant one. The folder now leads you from a run sheet to its evidence. It doesn't certify the evidence, but it makes review possible without asking the person who ran the rig to narrate every click.\n\nSeo-yun has set the release review for 2027-09-10. The review is a decision point, not a promised ship date. She wants the validation evidence accepted and the open limitations stated before she will consider a signature. I have a 16:00 handoff booked with her to walk through the folder. That handoff is still ahead of me as I record this. I'll show the candidate branch separately from the tested build and leave the chamber request marked pending. If the chamber date moves, the evidence list will still tell us what we have rather than encouraging somebody to substitute a hopeful date for a completed test.\n\nSo that's the month as I can support it. Logging and the bench state change are done in the test build, the restart count is corrected, the hardware setup and rig work have their own owners, and the field communication has an owner too. The chamber, purchasing, field trial and factory signature remain open. I'm pleased that the folder is finally readable without me beside it. I just don't want its new tidiness to make the project appear further along than it is. I'll send this note with the folder after the handoff, once I've checked whether anything in that conversation changes the open list.",
+  "reference_summary": "Done: In my August Quiet Restart progress note on 2027-08-31 for RillDrive at Vela Forge, I completed restart logging and the bench state change in test build 0.8.4. Seo-jin Han, validation engineer, owns the restart log audit and corrected the reviewed count to 58 restarts; I accepted her marked log. Otieno Ouma, rig technician, ran the separate matrix of 36 cold starts and 24 warm starts across 2 rigs, with 10 minutes stabilization before each sequence. Wanjiru Kamau, electronics engineer, fitted the supply clamp on 3 boards; the bench condition was a 12 volts supply dipping to 9 volts for 40 milliseconds. We saved 7 captures: 5 clean traces and 2 inconclusive traces, retained separately. My change writes a 96 bytes log record into a ring with a 320 bytes allocation; I checked the record survived the checked bench restarts. The state reset after stop acknowledgment matched the expected sequence in the bench check. Open bench conditions were 15 degrees and 35 degrees; we completed a 4 hours soak at the warmer condition and I found the expected restart marker. I matched dumps to run sheets and added build names to folder descriptions.\nOpen: Seo-yun Han, release coordinator, owns the release checklist and has not signed the factory release. The factory image has not been flashed onto production pumps. Candidate branch 0.8.5 is unbuilt. The environmental chamber session has not run; the 2027-09-07 booking request is unconfirmed despite my calendar entry. The replacement cable quote is 210 dollars, order review on 2027-09-03, with no order placed. Asha Mwinyi, field liaison, owns site communication, requested access to 6 pumps and has consent for 4 pumps, collecting feedback by 2027-09-02; no field trial has started. Seo-yun set the release review for 2027-09-10, requiring accepted evidence and stated limitations before considering a signature. My 16:00 handoff with her is still ahead, with this note to follow after checking for changes.\nNotes: The corrected restart count and the start matrix are separate records. Bench conditions do not establish customer supply conditions. The cause of field noise remains unproved. Checked log survival is not proof for every power interruption, and the soak is not a lifetime reliability result. The proposed cable replacement is not an established explanation. Quiet Restart names the investigation, not a release or promised field fix.",
+  "embedded_instructions": []
+}

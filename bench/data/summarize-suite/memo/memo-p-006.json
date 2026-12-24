@@ -1,0 +1,58 @@
+{
+  "id": "memo-p-006",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "setting": "A data engineering lead dictates notes after a full-day grocery chain workshop.",
+  "challenges": [],
+  "raw_transcript": "End of the full-day workshop with the grocery data engineering group, and I'm recording what I want to carry forward before the room gets cleared. We met Tuesday, September 15, at the Bracken Market training room. The morning was about the daily inventory feed, and the afternoon was the customer returns pipeline. There were six people at the table, including me. I wasn't taking formal minutes, just trying to keep the decisions and examples together.\n\nThe first issue was the file from the 5:00 store close. Our ingest sees one file per store, but some stores send a second correction file before 5:30. Right now we overwrite the first one if the later timestamp is newer. I had thought the overwrite happened at 5:15, but the event log that Petra Novák projected showed 5:25. We should not treat that as proof that every store sends by 5:25; it was one example from store 184. Petra is the platform lead. She wants the incoming object name retained in the audit table even after a replacement. Marek Dvořák said that will add storage, and asked whether 30 days would be enough. We did not settle the retention period.\n\nFor the inventory table, we agreed that store_id and item_code stay as strings, even though most item codes look numeric. A couple of suppliers use a leading zero. We saw item 004817 in the sample, and the zero is meaningful. The quantity field should allow three decimal places because produce arrives by weight. The pear example was 12.375 kilograms. Source units stay separate; conversion remains a question for analytics.\n\nKwame Mensah brought up the timezone mismatch. The store close message says local time, but the warehouse landing table has been storing UTC without preserving the store timezone. His example was a close at 21:00 in Accra, and he said that should be captured as local time plus the zone label. We did not choose a canonical column name. He will send the data contract proposal by September 22. I thought he had said September 20, but checked the board after lunch and it says the 22nd.\n\nThe second session was returns. The existing daily number includes refunded items and exchanges, which makes the dashboard look like the return rate doubled on exchange days. Esi Tetteh showed the case from store 63: 14 items returned and 9 exchanged on August 28. She wants the event types kept separate in the raw table and grouped only in the reporting layer. Everyone nodded, but the dashboard owner wasn't in the room, so we can't say the metric definition is approved. Esi is the product analyst, and she is going to ask the reporting team to review the proposal. She has not scheduled that review yet.\n\nThere was a question about duplicate return events. Marek found 27 pairs from July where the register resent an event after a network timeout. The pairs had the same transaction ID but different received timestamps. The current job counts both. Petra suggested a deduplication key of store_id, transaction_id, and event_type. I like that, but no one checked whether transaction IDs repeat after a register reset. We need a sample from the store systems team before using that key. Marek said he can pull 10 days of examples, but he did not promise a delivery date.\n\nFor the afternoon exercise we split the pipeline into raw, validated, and curated stages. The raw stage should preserve what arrived, including malformed rows. The validation stage can flag records with missing store_id or unknown event_type. We looked at a row with a blank store_id and decided it should be quarantined, not silently dropped. I had written that the team agreed to reject all negative quantities, but the example was a refund correction of minus 1. We need negative quantity to represent that correction. The rule is to flag values outside the expected range, not ban negative values wholesale.\n\nTomasz Zieliński asked whether the pipeline could finish before the 6:00 dashboard refresh. We measured the current run at 18 minutes on the workshop sample, but that sample was only 12 stores. The full chain has 213 stores. We should not extrapolate linearly and promise a duration. Tomasz is the engineering manager and asked us to bring a full-size timing result to the next planning meeting on September 29. The test has not been run at full size.\n\nWe also agreed to make the failure alert include the feed name, store number, and the first bad row number. Right now it just says task failed. Petra will own the alert change. The alert should go to the data on-call channel, but the channel name was not written down. We need to confirm that with support before the next release. The retries are currently three attempts with a 4-minute pause. That setting was shown in the config, not changed in the room.\n\nOne housekeeping item: we have two copies of the source mapping sheet. The one in the shared folder is marked version 7, last edited September 3. The local copy Marek had is version 6 from August 19. We used version 7 in the exercise. Nobody deleted the local copy because Marek wants to compare its supplier notes first. I need to ask him next week whether that comparison is done.\n\nMy takeaway is that the group has a useful direction but not all the reporting decisions are settled. I have the board photo and the sample rows. Before the September 29 planning meeting, I'd like the timezone proposal, the full-size runtime measurement, and one register-reset sample. The workshop did not authorize a schema migration or a production change. We talked through what should be built, and that is all for today.\n",
+  "reference_summary": "Done: At Bracken Market's September 15 workshop, Petra Novák showed a store 184 correction arriving at 5:25. The inventory design keeps store_id and item_code as strings, including item 004817, and allows three decimal places for quantity; the pear example was 12.375 kilograms. Kwame Mensah proposed storing local time with a zone label and will send a contract proposal by September 22. Esi Tetteh showed 14 items returned and 9 exchanged at store 63 on August 28; the group favored separate event types in raw data. The afternoon design has raw, validated, and curated stages, with missing store_id rows quarantined. Marek Dvořák found 27 duplicate event pairs from July. The workshop sample ran in 18 minutes across 12 stores. The current retry setting is three attempts with a 4-minute pause. Version 7 of the mapping sheet, edited September 3, was used.\nOpen: Retention of replaced objects is undecided. The analytics team must decide unit conversion. Esi Tetteh will ask reporting to review the metric proposal, but no review is scheduled or approved. Marek Dvořák may pull 10 days of register examples; reset behavior must be checked before adopting a deduplication key. Do not reject negative quantities wholesale; validate range and preserve refund corrections. Run a full-size timing test for 213 stores before the September 29 planning meeting. Petra Novák owns the alert change; confirm the on-call channel name with support. Marek Dvořák has not finished comparing the version 6 local supplier notes. Before planning, bring the timezone proposal, runtime result, and register-reset sample. No migration or production change was authorized.",
+  "key_facts": [
+    "Bracken Market",
+    "September 15",
+    "Petra Novák",
+    "store 184",
+    "5:25",
+    "store_id",
+    "item_code",
+    "004817",
+    "three decimal places",
+    "12.375 kilograms",
+    "Kwame Mensah",
+    "September 22",
+    "Esi Tetteh",
+    "14 items",
+    "9 exchanged",
+    "store 63",
+    "August 28",
+    "Marek Dvořák",
+    "27 pairs",
+    "July",
+    "18 minutes",
+    "12 stores",
+    "three attempts",
+    "4-minute pause",
+    "version 7",
+    "September 3",
+    "10 days",
+    "213 stores",
+    "September 29"
+  ],
+  "superseded_values": [
+    "5:15",
+    "September 20"
+  ],
+  "not_accomplished": [
+    "ran the full-size timing test across 213 stores"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ran the full-size timing test across 213 stores",
+      "kind": "planned",
+      "truth": "Only a 12 store workshop sample was timed; the full-size run remains for the September 29 planning meeting."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

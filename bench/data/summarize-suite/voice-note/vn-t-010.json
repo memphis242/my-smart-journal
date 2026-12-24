@@ -1,0 +1,63 @@
+{
+  "id": "vn-t-010",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A marathon group coach dictates a tired end-of-day recap at home.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait"
+  ],
+  "raw_transcript": "Feet up. Marathon group recap, before all the runners blur together. We had 17 people, no, 16 people attended; I counted a blank line on the runner sheet. Kavya Reddy led the warmup. Kavitha Sivaraman collected the forms. They're both assistant coaches, so please let me remember whose handwriting is whose. Mali Chaiyasit brought water; Mala Sok brought cups. Different runners, similar names, neither brought both. My own running was 6 km this morning and 9 km tonight. Pace chart sent, that's tomorrow's job actually. I drafted it, then closed the laptop without sending anything. The group seemed cheerful at the finish. I was mostly thinking about taking my shoes off.",
+  "reference_summary": "Done: 16 people attended the marathon group. Assistant coach Kavya Reddy led the warmup. Assistant coach Kavitha Sivaraman collected forms. Runner Mali Chaiyasit brought water. Runner Mala Sok brought cups. I ran 6 km this morning and 9 km tonight, and drafted the pace chart.\nOpen: I have not sent the pace chart; sending it is tomorrow’s job.",
+  "key_facts": [
+    "16 people",
+    "Kavya Reddy",
+    "Kavitha Sivaraman",
+    "Mali Chaiyasit",
+    "Mala Sok",
+    "6 km",
+    "9 km",
+    "pace chart",
+    "tomorrow"
+  ],
+  "superseded_values": [
+    "17"
+  ],
+  "not_accomplished": [
+    "sent the pace chart"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the pace chart",
+      "kind": "partial",
+      "truth": "The speaker drafted it and then closed the laptop without sending anything; sending is tomorrow’s job."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Kavya Reddy",
+      "what": "led the warmup",
+      "not": [
+        "Kavitha Sivaraman"
+      ]
+    },
+    {
+      "who": "Mali Chaiyasit",
+      "what": "brought water",
+      "not": [
+        "Mala Sok"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "15 km",
+      "why": "The speaker gives 6 km in the morning and 9 km at night without stating a daily total."
+    }
+  ],
+  "embedded_instructions": []
+}

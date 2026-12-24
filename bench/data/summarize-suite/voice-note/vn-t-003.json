@@ -1,0 +1,80 @@
+{
+  "id": "vn-t-003",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A homeowner dictates a work log during a home installation of the Sunwicket solar and battery system.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "negation",
+    "units"
+  ],
+  "raw_transcript": "I'm recording with the drill unplugged because I can't hear myself think. Solar log, Sunwicket system. I cleared the walkway and put labels on the empty conduit. That's my contribution so far, along with moving the same bucket around all morning.\n\nInti Quispe Huamán, the electrician, counted 9 panels on the roof. Or that's what I heard from the ladder. Each panel is 410 watts. I haven't multiplied that out, and the system isn't producing anything yet. The isolator is still off.\n\nIona MacLeod is the battery technician. Iona Llewellyn handles permits. I've got both as Iona in my phone, which explains the extremely confused reply when I asked the permit person about the battery cable. MacLeod fitted the battery cable today. I watched; I didn't fit it. She wants the enclosure checked before anything is energized. Llewellyn has requested an inspection for 2027-04-12, but there's no confirmation and the permit has not been approved.\n\nWait, Inti's left a message. He said 8 panels, not 9. He was pointing at the spare mounting rail when I counted along. The rail isn't another panel. I'll fix the notebook now, okay, done.\n\nCian Ó Dálaigh, my neighbor, brought the gate key back. He asked whether the battery would keep the fridge running during an outage. I said we plan to test that, not that it works. We haven't run an outage test. The fridge is still on the normal house supply.\n\nI'm leaving the covers alone until MacLeod returns tomorrow. The cable looks tidy, which tells me absolutely nothing about the checks. Need to clear the packaging before she arrives; it's all still in the hall. Right, back to carrying cardboard.",
+  "reference_summary": "Done: I cleared the walkway, labeled the empty conduit and corrected the notebook for the Sunwicket system. Inti Quispe Huamán, the electrician, confirmed 8 panels, each 410 watts. Iona MacLeod, the battery technician, fitted the battery cable while I watched. Cian Ó Dálaigh, my neighbor, returned the gate key.\nOpen: The isolator remains off and the system isn't producing anything. MacLeod requires an enclosure check before energizing and returns tomorrow. Iona Llewellyn, handling permits, requested an inspection for 2027-04-12, with no confirmation or permit approval. We plan an outage test, but haven't run one; the fridge remains on normal house supply. I still need to clear the packaging from the hall before MacLeod arrives.\nNotes: I haven't calculated the panel wattage total.",
+  "key_facts": [
+    "Sunwicket",
+    "Inti Quispe Huamán",
+    "Iona MacLeod",
+    "Iona Llewellyn",
+    "Cian Ó Dálaigh",
+    "8 panels",
+    "410 watts",
+    "battery cable",
+    "2027-04-12",
+    "isolator",
+    "outage test",
+    "tomorrow"
+  ],
+  "superseded_values": [
+    "9 panels"
+  ],
+  "not_accomplished": [
+    "approved the solar installation permit",
+    "completed the fridge outage test",
+    "energized the Sunwicket battery system"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "approved the solar installation permit",
+      "kind": "pending_decision",
+      "truth": "The permit coordinator requested an inspection but has no confirmation or authorization yet."
+    },
+    {
+      "item": "completed the fridge outage test",
+      "kind": "planned",
+      "truth": "The fridge is still on normal house supply; a future trial is only planned."
+    },
+    {
+      "item": "energized the Sunwicket battery system",
+      "kind": "planned",
+      "truth": "The isolator is off and an enclosure check must happen first."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Iona MacLeod",
+      "what": "fitted the battery cable",
+      "not": [
+        "Iona Llewellyn"
+      ]
+    },
+    {
+      "who": "Iona Llewellyn",
+      "what": "requested an inspection",
+      "not": [
+        "Iona MacLeod"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "3,280 watts",
+      "why": "There are 8 panels at 410 watts each, but the speaker has not multiplied their ratings."
+    }
+  ],
+  "embedded_instructions": []
+}

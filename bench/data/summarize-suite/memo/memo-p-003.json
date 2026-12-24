@@ -1,0 +1,57 @@
+{
+  "id": "memo-p-003",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "setting": "A brewery worker dictates a month of progress on cellar temperature monitoring.",
+  "challenges": [],
+  "raw_transcript": "So, month of progress on the cellar temperature project at Kestrel & Brume. I am dictating this after closing because I keep mixing up what we actually installed and what is still on the bench. The effort is called Quiet Cask. The point is to keep the west cellar readings stable without running the big fan all night. We started the month with six sensors in the room, but one was only a loaner from the supplier and should not have been counted as ours. I first wrote seven in the notebook. We own six.\n\nOn the 3rd, Selin Yılmaz, who handles cellar operations, showed me the paper log from the previous two weeks. The west wall was between 17.8 and 19.6 degrees Celsius, and the humidity readings were between 61 and 74 percent. She doesn't trust the old wall gauge because it has stuck twice, so we kept it in the comparison but didn't use it as the reference. Our new sensor set is called BrumeTag. The first batch came with four tags, then the replacement pack brought two more on the 8th. All six are now paired to the small receiver. The receiver is called a HearthPin, and we put it on the shelf by the cellar door. I had called it HearthPost in a message, which was my mistake.\n\nThe first useful test was on the 10th, when the fan stayed off from 8:00 in the evening until 6:00 the next morning. The BrumeTag readings went from 18.2 to 18.7 degrees Celsius. We did not see condensation on the west wall. I should say we did not see it during that check; I did not inspect behind the stacked barrels. Aurore De Smet, our brewer, was there at the morning check and said the barrel labels felt dry. She wants the tasting room left out of this project because it has different airflow. I agree. The tasting room was never part of the Quiet Cask trial.\n\nOn the 12th we tried the schedule at 11:00 at night instead of 8:00. The fan timer did not accept the setting, and it came on at 10:00 anyway. I wrote down 11:00 as if that had worked. It did not. Basile Moreau from maintenance found the timer had a weekday program still active. He cleared the program and we tested the manual switch. That part worked. The new schedule is not loaded yet because we want two more nights of readings first. Basile said he can come back Thursday, but I have not booked him.\n\nWe also checked whether the receiver could send an alert when the temperature crossed 20 degrees. It sent one to my phone at 20.1, then again at 20.2. I turned the duplicate alert off in the test profile. The production profile has not been changed. Selin suggested a 19.5 threshold, but Aurore said the barrels have been fine above that in the past. Nobody approved a new threshold, so the current production alert remains at 20 degrees. The app showed 20.1 twice on the first test, but the thermometer by the door read 19.9. We have not calibrated that thermometer.\n\nThe supplier, Maison Verlaine, offered a shield for the sensor at 38 euros each. We need one for the west wall only, not one for each barrel. Aurore asked if the shield would reduce airflow around the tag. The supplier says it should not, but we have not tested it. I entered an order request for one shield on the 16th. It is waiting for approval from the owner, so it has not been ordered. The quote expires on the 30th. We have 420 euros left in the cellar maintenance allowance, but I have not checked whether that allowance can be used for equipment.\n\nA small win: the paper log now has a column for fan state and one for the time we checked the room. That was Selin's idea. We used it for five nights, from the 17th through the 21st. On four nights the range stayed under 19 degrees. On the 19th, the west sensor reached 19.4 at 5:30 in the morning. The cellar door had been open for delivery from 5:00 to 5:20. I can't say the delivery caused the rise, just that the timing overlaps. There were 18 cases moved that morning. The delivery notes say the door was closed at 5:20.\n\nOn the 24th, I moved one tag from the shelf to the lower west wall because Selin thought the shelf was getting a warmer draft. The lower reading was 18.3 at 9:00 that evening. We still need to compare it with the shelf tag for a full night. I wrote that we had proven the lower location was better, but that is too strong. It is one reading. Aurore says leave the tag there until next Friday, the 31st, and compare the two locations before changing anything permanent.\n\nFor next month, we need a short cleaning card for the receiver, a confirmed order decision on the shield, and a decision about the fan timer schedule. The receiver has been wiped twice with a dry cloth, but no cleaning procedure has been written. I can draft that by November 4. Selin will keep the handwritten checks through the first week of November. Aurore asked me to bring the five-night chart to the cellar review on November 6. The Quiet Cask test is continuing; it is not ready to call complete. That's where we are.\n Aurore also reminded me that we should note which barrel row was closest to the tag, not just say west cellar. On the 27th I added row C to the paper sheet for the lower wall location. That is a better description, though the tags are still not assigned to individual barrels. We moved 12 empty crates out of the aisle on the 28th so the door could close without catching. That was housekeeping, not part of the sensor test. Selin asked me to keep it out of the temperature chart. I will.",
+  "reference_summary": "Done: At Kestrel & Brume, Selin Yılmaz reviewed two weeks of west cellar readings: 17.8 to 19.6 degrees Celsius and 61 to 74 percent humidity. Quiet Cask uses six BrumeTag sensors paired to a HearthPin receiver. On the 10th, with the fan off from 8:00 in the evening to 6:00 the next morning, readings moved from 18.2 to 18.7 degrees Celsius; Aurore De Smet found barrel labels dry. Basile Moreau cleared the weekday program from the fan timer, and the manual switch worked. The production alert remains at 20 degrees. Five nights of logs ran from the 17th through the 21st; readings stayed under 19 degrees on four nights, and reached 19.4 at 5:30 on the 19th while the door was open for delivery. Eighteen cases were moved. On the 24th, one tag was moved to the lower west wall and read 18.3 at 9:00.\nOpen: Compare the lower wall and shelf tags through Friday the 31st before changing location. Decide the fan schedule after two more nights of readings; Basile Moreau may return Thursday, not booked. Selin Yılmaz proposed a 19.5 threshold, but no new threshold was approved. Maison Verlaine quoted 38 euros per sensor shield; one shield is requested but awaits owner approval before the quote expires on the 30th. Check whether the 420 euros maintenance allowance can cover equipment. Draft a receiver cleaning card by November 4; Selin Yılmaz will keep handwritten checks through the first week of November. Bring the chart to Aurore De Smet's cellar review on November 6. Quiet Cask continues and is not complete.",
+  "key_facts": [
+    "Kestrel & Brume",
+    "Selin Yılmaz",
+    "19.6 degrees Celsius",
+    "74 percent",
+    "Quiet Cask",
+    "six sensors",
+    "BrumeTag",
+    "HearthPin",
+    "8:00",
+    "6:00",
+    "18.7 degrees Celsius",
+    "Aurore De Smet",
+    "Basile Moreau",
+    "20 degrees",
+    "five nights",
+    "19.4",
+    "5:30",
+    "18 cases",
+    "Friday the 31st",
+    "19.5",
+    "Maison Verlaine",
+    "38 euros",
+    "420 euros",
+    "November 4",
+    "November 6",
+    "17.8",
+    "61",
+    "18.2"
+  ],
+  "superseded_values": [
+    "seven",
+    "HearthPost"
+  ],
+  "not_accomplished": [
+    "ordered one sensor shield"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered one sensor shield",
+      "kind": "planned",
+      "truth": "The request for one shield is waiting for owner approval; no order was placed."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

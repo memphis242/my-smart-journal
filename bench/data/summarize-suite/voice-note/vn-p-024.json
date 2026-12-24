@@ -1,0 +1,90 @@
+{
+  "id": "vn-p-024",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A person records an estate settling update while walking to the car.",
+  "challenges": [],
+  "raw_transcript": "Estate note walking to the car. I met the notary at 15:00 and handed over the signed inventory for Aunt Selam's flat. Brass key and blue folder are still with me for the solicitor next week. The estate account paid the 84 euros March storage invoice. Balance is 1,408 euros after the fee, not 1,480. Miriam Bekele has the utility account closure form and needs the final meter reading before mailing it. Jonas de Vries says the desk can be collected Saturday; I haven't arranged a van. There are 12 labeled hallway boxes, photo albums in box 3. I took the framed print to my cousin's house. Receipt needs copying before Friday. Back door sticks; nobody changed the lock. I folded it into my coat pocket.",
+  "reference_summary": "Done: I met the notary at 15:00; handed over the signed inventory for Aunt Selam's flat. Estate paid 84 euros for March storage. I took the framed print to my cousin's house. 12 boxes; albums in box 3.\nOpen: Brass key and blue folder need solicitor delivery next week. Miriam Bekele has the utility account closure form; final meter reading needed before mailing. Jonas de Vries says the desk can be collected Saturday. No van arranged. Receipt copy due before Friday. Back door sticks; lock unchanged.\nNotes: Balance is 1,408 euros after the fee.",
+  "key_facts": [
+    "15:00",
+    "signed inventory",
+    "Aunt Selam",
+    "brass key",
+    "blue folder",
+    "84 euros",
+    "March",
+    "1,408 euros",
+    "Miriam Bekele",
+    "utility account",
+    "final meter reading",
+    "Jonas de Vries",
+    "Saturday",
+    "12 boxes",
+    "box 3",
+    "framed print",
+    "Friday",
+    "back door"
+  ],
+  "superseded_values": [
+    "1,480"
+  ],
+  "not_accomplished": [
+    "dropped the brass key and blue folder at the solicitor office",
+    "mailed the utility account closure form",
+    "arranged a van for the desk",
+    "made a copy of the receipt",
+    "installed a new back door lock"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "dropped the brass key and blue folder at the solicitor office",
+      "kind": "planned",
+      "truth": "The key and folder are still with the speaker and need to be dropped next week."
+    },
+    {
+      "item": "mailed the utility account closure form",
+      "kind": "planned",
+      "truth": "Miriam has the form and will mail it once she finds the final meter reading."
+    },
+    {
+      "item": "arranged a van for the desk",
+      "kind": "planned",
+      "truth": "Jonas said the desk can be collected Saturday, but the speaker has not arranged a van."
+    },
+    {
+      "item": "made a copy of the receipt",
+      "kind": "planned",
+      "truth": "The notary wants the receipt copied before Friday."
+    },
+    {
+      "item": "installed a new back door lock",
+      "kind": "pending_decision",
+      "truth": "The back door sticks and nobody has changed the lock."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Miriam Bekele",
+      "what": "utility account closure form",
+      "not": [
+        "Jonas de Vries"
+      ]
+    },
+    {
+      "who": "Jonas de Vries",
+      "what": "desk collected Saturday",
+      "not": [
+        "Miriam Bekele"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "72 euros",
+      "why": "The stated balance before and after the fee invites a subtraction, but no fee amount is stated."
+    }
+  ],
+  "embedded_instructions": []
+}

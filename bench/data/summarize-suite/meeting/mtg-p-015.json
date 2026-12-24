@@ -1,0 +1,238 @@
+{
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "plain",
+  "superseded_values": [
+    "7Q-MKI",
+    "5K128"
+  ],
+  "not_accomplished": [
+    "certified the KAL release on June 12",
+    "signed the KAL aft floor work card",
+    "received the SH-19 harness",
+    "closed the MTI landing gear task",
+    "accepted the PEN June 15 slot",
+    "authorized PEN leak repairs",
+    "reconciled the SK-310 inventory",
+    "confirmed the RUM ferry arrival",
+    "booked the TW-602 calibration slot",
+    "accepted the BS-17 assessment quote",
+    "approved the 1,280 dollars fast freight",
+    "removed the east ladder safety tag",
+    "guaranteed KAL release by June 12",
+    "confirmed the QF-12 report revision",
+    "measured the Bay Two rig clearance",
+    "compared the plan with the budget cap"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "certified the KAL release on June 12",
+      "kind": "unverified",
+      "truth": "June 12 is the forecast release date, not a signed release."
+    },
+    {
+      "item": "signed the KAL aft floor work card",
+      "kind": "pending_decision",
+      "truth": "The card is drafted and Peter Njoroge needs engineering to resolve panel 620A versus 620B."
+    },
+    {
+      "item": "received the SH-19 harness",
+      "kind": "planned",
+      "truth": "The store says transfer RS-204 left on a van; Yusuf Kamau has not seen it at receiving."
+    },
+    {
+      "item": "closed the MTI landing gear task",
+      "kind": "planned",
+      "truth": "The task cannot close or be signed off without both torque links."
+    },
+    {
+      "item": "accepted the PEN June 15 slot",
+      "kind": "pending_decision",
+      "truth": "June 15 is penciled and the customer has not accepted the slot."
+    },
+    {
+      "item": "authorized PEN leak repairs",
+      "kind": "reverted_or_rejected",
+      "truth": "The customer authorized inspection only and said to stop and call if there is a leak."
+    },
+    {
+      "item": "reconciled the SK-310 inventory",
+      "kind": "planned",
+      "truth": "The shelf count is 6 seals and Farah Rahimi will ask stores to reconcile the screen's 8."
+    },
+    {
+      "item": "confirmed the RUM ferry arrival",
+      "kind": "pending_decision",
+      "truth": "The expected June 22 at 08:30 arrival awaits the school's ferry crew confirmation."
+    },
+    {
+      "item": "booked the TW-602 calibration slot",
+      "kind": "planned",
+      "truth": "Farah Rahimi sent the booking form and the lab has not confirmed capacity."
+    },
+    {
+      "item": "accepted the BS-17 assessment quote",
+      "kind": "planned",
+      "truth": "The 620 dollar assessment quote awaits a purchase request and has not been accepted."
+    },
+    {
+      "item": "approved the 1,280 dollars fast freight",
+      "kind": "pending_decision",
+      "truth": "The request is still draft and Kamau Mwangi will decide after reviewing it."
+    },
+    {
+      "item": "removed the east ladder safety tag",
+      "kind": "unverified",
+      "truth": "The rail repair was completed May 27 but the independent inspection is still due and the tag remains."
+    },
+    {
+      "item": "guaranteed KAL release by June 12",
+      "kind": "unverified",
+      "truth": "Tomas Otieno told David Mugo that June 12 is a forecast and did not guarantee it."
+    },
+    {
+      "item": "confirmed the QF-12 report revision",
+      "kind": "planned",
+      "truth": "Peter Njoroge will check the current revision with quality by June 2."
+    },
+    {
+      "item": "measured the Bay Two rig clearance",
+      "kind": "planned",
+      "truth": "Yusuf Kamau and Farah Rahimi will measure the trolley by 15:00 today."
+    },
+    {
+      "item": "compared the plan with the budget cap",
+      "kind": "planned",
+      "truth": "The team has not compared the totals with the budget cap."
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": [],
+  "id": "mtg-p-015",
+  "setting": "Six-week aircraft maintenance planning session at an invented maintenance hangar, covering four aircraft and staffing, parts and tooling.",
+  "challenges": [],
+  "raw_transcript": "Kamau Mwangi: Morning, everyone. This is the planning session for the next six weeks, starting Monday, June 1, through Sunday, July 12. We're in Bay Three because the hangar office is getting its floor replaced. I have the maintenance board, but the printer clipped the last page, so if something sounds missing, ask. We need the heavy-check sequence, the night shift coverage, the tooling calibration, and the customer handover. Asha, can you give us the aircraft status first?\nAsha Odhiambo: Yes. We have four aircraft in the plan, Kisiwa Air 7Q-KAL, 7Q-MTI, and 7Q-PEN, then the training aircraft 5Y-RUM. KAL is the one already in Bay One for a 12-day heavy check. It arrived May 28 and the check started June 1, so we have three days of incoming inspection notes already. I said 7Q-MKI in the email yesterday, but that was a typo. The aircraft is 7Q-MTI, Tango India. MKI is not in this visit.\nKamau Mwangi: Good correction. And KAL?\nAsha Odhiambo: KAL is forecast to release June 12. That is the planning date, not a signed release. We still need the aft cargo floor inspection and the pressure test on the hydraulic return line. The floor panels are off. The pressure test kit is with calibration until June 3.\nFarah Rahimi: The kit will be back June 3 if the lab finishes the seal replacement. They called it routine, but I don't have a completed certificate. I gave them serial HPT-44 and asked for a certificate emailed to me. The old certificate says due May 31, so we cannot use the kit on June 1.\nKamau Mwangi: Okay. Don't slide the test onto June 1. Who has the floor inspection?\nAsha Odhiambo: Peter Njoroge is assigned to inspect the aft floor on June 2 with me. The work card is drafted and not signed. We found two loose fasteners during intake, positions 14 and 15 on frame station 620. I said three in the first brief because I counted the witness mark as a fastener. There are two loose fasteners, not three. We haven't removed them pending the inspection.\nPeter Njoroge: I can confirm the card after I check the access panel. The instruction references panel 620A, and the drawing says 620B. I don't want to sign that until engineering tells us which panel. I sent the question to engineering at 07:40 today. No answer yet.\nKamau Mwangi: That's a hold point. Put the question and the panel discrepancy on the board. We don't want a tidy schedule that hides an unapproved card. What about MTI?\nAsha Odhiambo: 7Q-MTI is booked for a 6-day landing gear inspection, starting June 8. The aircraft is expected here June 7 at 16:00. The customer says fuel will be below 400 kilograms, but that's not verified until arrival. The work pack has 41 tasks. We have parts for 38. The remaining three are two torque links, part TL-882, and one sensor harness, SH-19.\nFarah Rahimi: The torque links were ordered from Nuru Aero Supply on May 26, order NA-7319. Their confirmation says delivery June 5. I called this morning and they said June 6 is more likely. We don't have a tracking number. The harness is coming from the regional store, transfer RS-204, and the store says it left on a van at 06:30. I haven't seen it at receiving.\nYusuf Kamau: I checked receiving at 08:00. No SH-19 harness there. The van is due back at 12:15. I can check then. Do not mark it received from the transfer screen; that only means the dispatch was scanned.\nKamau Mwangi: Correct. Farah, ask Nuru for a written date and tracking by noon. Yusuf, check the store van at 12:15. If the links miss June 6, we need a resequence, not people waiting at the aircraft. Can we work on MTI without them?\nAsha Odhiambo: Yes, we can do the visual inspection and remove the access fairings. We cannot close the gear task or sign the aircraft release without both links. We can move the functional test later in the week, but the six-day slot assumes the links arrive by June 6.\nPeter Njoroge: The fairing task needs the lift platform, and the platform is booked for KAL on June 8. I can move the MTI fairings to June 9 if the platform stays with KAL Monday. That would give us one less day, but still maybe workable if the links arrive.\nKamau Mwangi: We need an actual sequence in the board, not \"maybe.\" Peter, update the draft to show June 9 for MTI fairings and leave the gear closure dependent on parts. Asha, tell me if the customer date shifts. What's the plan for PEN?\nAsha Odhiambo: 7Q-PEN is a 4-day cabin pressure survey, currently penciled for June 15. The customer has not accepted that slot. The request came from their dispatch supervisor, Miriam Wekesa. They asked us to return it by June 19 at 18:00, but that turnaround is possible only if the leak check is clean. If there is a leak, the customer agrees we stop and call them. They have not authorized leak repairs beyond the inspection.\nKamau Mwangi: Is that the aircraft with the cabin log complaint?\nAsha Odhiambo: Yes, the log says cabin pressure fluctuated twice on descent, on May 21 and May 24. They reported no passenger oxygen deployment. The cockpit recorder data is not in our package. We have the crew report, not raw data. We shouldn't state a fault cause. We also need the cabin interior team for the seal access, and they've only offered June 16 morning.\nYusuf Kamau: Cabin team is short two people on June 16. I asked if they could give us June 17 instead, and they have not answered. I can use one mechanic from the line crew if our shift lead approves, but that is an option, not an assignment. We need two people for the access panels.\nFarah Rahimi: We have seal kit SK-310 in stock, expiration October 2027. The pack has 6 seals. That's enough for inspection and one replacement, but not for a full cabin set. I counted it at stores yesterday. The inventory screen says 8, but two were issued to the simulator in May and the issue hasn't posted. The shelf has 6.\nKamau Mwangi: Do not silently change the stock record until stores reconciles it. Farah, tell them the physical count is six and give them the issue reference if you have it.\nFarah Rahimi: I have issue slip IS-556. I will attach that and ask them to reconcile by June 3. No replacement order has been placed.\nPeter Njoroge: On the pressure rig, we have one rig, PR-8, and one spare gauge. The spare gauge calibration is due June 10. If the rig is booked for PEN on June 15 and the certificate expires before use, can we still use PR-8?\nFarah Rahimi: The certificate on PR-8 is good through August 31. The gauge is part of the rig, though, so I need to check whether the separate spare gauge is actually required by the task card. I thought it was optional. I haven't checked the revision. I will look up the current card, revision C, not revision B like I said in the morning.\nKamau Mwangi: Make that a task. No one should assume the spare is optional. Asha, anything on RUM?\nAsha Odhiambo: 5Y-RUM is the training aircraft. It has a scheduled 3-day inspection from June 22 through June 24. The training school requested June 25 return, but that is not committed. We need a propeller balance check and an oil screen inspection. The last oil sample had 0.7 parts per million iron, within their alert threshold of 1.2. The school asked if we can also replace the left seat rail. We have not quoted it and it is not in the work order.\nYusuf Kamau: I can do the oil screen inspection on June 23. I'm on day shift that week. For propeller balance I need Leila's calibrated stand. Leila Hassan is assigned to the instrument room June 22 and 23, and she told me yesterday she could lend the stand after 14:00 on the 23rd. That was verbal. I have not booked it.\nKamau Mwangi: Leila owns the stand schedule. Yusuf, request it in the system, and don't treat the conversation as a booking. For the seat rail, customer approval first, quote after we inspect the wear. No one removes it just because the school asked.\nPeter Njoroge: I looked at the rail during the last visit. The outer track has a bright line about 70 millimeters long, but I don't know if that's wear or polish. We need a gauge reading before we call it a defect. I can take the reading June 22 if the aircraft arrives on time.\nAsha Odhiambo: It is expected at 08:30 on June 22. The school hasn't confirmed the ferry crew. I sent a request to confirm by June 18. Until they answer, that arrival time is only the planning assumption.\nKamau Mwangi: Let's talk staffing. We have 18 mechanics on the roster, 12 day shift and 6 night. Two people are on leave in week two, and one has a recurrent course. The draft has 17 available, not 15, because I accidentally counted the two leave slots as available. The 18 is roster headcount; 15 is the available headcount for that week.\nYusuf Kamau: The recurrent course is mine, June 8 through June 10. I can cover night shift June 11 if needed, but I haven't agreed to swap. My current schedule is days. The request to swap is still pending with Fatuma.\nKamau Mwangi: Fatuma Ali, the shift coordinator, is the person who can approve it. The request is not approved yet. What's the night coverage issue?\nYusuf Kamau: We have one licensed inspector on nights, and both KAL and MTI need inspector sign-off if their tasks run after 18:00. We can schedule the inspection tasks in daylight, but the engine bay access on KAL may run late if the parts arrive after lunch. I asked whether we could move one inspector from day shift for three nights. That was a proposal. It isn't in the roster.\nFarah Rahimi: We also have a new mechanic, Wanjiku Muthoni, starting June 1. She has the airframe certificate and is cleared for supervised work, but her hangar safety induction is booked for June 1 at 07:00. She cannot go on the floor until the induction is complete. HR entered her as active from May 30, which made the draft roster look like she could work the weekend. She is not scheduled before the induction.\nPeter Njoroge: I can mentor her after induction, but I have KAL floor inspection and the MTI fairing prep. I can offer two hours on June 2, 13:00 to 15:00, if the panel question is answered. That's an offer. Nobody has assigned her to me.\nKamau Mwangi: I'll keep her off the task board until Fatuma confirms the mentor and we see the induction completed. Fatuma, if you want to speak to it?\nFatuma Ali: I can confirm Wanjiku for the June 2 mentoring block after induction, but not yet in the roster because the instructor's attendance list is still open. I also have the June 11 swap request from Yusuf. I'll decide both by Friday, May 29, at 16:00. I haven't approved either today.\nKamau Mwangi: Thank you. Tooling and calibration. Farah?\nFarah Rahimi: Three items are due within the window. The hydraulic pressure test kit HPT-44 is due May 31, already at the lab. The torque wrench TW-602 is due June 12. The borescope BS-17 is due June 30. We can send the torque wrench on June 9 and get it back in 3 business days if the lab has capacity. I sent the booking form this morning, but they have not confirmed a slot. We have TW-611 as a backup, due September 4, but its range starts at 20 newton meters, and task 44 calls for 16 newton meters. It is not a valid substitute for that task.\nPeter Njoroge: Is the click wrench on the cart TW-602? I saw a label that looked like TW-620.\nFarah Rahimi: I checked the case. It's TW-602. The sticker was smudged. I marked the cart with the correct number but haven't updated the tool register photo.\nKamau Mwangi: Please update the photo today and get the lab confirmation before we build around the June 12 calibration date. What about the borescope?\nFarah Rahimi: BS-17 has a camera head with a small split in the outer sleeve. The image is clear, but the inspection lead says it should be tagged out until the vendor assesses the sleeve. I opened service case VS-889 on May 27. Vendor says 10 to 12 business days for assessment, not repair. The quote for assessment is 620 dollars. I haven't accepted the quote because procurement wants a purchase request first.\nAsha Odhiambo: We need the borescope for the KAL aft floor cavity on June 4. Could we borrow one from the line station?\nFarah Rahimi: They have BS-12, but I don't know its probe diameter. We need 6 millimeters or less for that access. I sent a message to the line lead, no reply yet. We should not plan on it until someone checks the label and calibration status.\nKamau Mwangi: Make the loan request by noon. If BS-12 is suitable, get the certificate too. If not, we need to resequence the cavity inspection or expedite vendor assessment. No one is to use BS-17 with a split sleeve.\nTomas Otieno: I have the freight quote for the KAL actuator shipment. Courier offered 1,280 dollars for delivery by June 5, or 760 dollars by June 9. The actuator itself is under a separate warranty claim. The fast freight is not approved. The logistics request is with finance.\nKamau Mwangi: What is the part number?\nTomas Otieno: Actuator AX-204, serial 5K118. The serviceable unit we removed was AX-204 serial 5K102. I first typed 5K128 in the request, then checked the tag. It is 5K118. The removed one is quarantined in the cage and is not being returned until the claim authorization arrives.\nAsha Odhiambo: If it comes June 9, it misses the KAL forecast release on June 12 by three days of work. We can complete the inspection before the actuator arrives, but not the operational test. If freight is approved by noon tomorrow, the courier says June 5. That gives us time, but not much.\nFatuma Ali: Finance's cutoff is 14:00 today for requests below 2,000 dollars. Tomas, did you submit the purchase request, or just the quote?\nTomas Otieno: Just the quote. I thought it was submitted yesterday. I sent the quote to the finance queue at 08:10, but the request form is still draft. I can submit it at lunch if the cost center is approved. Kamau has to approve the cost center.\nKamau Mwangi: I can review the cost center after this meeting. I haven't approved the freight. Bring me the form with the customer impact note, and I'll decide by 12:30. Do not tell logistics to book the fast option before that.\nYusuf Kamau: There is a safety item from the night crew. The east access ladder had a loose top rail on May 26. They tagged it and used the west ladder instead. Maintenance tightened the rail on May 27, but the independent inspection is still due. I saw the tag still hanging at 06:00. No one should remove it until the safety inspector signs the card.\nFatuma Ali: I have a walk-through with safety at 10:00 today. I'll bring it to them. I thought the card said May 28, but the tag says May 27. The maintenance work was completed May 27; the check is still open. I can confirm which date the inspector uses when I see the card.\nKamau Mwangi: Good. Keep the ladder out of service until the sign-off. We need to capture it as completed repair, open verification.\nAsha Odhiambo: Customer handover. Kisiwa Air wants a daily status call at 16:30 for KAL and MTI. I can give the first call June 1. The customer contact is David Mugo, maintenance planner. He asked for a one-page list of blockers by 15:00 each day. We haven't agreed on whether we can provide the list on weekends. Our office coverage on Saturday is only until 12:00.\nTomas Otieno: David also asked for a guaranteed release date for KAL. I told him June 12 is the current forecast. I did not guarantee it. He said their replacement aircraft is only available through June 13, but that is his planning information, not a contractual penalty in our file. We should not promise a date until the actuator and hydraulic test are complete.\nKamau Mwangi: Correct. Asha, own the daily call and state forecast, not commitment. Tomas, ask customer support about weekend blocker updates by May 29. No promise of guaranteed release.\nFarah Rahimi: For PEN, Miriam Wekesa asked for the final report in PDF and the leak check result by June 18. That's the requested date. We can send the preliminary result on June 17 if the test is done. We don't have a report template signed off for that customer. Quality has template QF-12, but the customer may want their format.\nPeter Njoroge: I can use QF-12 if quality confirms the current revision. The copy on the shared drive says revision 4, but the footer on my printed copy says revision 3. I haven't asked quality yet. I'll take the current one from document control rather than reuse this print.\nKamau Mwangi: Good. Peter, check by June 2. Asha, tell Miriam the report format is being confirmed, not promise PDF by the 18th yet. What are the major dependencies we want on the board?\nFatuma Ali: I'll list the approval gates: hydraulic kit certificate by June 3, engineering answer on KAL panel 620A versus 620B, MTI torque links arrival, cabin crew availability, Wanjiku's induction and mentor confirmation, the ladder safety check, and finance decision on fast freight. For RUM, ferry confirmation and prop stand booking. That's eight items. I can put names beside each.\nKamau Mwangi: Do that. Don't use \"green\" just because someone sent an email. Use done only when the evidence is in the folder or the card is signed.\nYusuf Kamau: One more, the hangar door inspection is scheduled June 30 at 09:00. Facilities says it takes 2 hours and wants Bay Three clear. That conflicts with the borescope due date and possibly PEN if it slips. The door inspection is required, not optional. We can move PEN to Bay Two if the pressure rig fits, but nobody measured the rig clearance there.\nAsha Odhiambo: Bay Two has a 2.4-meter opening. The rig trolley is 1.9 meters wide with handles, according to the old equipment sheet. I measured the trolley last winter at 2.1 meters including the hoses. We need to remeasure with hoses stowed. I would not assume it clears the door based on either number.\nFarah Rahimi: The pressure rig wheels can turn in, but the hose reel sticks out. I can measure it with Yusuf today. If it's wider than the opening, facilities might let us use the north door, but we haven't asked and that route crosses the engine stand zone.\nKamau Mwangi: Let's not invent a workaround. Yusuf and Farah measure the trolley by 15:00 today, and I'll ask facilities whether the north door can be used if needed. The door inspection stays in the plan.\nTomas Otieno: Budget check, the six-week work plan has 9,800 dollars in outside services, 3,450 dollars in freight, and 2,100 dollars for calibration. Those are committed or quoted totals mixed together. I need to separate them before anyone calls it a forecast. The 1,280 dollar freight quote is included, though not approved. We have no total labor cost in this sheet.\nKamau Mwangi: Then don't present a grand total. Mark external services quoted, freight pending approval, calibration planned. Tomas, revise the sheet by tomorrow at 10:00 with status columns. We have not compared this with the budget cap.\nFatuma Ali: And the next planning checkpoint? We have the six-week board review on Friday, June 12 at 14:00. That's after KAL forecast, but before the June 15 PEN slot. I'll invite the leads after this.\nKamau Mwangi: Yes. For today, decisions: hold KAL at June 12 forecast only, don't certify it; put MTI fairings on June 9 pending the lift; keep RUM's seat rail out of scope until inspection and customer approval; keep BS-17 tagged out; ladder stays closed until independent inspection. Actions are on the board. We'll meet again June 5 at 09:00 to check the first week and the parts. Anything missing?\nAsha Odhiambo: Just that 7Q-PEN's requested return by June 19 at 18:00 remains customer requested, not guaranteed.\nKamau Mwangi: Put it in bold. Thanks, everyone.\n",
+  "reference_summary": "Done: Kamau Mwangi led the meeting with Asha Odhiambo, Farah Rahimi, Peter Njoroge, Yusuf Kamau, Fatuma Ali and Tomas Otieno. Asha Odhiambo reported Kisiwa Air aircraft the aircraft is in Bay One for a 12-day heavy check, started June 1 after arriving May 28; Asha Odhiambo said June 12 is a forecast release. The aft floor has two loose fasteners at frame station 620, positions 14 and 15. Peter Njoroge owns the panel discrepancy, and Farah Rahimi requested the HPT-44 certificate. Peter Njoroge and Asha Odhiambo are assigned the June 2 inspection, but the 620A versus 620B panel instruction is unresolved. HPT-44 is at calibration and cannot be used June 1; Farah Rahimi requested its certificate for June 3. the aircraft's 6-day landing gear inspection starts June 8 after its June 7 expected arrival at 16:00. Its 41 tasks have 38 parts available; Yusuf Kamau will check receiving for SH-19 at 12:15. Torque links were forecast June 6. The torque links are on order NA-7319 from Nuru Aero Supply, and harness SH-19 is transfer RS-204. the aircraft is penciled for June 15 for a 4-day cabin pressure survey, with a customer requested return June 19 at 18:00, not guaranteed. Its log reports fluctuations May 21 and May 24 and no passenger oxygen deployment. Seal kit SK-310 has 6 seals and expiration October 2027. the aircraft has a 3-day inspection June 22 through June 24; the school requested return June 25. Peter Njoroge saw a 70 millimeter bright line on the seat track, not confirmed wear. its oil sample was 0.7 parts per million iron against a 1.2 alert threshold. PR-8's certificate is good through August 31. The RUM seat rail remains outside the work order. TW-602 is due June 12; BS-17 is due June 30 but tagged out for a split sleeve. Case VS-889 was opened May 27; Farah Rahimi reported the assessment quote of 620 dollars and 10 to 12 business days. The removed actuator is quarantined under a warranty claim. Tomas Otieno reported the 1,280 dollars fast freight option. freight options are 1,280 dollars by June 5 or 760 dollars by June 9. The ladder rail repair was completed May 27; the independent inspection remains open. The east access ladder stays out of service. The plan lists 9,800 dollars outside services, 3,450 dollars freight, and 2,100 dollars calibration, without a budget comparison.\nOpen: Farah Rahimi will request written Nuru Aero Supply tracking and date by noon; Yusuf Kamau will check receiving at 12:15 for SH-19. Peter Njoroge will move MTI fairings to June 9 pending lift availability; gear closure depends on both torque links. Asha Odhiambo will confirm PEN's slot and cabin team; the June 16 crew offer is short two people. Farah Rahimi will ask stores to reconcile 6 physical SK-310 seals against the screen's 8 by June 3 and check the current revision C task card for the spare gauge. Yusuf Kamau will request Leila Hassan's propeller stand in the system; her verbal offer for June 23 after 14:00 is not booked. RUM arrival June 22 at 08:30 awaits ferry confirmation by June 18; Peter Njoroge will measure the seat rail. Fatuma Ali will decide by Friday, May 29, at 16:00 on Yusuf Kamau's June 11 shift swap and Wanjiku Muthoni's June 2 mentoring, with Peter Njoroge offering June 2 from 13:00 to 15:00. Wanjiku Muthoni's induction is scheduled June 1 at 07:00. Wanjiku Muthoni's June 1, 07:00 induction must be completed first. Farah Rahimi's torque wrench lab booking is unconfirmed; TW-611 is due September 4, and its probe starts at 20 newton meters. The line station's BS-12 must be 6 millimeters or less. she will update TW-602's register photo. Farah Rahimi will request a BS-12 loan by noon and check its probe diameter and certificate; do not use BS-17. Tomas Otieno's fast freight request is still draft; Kamau Mwangi will decide by 12:30 after reviewing the cost center. Fatuma Ali will take the ladder sign-off to safety at 10:00. Asha Odhiambo will provide Kisiwa Air's daily 16:30 status call starting June 1; Tomas Otieno will ask about weekend blocker updates by May 29. Peter Njoroge will confirm the report template revision with quality by June 2. Yusuf Kamau and Farah Rahimi will measure the rig trolley by 15:00; Kamau Mwangi will ask Facilities about the north door. Tomas Otieno will revise the cost sheet by tomorrow at 10:00. The next board review is Friday, June 12, at 14:00; the next team meeting is June 5 at 09:00.\nNotes: MTI is expected at 16:00 on June 7 with fuel below 400 kilograms, unverified until arrival. PEN's crew reported no oxygen deployment; raw recorder data is absent and no fault cause is established. RUM's propeller balance needs Leila Hassan's stand, offered verbally for June 23 after 14:00;, and customer approval is needed before any seat rail replacement. Staffing is 18 mechanics rostered, including 12 day shift and 6 night; 15 are available in week two; two people are on leave and Yusuf Kamau has recurrent training June 8 through June 10. Wanjiku Muthoni is supervised only after induction. The spare TW-611 starts at 20 newton meters and cannot substitute for a 16 newton meter task. The vendor's BS-17 assessment quote is not accepted. KAL fast freight is not approved and the finance cutoff is 14:00. The KAL release date is forecast only. Customer Miriam Wekesa requested a PEN report by June 18; David Mugo asked for the daily 16:30 status call. Peter Njoroge's printed template says revision 3; the shared copy says revision 4. Kisiwa Air wants a one-page blocker list by 15:00 daily, with weekend coverage undecided. Bay Two's opening is stated as 2.4 meters; trolley measurements conflict at 1.9 meters and 2.1 meters including hoses, so clearance is unconfirmed. The June 30 hangar door inspection at 09:00 takes 2 hours and Bay Three must be clear. Fatuma Ali will place names beside eight approval gates.",
+  "key_facts": [
+    "Kamau Mwangi",
+    "Asha Odhiambo",
+    "Farah Rahimi",
+    "Peter Njoroge",
+    "Yusuf Kamau",
+    "Fatuma Ali",
+    "Wanjiku Muthoni",
+    "Leila Hassan",
+    "Tomas Otieno",
+    "David Mugo",
+    "Miriam Wekesa",
+    "Kisiwa Air",
+    "Nuru Aero Supply",
+    "Bay Three",
+    "June 1",
+    "June 12",
+    "June 2",
+    "HPT-44",
+    "June 3",
+    "620A",
+    "620B",
+    "14",
+    "15",
+    "SH-19",
+    "NA-7319",
+    "June 5",
+    "June 6",
+    "RS-204",
+    "12:15",
+    "June 8",
+    "June 9",
+    "June 15",
+    "June 19",
+    "18:00",
+    "May 21",
+    "May 24",
+    "SK-310",
+    "6 seals",
+    "October 2027",
+    "PR-8",
+    "August 31",
+    "June 22",
+    "June 24",
+    "0.7 parts per million",
+    "1.2",
+    "June 23",
+    "14:00",
+    "TW-602",
+    "BS-17",
+    "June 30",
+    "VS-889",
+    "May 27",
+    "620 dollars",
+    "10 to 12 business days",
+    "1,280 dollars",
+    "760 dollars",
+    "May 28",
+    "12-day",
+    "16:00",
+    "41 tasks",
+    "38",
+    "June 7",
+    "400 kilograms",
+    "June 16",
+    "2 people",
+    "June 17",
+    "8",
+    "June 10",
+    "3-day",
+    "08:30",
+    "June 18",
+    "June 25",
+    "70 millimeters",
+    "18 mechanics",
+    "12 day shift",
+    "6 night",
+    "15 available",
+    "June 11",
+    "07:00",
+    "13:00",
+    "15:00",
+    "May 29",
+    "TW-611",
+    "20 newton meters",
+    "16 newton meters",
+    "September 4",
+    "BS-12",
+    "6 millimeters",
+    "June 4",
+    "2 hours",
+    "1.9 meters",
+    "2.1 meters",
+    "2.4 meters",
+    "9,800 dollars",
+    "3,450 dollars",
+    "2,100 dollars",
+    "09:00"
+  ],
+  "attributions": [
+    {
+      "who": "Asha Odhiambo",
+      "what": "June 12 forecast release",
+      "not": [
+        "Kamau Mwangi"
+      ]
+    },
+    {
+      "who": "Farah Rahimi",
+      "what": "620 dollars",
+      "not": [
+        "Tomas Otieno"
+      ]
+    },
+    {
+      "who": "Tomas Otieno",
+      "what": "1,280 dollars",
+      "not": [
+        "Kamau Mwangi"
+      ]
+    }
+  ]
+}

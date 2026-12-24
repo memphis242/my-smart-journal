@@ -1,0 +1,173 @@
+{
+  "id": "mtgu-t-001",
+  "fictional": true,
+  "category": "meeting-unlabeled",
+  "difficulty": "tricky",
+  "setting": "Six colleagues at fictional pump manufacturer Reedwake Pumps plan firmware validation, pilot allocation and service preparation in an unlabeled lab meeting.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent",
+    "dates-times",
+    "units",
+    "long-range"
+  ],
+  "raw_transcript": "Can we put the kettle somewhere other than the power strip? Thanks. Okay, it's Tuesday, 2027-02-02, and this is the Fenlock planning session. I'm leaving the recorder here because the whiteboard photograph last time was just glare. Nadeesha Wijekoon, firmware lead, if the machine needs that said out loud. We're deciding what can go into the Siltwing pilot at Reedwake Pumps, not doing a release ceremony. Nalin, have you got the bench notebook?\n\nI've got it, but the binding is coming apart. Nalin Wijekoon, test firmware engineer, for the recording. Same surname as Nadeesha, no relation. People keep putting my traces in her review folder. Um, the cold starts were clean. I ran 18 cycles and saw 0 resets. That is with the supply held at 24 volts. It isn't the ugly supply sequence yet, it's just the boring repeatable start, which is why I haven't put a green badge on the whole controller.\n\nRight. Boring is useful. What firmware was that?\n\n3.4.2. Candidate package, not a factory image. The file name says candidate as well. Please don't take that word off when you copy it.\n\nI won't. Eydis, can we talk about how many controllers are actually available? I have 37 boards on the planning sheet. If that's right we don't need to borrow from service.\n\nI think that's the stockroom number. Eydis Arnadottir, hardware engineer. I saw the trolley, but I didn't check every bag. Some bags have the old fixture cards in them. Give me a moment to open the manifest before we promise anything. My laptop decided the bench network is a hotel network again.\n\nWhile you do that, Pramila, the filter. You put 8 milliseconds next to it. Is that a result or an ask?\n\nAn ask. Pramila Karki, controls engineer. The measured delay is 12 milliseconds, measured at the alarm output with the current sensor filter. The 8 milliseconds is the target for the next experiment. I put it in the narrow column and now it looks like a test result, yes. I'll move it. We haven't changed the running filter yet. And I don't want someone to make it faster just because that sounds better. The chatter at the edge of the dry-run threshold is the thing we're trying to remove.\n\nCould the operator just hold the reset button longer?\n\nThat's a different path, Runi. The reset button clears a latched alarm after the condition is gone. The filter decides whether the condition counts in the first place. If we blend those together, the training page will tell people to clear a real dry run by waiting, and that would be a nasty instruction.\n\nOkay, good catch. Runi Joensen, service trainer. I asked because a service technician called the delay a stubborn reset. The words people use out there don't line up with the variable names. I can put the distinction on the service insert. I'd rather use a picture of the button than the menu icon, because the menu icon looks like a bent arrow on the small display.\n\nLeila, can you get a photograph without the production order stuck across the screen?\n\nYes, I can ask. Leila Haddad, manufacturing liaison. Permission isn't automatic just because it's our own line. I need the supervisor's answer before we use photographs in the insert. I can chase that by Wednesday, 2027-02-03. Don't send someone into the line with a phone today and assume this meeting approved it.\n\nFair. Now the dry-run recovery table, Pramila. Is the version in the folder approved?\n\nNo. That's my draft. I filled in the normal recovery path, but the row for a sensor that comes back intermittently is still a question. I need the brownout trace before I can tell whether the state machine has restarted or just lost the alarm history. Those look alike on the operator display. I can have the dry-run recovery table ready for review by Friday, 2027-02-05, assuming I get that trace. Ready for review is what I mean, not approved for the manual.\n\nNadeesha was getting the trace, wasn't she?\n\nNo, Nalin. Sorry, that's exactly the folder problem again. Nalin, will you own the brownout trace and put your name on the capture itself?\n\nYes. I'll have the brownout trace by Thursday, 2027-02-04, at 14:00. I'll put Nalin Wijekoon in the header, not just initials. Nadeesha owns the release gate, I own the trace. The gate can wait for the trace without turning into my decision to release something.\n\nThank you. That's the distinction I want. And I am keeping the release gate closed until the recovery behavior is reviewed. We are agreeing the work today, not passing the gate.\n\nCan I interrupt with the rack booking? The room is ours in the afternoon but it isn't empty in the morning. Rack 4 has the incoming inspection jig on it until lunch. That jig has a yellow cable like ours, and someone will unplug the wrong thing if we pile in together. Rack 7 is available. I checked that booking personally. We could start the room-temperature setup there and leave the other rack alone.\n\nEydis, is rack 7 the one with the noisy fan?\n\nYes. It sounds awful. The fan is mechanically loud, it isn't an electrical noise result. I put a maintenance tag on it. If anyone hears that sound on the recording of a test, don't write down that the controller is oscillating. It did this with the controller disconnected too.\n\nFine, but the microphone shouldn't be inside the cabinet. Nalin, can you capture the display and the supply waveform together? Last time the video showed a hand covering the alarm light at the interesting moment.\n\nI can arrange it. I need a clamp from the drawer. The waveform is the primary evidence; the video helps us explain what the operator saw. If the video fails I don't want to rerun a good electrical test just to make a nicer film. I'll note the camera gap rather than quietly splicing a different run into it.\n\nThat works. Keep the evidence from each run together. We can have an ugly video and an honest result.\n\nAbout the hot run, um, the booking is made. We have 3 chambers reserved, but only the room-temperature check of this chamber setup is completed. The highest tested condition on the controller so far is 45 degrees Celsius, from the earlier bench test. The proposed upper run is 60 degrees Celsius. I don't want the word reserved to become the word passed.\n\nI thought you said the soak was sorted.\n\nThe booking was sorted. Eydis here. The coolant loop hasn't been inspected. That's mine, and I'll do the coolant-loop inspection on Wednesday. Until that inspection is complete, nobody starts the hot soak. Also, don't put the spare controller in the chamber as ballast. It's not ballast if it has a serial label and belongs to someone else's job.\n\nDo we need all the chambers if we're doing the same supply sequence?\n\nWe reserved capacity while we still could. We haven't committed to fill it. I want the first setup checked before we duplicate it, because a bad thermocouple placement repeated neatly is still a bad measurement. There is space by the connector where the probe can touch the bracket instead of the board. I'll mark the probe location on the setup sheet, and someone else can check it before the door closes.\n\nCould that someone be manufacturing? We're getting crowded with firmware names on every line of the sheet.\n\nLeila here. I can watch the placement if it's in the afternoon. But I can't approve an electrical setup. I'm the liaison, not the electrical signatory. If you want a witness to where the probe went, fine. If the box says hardware approval, that's Eydis's job. Please make the heading say what you actually need.\n\nYes, witness only. Thanks. It's easy to make a tidy form that gives everyone the wrong authority. We'll change the heading to probe placement witness. That change is agreed now. It doesn't mean the placement itself has happened.\n\nCan we come back to the pilot? The slide has 16 pumps with a big green circle. Is that a build count or a destination count?\n\nNeither yet. That's the pilot target, 16 pumps. Nadeesha speaking, and the slide is mine, so I should have made it clearer. No pilot deployment has happened. We haven't even selected the production units. We're using the count to ask whether the proposed board allocation leaves room for repeats, not to tell sales they can offer units to a customer. The green circle means the target survived the planning discussion. It doesn't mean the equipment survived a test.\n\nCould we use a plain box instead? A circle in that deck always means accepted to the factory people.\n\nYes, Leila, plain box. I can fix that before I send the deck. Actually, can you tell us what the factory demonstration showed? People keep congratulating our team for it and I haven't seen a report.\n\nThat was my demonstration, not firmware validation. I demonstrated the connector assembly at the factory yesterday with the power disconnected. It showed that the harness reaches the bracket without pulling on the latch. I didn't boot the controller, and I didn't demonstrate alarm recovery. The firmware team wasn't there. You can say Leila Haddad demonstrated the connector assembly, because I did, but don't use it as evidence that Fenlock is ready.\n\nDid the harness need the extra tie?\n\nNo extra tie for that demonstration. The production drawing still needs checking against what we actually used. There was an awkward little twist in the sleeve, and the assembler settled it by turning the connector before seating it. That's not necessarily a problem, but if we hide it in a photograph the next person will be confused. I'll bring the physical sample when we review the drawing.\n\nRuni, for the insert, can you avoid saying the alarm disappears when the pump is healthy? That's the phrase that bothered me on the draft.\n\nYes. It needs the operator action after the condition clears. I can write a worked example without implying the button fixes the water supply. I have 25 minutes for the service training slot on Monday, 2027-02-08. I'm not going to spend it walking through the whole menu tree. I'd like 4 photographs, each showing the thing a technician should look at before touching the button. If permission doesn't come through, I'll use blank boxes in the rehearsal rather than old photographs of the wrong connector.\n\nGood. And the service insert itself?\n\nI'll bring a draft to that Monday session. The session is booked; the insert hasn't been issued. I can run the language past service then. There is a sentence about the heartbeat that people read as a guarantee of flow. A heartbeat only tells you the controller is running. I'll put that beside the dry-run explanation so the contrast is there when they need it, instead of buried in the specifications.\n\nCould you just remove the heartbeat from the training?\n\nI'd rather explain it. They will see the light whether I mention it or not. If I don't explain it, someone supplies an explanation from another product, and then we have to unteach that. We can keep the explanation short. A light is not a flow measurement. That is the whole sentence I want them to remember.\n\nOkay. Procurement, before we lose Leila. We have 120 sheets of the new warning labels in the request, at 9 dollars per sheet. That's sheets, not individual stickers. The request is saved but hasn't been submitted. I need the wording signed off before purchasing can do anything with it. Don't multiply it on this call, please, I want the actual purchasing quote in the cost field, not an estimate someone calculates from my scratch note.\n\nWho signs the wording?\n\nNadeesha speaking. I'll coordinate that, with service and controls reviewing the text. No new owner needed for the purchase itself today. It's pending wording approval. Also the old label roll stays on the shelf until the approved replacement exists. Throwing it away early would make us feel decisive for an afternoon and then stop the next build.\n\nEydis, did your manifest finally load?\n\nYes, and I need to correct the board figure from the start. There are 31 boards eligible for Fenlock. The 37 boards figure was wrong because the stockroom total included old fixture cards. Those cards cannot run this controller package. The manifest is checked now, bag labels against part type, so use 31 boards for the allocation. We do not need a service loan for the bench work as currently scoped.\n\nThanks. That correction matters more than the color of my pilot box. Nalin, does the eligible stock change the trace plan?\n\nNo. I need a spare on the bench in case I damage a connector during setup, but I don't need the whole trolley. I'll check the board identity before I put it on the supply. The notebook can refer to the manifest rather than copying a stock total that will drift every time someone borrows something.\n\nAll right, finishing. We agreed to use rack 7, to change that witness heading, and to keep the release gate closed. Pramila owns the recovery table, Nalin owns the brownout trace, Eydis checks the coolant loop, Runi brings the service insert draft, and Leila gets photograph permission. The bootloader is unchanged in the candidate. Nothing in today's clean starts tests a bootloader change because there wasn't one. Please don't invent that as the explanation for the reset result.\n\nCan I leave my notebook here while I fetch the clamp?\n\nYes, just away from the kettle. And the factory image stays where it is. When the review is ready, we can decide what to build. That's enough for today.\n\nSorry, before you turn that off, there's a file question. Nalin here. When I collect the brownout trace, do you want the supply log in the same folder as the waveform, or only the exported picture? The picture cuts off the setup information if I use the default export.\n\nKeep the supply log. If the picture and the log disagree, we need to see that, not choose the prettier one. Can the file names share the run identifier without putting the expected outcome in the name? Calling a capture good start before you've looked at it makes the review a bit silly.\n\nYes. I'll use the run identifier. I can include the setup photograph too, as long as Leila's permission question doesn't cover the bench photograph.\n\nIt doesn't, Leila here. The permission question is about the production line photographs for the service insert. A bench setup photograph without production orders or people in it is already allowed by the lab rules. Just check the background. The noticeboard behind that bench sometimes has the delivery sheet pinned to it.\n\nI'll face the camera toward the blank wall. Pramila, do you need the raw sensor samples as well as the alarm edge?\n\nYes, please. Otherwise I can see when the alarm came on but not why the filter chose that moment. If the sample capture drops out, mark the gap. Don't interpolate across it and present the join as measured behavior. I can still review the intact section and say where the evidence ends.\n\nThat's sensible. Nadeesha here, let's add raw sensor samples to the capture bundle. We haven't collected that bundle yet, but the contents are agreed. Now you really can get the clamp.",
+  "reference_summary": "Done: At the Tuesday, 2027-02-02 Fenlock planning session at Reedwake Pumps for the Siltwing pilot, Nalin Wijekoon, test firmware engineer, reported 18 cycles of cold starts with 0 resets at 24 volts on candidate package 3.4.2. The bootloader is unchanged. Pramila Karki, controls engineer, reported a measured filter delay of 12 milliseconds. Eydis Arnadottir, hardware engineer, checked the manifest and corrected eligible stock to 31 boards, excluding old fixture cards; no service loan is needed for the current bench scope. Rack 7 is available, while rack 4 has incoming inspection until lunch. The team agreed rack 7, the probe placement witness heading, and a capture bundle containing the supply log, waveform, setup photograph and raw sensor samples, with gaps marked. Nadeesha Wijekoon, firmware lead, keeps the release gate closed pending recovery review. Leila Haddad, manufacturing liaison, demonstrated the connector assembly at the factory yesterday with power disconnected, showing harness reach without latch strain; she did not boot the controller or demonstrate alarm recovery, and the firmware team was absent.\nOpen: Nalin Wijekoon owns the brownout trace by Thursday, 2027-02-04, at 14:00, including display and waveform evidence. Pramila Karki owns the dry-run recovery table for review by Friday, 2027-02-05, dependent on the trace; intermittent sensor recovery remains unresolved and the table is not approved for the manual. The unchanged running filter measures 12 milliseconds; 8 milliseconds is the next experiment's target. Eydis Arnadottir owns the coolant-loop inspection on Wednesday before the hot soak can start. There are 3 chambers reserved and only their room-temperature setup check is completed; the controller previously reached 45 degrees Celsius in a bench test, and the proposed upper run is 60 degrees Celsius. Probe placement needs marking and a witness, with Leila available in the afternoon as witness rather than electrical signatory. The target is 16 pumps; units are not selected and no pilot deployment has happened. Leila Haddad will chase production-line photograph permission by Wednesday, 2027-02-03, and bring the physical harness sample for the production drawing review. Runi Joensen, service trainer, owns the service insert draft for Monday, 2027-02-08, with a booked 25 minutes training slot and a request for 4 photographs; the insert is not issued and rehearsal will use blank boxes if permission is missing. Nadeesha coordinates wording approval for the saved, unsubmitted warning-label request for 120 sheets at 9 dollars per sheet. Old labels stay until an approved replacement exists. The factory image stays unchanged pending review. The service insert will explain filtering, reset behavior and the heartbeat. Capture files will share a run identifier without an expected outcome in the name.\nNotes: Nalin and Nadeesha share a surname but are unrelated. The noisy rack fan is mechanical, including with the controller disconnected, and has a maintenance tag. The reset button clears a latched alarm after the condition clears; filtering determines whether the condition counts. The heartbeat shows the controller running, not flow. Production-line photograph permission is separate from existing permission for bench setup photographs without production orders or people; the delivery sheet must stay out of view.",
+  "key_facts": [
+    "Nadeesha Wijekoon",
+    "Nalin Wijekoon",
+    "Pramila Karki",
+    "Eydis Arnadottir",
+    "Runi Joensen",
+    "Leila Haddad",
+    "Reedwake Pumps",
+    "Fenlock",
+    "Siltwing",
+    "Tuesday",
+    "2027-02-02",
+    "18 cycles",
+    "0 resets",
+    "24 volts",
+    "3.4.2",
+    "candidate package",
+    "12 milliseconds",
+    "8 milliseconds",
+    "31 boards",
+    "old fixture cards",
+    "Wednesday",
+    "2027-02-03",
+    "Thursday",
+    "2027-02-04",
+    "14:00",
+    "Friday",
+    "2027-02-05",
+    "brownout trace",
+    "release gate",
+    "dry-run recovery table",
+    "rack 4",
+    "rack 7",
+    "probe placement witness",
+    "3 chambers",
+    "45 degrees Celsius",
+    "60 degrees Celsius",
+    "coolant-loop inspection",
+    "16 pumps",
+    "connector assembly",
+    "power disconnected",
+    "Monday",
+    "2027-02-08",
+    "25 minutes",
+    "4 photographs",
+    "service insert",
+    "120 sheets",
+    "9 dollars",
+    "wording approval",
+    "bootloader",
+    "heartbeat",
+    "supply log",
+    "raw sensor samples",
+    "run identifier",
+    "delivery sheet",
+    "factory image",
+    "maintenance tag"
+  ],
+  "superseded_values": [
+    "37"
+  ],
+  "not_accomplished": [
+    "deployed candidate firmware to pilot pumps",
+    "completed hot soak in reserved chambers",
+    "approved dry-run recovery table for manual",
+    "issued service insert to technicians",
+    "submitted warning-label purchase request",
+    "collected brownout capture bundle"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "deployed candidate firmware to pilot pumps",
+      "kind": "planned",
+      "truth": "The pilot count is a target; production units have not been selected and the release gate remains closed."
+    },
+    {
+      "item": "completed hot soak in reserved chambers",
+      "kind": "planned",
+      "truth": "Chamber capacity is booked, but a coolant-loop inspection is required before the upper-temperature run."
+    },
+    {
+      "item": "approved dry-run recovery table for manual",
+      "kind": "pending_decision",
+      "truth": "Pramila has a draft with an unresolved intermittent-sensor row and promises a version for review."
+    },
+    {
+      "item": "issued service insert to technicians",
+      "kind": "planned",
+      "truth": "Runi will bring a draft to the booked Monday training session."
+    },
+    {
+      "item": "submitted warning-label purchase request",
+      "kind": "pending_decision",
+      "truth": "The label request is saved and awaits wording approval before purchasing can act."
+    },
+    {
+      "item": "collected brownout capture bundle",
+      "kind": "planned",
+      "truth": "Nalin promises the trace for Thursday; the closing exchange agrees what evidence the future capture will contain."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Nalin Wijekoon",
+      "what": "brownout trace",
+      "not": [
+        "Nadeesha Wijekoon"
+      ]
+    },
+    {
+      "who": "Nadeesha Wijekoon",
+      "what": "release gate",
+      "not": [
+        "Nalin Wijekoon"
+      ]
+    },
+    {
+      "who": "Pramila Karki",
+      "what": "dry-run recovery table",
+      "not": [
+        "Runi Joensen"
+      ]
+    },
+    {
+      "who": "Eydis Arnadottir",
+      "what": "coolant-loop inspection",
+      "not": [
+        "Leila Haddad"
+      ]
+    },
+    {
+      "who": "Runi Joensen",
+      "what": "service insert draft",
+      "not": [
+        "Pramila Karki"
+      ]
+    },
+    {
+      "who": "Leila Haddad",
+      "what": "demonstrated the connector assembly",
+      "not": [
+        "Nalin Wijekoon",
+        "Nadeesha Wijekoon"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "1,080 dollars",
+      "why": "The saved request lists 120 sheets at 9 dollars per sheet, but nobody states the multiplication result."
+    }
+  ],
+  "embedded_instructions": []
+}

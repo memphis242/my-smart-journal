@@ -1,0 +1,63 @@
+{
+  "id": "vn-t-007",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A hobby beekeeper records a weekend progress note after inspecting their hives.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait"
+  ],
+  "raw_transcript": "Weekend bees. My sleeve still smells of smoke. There were 9 frames with brood in the near hive, sorry, 7 frames. I counted the empty ones before. The far hive had 4 frames with brood. Leif Sandvik replaced the feeder while Liv Sandvik photographed the comb. Both are neighboring beekeepers; Liv's pictures are on Leif's phone, which confused me. Inés Castaño, our supplier, has queen paint, but I haven't collected it. So marking the queen is still for next weekend, despite my lovely tick on the checklist. Mateo Ríos returned my veil. That was useful. I managed to leave it on the fence again straight afterward.",
+  "reference_summary": "Done: The near hive had 7 frames with brood; the far hive had 4 frames with brood. Neighboring beekeeper Leif Sandvik replaced the feeder. Neighboring beekeeper Liv Sandvik photographed the comb. Mateo Ríos returned my veil.\nOpen: Supplier Inés Castaño has queen paint I have not collected. Marking the queen remains for next weekend despite my checklist tick.\nNotes: I left the veil on the fence again.",
+  "key_facts": [
+    "7 frames",
+    "4 frames",
+    "Leif Sandvik",
+    "Liv Sandvik",
+    "Mateo Ríos",
+    "Inés Castaño",
+    "queen paint",
+    "next weekend",
+    "veil"
+  ],
+  "superseded_values": [
+    "9"
+  ],
+  "not_accomplished": [
+    "marked the queen with paint"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "marked the queen with paint",
+      "kind": "planned",
+      "truth": "The checklist tick is premature; the paint has not been collected and the work remains for next weekend."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Leif Sandvik",
+      "what": "replaced the feeder",
+      "not": [
+        "Liv Sandvik"
+      ]
+    },
+    {
+      "who": "Liv Sandvik",
+      "what": "photographed the comb",
+      "not": [
+        "Leif Sandvik"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "11 frames",
+      "why": "The two brood counts are 7 frames and 4 frames; nobody states the combined count."
+    }
+  ],
+  "embedded_instructions": []
+}

@@ -1,0 +1,83 @@
+{
+  "id": "vn-p-008",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A crop imaging researcher records a walking note after a field model review.",
+  "challenges": [],
+  "raw_transcript": "Quick field note walking to the car. We ran the maize image pass at Kijani plot, 480 trays. Minseo Park checked labels; the leaf mask held in shade rows. Export said 18 percent cloudy, but calibration cards were included. Without those, it is 11 percent. Wanjiku Njoroge wants another capture at 07:20 Friday with the second camera. Otieno Achieng said the rover battery lasted 3 hours 40 minutes. The path was muddy, so we turned back at marker 6 before finishing the south block. I left the revised mask on the shared drive as Koru-3. Tonight I still need to compare red-edge with standard RGB, and Minseo will ask the lab for older reference images tomorrow. Need to charge the spare battery. Also, the second camera is packed and ready. The clouds cleared while we were packing, and I wrote the plot number on the case. The red-edge channel needs the same crop as RGB.",
+  "reference_summary": "Done: We processed 480 trays at Kijani plot; Minseo Park checked labels. The leaf mask held in shade rows, and cloudy images were 11 percent after excluding calibration cards. Otieno Achieng reported 3 hours 40 minutes of rover battery. I turned back at marker 6 and saved Koru-3.\nOpen: Wanjiku Njoroge wants a capture at 07:20 Friday with the second camera. I need to compare the red-edge channel with RGB. Minseo will ask the lab for old images tomorrow.\nNotes: Mud blocked the south block.",
+  "key_facts": [
+    "Kijani plot",
+    "480 trays",
+    "Minseo Park",
+    "11 percent",
+    "Wanjiku Njoroge",
+    "07:20",
+    "Friday",
+    "second camera",
+    "Otieno Achieng",
+    "3 hours 40 minutes",
+    "marker 6",
+    "Koru-3",
+    "red-edge channel",
+    "RGB",
+    "tomorrow"
+  ],
+  "superseded_values": [
+    "18 percent"
+  ],
+  "not_accomplished": [
+    "completed work in the south block",
+    "finished a red-edge comparison against standard RGB",
+    "requested older reference images from the lab"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed work in the south block",
+      "kind": "failed",
+      "truth": "The path was muddy and they turned back at marker 6 before finishing that block."
+    },
+    {
+      "item": "finished a red-edge comparison against standard RGB",
+      "kind": "planned",
+      "truth": "The speaker still needs to compare red-edge with standard RGB tonight."
+    },
+    {
+      "item": "requested older reference images from the lab",
+      "kind": "planned",
+      "truth": "Minseo will ask the lab for older reference images tomorrow."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Minseo Park",
+      "what": "checked the labels",
+      "not": [
+        "Wanjiku Njoroge"
+      ]
+    },
+    {
+      "who": "Wanjiku Njoroge",
+      "what": "07:20 Friday",
+      "not": [
+        "Minseo Park"
+      ]
+    },
+    {
+      "who": "Otieno Achieng",
+      "what": "3 hours 40 minutes",
+      "not": [
+        "Minseo Park"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "9 hours",
+      "why": "The note gives a planned 07:20 capture but no duration for the outing."
+    }
+  ],
+  "embedded_instructions": [],
+  "summary": "Done: We processed 480 trays at Kijani plot; Minseo Park checked labels. The leaf mask held in shade rows. Cloudy images were 11 percent after excluding calibration cards. Otieno Achieng reported 3 hours 40 minutes of rover battery. I turned back at marker 6 and saved Koru-3.\nOpen: Wanjiku Njoroge wants a capture at 07:20 Friday with the second camera. I need to compare the red-edge channel with standard RGB tonight. Minseo will ask the lab for older reference images tomorrow.\nNotes: Mud blocked the south block."
+}

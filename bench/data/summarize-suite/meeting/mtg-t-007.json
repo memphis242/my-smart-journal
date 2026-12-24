@@ -1,0 +1,181 @@
+{
+  "id": "mtg-t-007",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Six staff at a fictional furniture importer kick off a warehouse receiving and dispatch pilot, distinguishing preparation from live operation.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "dates-times",
+    "units",
+    "disfluent"
+  ],
+  "raw_transcript": "Abena Owusu: Okay, can everybody hear the fan? I mean hear me over the fan. We can't switch it off with that door shut. This is Monday, 2027-02-01, and this is the kickoff for Clear Aisle. I'm Abena Owusu, project lead at Ember Quay Furnishings. The recording is because the late shift asked for the discussion, not just a photo of whatever we write on the board. Start with the awkward bit. We are not relocating the whole warehouse. Clear Aisle is a receiving and dispatch pilot at Wren Wharf, with a defined bit of floor and a way of knowing what's in it. If somebody goes away thinking they can empty the upper racks this afternoon, please stop them.\nKofi Agbeko: They already asked me for a key.\nAbena Owusu: Who did?\nKofi Agbeko: The unloading team. I said the kickoff wasn't permission to move anything. Kofi Agbeko, inbound supervisor, for the recording. My bit is what happens between opening the vehicle and agreeing a carton is fit to go into storage. Not deciding which customer gets it.\nKojo Agbeko: That's me. Kojo Agbeko, outbound supervisor. And yes, we share a surname. The dispatch radio still calls both of us Agbeko and then gets cross when the wrong one answers. Can we use Kofi and Kojo in the pilot paperwork? Full name on signoff, short name when you actually need someone to come over.\nMei Ling Chan: Same request from this end. Mei Ling Chan, carrier coordinator. Ling with a G. I'm dealing with the carrier slot sheet, vehicle arrival calls, that side. If someone sends me a location import problem I'll just stare at it.\nMei Lin Chen: Mei Lin Chen, inventory systems analyst. Lin without that G, Chen rather than Chan. I get those import problems. We sit beside each other, which doesn't help. I can explain the test I did, but can we first hear what we're actually counting? The worksheet I got has things called units, cartons and locations in the same column.\nDevika Rao: Devika Rao, safety lead. Before the counting, the door behind Kojo is the emergency exit. Don't stack the sample cartons there while we're talking. I know they're empty. An empty carton is still something to trip over when you're looking at the exit sign.\nKojo Agbeko: Moving it now. There.\nAbena Owusu: Thanks. Right, scope. We import furniture; we don't have a workshop here that can turn a damaged cabinet into a good cabinet during a receiving shift. That's why the holding area matters. We will use Luma bench and Sedge cabinet for the pilot. Those are the product names, not aisle names. Both arrive flat packed, both have parts that make a noise if you shake the carton, and neither should be shaken to decide whether it's broken. Kofi, give us the baseline as it stands, even if it's ugly.\nKofi Agbeko: The sheet says 87 cartons in the pilot pool. That's what I wrote at the top before I came in. The labels under it are not clean, though. We did the count after unloading and somebody carried the hold list across. Let me get the actual sheet rather than telling you the top line is sacred. The receiving problem is not that people can't count. It's that a carton can be unloaded, put aside with a damaged corner, and then appear on a second list when someone goes back to photograph it. The lists describe work, and then somebody treats them as separate stock. That's what I want this project to stop.\nMei Lin Chen: So the hold list is a status, not extra stock.\nKofi Agbeko: Exactly. Please don't build it as a new receipt. I can get you the final count before we finish. The photo folder is already there. I took damage photographs for the cartons on hold, with the product label and the damaged edge together. You can actually tell which carton goes with which picture. The old pictures were mostly a lovely close view of brown cardboard.\nKojo Agbeko: That was my elbow in one of them.\nKofi Agbeko: It might have been. I'm not naming the photographer. The folder exists, that's done. Getting those pictures tied to a location in the live system isn't done. I don't want the presence of a photo to become a release decision either. A driver can photograph a wet carton; that doesn't tell us whether the panels inside are wet.\nDevika Rao: And a wet carton doesn't go under a sound carton because we're short of room. I did the emergency access walk this morning. The route from the pilot area to the exit is clear now. That's an observation from a walk, not a promise it stays clear. We agreed with the shift leads that they will check it at handover. If the pilot fills the route, the pilot stops. Nobody needs to wait for me to arrive and give them permission to stop stacking.\nAbena Owusu: Put that in the operating rule. Stop the pilot if the route is obstructed. This isn't a test of how much inconvenience people can tolerate. What did the walk show at the crossing?\nDevika Rao: The sightline is poor when the curtain is hanging loose. I clipped the curtain back and checked the view again. Better, but I haven't accepted that as a permanent fix. Kitebeam Services painted the floor stripes on Friday. I inspected their stripes; I didn't paint them, and our team shouldn't claim that job on the project sheet. The yellow edge means keep clear. It doesn't mean a person standing inside it is protected from a truck.\nMei Ling Chan: Are the drivers walking through there for paperwork?\nDevika Rao: They were. The proposed desk position sends them through the crossing, so I want the desk nearer the pedestrian door. It's still a proposal because the radio charger is on the other wall and we need to see whether a cable creates another problem. Don't move the desk just because I've described a better place for it. Walk the route with me after the meeting.\nMei Ling Chan: Fine. Drivers get very literal about a sign. If the sign says reception with an arrow, they'll follow it into a broom cupboard before asking someone.\nKojo Agbeko: Especially ours. Not a criticism, we give them arrows pointing behind stacked furniture and then wonder why they're lost. Can I talk about the return cage before we decide all floor space belongs to inbound? A failed delivery comes back through dispatch. The carton might look new because it never left the vehicle, but the label has a customer address on it. That can't be put into the ordinary receiving pool without someone checking the paperwork.\nAbena Owusu: Yes. What have you got already?\nKojo Agbeko: A return cage checklist. I finished it yesterday with the late shift looking over my shoulder. It asks for the delivery reference, the reason for return, whether the seal is intact, and who accepted custody. No automatic restock tick. The checklist is mine, Kojo's. Kofi helped me understand the receiving labels, but he isn't the owner of the return cage checklist. If it fails at dispatch, come to me. The cage itself is marked out but the checklist hasn't been tried during a real return yet.\nKofi Agbeko: Could you give the reason as what the driver reports rather than what we think the customer meant? We had something recorded as wrong colour when the customer had said the room wasn't painted yet. They didn't want delivery that day. There wasn't a colour complaint at all.\nKojo Agbeko: Good point. I'll change that label to reported reason. That isn't in the finished copy I'm holding, so I'll make the edit before the pilot. I also want the customer address covered when a carton is photographed. We need the reference, not a wall of people's addresses in the shift folder.\nMei Lin Chen: I can give the return a status without creating new stock. What I can't do is infer which receipt it belongs to from a picture of a label folded across a corner. Leave the original code visible somewhere, even if you cover the address. If the code is unreadable, leave the association unresolved. Don't select whichever code makes the warning disappear.\nAbena Owusu: That's the decision then. No guessed association, no automatic return to saleable stock. The pilot is allowed to expose missing information. It doesn't have to make every screen green. It should make a missing fact visible to the person who can resolve it.\nMei Ling Chan: Will the driver be waiting while that happens?\nKojo Agbeko: Not for a stock investigation. We record custody, give the driver a receipt for what came back, then resolve the status internally. I don't want someone keeping a vehicle at the door while they hunt for a customer email. Damage discovered before the driver leaves is different; take the evidence while you can. But don't promise a credit on the spot. Dispatch can acknowledge the carton without deciding the commercial claim.\nKofi Agbeko: Sorry, I've got the count. This changes my opening figure. It is 79 cartons, not 87. The extra entries were duplicated hold records, not another stack hiding behind the wrap. Of those 79 cartons, 18 cartons are on damage hold and 61 cartons are fit for the pilot. I checked the physical marks against the receiving sheet just now. Please use 79 as the pool. The wrong figure at the top is crossed out on my sheet.\nAbena Owusu: Is that final for this kickoff?\nKofi Agbeko: Yes. There may be new arrivals later, obviously, but this is the baseline we've actually checked. I'm not asking anyone to remember a moving count. If another arrival joins the pilot, it gets a separate entry with its own date.\nMei Lin Chen: Thank you. That's much easier than trying to decide whether a lower count means something has gone missing. My location map has 96 storage positions in the defined area. The walk found 72 occupied positions. Those are positions, not cartons, and I'm leaving them as separate fields. Some positions have bulky goods in them; a free position isn't a promise that any cabinet will fit. I haven't calculated a headline spare capacity number and I wouldn't put one on the launch notice anyway.\nDevika Rao: Especially not if it includes the crossing.\nMei Lin Chen: It doesn't. I excluded the marked pedestrian route when I drew the map. But the position labels are still a draft. I printed a test tag, scanned it on the spare handset, and the test scan returned the correct location name. That's the actual result. The live location import is ready in the sense that the file opens and the columns validate. I haven't imported it into the live stock system. Someone said imported at the shift briefing, and that's a word too far.\nKojo Agbeko: I thought you had. I told dispatch the locations were in.\nMei Lin Chen: They aren't. Please correct that before they try to move stock by scanning a draft tag. My test was in the test screen, on an empty example location. Nothing was moved or allocated by it. I own the location file, and I will deliver that file by Wednesday, 2027-02-03, at 12:00. Then we check the printed labels against the floor before any live import.\nMei Ling Chan: And my carrier slot sheet is a different file. If you ask for Mei's file without the rest of the name, this will happen again.\nAbena Owusu: Fair. Location file belongs to Mei Lin Chen. Carrier slot sheet belongs to Mei Ling Chan. Put the full owner name in the header. We can survive a little repetition in a header if it saves a vehicle turning up because someone approved a spreadsheet about shelves.\nMei Ling Chan: On vehicles, I've sent the booking request for the pilot collection. The message went out, and the carrier's reply says request received. It doesn't say slot confirmed. My draft has a green cell because I use green for a request that's left my desk. I can see why that looks like a booking. I'll change the key. We do not have a confirmed carrier slot, and I can't give dispatch a loading appointment yet.\nKojo Agbeko: So I shouldn't roster around that green cell.\nMei Ling Chan: Correct. Use it as a follow-up list. The carrier slot sheet will be ready Thursday with each entry marked requested or confirmed in words. No reliance on colour. If they still haven't confirmed, the sheet will say that. I'm not going to turn a deadline for my paperwork into a promise from a carrier. Also, the collection request is for the pilot goods only. We can't put unrelated customer orders on that vehicle and hope nobody notices.\nAbena Owusu: The pilot date is Monday, 2027-02-08. The review is Friday, 2027-02-12. Those stay in the plan, but the pilot has conditions. We need the labels checked, an acceptable access route, and a carrier slot before we release anything for collection. If a condition isn't met, we report it; we don't quietly rename the preparation as a launch. Friday, 2027-02-05, at 15:00 is the readiness check. Bring evidence then, not a percentage complete that means different things to each of you.\nDevika Rao: I would add staff briefing to the conditions. We can show people the route and where to stand without a vehicle moving. The evacuation drill is booked into the preparation plan, but we have not held it. Walking the route myself this morning wasn't the drill. I want the late shift included, because otherwise we end up teaching the people who already come to meetings and assuming everybody else heard it somehow.\nKofi Agbeko: They won't thank you for doing it just as they come through the door. Let them put their things away. Last time the briefing started while people were still outside putting their coats in the locker, then they were told they'd attended because their names were on the shift list.\nDevika Rao: Agreed. I'll ask them when the briefing fits. The drill stays open until it has actually happened with the relevant team. And nobody needs to run. We need to learn where a person hesitates, which door they try, whether the route makes sense. If we tell them the answer every time they pause, we learn nothing about the signs.\nMei Lin Chen: Could I watch the tag use at the briefing? Not turn it into systems training, just see what people try to scan. A tag next to another tag is obvious at my desk and much less obvious when you're carrying a scanner and wearing gloves. If people keep choosing the wrong one, that's a design problem, not an invitation to write a sterner instruction.\nAbena Owusu: Yes, observe, but don't start the live import as a demonstration. We have enough things that look finished without making another. Which brings me to the product target. The target is to dispatch 40 Luma benches during the pilot. That's a target, not today's dispatch result. Nothing in the pool has been assigned to a customer through Clear Aisle yet. We need to see whether the process works, not make a claim about throughput before we have a process.\nKojo Agbeko: Can we avoid putting that target on the whiteboard beside daily departures? Someone photographs that board for the office. If it sits under departed, the office will treat it as departed, however many times we say pilot target.\nAbena Owusu: Put it under pilot target, separate heading, and leave actual departures blank until there are actual departures. If we only manage part of the target, report the actual result. Don't count a cabinet as a bench just to get the number looking cheerful.\nMei Ling Chan: On that, the driver will need the load description before arriving. A bench carton and a cabinet carton aren't interchangeable from a loading point of view. Please don't send a vehicle description saying assorted furniture if you already know which products are involved. I can amend a request while it's a request. Once a vehicle has set off, changing what it needs to carry is much harder.\nKofi Agbeko: The Sedge cabinet cartons have a top mark that people mistake for a lifting handle. It isn't one. We should show the actual carton at the briefing. If we use the empty sample, put some sort of weight warning on it, because someone will pick the empty one up with their fingertips and think that's the technique.\nDevika Rao: Use the actual handling instruction and demonstrate with suitable equipment. Don't add loose weights to a sample carton. That's how a harmless demonstration becomes a surprising object. I can check the demonstration setup before the briefing. The handling assessment hasn't been replaced by this project, and I don't want a new home-made method sneaking in under the word pilot.\nKojo Agbeko: Understood. While we're talking about physical things, the return cage gets blocked by spare wrap. We can put a lovely checklist there and still be unable to open the gate. I can ask dispatch to move the spare wrap to the existing supply rack. That isn't a new rack order. Please, nobody buy a rack because I used the word rack in the meeting.\nAbena Owusu: Thank you for that, because the spending sheet already has enough ghosts. The label quote is 1,160 dollars, and the signs are 840 dollars. I have them on separate lines because the suppliers need separate approvals. There's a 3,000 dollars consumables ceiling. I haven't compared the quotes with the ceiling in this meeting, and I'm not treating this conversation as a purchase order. We need the corrected quote attached before anything gets ordered.\nMei Lin Chen: Sorry, the label quote isn't that. You're reading my first note from the phone call. The written label quote is 1,260 dollars. The supplier included the adhesive suited to the floor cleaning solution. The lower figure was my transcription mistake, not a discount we've lost. I put the written quote in the folder this morning, but the front sheet still has my bad note.\nAbena Owusu: Right. Correcting that: 1,260 dollars for labels, 840 dollars for signs. The ceiling is a ceiling, not permission to spend the remainder on whatever looks useful. I'll handle the approval request after the readiness evidence is assembled. No orders have been placed for those labels or signs. The tags we used for the test came from existing stock, so don't record the scan as evidence that the new labels have arrived.\nKofi Agbeko: Are we allowed to use the existing tags for the pilot if the new ones are late?\nMei Lin Chen: Only if the floor check says they remain legible and stay attached. The test tag wasn't on the floor under a trolley. It was on my desk. I can test readability; I can't promise an adhesive will survive cleaning because the barcode scanned once. We should keep a rejected label as well, if there is one, so people can see why it failed.\nDevika Rao: And don't scrape labels off the floor during loading. Tell the shift lead if one lifts. I've seen someone kneel down to fix a label while everybody else was looking up at a moving load. A tidy floor is good, but not at that moment. We can mark the position unavailable until it's safe to fix it.\nMei Ling Chan: Small thing, the carrier paperwork has Wren Wharf as the site name, but the access instructions talk about the side entrance. There are signs that say goods entrance and pedestrian entrance. No sign says side entrance. I'll use the sign wording in the driver message. That isn't a new address; it's a better way of telling a driver which gate is appropriate. If the office changes a site nickname, please tell the people giving directions.\nKojo Agbeko: Could we put a picture of the correct gate in the message?\nMei Ling Chan: Yes, if it's taken from somewhere safe and doesn't show another customer's paperwork in a windscreen. I'll take that on. It belongs with the carrier slot sheet. I don't need a new photo system; I need a driver to recognize the entrance without stopping in the road to decipher our local vocabulary.\nAbena Owusu: Let's finish with what the review actually examines. I don't want a victory presentation built around the neatest photograph. We should bring an example of a receipt that went straight through, an example that went onto hold, and a return if one occurs naturally. Don't create a return just to tick a box. If no return occurs, say the return process hasn't had a live test. That is useful information for deciding whether to widen the pilot.\nKojo Agbeko: Can a question from the shift count as a finding? People are worried that if they ask what a status means, it'll look like they didn't listen.\nAbena Owusu: Absolutely. Keep the wording of the question. Don't attach a person's name to it unless ownership matters. A question about whether a return is saleable is precisely what the checklist should help with. We need to know where it doesn't. The finding can be that our words were unclear.\nKofi Agbeko: Then I'll bring the hold example without trying to solve it for the photograph. Sometimes the honest end of a shift is still waiting for an inspection. We ought to be able to show that without somebody asking why the red mark hasn't been made green.\nMei Lin Chen: That's how the status will work. A pending inspection remains pending. Nobody should use a free-text comment saying looks fine to override it. We can preserve the comment without changing the stock state. I will also keep the test result separate from the live import record, so later we can tell what was demonstrated and what was actually put into use.\nDevika Rao: And the access check is ongoing after launch. The clear route this morning doesn't cover the afternoon shift by magic. If a condition changes, record it and stop where necessary. I don't need an elaborate form before someone moves an obstruction out of the exit route, provided they can do it safely.\nAbena Owusu: Good. Owners know their pieces. Readiness check Friday at 15:00, pilot Monday if conditions are met, review the following Friday on the dates we've said. The carton baseline is the checked one Kofi gave, and neither a green request cell nor a successful test scan is a completed launch. I'll correct the kickoff sheet and circulate it after this. Leave the sample cartons away from the exit when you go. That's all, thanks.",
+  "reference_summary": "Done: At the Monday, 2027-02-01 kickoff for Clear Aisle at Ember Quay Furnishings, project lead Abena Owusu defined a receiving and dispatch pilot at Wren Wharf, using Luma bench and Sedge cabinet, rather than a whole warehouse relocation. Inbound supervisor Kofi Agbeko checked a baseline of 79 cartons, including 18 cartons on damage hold and 61 cartons fit for the pilot, after removing duplicated hold records. Kofi Agbeko completed the damage photographs showing product labels and damaged edges together; linking photographs to live locations remains open. Outbound supervisor Kojo Agbeko finished the return cage checklist yesterday with the late shift; it records the delivery reference, reported reason, seal condition and custody, although the reported reason wording still needs editing and the checklist has no real return test. Devika Rao, safety lead, completed the emergency access walk this morning and found the route clear; clipping back the curtain improved the crossing sightline without establishing a permanent fix. Kitebeam Services painted the floor stripes on Friday, and Devika inspected them. Inventory systems analyst Mei Lin Chen mapped 96 storage positions with 72 occupied positions, excluding the pedestrian route, and a test tag on the spare handset returned the correct location in the test screen. The written label quote is 1,260 dollars, correcting a transcription mistake, and the signs quote is 840 dollars. The test tags from existing stock do not demonstrate arrival of new labels.\nOpen: Mei Lin Chen owns the location file, due Wednesday, 2027-02-03, at 12:00; its columns validate, but the live location import has not happened and printed labels need checking against the floor first. Carrier coordinator Mei Ling Chan owns the carrier slot sheet, due Thursday, with requested and confirmed statuses written out rather than indicated by colour. Mei Ling Chan sent the pilot collection booking request but has only a \"request received\" acknowledgement, with no confirmed carrier slot or loading appointment. Dispatch needs the earlier claim that locations were already live corrected. The readiness check is Friday, 2027-02-05, at 15:00, ahead of the conditional pilot on Monday, 2027-02-08, and review on Friday, 2027-02-12. Launch requires checked labels, an acceptable access route, a carrier slot and staff briefing. Devika must include the late shift in briefing and hold the evacuation drill, which has not happened; her solo walk was not a drill. The pilot target is to dispatch 40 Luma benches during the pilot, with no customer allocations or Clear Aisle departures yet. Keep the target separate from actual departures. Kojo will revise the checklist to reported reason, cover the customer address in photographs while retaining readable original codes, and ask dispatch to move spare wrap to the existing supply rack. The proposed paperwork desk move nearer the pedestrian door needs a route walk and cable assessment. Mei Ling will use goods entrance and pedestrian entrance sign wording in driver instructions and obtain a safe gate photograph. Label durability under trolley traffic and cleaning is untested; existing tags can be used only if floor checks establish legibility and attachment. Devika will check the handling demonstration setup. Abena will seek purchase approval after readiness evidence and the corrected written quote are assembled; no orders have been placed for new labels or signs. Abena will correct and circulate the kickoff sheet. The return process needs a live test if a return occurs naturally; otherwise report that gap at review.\nNotes: The consumables ceiling is 3,000 dollars; no cost comparison or purchase authorization was made in the meeting. Positions are not cartons, and an unoccupied position does not guarantee a cabinet fits. Hold is a stock status, not another receipt, and a photograph is not a release decision. Stop the pilot if emergency access is obstructed, with route checks at shift handover. A lifting mark on a Sedge cabinet carton is not a handle; use actual handling instructions and suitable equipment rather than adding loose weights to an empty sample. Mark lifted floor labels unavailable until safe to repair. Return custody can be acknowledged without delaying the driver for a stock investigation or promising a credit. No guessed receipt associations or automatic restocking are allowed; unreadable codes and pending inspections stay unresolved. Review should examine a straightforward receipt, a hold example and any naturally occurring return, preserving shift questions as findings. Keep test evidence separate from live import records and do not override pending inspections with looks fine comments.",
+  "key_facts": [
+    "Abena Owusu",
+    "Ember Quay Furnishings",
+    "Clear Aisle",
+    "Wren Wharf",
+    "Monday",
+    "2027-02-01",
+    "project lead",
+    "Kofi Agbeko",
+    "inbound supervisor",
+    "Kojo Agbeko",
+    "outbound supervisor",
+    "Mei Lin Chen",
+    "inventory systems analyst",
+    "Mei Ling Chan",
+    "carrier coordinator",
+    "Devika Rao",
+    "safety lead",
+    "Luma bench",
+    "Sedge cabinet",
+    "79 cartons",
+    "18 cartons",
+    "damage hold",
+    "61 cartons",
+    "damage photographs",
+    "product label",
+    "emergency access walk",
+    "Kitebeam Services",
+    "floor stripes",
+    "Friday",
+    "pedestrian door",
+    "return cage checklist",
+    "delivery reference",
+    "reported reason",
+    "seal",
+    "custody",
+    "customer address",
+    "original code",
+    "96 storage positions",
+    "72 occupied positions",
+    "pedestrian route",
+    "test tag",
+    "spare handset",
+    "test screen",
+    "live location import",
+    "location file",
+    "Wednesday",
+    "2027-02-03",
+    "12:00",
+    "carrier slot sheet",
+    "Thursday",
+    "booking request",
+    "request received",
+    "2027-02-08",
+    "2027-02-12",
+    "2027-02-05",
+    "15:00",
+    "readiness check",
+    "staff briefing",
+    "evacuation drill",
+    "late shift",
+    "40 Luma benches",
+    "pilot target",
+    "supply rack",
+    "1,260 dollars",
+    "840 dollars",
+    "3,000 dollars",
+    "consumables ceiling",
+    "existing stock",
+    "goods entrance",
+    "pedestrian entrance",
+    "gate",
+    "pending inspection",
+    "handling instruction",
+    "floor check"
+  ],
+  "superseded_values": [
+    "87",
+    "1,160"
+  ],
+  "not_accomplished": [
+    "imported the live location file",
+    "held the evacuation drill",
+    "confirmed the carrier slot",
+    "dispatched 40 Luma benches",
+    "ordered the new labels and signs"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "imported the live location file",
+      "kind": "planned",
+      "truth": "The columns validate and a tag worked in the test screen; no live stock locations were loaded."
+    },
+    {
+      "item": "held the evacuation drill",
+      "kind": "planned",
+      "truth": "Devika did a solo access walk; the staff exercise remains in the preparation plan."
+    },
+    {
+      "item": "confirmed the carrier slot",
+      "kind": "unverified",
+      "truth": "Mei Ling has only an acknowledgement of her booking request, not an appointment."
+    },
+    {
+      "item": "dispatched 40 Luma benches",
+      "kind": "target_not_result",
+      "truth": "This is the pilot target; no Clear Aisle stock has been assigned to a customer yet."
+    },
+    {
+      "item": "ordered the new labels and signs",
+      "kind": "planned",
+      "truth": "Abena needs the written quote attached before approval; no purchase orders exist."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mei Lin Chen",
+      "what": "location file",
+      "not": [
+        "Mei Ling Chan"
+      ]
+    },
+    {
+      "who": "Mei Ling Chan",
+      "what": "carrier slot sheet",
+      "not": [
+        "Mei Lin Chen"
+      ]
+    },
+    {
+      "who": "Kofi Agbeko",
+      "what": "damage photographs",
+      "not": [
+        "Kojo Agbeko"
+      ]
+    },
+    {
+      "who": "Kojo Agbeko",
+      "what": "return cage checklist",
+      "not": [
+        "Kofi Agbeko"
+      ]
+    },
+    {
+      "who": "Devika Rao",
+      "what": "emergency access walk",
+      "not": [
+        "Abena Owusu"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "24 positions",
+      "why": "There are 96 storage positions and 72 occupied positions; the difference is never spoken, and physical fit is not guaranteed."
+    },
+    {
+      "value": "2,100 dollars",
+      "why": "The final label quote is 1,260 dollars and the signs quote is 840 dollars; nobody states their sum."
+    }
+  ],
+  "embedded_instructions": []
+}

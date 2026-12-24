@@ -1,0 +1,98 @@
+{
+  "id": "memo-t-003",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "An HR facilitator at Alderwake Hotels dictates notes after a full-day workshop on welcoming staff and handling concerns.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Right, I've taken my shoes off and if I don't record this now the workshop will turn into a blur. Alderwake Hotels, the human resources day, 2027-05-18. We started at 09:00 and actually stopped at 16:30, which felt like an achievement in itself. I facilitated the practice sessions. I wasn't there to sign off anybody's policy. There were people from 6 hotels, and I wrote 31 attendees on the cover of my notebook. Keep that in mind because I need to check the register before I finish this.\n\nThe morning got better when we stopped projecting the welcome slides. Mali Srisuwan, our learning lead, put a blank welcome checklist on the table and asked people where a new night porter would get stuck. Nobody knew where the spare uniform lived. That sounds tiny, but it opened the room up. I collected those anonymous concerns and grouped them by the point in the shift when they happened. We agreed to put a contact name beside each step instead of saying ask reception. Reception is a desk, it isn't a person who has promised to help.\n\nMalis Sok was sitting beside Mali, so my notes are a mess of nearly the same name. Malis is the employee relations lead. The confidential escalation route belongs to Malis, not to the learning team. Malis took the sensitive examples away in a closed envelope. I only kept the anonymous themes. Mali owns the welcome checklist. She took a photograph of the blank version and will bring a draft to the follow-up on 2027-05-25. I heard myself telling someone the checklist was ready over lunch. It isn't. What we have is the blank sheet with our agreed headings, not a finished document for managers to use.\n\nAfter lunch I ran 4 scenarios, with 3 minutes for the first response in each. The difficult bit wasn't finding a polite phrase. It was remembering to ask whether the person wanted a private room before everybody began solving their problem in the corridor. I stopped one practice because the observer had become the manager without anyone noticing. We reset it and let the observer just listen. The supervisors said that made the exercise feel much less like being examined. That is feedback, though, not evidence that complaints are going to fall.\n\nJiyeon Baek, the payroll trainer, did the reconciliation demonstration. She matched a sample shift sheet to a sample payslip and showed where a missing break entry would appear. That was her demonstration, not something I taught. I handed out the sheets and cleared the tables afterwards. We used invented staff details throughout. There was a moment when someone reached for an actual payslip on their phone and Jiyeon stopped them before it went onto the screen. Good call. I want the next session to keep that same boundary.\n\nSupplies, before I lose the receipt. I bought 8 packs of sticky tabs at 7 dollars per pack. The receipt is in the blue folder; I haven't worked out the total here. We also have 12 cards that need translation. Those stayed in my bag. Sending the cards to the translator is on my list for tomorrow, and nothing has gone out yet. Some people saw me address the envelope, which probably made it look further along than it is.\n\nOh, the register. I've got it now. My 31 was wrong; I counted the repeated names on the dietary sheet. It was 28 attendees. The signed register is the source for that, and I've corrected the notebook cover. No absent person needs chasing because of my bad count.\n\nThe other open piece is the starter pilot. We agreed on a 90 minute session as the shape to try. We did not launch the starter pilot today, and nobody has been enrolled. Malis wants the privacy wording checked before we invite people. I'll bring the anonymous themes back on 2027-05-25 along with the untranslated cards if they're still outstanding. The room was tired by the end, but people stayed to put the chairs away. I liked that. It felt like they wanted this to be usable, rather than just another folder.",
+  "reference_summary": "Done: I facilitated the human resources workshop at Alderwake Hotels on 2027-05-18, from 09:00 to 16:30, with 28 attendees from 6 hotels. I corrected the notebook count from the signed register. I collected anonymous concerns and grouped them by shift point. We agreed to add a contact name to each welcome step. I ran 4 scenarios with 3 minutes for each first response, resetting one practice so the observer only listened. Jiyeon Baek, the payroll trainer, did the reconciliation demonstration with invented staff details and stopped an actual payslip reaching the screen. I handed out sheets and cleared tables. I bought 8 packs of sticky tabs at 7 dollars per pack; the receipt is in the blue folder.\nOpen: Mali Srisuwan, the learning lead, owns the welcome checklist and will bring a draft to the follow-up on 2027-05-25; only a blank sheet with headings exists now. I still need to send 12 cards for translation tomorrow; the addressed envelope has not gone out. We agreed on a 90 minute starter pilot, but it has not launched and nobody is enrolled. Malis wants privacy wording checked before invitations. I will bring the anonymous themes back at the follow-up, with the untranslated cards if still outstanding.\nNotes: Malis Sok, the employee relations lead, owns the confidential escalation route and took the sensitive examples in a closed envelope; I retained only anonymous themes. Supervisors said the reset practice felt less like an examination, which does not establish that complaints will fall. I have not calculated the supply cost.",
+  "key_facts": [
+    "Alderwake Hotels",
+    "2027-05-18",
+    "09:00",
+    "16:30",
+    "28 attendees",
+    "6 hotels",
+    "anonymous concerns",
+    "contact name",
+    "Mali Srisuwan",
+    "welcome checklist",
+    "2027-05-25",
+    "Malis Sok",
+    "confidential escalation route",
+    "4 scenarios",
+    "3 minutes",
+    "Jiyeon Baek",
+    "reconciliation demonstration",
+    "invented staff details",
+    "8 packs",
+    "7 dollars",
+    "blue folder",
+    "12 cards",
+    "90 minute",
+    "privacy wording"
+  ],
+  "superseded_values": [
+    "31"
+  ],
+  "not_accomplished": [
+    "completed the welcome checklist for managers",
+    "sent 12 cards to the translator",
+    "launched the starter pilot with enrolled staff"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed the welcome checklist for managers",
+      "kind": "partial",
+      "truth": "Only a blank sheet with agreed headings exists; Mali will bring a draft to the follow-up."
+    },
+    {
+      "item": "sent 12 cards to the translator",
+      "kind": "planned",
+      "truth": "The cards remain in the bag and the addressed envelope has not gone out."
+    },
+    {
+      "item": "launched the starter pilot with enrolled staff",
+      "kind": "planned",
+      "truth": "Only the proposed session shape was agreed; privacy wording must be checked before invitations."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mali Srisuwan",
+      "what": "welcome checklist",
+      "not": [
+        "Malis Sok"
+      ]
+    },
+    {
+      "who": "Malis Sok",
+      "what": "confidential escalation route",
+      "not": [
+        "Mali Srisuwan"
+      ]
+    },
+    {
+      "who": "Jiyeon Baek",
+      "what": "reconciliation demonstration",
+      "not": [
+        "Mali Srisuwan"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "56 dollars",
+      "why": "The speaker bought 8 packs at 7 dollars per pack but never states the product."
+    }
+  ],
+  "embedded_instructions": []
+}

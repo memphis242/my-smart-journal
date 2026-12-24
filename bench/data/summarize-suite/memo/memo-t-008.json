@@ -1,0 +1,122 @@
+{
+  "id": "memo-t-008",
+  "setting": "A public works engineer dictates a month-end progress note from field records for a fictional inlet basket project.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "uncertainty"
+  ],
+  "key_facts": [
+    "2027-03-31",
+    "Silt Pocket",
+    "Alder Reach",
+    "29 inlets",
+    "Harpreet Bains",
+    "corrected asset sketch",
+    "Morgan Hale",
+    "field access plan",
+    "7 inspection blocks",
+    "Morgan Hall",
+    "enclosure quotation",
+    "12 grates",
+    "8 grates",
+    "6 baskets",
+    "2 spare baskets",
+    "48 hours",
+    "4 millimeters",
+    "surround",
+    "760 dollars",
+    "1,100 dollars",
+    "2027-04-06",
+    "Kavita Vyas",
+    "3 notices",
+    "2027-04-08",
+    "09:30",
+    "Avery McLeod",
+    "5 sample bottles",
+    "2 labels",
+    "2027-04-12",
+    "18 photographs",
+    "2027-03-22",
+    "rain record",
+    "resident visit",
+    "contaminant finding",
+    "remaining inlets",
+    "marked sketch"
+  ],
+  "superseded_values": [
+    "32 inlets",
+    "720"
+  ],
+  "not_accomplished": [
+    "ordered the cabinet enclosure",
+    "confirmed the contaminant findings",
+    "approved the inlet expansion plan"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered the cabinet enclosure",
+      "kind": "pending_decision",
+      "truth": "The procurement officer has a quote and awaits a decision before placing anything."
+    },
+    {
+      "item": "confirmed the contaminant findings",
+      "kind": "unverified",
+      "truth": "The lab accepted the bottles, but its report is not yet available."
+    },
+    {
+      "item": "approved the inlet expansion plan",
+      "kind": "pending_decision",
+      "truth": "There is a draft route, with no permission to expand the work."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Morgan Hale",
+      "what": "field access plan",
+      "not": [
+        "Morgan Hall"
+      ]
+    },
+    {
+      "who": "Morgan Hall",
+      "what": "enclosure quotation",
+      "not": [
+        "Morgan Hale"
+      ]
+    },
+    {
+      "who": "Harpreet Bains",
+      "what": "corrected asset sketch",
+      "not": [
+        "Morgan Hale"
+      ]
+    },
+    {
+      "who": "Kavita Vyas",
+      "what": "3 notices",
+      "not": [
+        "Avery McLeod"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "20 grates",
+      "why": "The first and later clearing counts invite an unstated combined count."
+    },
+    {
+      "value": "340 dollars",
+      "why": "The allowance less the final quotation invites an unstated balance."
+    }
+  ],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "raw_transcript": "Okay, month end, 2027-03-31. I'm going through the Silt Pocket folder while the field notes are still in order. This is the inlet basket effort for Alder Reach public works. We didn't spend the whole month fitting baskets. A lot of it was finding out which drawings we could trust and which addresses actually referred to the same opening. I want the progress note to show that, because otherwise it will look as if we stood around staring at drains. Some days we did stand around staring at drains, but there was a reason, usually a parked vehicle or a drawing that didn't match the kerb.\n\nWe began with a list of 32 inlets. That's the figure I gave at the start of the month, and it's incorrect. The checked list has 29 inlets. Harpreet Bains, the survey technician, found the duplicate entries by matching the opening and the outlet, rather than just matching the street description. He finished the corrected asset sketch and attached the field photographs. I accepted that sketch into our folder. I didn't do his survey, and I don't want my name in the progress sheet as though I had. The original list is kept behind it with a line through the wrong count.\n\nMorgan Hale, our field supervisor, arranged access across 7 inspection blocks. Morgan Hall is the procurement officer. Different people, and both appear as Morgan H on the little contact panel, which is a terrible design. Hale controls the field access plan. Hall controls the enclosure quotation. Sending the quotation to Hale will get you a polite reply and no order. I did that early on and lost time waiting for an answer that had already arrived in the other thread. I've expanded the names on my working sheet so I can't make the same mistake while talking to somebody from a noisy street.\n\nThe crew cleared 12 grates on the first visit and 8 grates on the later visit. Those are separate visit records. Neither is a count of baskets installed. I went out for the later visit and photographed the leaf mat before the crew lifted it. We fitted 6 baskets to the selected openings and put 2 spare baskets back in the store. The spares are clean; they haven't been tested in an opening just because they're part of the same delivery. That matters if somebody borrows one for a different location and assumes it must fit. The fitted baskets all have a tag tied above the water line.\n\nWe left those installations for 48 hours of observation. Nothing shifted in the recorded checks. I measured a 4 millimeters lip at the troublesome frame and wrote it on the sketch. That lip is still there. We haven't resurfaced the surround. The basket sits beneath it, so a photograph from above can make the frame look flatter than it is. Hale had the crew put the frame note on the access plan. I want that retained because the next crew could otherwise come out with a basket problem in mind and miss the walking surface. It's an existing condition, not damage caused by the basket fitting.\n\nThere was a point when the cabinet enclosure sounded basically bought. I said the quote was ready, someone asked if it was coming, and I said it should be straightforward. Well, it hasn't been ordered. Morgan Hall has the enclosure quotation for 760 dollars. I had remembered 720 dollars, which was wrong; the written quote says 760 dollars. The allowance is 1,100 dollars. Hall needs a decision on 2027-04-06 before placing anything. Having money written beside a line in the plan doesn't tell the supplier to send an enclosure. I haven't given a purchase instruction and neither has the department head.\n\nCommunications went better once we stopped calling this a drainage upgrade. Kavita Vyas, the communications officer, revised 3 notices. She took out wording that implied that the baskets would prevent flooding. We have not established that, and it would be a silly promise to make on the evidence we have. Her notices say what we are installing and ask people to report a blocked opening. I put the approved notices into the field packs. The wording is hers. I only pointed out where the notices needed to go and made sure the packs weren't still carrying the first draft.\n\nKavita has also arranged the resident visit for 2027-04-08 at 09:30. That is an arrangement, not a visit we have already held. We can show the tagged baskets and the photographs, but I don't want to arrive with an answer about contaminants. Avery McLeod, the water lab liaison, has the sample paperwork. We sent 5 sample bottles, and the receiving desk asked for 2 labels to be replaced because the ink had smeared. I replaced those labels using the field sheet and got the intake acknowledgment back. I didn't reconstruct the labels from memory. The bottles remained with the lab while the paperwork was corrected.\n\nAvery expects the lab report on 2027-04-12. We have no contaminant finding now. The acknowledgment tells us the samples were accepted; it doesn't tell us what is in them. Somebody looking through the folder saw the lab logo and said, great, that's the water quality cleared. I stopped that going into the update. Even when the report arrives we'll need to read what it actually sampled before making broad claims. For now the progress is that the bottles were accepted and the labeling query is closed. I can say that confidently without borrowing a result from a report nobody has read.\n\nI've indexed 18 photographs in the folder. The rain record attached to them is dated 2027-03-22. Please keep that attached if the photographs are used in the resident visit. A dark wet patch in a photograph isn't a depth measurement. We deliberately took images of the same frames from the same side, and those are useful for showing whether material moved, but we didn't set up a gauge in the street. The photo index says which basket is in view so we don't have to guess from a parked car or a shop window that may have changed by the next visit.\n\nThe extension to the remaining inlets hasn't been approved. I have a draft route and a list of things we'd need, but no permission to expand the work. The month has given us a checked inventory, actual installations and a way to show what was observed. That's enough to take to the decision meeting without making the draft route sound like a completed phase. I will bring the marked sketch rather than just the clean one, because the markings explain the choices. And I'll put the names in full on the cover this time. The contact panel can stay tiny if it wants; my handover won't.",
+  "reference_summary": "Done: In my 2027-03-31 month-end note for Silt Pocket at Alder Reach public works, the checked list has 29 inlets. Harpreet Bains, survey technician, completed the corrected asset sketch with photographs; I accepted it. Morgan Hale, field supervisor, arranged access across 7 inspection blocks and owns the field access plan. The crew cleared 12 grates on the first visit and 8 grates on the later visit. We fitted 6 baskets and stored 2 spare baskets. Nothing shifted during 48 hours of observation. I measured an existing 4 millimeters lip, which remains, and photographed the leaf mat. Kavita Vyas, communications officer, revised 3 notices to avoid an unsupported flooding-prevention promise; I packed the approved notices. We sent 5 sample bottles, I replaced 2 labels using the field sheet, and the lab accepted the bottles. I indexed 18 photographs with the rain record dated 2027-03-22.\nOpen: Morgan Hall, procurement officer, owns the enclosure quotation for 760 dollars, against an allowance of 1,100 dollars; a decision is needed on 2027-04-06 and no order has been placed. Kavita arranged the resident visit for 2027-04-08 at 09:30; it has not happened. Avery McLeod, water lab liaison, holds the paperwork and expects the report on 2027-04-12. There is no contaminant finding yet; intake acknowledgment only confirms acceptance. The extension to the remaining inlets is unapproved despite a draft route. We have not resurfaced the frame surround or established that baskets prevent flooding.\nNotes: Spare baskets have not been tested in openings. The photographs show material movement, not water depth; no street gauge was installed. I will bring the marked sketch to the decision meeting and use full contact names to distinguish the field and procurement responsibilities.",
+  "embedded_instructions": []
+}

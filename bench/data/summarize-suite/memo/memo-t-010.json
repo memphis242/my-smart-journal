@@ -1,0 +1,115 @@
+{
+  "id": "memo-t-010",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "A youth football club volunteer dictates a site-visit report about a possible tournament trip for Redfen Juniors.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "I still have mud on the heel of my shoe, so this is a report from the visit while I remember where it came from. I went to Brackenmere Sports Centre today, 2027-09-04, for Redfen Juniors. We're looking at taking the youth football club there on 2027-09-18. Looking at taking them is the important phrase. We have not confirmed the tournament entry. The organiser has our question about the age groups and hasn't answered it yet.\n\nI arrived at the gate at 09:15 and found it locked, which was useful to discover without children waiting behind me. Luca Bellandi, the grounds supervisor, came round from the side entrance. He showed me the arrival route and said the main gate would be staffed for the event. That is his assurance about the event, not something I observed operating today. The draft programme says 10:00 for the first match. Nobody has confirmed that starting time to our club, and I'm not putting it in a message to parents yet.\n\nThe first useful distinction is between Tayo Akinlabi and Taiwo Akinwale. Tayo is our travel coordinator and owns the passenger manifest. Taiwo is our equipment coordinator and owns the boot bins. I nearly sent the coach query to the equipment address because the names look so similar on my phone. Tayo has already made the draft passenger manifest. It shows 32 players and 8 adults. Those are our proposed passengers, not people who have all confirmed. The coach quote is 180 dollars. I told Tayo I thought the vehicle had 46 seats, based on the photograph in the message. I'll come back to that because the operator has replied while I'm talking.\n\nTaiwo came with me to look at kit storage and measured the space beside the changing room. He worked out where the boot bins could sit without blocking the doorway. I held the door while he tried the lids. I didn't design that arrangement. He owns the boot bins plan and is going to label the bins before we travel. None of the labels is on yet. We put the trial bin back into his car when we left, so there isn't any club equipment stored at the centre now.\n\nThere are 2 pitches. We walked the dry pitch and looked at the wet pitch from behind the barrier. Luca reported the wet pitch closure. He wasn't offering us the wet pitch as an overflow area, although the old site leaflet shows it that way. I took the old leaflet because the directions on the reverse were useful, and I've written closed over the pitch picture. The muddy heel came from the path to the barrier, not from a pitch inspection. I didn't assess the surface behind the barrier. The dry pitch had a loose corner flag which Luca put back while we were standing there.\n\nNneka Okorie, our welfare officer, couldn't join the visit. She sent the collection passwords procedure, and that is hers to check with the families. I read it before leaving, then phoned her from the gate about where adults could wait. She wants the collection point visible from the clubhouse window. There is a suitable space on the plan, but we haven't reserved it. The hall beside it is provisionally priced at 60 dollars. That price is for the room, not an agreement that we can use it, and the centre is still checking another booking. I haven't paid a deposit on the hall or the coach.\n\nThe slope from the bus area is gentle at first and then turns onto gravel. I photographed that turn so families can judge whether it meets their needs. Calling the whole route accessible would go beyond what I checked. I also tried the emergency contact test from the changing room using the club handset. The call did not connect. It worked when I stepped outside, but I didn't repeat the test indoors. We need another indoor test before relying on that handset there. I have reported the failed indoor call to Nneka rather than putting a tick beside communications.\n\nRight, the coach reply. The vehicle has 42 seats. My earlier seat count was wrong; the photograph showed a different vehicle. The operator specifically confirmed 42 seats for this quote. I haven't added up the passenger figures or calculated spare seats in this recording. Tayo needs to compare the draft manifest with the confirmations and tell us whether this vehicle is appropriate before anyone accepts the quote.\n\nI liked the covered area beside the clubhouse. The volunteer there talked about children leaving wet boots under the benches, and Taiwo immediately spotted that our bins would keep the walkway clearer. Nice practical conversation. It doesn't settle the booking. My next job is to send the photographs and the gate directions to the committee. They're still on my phone, unsent. After that we need the age-group reply, a room decision, the passenger confirmations and a successful indoor call test. There was a good visit in there, but there is quite a bit between a good visit and a booked trip.",
+  "reference_summary": "Done: I visited Brackenmere Sports Centre for Redfen Juniors on 2027-09-04, arriving at the locked gate at 09:15. Luca Bellandi, the grounds supervisor, showed the arrival route, reported the wet pitch closure, and replaced a loose flag on the dry pitch. There are 2 pitches; we walked only the dry one and stayed behind the wet pitch barrier. Tayo Akinlabi, our travel coordinator, made the draft passenger manifest showing 32 players and 8 adults as proposed passengers. The coach operator confirmed 42 seats for the 180 dollars quote, correcting my mistaken count. Taiwo Akinwale, our equipment coordinator, owns the boot bins plan and tested their placement beside the changing room; I held the door. The trial bin went home in his car. I photographed the gravel turn and tried the emergency contact test: the indoor call failed, though it connected outside. I reported that failure.\nOpen: The proposed trip is 2027-09-18, but tournament entry awaits an age-group reply. The draft first match time of 10:00 is unconfirmed. The main gate being staffed is Luca’s assurance for the event. Nneka Okorie, our welfare officer, sent the collection passwords procedure and wants the collection point visible from the clubhouse window. Neither that space nor the hall is reserved; the hall price of 60 dollars is provisional pending another booking. I have paid no hall or coach deposit. Tayo must compare the draft manifest with confirmations before the quote is accepted. Taiwo still needs to label the bins. We need a successful indoor call test before relying on the handset there. My photographs and gate directions are still unsent to the committee.\nNotes: I have not assessed the whole route’s accessibility or the pitch beyond the barrier. I have not summed passengers or calculated spare seats.",
+  "key_facts": [
+    "Brackenmere Sports Centre",
+    "Redfen Juniors",
+    "2027-09-04",
+    "2027-09-18",
+    "09:15",
+    "Luca Bellandi",
+    "10:00",
+    "Tayo Akinlabi",
+    "passenger manifest",
+    "Taiwo Akinwale",
+    "boot bins",
+    "32 players",
+    "8 adults",
+    "180 dollars",
+    "42 seats",
+    "2 pitches",
+    "wet pitch closure",
+    "Nneka Okorie",
+    "collection passwords procedure",
+    "clubhouse window",
+    "60 dollars",
+    "emergency contact test",
+    "indoor call",
+    "gate directions"
+  ],
+  "superseded_values": [
+    "46"
+  ],
+  "not_accomplished": [
+    "confirmed the tournament entry for Redfen Juniors",
+    "paid the hall and coach deposits",
+    "passed the indoor emergency contact test",
+    "sent the photographs and gate directions to the committee"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "confirmed the tournament entry for Redfen Juniors",
+      "kind": "pending_decision",
+      "truth": "The organiser has not answered the question about age groups."
+    },
+    {
+      "item": "paid the hall and coach deposits",
+      "kind": "pending_decision",
+      "truth": "The hall remains provisional and the coach quote awaits a manifest comparison; no deposit has been paid."
+    },
+    {
+      "item": "passed the indoor emergency contact test",
+      "kind": "failed",
+      "truth": "The changing-room call did not connect; the handset worked outside, and no indoor retest occurred."
+    },
+    {
+      "item": "sent the photographs and gate directions to the committee",
+      "kind": "planned",
+      "truth": "The images remain on the speaker’s phone and the committee message is still unsent."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Tayo Akinlabi",
+      "what": "passenger manifest",
+      "not": [
+        "Taiwo Akinwale"
+      ]
+    },
+    {
+      "who": "Taiwo Akinwale",
+      "what": "boot bins plan",
+      "not": [
+        "Tayo Akinlabi"
+      ]
+    },
+    {
+      "who": "Luca Bellandi",
+      "what": "wet pitch closure",
+      "not": [
+        "Tayo Akinlabi"
+      ]
+    },
+    {
+      "who": "Nneka Okorie",
+      "what": "collection passwords procedure",
+      "not": [
+        "Taiwo Akinwale"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "40 passengers",
+      "why": "The draft lists 32 players and 8 adults without summing them."
+    },
+    {
+      "value": "2 unused seats",
+      "why": "A 42-seat vehicle and proposed 32 players plus 8 adults invite a capacity subtraction that is not stated."
+    }
+  ],
+  "embedded_instructions": []
+}

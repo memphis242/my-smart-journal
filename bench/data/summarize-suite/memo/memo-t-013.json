@@ -1,0 +1,122 @@
+{
+  "id": "memo-t-013",
+  "setting": "A restaurant chef dictates a retrospective on a labeling and allergen handoff trial after a busy service.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "negation"
+  ],
+  "key_facts": [
+    "2027-05-21",
+    "Pass Lantern",
+    "Copper Fig",
+    "2027-05-14",
+    "41 tubs",
+    "Harjit Sandhu",
+    "prep labels",
+    "Harpreet Sandhu",
+    "live pass briefing",
+    "24 dinner cards",
+    "16 lunch cards",
+    "8 minutes",
+    "3 fridges",
+    "5 shelves",
+    "7 cooks",
+    "2 stewards",
+    "2027-05-28",
+    "Yetunde Akinwale",
+    "6 trays",
+    "empty tubs",
+    "Chinenye Okeke",
+    "12 labels",
+    "4 sample plates",
+    "Mehul Desai",
+    "scanner quote",
+    "160 dollars",
+    "2027-05-25",
+    "sample label",
+    "21:30",
+    "loose sheets",
+    "supplier recipe declaration",
+    "allergen audit",
+    "trial list",
+    "ingredient list"
+  ],
+  "superseded_values": [
+    "46 tubs",
+    "180"
+  ],
+  "not_accomplished": [
+    "ordered the kitchen scanner",
+    "signed the allergen audit",
+    "received the supplier recipe declaration",
+    "completed the separate rehearsal"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered the kitchen scanner",
+      "kind": "pending_decision",
+      "truth": "Mehul holds a quote, and the purchase decision is in the future."
+    },
+    {
+      "item": "signed the allergen audit",
+      "kind": "partial",
+      "truth": "The trial is finished but the broader assurance work is unfinished and lacks a signature."
+    },
+    {
+      "item": "received the supplier recipe declaration",
+      "kind": "planned",
+      "truth": "Mehul requested the document; the reply says the supplier is checking, so the sauce is excluded."
+    },
+    {
+      "item": "completed the separate rehearsal",
+      "kind": "planned",
+      "truth": "A future session is needed, especially for people absent from the service trial."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Harjit Sandhu",
+      "what": "prep labels",
+      "not": [
+        "Harpreet Sandhu"
+      ]
+    },
+    {
+      "who": "Harpreet Sandhu",
+      "what": "live pass briefing",
+      "not": [
+        "Harjit Sandhu"
+      ]
+    },
+    {
+      "who": "Yetunde Akinwale",
+      "what": "6 trays",
+      "not": [
+        "Chinenye Okeke"
+      ]
+    },
+    {
+      "who": "Chinenye Okeke",
+      "what": "12 labels",
+      "not": [
+        "Yetunde Akinwale"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "40 cards",
+      "why": "The separate dinner and lunch card counts invite an unstated combined total."
+    }
+  ],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "raw_transcript": "I'm starting at the end because that is the bit I keep remembering. During the review on 2027-05-21, someone put a beautifully labeled empty tub on the pass and said, there, Pass Lantern works. It does work better, but an empty tub isn't dinner service. This was our labeling and allergen handoff project at Copper Fig. I'm the chef, and I wanted a way for prep information to survive the rush without everybody asking the same question over the extractor fan. We finished the trial. We haven't finished an allergen audit, and this recording isn't a declaration that we have.\n\nThe service trial was on 2027-05-14. I originally said we'd relabeled 46 tubs. I've checked the prep sheet since then. It was 41 tubs; the figure I gave was wrong. I had counted some washed lids as if they were tubs waiting for labels. That's the embarrassing version, but it's useful because the project was supposed to stop us treating a lid as proof of what's underneath. We relabeled the actual tubs and kept the lids with them. The bare lids went back to the clean rack. Nothing about that count tells us how many portions were in the fridges.\n\nHarjit Sandhu is the prep lead. He redesigned the prep labels so the ingredient change has its own space, separate from the prep date. Harpreet Sandhu is the service lead, and she delivered the live pass briefing. They're both on the same rota sheet and people keep saying Sandhu did it, which hides which bit they mean. Harjit didn't brief the pass that night. Harpreet used his labels in the briefing, but she didn't design them. I approved the space on the ticket rail and got out of her way. That briefing was her work and I want that clear.\n\nWe made 24 dinner cards and 16 lunch cards. They stayed in separate sleeves because the lunch mise en place is different. I walked the dinner sleeve down the line during the trial, then put it back beside the printer. The exercise before service took 8 minutes. It was a deliberately awkward order with a changed garnish, and the cook had to point to the source label rather than answer from memory. Nobody was pretending to be a guest with an allergy. We were checking whether information could be found and repeated accurately. Please don't turn that exercise into a story about an actual guest incident.\n\nWe used 3 fridges and marked 5 shelves as the trial area. Harjit wanted everything in the building labeled at once, and I understood the urge, but we needed a boundary we could check. Anything outside the marked shelves followed the existing procedure. There were 7 cooks at the briefing and 2 stewards joined for the clean-down explanation. That wasn't a qualification session. Being in the room means they heard the explanation, not that someone tested and certified them. We still need the separate rehearsal on 2027-05-28, particularly for people who weren't working the trial service.\n\nYetunde Akinwale, the stewarding lead, cleared 6 trays from the lower return shelf and changed where the empty tubs wait. I thanked the kitchen as a whole afterwards, but she spotted the problem and did the work. A clean empty tub was coming back through the same gap as a covered prep tub, and it was too easy to set either on the wrong shelf. The return place is marked now. We didn't buy anything elaborate. Yetunde moved the rack dividers we already had and checked that the stewards could reach the wash area without carrying a tray over somebody else's food.\n\nChinenye Okeke, the pastry lead, reprinted 12 labels after finding that steam had blurred the ingredient line. She made 4 sample plates for the check so we could compare a written description with what actually left pastry. Her plates were for the internal check, not dishes sent to guests. I thought we could get away with the normal printer position. She showed me a damp label and that settled it. We moved the printer away from the steam. We haven't proved the labels will survive every shift, but the ones from the trial are dry and readable in the folder.\n\nPurchasing is where my memory was too generous. Mehul Desai, the purchasing cook, has a scanner quote for 160 dollars. I said 180 dollars at first, and that was my mistake, not a discount he negotiated. We have not ordered the scanner. The order decision is on 2027-05-25. Mehul asked for a sample label to take to the supplier because there's no point buying something that can't read our print. I gave him the sample and the quote is filed. Those are completed little jobs, but neither of them makes a scanner appear in the kitchen.\n\nThe cutover was at 21:30. We stopped accepting edits on the loose paper sheet and used the marked cards for the remainder of that service. I collected the loose sheets and put them behind the trial record, so nobody would find one in a drawer and think it was current. We didn't throw away evidence of the earlier instructions. That's probably the change I'd keep even if the scanner idea goes nowhere. A sheet with a date and a clear home is less glamorous than a device, but a device won't help if we feed it the wrong version of the ingredient list.\n\nThe supplier recipe declaration is still missing. Mehul has asked for it, and the reply says they're checking. Until the declaration arrives, the relevant sauce stays outside the approved trial list. A verbal assurance about what they usually use isn't the declaration we asked for. I haven't signed the allergen audit and nobody else has signed it for me. So the review can record the labels, briefing, tray route and cutover as actual work, with credit to the people who did it. The rehearsal, the scanner and the supplier document remain open. That's where my memory was about to polish the story too much.",
+  "reference_summary": "Done: As chef at Copper Fig, I reviewed the Pass Lantern labeling and allergen handoff trial on 2027-05-21 after service on 2027-05-14. We relabeled 41 tubs. Harjit Sandhu, prep lead, redesigned the prep labels. Harpreet Sandhu, service lead, delivered the live pass briefing; I approved ticket rail space. We made 24 dinner cards and 16 lunch cards in separate sleeves. The internal changed-garnish exercise took 8 minutes and involved no actual guest allergy incident. The trial covered 3 fridges and 5 shelves; 7 cooks and 2 stewards attended the explanation, without certification. Yetunde Akinwale, stewarding lead, cleared 6 trays and changed the empty tub return route. Chinenye Okeke, pastry lead, reprinted 12 labels and made 4 sample plates for the internal check; we moved the printer away from steam. At 21:30 we cut over to marked cards and retained the loose sheets behind the trial record.\nOpen: Mehul Desai, purchasing cook, has a scanner quote for 160 dollars, with the order decision on 2027-05-25; no scanner is ordered. I gave him a sample label. The rehearsal on 2027-05-28 remains ahead. The supplier recipe declaration is missing despite Mehul's request; the sauce stays outside the approved trial list. The allergen audit is unsigned and unfinished. Readable trial labels do not establish survival across every shift.\nNotes: Lids were mistaken for tubs in my initial count. Harjit's label design and Harpreet's briefing were separate contributions. A dated sheet with a clear home matters even if the scanner goes nowhere; a device would still need the correct ingredient list.",
+  "embedded_instructions": []
+}

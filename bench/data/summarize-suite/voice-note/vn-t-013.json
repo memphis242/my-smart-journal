@@ -1,0 +1,81 @@
+{
+  "id": "vn-t-013",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A clinical research employee records a short note while walking to the car after work on a sleep study.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "negation"
+  ],
+  "raw_transcript": "Car's at the far end again. Quick Pillowglass sleep study note for Quietfern Research while I can remember what actually happened. I copied 15 recordings to the local drive. No, looking at the receipt on my phone, 13 recordings. The earlier count included empty folders. The local copy finished; the upload failed, so nothing reached the study server.\n\nEmi Takamura is the coordinator and Ema Kowalska is the technician. I keep mixing up those names when I'm tired. Ema calibrated the monitors today, not me. Emi will make the diary calls tomorrow. The diary calls haven't happened yet.\n\nPavel Dvořák, the investigator, has not reviewed these recordings. I left him a message asking about a review slot, which is different from getting his approval. Need to retry the upload tomorrow before 10:00.\n\nThe reimbursement sheet has 5 visits at 40 dollars per visit. I haven't totaled it, and no payments went out. I put the paper diaries in the locked cabinet before leaving, then checked the handle because I couldn't remember turning the key. Definitely locked. Okay, here's the car. Upload reminder first, engine second.",
+  "reference_summary": "Done: For Quietfern Research's Pillowglass sleep study, I copied 13 recordings to the local drive and locked the paper diaries in the cabinet. Ema Kowalska, the technician, calibrated the monitors.\nOpen: The upload failed; nothing reached the study server. I need to retry tomorrow before 10:00. Emi Takamura, the coordinator, will make the diary calls tomorrow. Pavel Dvořák, the investigator, has not reviewed the recordings; I left a message requesting a review slot, without approval. The reimbursement sheet lists 5 visits at 40 dollars per visit, not totaled or paid.",
+  "key_facts": [
+    "Pillowglass",
+    "Quietfern Research",
+    "Emi Takamura",
+    "Ema Kowalska",
+    "Pavel Dvořák",
+    "13 recordings",
+    "local drive",
+    "study server",
+    "tomorrow",
+    "10:00",
+    "5 visits",
+    "40 dollars",
+    "locked",
+    "paper diaries"
+  ],
+  "superseded_values": [
+    "15 recordings"
+  ],
+  "not_accomplished": [
+    "uploaded the sleep study recordings",
+    "obtained investigator approval of recordings",
+    "paid the visit reimbursements"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "uploaded the sleep study recordings",
+      "kind": "failed",
+      "truth": "The transfer to the study server failed, although the local copy finished."
+    },
+    {
+      "item": "obtained investigator approval of recordings",
+      "kind": "pending_decision",
+      "truth": "The speaker left a message asking about a review slot, with no review or authorization yet."
+    },
+    {
+      "item": "paid the visit reimbursements",
+      "kind": "planned",
+      "truth": "The sheet lists visits and rates but no payments went out."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Ema Kowalska",
+      "what": "calibrated the monitors",
+      "not": [
+        "Emi Takamura"
+      ]
+    },
+    {
+      "who": "Emi Takamura",
+      "what": "diary calls",
+      "not": [
+        "Ema Kowalska"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "200 dollars",
+      "why": "The sheet lists 5 visits at 40 dollars each without a reimbursement total."
+    }
+  ],
+  "embedded_instructions": []
+}

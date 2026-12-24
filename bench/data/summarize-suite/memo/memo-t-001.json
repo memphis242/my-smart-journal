@@ -1,0 +1,117 @@
+{
+  "id": "memo-t-001",
+  "setting": "A depot worker dictates a long shift handover for a returning scheduler at a fictional municipal bus depot.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "key_facts": [
+    "Nino Beridze",
+    "2027-02-08",
+    "2027-02-09",
+    "Gate Thread",
+    "Merebank depot",
+    "16 bays",
+    "Aigerim Sadykova",
+    "departure board",
+    "05:40",
+    "Aigul Sadykova",
+    "seal inventory",
+    "3 seals",
+    "Rustam Yuldashev",
+    "isolation test",
+    "6 chargers",
+    "4 chargers",
+    "07:15",
+    "14 liters",
+    "20 minutes",
+    "2 cones",
+    "permanent barrier",
+    "40 centimeters",
+    "bracket clearance",
+    "260 dollars",
+    "Olena Hrytsenko",
+    "evacuation drill",
+    "12 trainees",
+    "9 attended",
+    "3 absences",
+    "2027-02-12",
+    "cupboard latch",
+    "cabinet sheet",
+    "marked drawing",
+    "contractor visit",
+    "handover folder"
+  ],
+  "superseded_values": [
+    "18 bays",
+    "280"
+  ],
+  "not_accomplished": [
+    "ordered the replacement gasket",
+    "installed the permanent walkway barrier",
+    "completed the makeup evacuation session"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered the replacement gasket",
+      "kind": "planned",
+      "truth": "The quotation was saved; no purchase was made."
+    },
+    {
+      "item": "installed the permanent walkway barrier",
+      "kind": "planned",
+      "truth": "Cones mark the projection; mounting holes remain undrilled and no contractor visit is booked."
+    },
+    {
+      "item": "completed the makeup evacuation session",
+      "kind": "planned",
+      "truth": "Olena offered a future opportunity for the absent trainees, with names still unconfirmed."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Aigerim Sadykova",
+      "what": "departure board",
+      "not": [
+        "Aigul Sadykova"
+      ]
+    },
+    {
+      "who": "Aigul Sadykova",
+      "what": "seal inventory",
+      "not": [
+        "Aigerim Sadykova"
+      ]
+    },
+    {
+      "who": "Rustam Yuldashev",
+      "what": "6 chargers",
+      "not": [
+        "Aigerim Sadykova"
+      ]
+    },
+    {
+      "who": "Olena Hrytsenko",
+      "what": "evacuation drill",
+      "not": [
+        "Nino Beridze"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "10 chargers",
+      "why": "Six checked chargers and four awaiting checks invite a combined total, which is never spoken."
+    }
+  ],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "raw_transcript": "Nino, this is the long version because the little handover box on the depot sheet is useless for what happened today. It's 2027-02-08, and I'm leaving this for when you come back on 2027-02-09. Nino Beridze, scheduler, if somebody else ends up listening, that's who this is meant for. The Gate Thread work at Merebank depot is still a handover project, not a claim that the whole yard is fixed. I've put the marked drawing in your tray. The unmarked drawing underneath it is there because the paper has a clean reverse side, not because it's another approved layout.\n\nStart with the bays. I said 18 bays were relabeled when I rang you. That's wrong. It's 16 bays, I counted the photographs against the drawing before I left. The confusion was the wash lane being drawn like parking spaces. Those outlines aren't bays. I peeled the loose labels, cleaned the backing plates and put the new labels on myself. Some of the old glue shows at the edges, which looks scruffy, but the numbers are readable from the cab. Please don't send anybody out to peel them again just to make the edges look pretty while vehicles are moving.\n\nAigerim Sadykova, the duty supervisor, owns the departure board now. She did the board reconciliation today and she's the person who freezes it at 05:40. Aigul Sadykova is the stores coordinator. Yes, the surnames really are the same, and the office keeps shortening both names on messages. Aigul did the seal inventory, not the departure board. If somebody says the board is short of seals, they're probably passing on the wrong message. The board uses clips. Aigul issued 3 seals for the cabinet and recorded them on the stores sheet. I only carried the envelope across; that inventory wasn't my work.\n\nOn the chargers, Rustam Yuldashev, our electrician, completed the isolation test on 6 chargers. That's the signed sheet with the green corner. There are 4 chargers still waiting for his isolation test. The fact that their indicator lamps are on doesn't change that. I heard somebody say we could put a tick beside the whole charger row because the trolley was back in the cupboard. Rustam had just put it away to clear the pedestrian route. Please keep the unchecked units out of the allocation until he signs them. He has the keys, so you won't have to hunt through my locker.\n\nThere was a slightly ridiculous delay over where to stand during the vehicle transfer. We tried the position on the old sketch and the mirror hid the hand signal. We stopped and moved the standing marker. Aigerim agreed the transfer is at 07:15, with the board already frozen. That's a schedule for tomorrow, not something we trialed with moving buses today. We walked the route with the yard empty. The route itself is marked now, and I put the photograph of the marker beside the drawing so that the next shift doesn't tidy it back to the old position.\n\nThe wash lane sample was less dramatic than it sounded on the phone. I caught 14 liters in the test vessel and held it for 20 minutes. No visible seepage at the patched joint during that hold. That is what I actually observed. It doesn't certify the drainage system, and nobody has asked me to certify it. The vessel is emptied and back on its shelf. I left 2 cones beside the lane because the bracket still projects into the walkway. They are a temporary warning, not the promised barrier. The permanent barrier has not been installed. The mounting holes haven't even been drilled.\n\nThe drawing calls for 40 centimeters of bracket clearance. I checked that against the tape and wrote it on the marked drawing; don't use the rough pencil arrow on the back. For the replacement gasket, I told stores the quote was 280 dollars. I've now opened the actual quote, and it's 260 dollars. That earlier amount was me reading the wrong line. The supplier name isn't relevant to your shift because nothing has gone out to them. I saved the quote in the handover folder, but I haven't ordered the gasket. A saved quotation doesn't reserve stock, apparently, which is the bit I keep forgetting.\n\nTraining is Olena Hrytsenko's area. She's the training lead, and she ran the evacuation drill today. There were 12 trainees on the list, 9 attended and 3 absences were recorded. The absent people haven't somehow passed because they received the sheet afterwards. Olena offered a makeup on 2027-02-12, but she still needs the names confirmed. I watched the end and helped collect the high visibility vests. I didn't deliver the drill. The useful observation was that people went towards the illuminated exit sign rather than towards the person shouting. Olena changed where the marshal stands for the next session.\n\nOh, the latch on the side cupboard. I tightened that and checked that the door holds when you pull it. It's a small job, but it saves somebody deciding the new seals have failed when the door is simply loose. The cabinet sheet is inside a clear sleeve now, because water from somebody's coat had blurred the old ink. I copied only the legible entries and stapled the wet original behind them. If there is a question about an unreadable entry, the original is still there. I didn't guess at names or fill the gaps from memory.\n\nThe unresolved bit that might land with you is who escorts the barrier contractor. Aigerim can release the lane, but that doesn't mean she has agreed to stand with the contractor throughout the work. I left the escort box blank. Please settle that before anyone gives a start signal. Nobody has booked a contractor visit yet, either. I know the folder has a page headed installation, which makes it look more advanced than it is. It's a place to collect the eventual instructions. The cones stay until there's an actual arrangement and a safe route around it.\n\nThat's everything I can think of without walking round again. The signed test sheet, the quote and the photographs are together in your tray. The electronic copies are in the handover folder as well; I checked that they open. If the printer version looks faint, use those. Main thing for your first allocation is to distinguish what has a signature from what merely has a space ready for a signature. I'm going home now, and I'll leave the tray on the desk rather than the chair, because the cleaners quite reasonably move anything left on the chair.",
+  "reference_summary": "Done: For Gate Thread at Merebank depot, I relabeled 16 bays, tightened the cupboard latch, sleeved the cabinet sheet and retained its original. We moved the standing marker; the route is marked and I filed its photograph. Aigerim Sadykova, duty supervisor, completed the departure board reconciliation. Aigul Sadykova, stores coordinator, completed the seal inventory and issued 3 seals; I carried the envelope. Rustam Yuldashev, electrician, completed the isolation test on 6 chargers. I caught 14 liters and observed no visible seepage during a 20 minutes hold at the patched joint, without certifying the drainage system. I checked 40 centimeters of bracket clearance. Olena Hrytsenko, training lead, ran the evacuation drill: 12 trainees listed, 9 attended, 3 absences. I watched the end and collected vests. I filed the signed test sheet, quote and photographs, and checked the electronic copies open.\nOpen: 4 chargers await Rustam's isolation test and remain outside allocation. Aigerim freezes the board at 05:40 ahead of the scheduled 07:15 transfer; we only walked the empty route today. The permanent barrier is uninstalled, its holes undrilled, with 2 cones providing temporary warning. No contractor visit is booked and the escort is undecided. The gasket quote is 260 dollars, saved but not ordered. Olena offered a makeup on 2027-02-12, with names unconfirmed; absent trainees have not passed.\nNotes: This handover on 2027-02-08 is for Nino Beridze, scheduler, returning on 2027-02-09. The unmarked drawing is scrap backing, not an approved layout. The marked drawing and evidence are in Nino's tray and the handover folder. The board uses clips, not seals. Unreadable cabinet entries remain gaps rather than guesses.",
+  "embedded_instructions": []
+}
