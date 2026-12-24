@@ -1,0 +1,141 @@
+{
+  "id": "mtgu-p-013",
+  "fictional": true,
+  "category": "meeting-unlabeled",
+  "difficulty": "plain",
+  "setting": "Five colleagues at a fictional drone maker plan environmental testing, safety checks and field handover in their hardware lab.",
+  "challenges": [
+    "attribution",
+    "status",
+    "numeric-density"
+  ],
+  "raw_transcript": "Is that picking us up from there? Good. Leave it there, otherwise somebody will put a mug on it. This is the Reedwing planning meeting, 2027-02-08. Niran Chaisuriya here, lab lead at Vela Finch Robotics. We need to leave knowing what goes into Bay C tomorrow and what absolutely doesn't. The field people keep asking whether a slot in the lab means a flight release. Dara, I suspect you know why I'm saying that.\n\nYes, unfortunately. Dara Sok, flight-test liaison, for the recording. I've put tentative beside the field date everywhere I can find it. Someone screenshots the calendar and the word vanishes. The aircraft is the Ternlet R3, and the field team wants to use the Reedwing results to choose their inspection points. They aren't asking us to certify the whole aircraft. Can we make that distinction on the cover sheet rather than burying it at the back? Yes. Right under the title. I will be very happy to point at that instead of explaining it on every call.\n\nBefore we discuss dates, Sopheak, what physically exists? Sopheak Vann, environmental engineer. We received 8 airframes. Incoming inspection is finished. There are 6 runnable airframes and 2 training shells, which have orange feet and no usable wiring. Please don't allocate the shells just because they look complete in a photograph. The runnable set is 4 environmental airframes, E21 through E24, and 2 controls, C11 and C12. The controls stay on the room rack. Same power supply family, same logging, no chamber exposure. We want to see whether something drifts on the bench while we're blaming the chamber.\n\nAnd the connector? Replaced. That was unit R17, the old setup aircraft, not any member of this batch. Its latch had gone soft, so I replaced the connector and used it for the dummy run. No open defect on the incoming set. That doesn't make the test aircraft flightworthy, it just means incoming inspection found nothing else. Mm, thank you. Put that distinction in the handover too. I don't want that sentence growing wings.\n\nJiwoo Han speaking, instrumentation engineer. I finished the load check on fixture F6 with 18 kilograms. It passed, and the weight tag is back in the cabinet. Also the chamber ran with the dummy yesterday, 22 degrees Celsius for 40 minutes, with the door closed and the feedthrough in place. That's a dry setup run, no aircraft endurance result. The cable barely reaches when you route it neatly. I can reach the socket or I can keep the loop clear of the fan, and I would prefer to do both. Are we buying different leads? No, I already found matching leads in stores. The leads are 1.2 meters long; the problem was where we'd put the rack.\n\nMove the rack? Yes. Onto the taped outline by the wall. Not across the walkway. Mali, are you happy with that? Mali Rattanakul, safety technician. Happy if the wheels are locked. The outline is a parking position, not a restraint. I've seen that distinction forgotten. I want the supply isolation switch reachable from the doorway. We will use dummy loads, with no powered rotors anywhere in the chamber. No quick spin to see if a motor sounds funny. If somebody needs a spin check, that belongs in the guarded rig under a separate booking.\n\nOkay, the actual sequence. Sopheak, talk us through it slowly, because I keep mixing the hot day and the vibration day. Tomorrow, 2027-02-09, cold exposure at minus 10 degrees Celsius for 90 minutes. Then 2027-02-10, hot exposure at 45 degrees Celsius for 60 minutes. Both durations start after the airframe probe reaches the set point, not when I close the door. I will show the settling period separately in the log. On 2027-02-11 we do vibration, 12 minutes on each of 3 axes. That's the same environmental set, with a visual inspection between exposures. If an inspection finds damage, that airframe comes out of the sequence. We don't keep going to preserve a nice rectangular spreadsheet.\n\nDo all of them fit? In the chamber, yes. In the vibration fixture, individually. That is why I don't want an afternoon full of visitors on the vibration day. We're moving airframes and checking mount screws. Torque is 0.8 newton meters, using the small wrench with the green sleeve. I'll put the setting on the job card; nobody needs to remember which wrench looked small. The control aircraft will get their bench checks at the start and finish of each test day. Same person, same worksheet, so a tired change of description doesn't look like a new fault.\n\nOur chamber reservation is 09:00 to 13:00 on the cold and hot days. There is a rack slot at 14:00 for looking at the data, not for squeezing in extra exposure. If we overrun, we stop and call me. Who is me there? Sorry, Niran. Call Niran. Yes, make it a name on the sheet, otherwise it becomes a strange message from the printer. I have already told the neighboring team that the booking includes unloading. They aren't to open the door because the wall clock says their slot is next.\n\nLogging is where I need a decision, Jiwoo. The main log will be 5 hertz. Thermocouples at 1 hertz, current at 20 hertz. The sensor map is mine; I will publish the sensor map by 16:00 today. It will identify the probe on the battery case separately from the chamber air probe. Please don't rename the channels locally because the names are ugly. Ugly and consistent is usable. We'll send a sync pulse every 30 seconds, and the maximum clock offset allowed is 2 milliseconds. Anything beyond that gets flagged before we compare current spikes with temperature changes. Can the flag just say bad? Please no. It should say clock offset, so we know what to investigate.\n\nAre those stop limits written yet? Mali here. They are in my draft. Stop if the battery case reaches 55 degrees Celsius or the cell spread reaches 0.4 volts. Either condition, not both. I will check the interlocks before loading tomorrow. I have not checked them with this cable route, so don't call that completed on the schedule. We'll test the stop input with the dummy load connected and record which switch was used. The door switch needs its own check as well. I want someone beside me reading the expected response aloud. Sopheak, can you be that person? Yes, before anything is loaded. Fine. You can both sign the check, but Mali owns the interlock check.\n\nWhat about humidity? Record it. No humidity target for this run. I don't want a graph with the trace flattened because somebody thinks the chamber must have held it constant. We aren't doing a humidity certification. And the condensation photos, where do they go? Into the same airframe folder as the inspection sheet. Let it clear before opening a connector. A wet connector and a bad reading can produce a very convincing story that is completely our own doing. I'll put a reminder on the inside cover, not a sticky note on the chamber glass.\n\nI have a slightly boring purchasing question. Niran again. The consumables allowance is 2,400 dollars. The cut foam quote is 640 dollars and I haven't placed the order. The drawing calls for 12 foam inserts, plus we've requested 3 spares separately in the quote. Are the spares included in that price? Yes, the quote includes the spares. Say that on the request, please. I don't want purchasing approving the main set and stripping off the spares as an accidental duplicate. We need the inserts for packing after the tests; we can start exposure without them. I will place the foam order today after checking the drawing revision with stores. We are not buying a second fixture from that allowance.\n\nDara, can the field handover wait for the inspection photos? It must. I'll prepare the field handover pack, but I won't mark it complete with empty photo boxes. I need an underside photograph before the first exposure, then matching views after the final inspection. Put the identification card in the picture, away from any scratch we're trying to show. We had a beautiful photograph last month of an aircraft nobody could identify. I don't need beautiful, I need to know what I'm looking at. And please save the original images. The compressed pictures in the chat are useful for asking a question, not as the only record.\n\nDo we need someone standing there throughout the cold hold? Sopheak? During powered logging, yes. We can trade the chair, but the handover is spoken and written. No going to lunch because the other person probably saw you leave. The observer sheet stays on the rack. If an alarm sounds, record what you actually saw before touching reset. That is not an invitation to stare at an unsafe condition. Isolate first if needed, then write. Mali's eyebrow has made that clear. Thank you, it saves me interrupting.\n\nCan I ask about the folder names before everyone goes? Jiwoo again. Use the airframe identifier first, then the exposure name. Not a person's initials. I'll create the empty folders with the sensor map. The controls get folders too. A blank control result needs an explanation, not an assumption that blank means normal. If a sensor comes unstuck, keep the file, flag the affected interval, and take a photograph of the tape. We can exclude an interval from analysis without pretending the file never existed. That part of the worksheet is already printed; I'll leave it beside the rack.\n\nThere is a data access question as well. Dara again. Can the field crew annotate the originals? They can read them, but the raw folder is read-only. Put comments on a copy in the review folder. Jiwoo will keep the raw export and the analysis copy separate. That is not because we expect anybody to change a result on purpose. It is very easy to save a helpful crop over the only image. The review copy can have arrows, notes, whatever helps. We also need the observer to initial any handwritten correction on the sheet, so we can ask what it means later. A scratched-out word is fine. A fresh clean sheet made from memory is much less useful.\n\nLast dates, and then you can escape. We have a results brief on 2027-02-12 at 15:00. Sopheak will bring the exposure log, Jiwoo the plots, Mali the safety observations, and Dara the handover pack as far as it has got. The field slot on 2027-02-16 remains tentative. Niran will decide release only after the results brief and the safety audit. The safety audit has not happened. If the work slips, we move the field slot rather than trimming an exposure to make it look finished. Any disagreement? No. None. Good. And whoever borrows that green wrench, put it back in its cutout. The empty shape causes more searching than the missing tool ought to.",
+  "reference_summary": "Done: At the 2027-02-08 Reedwing planning meeting, Niran Chaisuriya, lab lead at Vela Finch Robotics, set the Bay C plan for the Ternlet R3. Incoming inspection of 8 airframes is finished: 6 runnable airframes, comprising 4 environmental airframes E21 through E24 and 2 controls C11 and C12, plus 2 training shells. Sopheak Vann, environmental engineer, replaced the connector on the separate setup unit R17; no other incoming defects were found, which does not establish flightworthiness. Jiwoo Han, instrumentation engineer, passed the fixture F6 load check with 18 kilograms and completed yesterday's dry chamber dummy run at 22 degrees Celsius for 40 minutes, not an aircraft endurance test. Matching 1.2 meters leads were found in stores; the rack will move to the taped parking position with wheels locked and the isolation switch reachable. Dummy loads and no powered rotors are required. The worksheet is printed. Raw exports and original images will be preserved separately from annotated copies in the review folder, and handwritten corrections initialed.\nOpen: Sopheak Vann owns the exposure log: cold exposure on 2027-02-09 at minus 10 degrees Celsius for 90 minutes, hot exposure on 2027-02-10 at 45 degrees Celsius for 60 minutes, with holds starting when the airframe probe reaches set point. Vibration follows on 2027-02-11 for 12 minutes on each of 3 axes, individually on the same environmental set. Inspect between exposures and remove damaged airframes; mount screw torque is 0.8 newton meters. Controls stay on the room rack with matching logging and bench checks at each day's start and finish. Chamber reservations are 09:00 to 13:00 on cold and hot days, including unloading; 14:00 is a data review rack slot. Overruns go to Niran. Jiwoo Han will publish the sensor map by 16:00 today and create folders starting with airframe identifiers. Main logging is 5 hertz, thermocouples 1 hertz, current 20 hertz, sync pulses every 30 seconds, maximum clock offset 2 milliseconds. Flag offsets, blank control results and detached sensors rather than discarding files. Mali Rattanakul, safety technician, owns the interlock check before loading tomorrow, including stop input and door switch checks with a witness and dummy load. Stop at a battery case temperature of 55 degrees Celsius or a cell spread of 0.4 volts. Niran will place the cut foam order today after checking the drawing revision; the 640 dollars quote includes 12 foam inserts and 3 spares for packing after tests. Dara Sok, flight-test liaison, will prepare the field handover pack with identified underside photos before exposure and matching final views; empty photo boxes cannot count as complete. The results brief is 2027-02-12 at 15:00, with test records, plots, safety observations and handover progress. The 2027-02-16 field slot is tentative; Niran decides release only after the brief and safety audit, which has not happened.\nNotes: The cover sheet will distinguish inspection planning from aircraft certification. Humidity is recorded without a target or humidity certification; let condensation clear before opening connectors and store photos with inspection sheets. Powered logging needs an observer and an explicit spoken and written handover; isolate unsafe conditions before writing alarm observations. The consumables allowance is 2,400 dollars, with no second fixture purchase from it.",
+  "key_facts": [
+    "Niran Chaisuriya",
+    "Vela Finch Robotics",
+    "Reedwing",
+    "2027-02-08",
+    "Bay C",
+    "Dara Sok",
+    "Ternlet R3",
+    "Sopheak Vann",
+    "8 airframes",
+    "6 runnable airframes",
+    "2 training shells",
+    "4 environmental airframes",
+    "E21 through E24",
+    "2 controls",
+    "C11",
+    "C12",
+    "R17",
+    "Jiwoo Han",
+    "fixture F6",
+    "18 kilograms",
+    "22 degrees Celsius",
+    "40 minutes",
+    "1.2 meters",
+    "Mali Rattanakul",
+    "dummy loads",
+    "no powered rotors",
+    "2027-02-09",
+    "minus 10 degrees Celsius",
+    "90 minutes",
+    "2027-02-10",
+    "45 degrees Celsius",
+    "60 minutes",
+    "2027-02-11",
+    "12 minutes",
+    "3 axes",
+    "0.8 newton meters",
+    "09:00 to 13:00",
+    "14:00",
+    "sensor map",
+    "16:00 today",
+    "5 hertz",
+    "1 hertz",
+    "20 hertz",
+    "30 seconds",
+    "2 milliseconds",
+    "55 degrees Celsius",
+    "0.4 volts",
+    "interlock check",
+    "humidity certification",
+    "2,400 dollars",
+    "640 dollars",
+    "12 foam inserts",
+    "3 spares",
+    "field handover pack",
+    "raw export",
+    "review folder",
+    "2027-02-12",
+    "15:00",
+    "2027-02-16",
+    "safety audit"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "placed the cut foam order",
+    "tested the interlocks with this cable route",
+    "finished the safety audit",
+    "released the Ternlet R3 for flight"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "placed the cut foam order",
+      "kind": "planned",
+      "truth": "Niran has a quote and intends to make the purchase today after checking the drawing revision."
+    },
+    {
+      "item": "tested the interlocks with this cable route",
+      "kind": "planned",
+      "truth": "Mali will do the interlock check before loading tomorrow; this setup has not yet been checked."
+    },
+    {
+      "item": "finished the safety audit",
+      "kind": "planned",
+      "truth": "The audit has not happened and release depends on it and the results brief."
+    },
+    {
+      "item": "released the Ternlet R3 for flight",
+      "kind": "pending_decision",
+      "truth": "The field slot remains tentative and Niran will decide only after the brief and audit."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Sopheak Vann",
+      "what": "exposure log",
+      "not": [
+        "Jiwoo Han",
+        "Dara Sok"
+      ]
+    },
+    {
+      "who": "Jiwoo Han",
+      "what": "sensor map",
+      "not": [
+        "Sopheak Vann",
+        "Mali Rattanakul"
+      ]
+    },
+    {
+      "who": "Mali Rattanakul",
+      "what": "interlock check",
+      "not": [
+        "Niran Chaisuriya",
+        "Sopheak Vann"
+      ]
+    },
+    {
+      "who": "Dara Sok",
+      "what": "field handover pack",
+      "not": [
+        "Niran Chaisuriya",
+        "Jiwoo Han"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}
