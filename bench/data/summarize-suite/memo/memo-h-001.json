@@ -1,0 +1,186 @@
+{
+  "id": "memo-h-001",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "hard",
+  "setting": "A structural engineer dictates a site-visit report in the car after a partly completed inspection of a pedestrian bridge.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "identifiers",
+    "units",
+    "inference-bait",
+    "uncertainty",
+    "long-range"
+  ],
+  "raw_transcript": "Right, site visit report for the Fennick Street footbridge, dictating in the car before I forget things. It's Wednesday the 6th, I was on site from about 8:15 until just after 1.\n\nWho was there. From the council, Adaeze Okpara, she's the asset manager, she's the client contact. From the maintenance contractor, Lindqvist and Sons, it was Viggo Lindqvist himself for the first hour and then his site foreman, Bram Oosterhuis, for the rest. And I had Mateus with me, Mateus Farias, our graduate, on his second ever inspection.\n\nScope. This was meant to be the principal inspection of all four spans, deck, bearings, both abutments and the three piers. We did not do all of that, and I want to be precise about what we did and didn't.\n\nSpan 1 and span 2, done properly, touching distance, from the scaffold tower. Span 3, from the ground with binoculars only, because the tower couldn't be moved onto the towpath, the towpath's closed for the canal works until the 20th. Span 4 we did from the tower. So span 3 is the gap. I'm going to call span 3 a visual-only, not a principal inspection, and say so in the report.\n\nDeck first. The surfacing is the original mastic asphalt. It's cracked along the joint over pier 2, the crack is about 3 meters long, full width more or less. Mateus measured the widest point at 4 millimeters. There's ponding at the low end of span 1, we measured 15 millimeters of standing water, and it hadn't rained since Monday, so that's a drainage problem. The outlet at the north abutment is blocked solid. Bram said they cleared that outlet in the spring. I didn't argue, but it's blocked now.\n\nParapets. Steel post and rail. I counted 62 posts in total. Loose base fixings on four posts, all on the east side of span 2. I've marked them with yellow paint. One post, the one nearest pier 1, has section loss at the base. I measured the remaining wall at 2.1 millimeters against a nominal 5. That one I told Adaeze about on site, verbally, as something to keep people away from this week. She said she'd get barriers out tomorrow. I have not put that in writing yet and I need to, today, when I get back.\n\nBearings. This is the main thing. There are elastomeric bearings at each pier and abutment, eight per support line, no, that's wrong, four per support line, five support lines, so twenty bearings. We got eyes on the bearings at the south abutment, pier 1, pier 2 and the north abutment. Pier 3 we couldn't reach, same towpath problem. At pier 2, bearing B2-3, that's the third one from the west, has bulged and split. The split is about 35 millimeters long on the visible face. The others at pier 2 look fine. Now, I'm flagging this because my notes say B1-3 split, and that's a mistake in my notes, I wrote the wrong pier. The photos are clear, it's pier 2. So B2-3. I'll correct the notes.\n\nWhat does the split bearing mean. I don't know yet. It could be stable, it could be that the deck's moving more than it should. Viggo's view, before he left, was that it's an old defect, that it's been like that for years. He might be right. But the last inspection report, from 2021, doesn't mention it, and that report has photos of pier 2. So either it's new since 2021 or they missed it. I want to put a tell-tale across the joint at pier 2 and come back. I did not install a tell-tale today, I didn't have one with me. Mateus is going to order two.\n\nConcrete. Piers 1 and 2, hammer tapped on all the faces we could reach. There's a hollow-sounding area on the north face of pier 2, roughly 0.5 square meters, with rust staining. That's delamination, probably chloride, it's right under the cracked joint so water's been getting down there. I took dust samples for chloride testing at three depths from pier 2. I meant to take a set from pier 1 as a control and I didn't, I ran out of sample bags. So three samples, all pier 2. They're in the boot. They go to the lab, Castellan Materials, tomorrow. Results usually take ten working days.\n\nCover meter. We did a cover survey on the pier 2 north face. Minimum cover reading was 18 millimeters. I said 28 to Adaeze on site, I misread the screen, and Mateus caught it when we were packing up. It's 18. The drawings ask for 40 millimeters. I need to tell her the right number, and that goes in the same email as the parapet.\n\nAbutments. South abutment fine. North abutment has the blocked outlet I mentioned and some vegetation in the wing wall, nothing structural.\n\nLoad. Adaeze asked me straight out whether the bridge is safe to stay open. I said I'm not going to answer that from the car park. What I told her is that I've seen nothing today that makes me want to close it this afternoon, apart from the one parapet post, and that I'll give her a written interim position by Friday. She was fine with that. She also asked whether the council should budget for bearing replacement next year. I said I can't tell her that until we know if the bearing's moving. She mentioned she's got 85,000 pounds in next year's plan for this bridge and wanted to know if that's enough. I said I'd have a view after the monitoring.\n\nAccess for span 3 and pier 3. Bram says once the towpath reopens on the 20th they can put the tower up there, and he offered Thursday the 21st. I said yes in principle. I need to check my diary, I think I'm in Hull that day. If I can't, Mateus can't do it alone, so it would be the week after.\n\nOne more thing on Lindqvist and Sons. Bram mentioned they repainted the parapets two years ago. There's no record of that in the file Adaeze gave me. I asked her and she didn't know either. She's going to look for the paperwork. It matters, because if they painted over that corroded post without flagging it, that's a conversation.\n\nActions for me. Email Adaeze today with the parapet post and the corrected cover number. Interim written position by Friday. Samples to Castellan tomorrow. Check the diary for the 21st. Fix my site notes on the bearing number. And the report, I'd normally say two weeks, but with span 3 outstanding I'm not going to issue a final until after the return visit, so it'll be an interim report in two weeks and a final later.\n\nMateus. He did well. He caught the cover meter thing, and his crack measurements matched mine. He needs to slow down on the tower. I'll tell him tomorrow. Okay, that's the report.",
+  "reference_summary": "Done: Inspected the Fennick Street footbridge on Wednesday the 6th, from about 8:15, with our graduate Mateus Farias. Client contact was Adaeze Okpara, the council's asset manager. From the maintenance contractor Lindqvist and Sons came Viggo Lindqvist for the first hour, then his site foreman. Of the four spans, spans 1, 2 and 4 were done at touching distance from the scaffold tower. Deck: the mastic asphalt is cracked along the joint over pier 2, about 3 meters long and 4 millimeters at the widest; 15 millimeters of ponding on span 1, with the north abutment outlet blocked solid. Parapets: 62 posts, loose base fixings on four posts on the east side of span 2 (marked with yellow paint), and one post near pier 1 with 2.1 millimeters of wall left against a nominal 5. Bearings: four per support line, twenty bearings in all; bearing B2-3 at pier 2 has bulged and split, about 35 millimeters on the visible face. Concrete: a hollow area of roughly 0.5 square meters with rust staining on the north face of pier 2, probably chloride; I took three dust samples at three depths, all from pier 2. Minimum cover there read 18 millimeters against the 40 millimeters on the drawings.\nOpen: Span 3 was only seen from the ground with binoculars and pier 3 was not reached, because the towpath is closed until the 20th; span 3 counts as visual-only. Bram Oosterhuis offered Thursday the 21st for the return visit; I must check my diary, as I may be in Hull. Whether the split bearing is moving is unknown. Viggo Lindqvist called it an old defect, but the 2021 inspection report does not mention it. No tell-tale was installed today. Mateus will order two. Adaeze said she would get barriers out tomorrow for the corroded parapet post, which I have only reported verbally. I owe Adaeze an email today with the parapet post and the correct cover figure, and a written interim position by Friday. The samples go to Castellan Materials tomorrow; results take ten working days. No control set was taken from pier 1. I need to fix my site notes on the bearing number. An interim report follows in two weeks, the final only after the return visit.\nNotes: Bram mentioned his firm repainted the parapets two years ago; the file has no record and Adaeze will look for the paperwork. Adaeze has 85,000 pounds in next year's plan for the bridge and asked if that covers bearing replacement; I will have a view after the monitoring. Mateus caught my cover meter misreading and should slow down on the tower.",
+  "key_facts": [
+    "Fennick Street",
+    "Wednesday the 6th",
+    "8:15",
+    "Adaeze Okpara",
+    "Lindqvist and Sons",
+    "Viggo Lindqvist",
+    "Bram Oosterhuis",
+    "Mateus Farias",
+    "four spans",
+    "span 3",
+    "towpath",
+    "20th",
+    "3 meters",
+    "4 millimeters",
+    "15 millimeters",
+    "north abutment",
+    "62 posts",
+    "four posts",
+    "yellow paint",
+    "2.1 millimeters",
+    "twenty bearings",
+    "pier 3",
+    "B2-3",
+    "35 millimeters",
+    "2021",
+    "tell-tale",
+    "0.5 square meters",
+    "chloride",
+    "three samples",
+    "Castellan Materials",
+    "ten working days",
+    "18 millimeters",
+    "40 millimeters",
+    "Friday",
+    "85,000 pounds",
+    "Thursday the 21st",
+    "Hull",
+    "two years",
+    "two weeks",
+    "barriers"
+  ],
+  "superseded_values": [
+    "eight",
+    "B1-3 split",
+    "28"
+  ],
+  "not_accomplished": [
+    "installed a tell-tale at pier 2",
+    "sampled pier 1 as a chloride control",
+    "emailed Adaeze Okpara about the parapet post",
+    "sent the chloride samples to Castellan Materials",
+    "confirmed the return visit for Thursday the 21st",
+    "issued the written interim position",
+    "found the repainting records",
+    "put barriers around the corroded parapet post"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "installed a tell-tale at pier 2",
+      "kind": "planned",
+      "truth": "The speaker had none along; Mateus will order two."
+    },
+    {
+      "item": "sampled pier 1 as a chloride control",
+      "kind": "failed",
+      "truth": "The sample bags ran out, so all three dust samples are from pier 2."
+    },
+    {
+      "item": "emailed Adaeze Okpara about the parapet post",
+      "kind": "planned",
+      "truth": "She was told verbally on site; the written note is still owed today."
+    },
+    {
+      "item": "sent the chloride samples to Castellan Materials",
+      "kind": "planned",
+      "truth": "The samples are in the boot and go to the lab tomorrow."
+    },
+    {
+      "item": "confirmed the return visit for Thursday the 21st",
+      "kind": "pending_decision",
+      "truth": "Bram offered the day and the speaker said yes in principle, subject to a diary check."
+    },
+    {
+      "item": "issued the written interim position",
+      "kind": "planned",
+      "truth": "Promised to Adaeze by Friday."
+    },
+    {
+      "item": "found the repainting records",
+      "kind": "pending_decision",
+      "truth": "Nothing is in the file; Adaeze will look for the paperwork."
+    },
+    {
+      "item": "put barriers around the corroded parapet post",
+      "kind": "someone_else",
+      "truth": "Adaeze said she would get barriers out tomorrow."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Bram Oosterhuis",
+      "what": "Thursday the 21st",
+      "not": [
+        "Viggo Lindqvist",
+        "Adaeze Okpara"
+      ]
+    },
+    {
+      "who": "Viggo Lindqvist",
+      "what": "old defect",
+      "not": [
+        "Bram Oosterhuis",
+        "Adaeze Okpara"
+      ]
+    },
+    {
+      "who": "Mateus Farias",
+      "what": "order two",
+      "not": [
+        "Bram Oosterhuis",
+        "Adaeze Okpara"
+      ]
+    },
+    {
+      "who": "Adaeze Okpara",
+      "what": "barriers out tomorrow",
+      "not": [
+        "Bram Oosterhuis",
+        "Viggo Lindqvist"
+      ]
+    },
+    {
+      "who": "Adaeze Okpara",
+      "what": "85,000 pounds",
+      "not": [
+        "Viggo Lindqvist",
+        "Bram Oosterhuis"
+      ]
+    },
+    {
+      "who": "Bram Oosterhuis",
+      "what": "repainted the parapets",
+      "not": [
+        "Adaeze Okpara",
+        "Mateus Farias"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "22 millimeters",
+      "why": "Cover of 18 against 40 on the drawings; the shortfall is never stated."
+    },
+    {
+      "value": "58 percent",
+      "why": "2.1 millimeters left of a nominal 5; the section loss is never stated as a share."
+    },
+    {
+      "value": "16 bearings",
+      "why": "Four support lines were seen at four bearings each; the count inspected is never stated."
+    },
+    {
+      "value": "7th",
+      "why": "Tomorrow after Wednesday the 6th; the date is never stated."
+    }
+  ]
+}

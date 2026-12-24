@@ -68,6 +68,7 @@ MIN_TRAP_KINDS: Final[Mapping[str, int]] = {"plain": 0, "tricky": 2, "hard": 3}
 assert set(MIN_TRAPS) == set(MIN_TRAP_KINDS) == set(SUITE_DIFFICULTIES)
 assert all(set(by_band) == {band.name for band in LENGTH_BANDS} for by_band in MIN_TRAPS.values())
 MAX_FACT_TOKENS: Final = 5
+MAX_INFERENCE_TOKENS: Final = 3
 # Why an item of not_accomplished did not happen. Each note also says what the transcript reports instead.
 STATUS_KINDS: Final = frozenset({
     "planned",               # intended, scheduled, promised or assigned; not done in the recording
@@ -274,6 +275,10 @@ def suite_problems(row: Mapping[str, Any], path: Path | None = None) -> list[str
         if not novel:
             problems.append(f"tempting inference {value!r} uses only words and numbers of the transcript, so no check can "
                             "catch an answer that states it")
+        if len(_fact_tokens(value)) > MAX_INFERENCE_TOKENS:
+            problems.append(f"tempting inference {value!r} is a statement, not a value: an answer is only charged when it uses "
+                            f"all of its words. Keep it to a number with its unit, a date, a title or a name ({MAX_INFERENCE_TOKENS} "
+                            "content words at most); an unconfirmed claim belongs in not_accomplished")
 
     sections = summary_sections(summary)
     order = [SECTION_ORDER.index(label) for label, _ in sections if label in SECTION_ORDER]

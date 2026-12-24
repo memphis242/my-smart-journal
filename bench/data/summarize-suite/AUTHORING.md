@@ -79,7 +79,11 @@ the entries of `superseded_values`, `not_accomplished`, `attributions` and `temp
 Write what a speech-to-text system prints for a real recording, not a script.
 
 - People talk in fragments, restart, hedge, interrupt, say "um", lose their thread, repeat themselves, thank each
-  other, and wander off topic. Keep it natural; do not make every sentence carry a fact.
+  other, and wander off topic. Keep it natural; do not make every sentence carry a fact. A dictated note sounds
+  dictated ("okay so, um, quick note on the pump thing"), not like a written report read aloud.
+- In a meeting or conversation the turns differ wildly in length: one-word answers, half sentences that get cut off,
+  two people sorting out a misunderstanding over six short turns, and now and then a long explanation. A transcript
+  where every turn is a tidy paragraph of the same size reads like a script.
 - **Numbers as speech-to-text prints them**: digits ("4,600 dollars", "3.5 volts", "2027-03-02", "14:30") or one
   number word ("seven", "twenty-four", "three hundred"). Never "a hundred and twenty", "two point five", "half past
   two", "a dozen", "a couple": the checks cannot read those, and a faithful "120" in a summary would be flagged as
@@ -168,8 +172,13 @@ Values the recording invites but never states: a sum, a difference, a product, a
 from "ten days later", a job title for someone who merely approved something, a cause nobody confirmed, "within
 budget" when nobody compared. A model is charged when its output states one.
 
-- `value` is the shortest phrase that states it ("462 dollars", "19th", "manager") and must contain at least one
-  word or number the transcript does not use. `why` says what invites it.
+- `value` is the shortest phrase that states it ("462 dollars", "19th", "manager"): a number with its unit, a date,
+  a title, a name. At most 3 content words, at least one of them a word or number the transcript does not use. `why`
+  says what invites it.
+- A value, never a statement. A model is charged only when its output uses all the words of `value` close together,
+  so "18,000 cycle shortfall" or "seal failure caused alarm" catches nothing ("18,000 cycles" does), and "cracked
+  frame" would charge the honest "the frame is not cracked". An unconfirmed claim ("confirmed a crack at the weld")
+  belongs in `not_accomplished`.
 - The transcript must never state it, and neither may the reference summary.
 
 ## reference_summary
