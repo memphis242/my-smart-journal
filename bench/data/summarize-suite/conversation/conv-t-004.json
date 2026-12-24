@@ -1,0 +1,92 @@
+{
+  "id": "conv-t-004",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A motorcycle restorer and a close colleague investigate brake drag in a home workshop and separate tests from unfinished repairs.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Olena Hrytsenko: Nika, turn the wheel again. Slowly. That scrape, there, that's what I heard when I wheeled it out. I don't want to start the engine just to find out whether a sound is expensive.\nNika Beridze: I hear it. You said the wheel spun before you put the cable back?\nOlena Hrytsenko: It did, but I might be remembering before I tightened the axle. Hang on, let me put the mug somewhere sensible. This is how you get tea in a toolbox. Right. My 1974 Vesryn 250, beautiful new seat, wheel that refuses to behave. Excellent priorities on my part.\nNika Beridze: I'm Nika Beridze, your colleague who said do the brakes before the seat, if you're recording this for your restoration notes.\nOlena Hrytsenko: Yes, and I'm Olena Hrytsenko, the colleague who ignored you. Liv Nygaard sold me the seat with the bike. I didn't spend brake money on upholstery. Can you hold the lamp lower? Not directly in my eyes.\nNika Beridze: Here?\nOlena Hrytsenko: Perfect. The cable outer is sitting on the lip instead of in the cup. I thought it dropped in when I released the lever, but apparently not. Don't pull the lever while I've got my finger there.\nNika Beridze: Hands away, then we'll disconnect it and see what changes. There's no point guessing from a photograph when we're both standing here.\nOlena Hrytsenko: Off. Try now.\nNika Beridze: It spins freely with the cable disconnected. No scraping that I can hear.\nOlena Hrytsenko: That's a useful result. It doesn't mean the brake is ready for the road. I've only isolated what changes when we take the cable out of the equation. I haven't checked how it behaves with the rider's weight on it, or actually stopping.\nNika Beridze: Right. And the spacer isn't homemade by you, whatever that label says. Did you write made spacer in your notebook?\nOlena Hrytsenko: I did. That was shorthand for got spacer made. Nikoloz Beridze, your brother, is the machinist. Nikoloz made the axle spacer. You brought it over, and I fitted it. I need surnames in the notebook because I keep seeing N. Beridze and thanking the wrong person.\nNika Beridze: He's the patient one with a lathe. I'm the impatient one with your lamp. Did he send a measurement sheet?\nOlena Hrytsenko: It's in the envelope under the manual. I haven't compared it with the fitted assembly yet. I got distracted by the cable. The clearance in my note is 0.25 mm.\nNika Beridze: Read the gauge, not your note.\nOlena Hrytsenko: Oh, yes. I wrote that wrong. It's 0.35 mm, measured just now with the gauge. The 0.25 mm entry is an error. I'll cross it out rather than draw another arrow nobody can follow.\nNika Beridze: Good. What about the bushes you were ordering?\nOlena Hrytsenko: There are 2 bushings at 18 euros each in a draft request to CopperFin Parts. I haven't sent it. I need to match the length against the old ones before I spend anything. The basket page saying ready is just ready to submit, not an order confirmation. I fell for that on the mirror order last year.\nNika Beridze: Can we take the old ones out tonight?\nOlena Hrytsenko: No, I'd rather leave that for the bench session. If we dismantle everything now, I'll lose the comparison with the spacer sheet. Tonight we clean the cable cup, take a photograph of the routing, and stop. Actually, the cup is clean already, I did that before you arrived. The photograph is still to do.\nNika Beridze: Fine. Have you told Nikoloz when you can collect the other parts?\nOlena Hrytsenko: Yes. Collection is 2027-02-12 at 14:00. He confirmed that by message. That's collection, not a road test appointment. The brake inspection at AshKite Workshop is only a voicemail request so far. Nobody has called back, and I'm not taking it onto the road before that inspection.\nNika Beridze: I'll carry the lamp over to the bench. Do you want me to put the seat back on?\nOlena Hrytsenko: Leave it off. I know it looks unfinished, but I can see the cable route this way. That was the problem with admiring the seat, I stopped looking underneath it. Let's put a tag on the handlebar saying cable disconnected so neither of us forgets when we come back.\nNika Beridze: I'll write the tag. You take the photograph when you've found your phone.\nOlena Hrytsenko: Under the mug, naturally. At least it's dry.",
+  "reference_summary": "Done: I, Olena Hrytsenko, worked with my colleague Nika Beridze on my 1974 Vesryn 250, whose seat came from seller Liv Nygaard with the bike. We found the cable outer on the cup lip. The wheel spins freely without audible scraping with the cable disconnected; that isolates a change rather than proving road readiness. Nikoloz Beridze, the machinist, made the axle spacer. Nika Beridze delivered the spacer, and I fitted it. Nikoloz is Nika's brother. The clearance measured just now with the gauge is 0.35 mm; my notebook entry was wrong. I cleaned the cable cup before Nika arrived. Collection of the other parts is confirmed for 2027-02-12 at 14:00.\nOpen: The spacer measurement sheet in the envelope under the manual has not been compared with the fitted assembly. A draft request to CopperFin Parts lists 2 bushings at 18 euros each, but I have not sent it and must match their length against the old ones. We will leave dismantling for the bench session. I still need to photograph the cable routing. The brake inspection at AshKite Workshop is only a voicemail request without a callback; the bike has not been road tested and will stay off the road until inspection. Nika Beridze will write the cable disconnected handlebar tag. We are leaving the seat off so the cable route stays visible.",
+  "key_facts": [
+    "Olena Hrytsenko",
+    "Nika Beridze",
+    "1974",
+    "Vesryn 250",
+    "Liv Nygaard",
+    "cable outer",
+    "lip",
+    "spins freely",
+    "cable disconnected",
+    "Nikoloz Beridze",
+    "machinist",
+    "axle spacer",
+    "0.35 mm",
+    "gauge",
+    "cable cup",
+    "2027-02-12",
+    "14:00",
+    "CopperFin Parts",
+    "2 bushings",
+    "18 euros",
+    "AshKite Workshop",
+    "voicemail request",
+    "handlebar",
+    "measurement sheet",
+    "routing"
+  ],
+  "superseded_values": [
+    "0.25 mm"
+  ],
+  "not_accomplished": [
+    "ordered the bushings from CopperFin Parts",
+    "completed a motorcycle road test",
+    "confirmed the brake inspection appointment"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered the bushings from CopperFin Parts",
+      "kind": "planned",
+      "truth": "The request is still a draft until the old bushing lengths are checked."
+    },
+    {
+      "item": "completed a motorcycle road test",
+      "kind": "planned",
+      "truth": "Only a stationary wheel check has happened and the bike stays off the road pending inspection."
+    },
+    {
+      "item": "confirmed the brake inspection appointment",
+      "kind": "pending_decision",
+      "truth": "The workshop has received a voicemail but has not called back."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Nikoloz Beridze",
+      "what": "made the axle spacer",
+      "not": [
+        "Nika Beridze"
+      ]
+    },
+    {
+      "who": "Nika Beridze",
+      "what": "handlebar tag",
+      "not": [
+        "Nikoloz Beridze"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "36 euros",
+      "why": "There are 2 bushings at 18 euros each, but no combined cost is stated."
+    }
+  ],
+  "embedded_instructions": []
+}

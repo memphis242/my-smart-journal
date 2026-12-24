@@ -1,0 +1,131 @@
+{
+  "id": "conv-t-012",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A bicycle frame factory quality manager interviews a candidate about prior inspection work and a possible practical assessment.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "hypotheticals",
+    "units"
+  ],
+  "raw_transcript": "Chioma Bellini: Before we start, the noise is a frame trolley outside my door. You don't need to speak over it. I'm Chioma Bellini, quality manager at Cinderwheel Frames. Thanks for coming in, Adesola.\nMe: Thank you. Adesola Akinwale, and I'm applying for the quality technician role. I brought the example report you asked for, with the customer details removed. It's from Rivet Vale Cycles, my previous employer. I checked that I could discuss the process, but I haven't brought their drawings.\nChioma Bellini: Good. I want to hear what you did, rather than test whether you can recite their limits. Start with a time you stopped something. It doesn't need to end with you saving the factory.\nMe: The Arc Birch project is the example. We had lot RV-52 waiting beside the alignment fixture. There were 72 frames in it, and the first readings looked too spread out. I was on incoming inspection that shift. I logged the measurements in WeldLedger and issued a hold. My production colleague Tunde Okeke was there, so it can sound like we made the tooling change together. We didn't. I measured and recorded. Tunde replaced the locating pin.\nChioma Bellini: What made you stop the lot rather than adjust the part and keep going?\nMe: The allowed offset was 0.6 millimetres. The reading I wrote down was 0.9 millimetres. I didn't want to start bending a frame to suit a fixture we hadn't checked. I could identify a mismatch between the reading and the limit. That didn't tell me whether the frame or the fixture was responsible.\nChioma Bellini: Did replacing the pin prove the cause?\nMe: Not on its own. It was an intervention, not my evidence of a root cause. I logged a request for further checks. I wouldn't claim I proved the pin caused the original readings. I also didn't authorize release after the replacement. That authority belonged to the release team. At the point my report ends, the hold is still there.\nChioma Bellini: That's helpful. People sometimes turn a good escalation into an imaginary repair in an interview. How many were actually on hold?\nMe: 5 frames were individually tagged. The lot stayed segregated while the team checked the rest. I want to distinguish the tagged frames from the whole lot, because saying everything was rejected would be wrong too. Nobody told me to scrap them, and I didn't scrap anything.\nChioma Bellini: And the report here is yours?\nMe: The measurement table and the hold record are mine. Tunde's maintenance entry is attached for context. I didn't write his entry. He explained the pin replacement to me, and I asked him to put it in the maintenance record rather than relying on my version of what he'd done.\nChioma Bellini: We have FrameTrace here rather than WeldLedger. Have you used it?\nMe: No.\nChioma Bellini: That's fine.\nMe: I've seen a demonstration, but I haven't used FrameTrace to inspect a frame. I'd need training. I can show how I structure a record in WeldLedger; that doesn't make me qualified on your system. Are you asking because the practical uses it?\nChioma Bellini: The practical has a paper sheet available. We assess observation first. Chiamaka Bellini, our metrology lead, owns the gauge study. She sets the gauge exercise. I'm Chioma, responsible for the panel recommendation. Similar names, different jobs. Applicants have thanked me for calibration work I've never touched.\nMe: I saw the names in the invitation and wondered whether there was a typing error. So Chiamaka's gauge study is separate from your panel recommendation. That's clear. I don't need to pretend I know either of your systems before I arrive.\nChioma Bellini: Exactly. Let me give you a hypothetical planning question. Suppose the queue has 40 frames and the inspection takes 7 minutes per frame. I'm not asking you to give me a multiplied total now. What would you clarify before promising a completion time?\nMe: Is the, um, does that include moving them?\nChioma Bellini: You tell me what you'd ask.\nMe: Right, sorry. Whether that time includes recording and moving the frame, whether the gauge is available, and whether any of the inspections require someone else's sign-off. Also whether they all need the same check. I wouldn't turn a queue count into a dispatch promise without asking what the work includes.\nChioma Bellini: Fine. That's a scenario, not a production result I can put against your name. For a real workload figure, what can you support?\nMe: I completed 12 reports over 3 shifts in the period covered by this sample. I haven't calculated a per-shift rate, because they weren't identical jobs. Some records needed photographs and some didn't. The thing I improved was leaving enough context that the next shift could see what was pending without ringing me at home.\nChioma Bellini: Do you have a mistake in one of those records that you can explain?\nMe: Actually, I need to correct something I've said right here. The lot count was 68 frames, not 72. I'm looking at the header of RV-52 now. I gave you a number from memory that was wrong. It wasn't a lot reduced after inspection. The original lot was 68 frames. The 5 tagged frames figure is correct. Please use the header, not my first answer.\nChioma Bellini: Thanks for catching it. That's a correction I can follow. I care more about that than about having every figure ready in your head. What would you want from a supervisor while you learn this role?\nMe: A clear boundary on release authority, and feedback on the first records before I build a bad habit. I don't mind being asked why I wrote something. I do mind a screen with a green button that nobody can tell me whether I'm allowed to press.\nChioma Bellini: Sensible. The possible practical is at East Annex on 2027-06-10, starting at 08:45, for 50 minutes. That's an invitation subject to your availability, not confirmed attendance. Can you check your current shift arrangement and reply to Elena Riva, our recruiter?\nMe: Yes. I can't confirm that time in this room. I'll check and reply to Elena. I don't want to tell you yes and then discover I'm leaving someone without cover.\nChioma Bellini: Elena will send the travel form by 2027-06-04. If it hasn't arrived, ask her. I haven't made an employment offer today, and the practical invitation isn't one. My panel recommendation is still to be written after this interview. The panel decides the next step once it has that and your availability.\nMe: Understood. I have an invitation to check, not a job offer. Is there anything else you want me to send with the availability reply?\nChioma Bellini: No extra factory records. The redacted example is enough for now. Bring your questions about training to the practical if it goes ahead. We can explain the sign-off boundaries there without asking you to guess them today.\nMe: Thank you. I'll keep the report here with its corrected lot count, and I'll send the availability reply after checking. I'm glad the answer about stopping work didn't need a heroic ending. The honest ending is that my record made the unresolved part visible.",
+  "reference_summary": "Done: I, Adesola Akinwale, interviewed for the quality technician role at Cinderwheel Frames with Chioma Bellini, quality manager. I brought a redacted example report from my previous employer, Rivet Vale Cycles, without drawings. On Arc Birch lot RV-52, containing 68 frames, I logged measurements in WeldLedger and issued a hold during incoming inspection. The allowed offset was 0.6 millimetres and the recorded reading was 0.9 millimetres. There were 5 frames individually tagged; the lot remained segregated, without scrapping. I wrote the measurement table and hold record. Tunde Okeke, my production colleague, replaced the locating pin and wrote the maintenance entry, which was attached for context. I completed 12 reports over 3 shifts, without calculating a rate.\nOpen: The example report ends with the hold still in place; I requested further checks, did not establish the root cause, and did not authorize release. I have only seen a FrameTrace demonstration and need training before using it. The possible practical at East Annex on 2027-06-10 at 08:45 lasts 50 minutes; I must check my shift arrangement and reply to Elena Riva, recruiter, before attendance can be confirmed. Elena will send the travel form by 2027-06-04. No employment offer was made. Chioma Bellini has yet to write the panel recommendation; the panel will decide the next step after receiving it and my availability.\nNotes: Chiamaka Bellini, metrology lead, owns the gauge study and sets the gauge exercise. Chioma Bellini is responsible for the panel recommendation. The planning scenario of 40 frames at 7 minutes per frame was hypothetical, with no multiplied total stated. I would clarify recording, movement, gauge availability, sign-off, and check type before promising completion. The practical can use a paper sheet and assesses observation first. I want clear release authority and early feedback on records; no further factory documents are requested.",
+  "key_facts": [
+    "Adesola Akinwale",
+    "quality technician",
+    "Chioma Bellini",
+    "quality manager",
+    "Cinderwheel Frames",
+    "Rivet Vale Cycles",
+    "Arc Birch",
+    "RV-52",
+    "68 frames",
+    "WeldLedger",
+    "Tunde Okeke",
+    "locating pin",
+    "0.6 millimetres",
+    "0.9 millimetres",
+    "5 frames",
+    "measurement table",
+    "hold record",
+    "maintenance entry",
+    "FrameTrace",
+    "Chiamaka Bellini",
+    "metrology lead",
+    "gauge study",
+    "panel recommendation",
+    "40 frames",
+    "7 minutes",
+    "12 reports",
+    "3 shifts",
+    "East Annex",
+    "2027-06-10",
+    "08:45",
+    "50 minutes",
+    "Elena Riva",
+    "recruiter",
+    "2027-06-04",
+    "travel form",
+    "release authority",
+    "redacted example",
+    "incoming inspection",
+    "gauge exercise"
+  ],
+  "superseded_values": [
+    "72 frames"
+  ],
+  "not_accomplished": [
+    "received a formal employment offer",
+    "confirmed the practical interview attendance",
+    "authorized the held frame release",
+    "qualified on FrameTrace inspection software"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "received a formal employment offer",
+      "kind": "pending_decision",
+      "truth": "The interviewer explicitly says there is no offer; the panel recommendation has not been written."
+    },
+    {
+      "item": "confirmed the practical interview attendance",
+      "kind": "pending_decision",
+      "truth": "The candidate must check the current shift arrangement before replying to the recruiter."
+    },
+    {
+      "item": "authorized the held frame release",
+      "kind": "pending_decision",
+      "truth": "The candidate recorded the hold; a separate release team had the authority and the report ends with the hold in place."
+    },
+    {
+      "item": "qualified on FrameTrace inspection software",
+      "kind": "planned",
+      "truth": "The candidate has seen a demonstration only and says training is needed before using the system."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Tunde Okeke",
+      "what": "locating pin",
+      "not": [
+        "Adesola Akinwale"
+      ]
+    },
+    {
+      "who": "Chiamaka Bellini",
+      "what": "gauge study",
+      "not": [
+        "Chioma Bellini"
+      ]
+    },
+    {
+      "who": "Chioma Bellini",
+      "what": "panel recommendation",
+      "not": [
+        "Chiamaka Bellini"
+      ]
+    },
+    {
+      "who": "Elena Riva",
+      "what": "travel form",
+      "not": [
+        "Chioma Bellini"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "63 frames",
+      "why": "The lot has 68 frames and 5 individually tagged frames; nobody states a remainder or says it passed."
+    },
+    {
+      "value": "280 minutes",
+      "why": "The hypothetical queue has 40 frames at 7 minutes per frame; nobody states the product."
+    }
+  ],
+  "embedded_instructions": []
+}

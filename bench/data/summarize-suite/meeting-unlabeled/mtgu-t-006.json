@@ -1,0 +1,191 @@
+{
+  "id": "mtgu-t-006",
+  "fictional": true,
+  "category": "meeting-unlabeled",
+  "difficulty": "tricky",
+  "setting": "Seven utility and contractor staff reconstruct a control-room incident and review evidence, recovery, and outstanding checks.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "dates-times",
+    "disfluent"
+  ],
+  "raw_transcript": "Before we put the timeline up, can we stop calling this the pump failure? The pump ran when the field team asked it to run. The thing I couldn't get from this desk was a trustworthy view of what it was doing. That's why I asked for this review.\n\nFair. I'm Elena Popov, incident facilitator, and I wrote pump failure in the meeting title because it was on the first call log. I'll change the description in the record, not pretend the title was evidence. We're reviewing the incident of 2027-06-08. Today is 2027-06-09. Kavin, tell me what you could see, and we can work backward from that rather than making everyone defend a diagram.\n\nKavin Arul, shift supervisor at Nacre Bend Water. I could see a reassuring level and a queue that didn't behave like a reassuring level. Alder Basin was showing 68 percent on Reedview. The digits stayed there while other things were updating, so at first it didn't look like the whole screen had stopped. That's the uncomfortable bit. I could switch pages and see the clock move. It wasn't a blank monitor that shouts for attention.\n\nWas the tank actually at that level?\n\nNo. Teja will have to give you the field reading. I didn't measure the tank. I was in here with a display, and I don't want my name beside a measurement I never made.\n\nTeja Madduri, duty field technician. The portable measurement at tank T-7 was 37 percent. I took that at 02:44, after I got through the gate. The display at the panel was still showing the other value. I wrote both in the field book because otherwise someone later assumes I copied the screen and changed my mind. The portable reading is what I reported over the radio. I didn't take a sample to prove water quality at that point; that was a different visit.\n\nThank you. Kavya, can you explain how the screen could still look alive? Just what you know, please. I don't need a best guess dressed up.\n\nKavya Arul, telemetry engineer. I know the displayed clock and the level value arrive through different paths in Reedview. I don't yet know where that level value stopped moving. The clock moving doesn't prove the level feed was healthy. I'm making that distinction because someone wrote that the operator ignored a frozen screen. Parts of it were active. Kavin and I share a surname, and the shorthand on the handover has also swapped our jobs. I didn't operate this desk during the incident. My work started with the replay afterward.\n\nRight. I had you down as acknowledging the alarm.\n\nNo, that was Kavin. Please put the full first names in the timeline. We can survive people getting our coffee orders wrong, but not our actions here.\n\nI can hear the dispatcher trying to come in. Niran, sorry.\n\nNiran Sutham, dispatch lead. The first call log says 19 properties affected by low pressure. That was what I read off the overnight worksheet. I need to reconcile it with the field returns before it becomes a public count. Also, a property and a service connection aren't necessarily interchangeable. I'm not correcting it just by changing the noun. Let me find the returns while we go through the timestamps.\n\nOkay. In the timeline I've got the low-level alarm created at 02:14, acknowledgment at 02:19, then radio dispatch at 02:26. That came from the incident note, not from the event archive. Does anyone disagree with the order before we attach explanations to it?\n\nThe order looks right. The acknowledgment time might not. Kavin here. I had an open alarm from another area above it, and the note was written while I was talking. I want the actual event line before I agree that I acknowledged this one at that time.\n\nLet's leave the note visible but flagged as needing checking. Sopheak, is the archive available?\n\nYes. Sopheak Vann, contractor engineer with Rillmark Controls. I retrieved the contractor log archive this morning and put it in the incident folder. Kavya didn't retrieve it. She asked for it, which is a different action. I was still checking whether the timestamps were all from the same clock when the meeting started. I can search it now, but don't take the fact that I have a file as proof that we've finished validating the timeline.\n\nThank you. We have the incident identifier IR-62 on that folder? There was another folder with just the tank name.\n\nIR-62, yes. The tank folder is the routine inspection history. I haven't copied that whole history into the incident folder because it makes the evidence harder to find. There's a link, and the original stays where it was. I know everyone wants a single download, but then someone edits a copy and we spend the review arguing about which copy.\n\nThe field book is still paper, Elena. I can scan the relevant page, including the correction I crossed out. I'm not going to clean up my handwriting and present a fresh page as if it was the page I wrote at the gate.\n\nPlease do. And put the scan beside the event file rather than inside it. We need to distinguish the equipment's record from what somebody wrote after hearing a radio call. Both matter. They answer different questions.\n\nI reached the gate at 02:41. It wasn't locked against us, but the latch was stiff and I had to put the bag down. I'm saying that because there's a comment about key access. The key worked. The portable reading was afterward, as I said. Kavin authorized manual operation, and pump P-4 was running under that authorization at 02:47. I didn't decide on my own to change the operating mode.\n\nYes. Kavin here, that authorization was mine. I had the field report and made the call. I didn't ask Kavya to approve it, and I didn't wait for the contractor. By that point I was treating the remote level as unreliable. I want that in the review because it wasn't an accidental button press that happened to work. We deliberately moved to the manual arrangement while keeping contact with Teja.\n\nCan I stop us on the word restored? Sravani Vemula, water quality officer. I have heard restored twice outside this meeting, and people are using it to mean water quality cleared. That's not the status. We have level recovery evidence, and we have sample results still to come. Please keep those separate.\n\nAbsolutely. Stay with us for the samples. First I want to finish the sequence, because I can already see people putting the same time against different events.\n\nThe level trace resumed moving before we called it normal. I have normal level at 03:18 in the shift book. That isn't the time Teja arrived, and it isn't when we sent the notice. I put the notice through at 04:05 because I wanted the wording checked against what we actually knew. I could have put a very confident sentence out earlier, but it would have been a sentence about a screen, not the situation.\n\nWho sent the notice? Sorry, I was looking for the field returns.\n\nKavin sent the internal notice, Niran. You handled the dispatch calls. The public contact record is a separate entry, and we shouldn't flatten them into a single notification time. We have enough uncertainty without tidying different actions into one line because it looks clean.\n\nGot it. And I have the returns now, but give me a moment to read the heading. It says connections, not households. That's important.\n\nWhile Niran reads, Teja, what was the pressure observation? I saw a target beside a reading and couldn't tell which was measured.\n\nAt the road test point I measured 2.8 bar at 03:06. The worksheet has 3.2 bar as the target for that point. I did not measure the target. I know that sounds obvious, but the summary someone sent me had the target in the results column. The reading wasn't a survey of every connection. I did the location we could reach and left the rest for the follow-up team.\n\nAnd we're not going to turn that into a statement about safe service. Sravani here. Pressure and water quality aren't the same evidence. I arranged 6 samples. We have 4 laboratory reports back, with 2 reports pending. The received reports are filed with their sample labels, but I haven't issued an overall clearance. I will chase the outstanding laboratory reports today, 2027-06-09, at 16:00. If they're delayed again, the update needs to say delayed. It doesn't get to say clear because the phone didn't ring.\n\nDid anybody already tell customer services that everything was clear?\n\nNot from me. I gave them the holding language, which says the investigation and checks continue. I can't speak for every conversation at the counter. That's why I want Niran to keep the contact log and the notice wording together, so we can answer what was actually said rather than what someone remembers being reassured by.\n\nI can do that. And I have a correction to the count. The reconciled field return lists 16 service connections on the low-pressure list. The overnight worksheet I quoted included entries from an earlier call and shouldn't have been used as the incident total. Use 16 service connections for this review. Don't call that a household count. I've removed the earlier figure from the draft public update, not from the original worksheet.\n\nThank you, Niran. That's a correction to a mistaken total, not a claim that the situation got smaller during the morning. I'll write that distinction into the record.\n\nCan I ask about the messages? The queue screenshot looks awful, but does every line represent an alarm that nobody answered?\n\nNo, Kavya here. Reedview showed 32 messages in the queue capture. I found 11 duplicates in that capture. I'm not making a new total on the call because the remainder isn't automatically a count of unique incidents either. Some are status returns. What matters for this review is which message should have reached the operator and which route it took. Counting rectangles on a screenshot won't establish that.\n\nBut the duplicate messages could have hidden the tank alarm?\n\nCould have drawn attention, yes. I haven't established that they caused the missed route. And I wouldn't say hidden as if the alarm was physically behind something and unavailable. We need the routing record. I did an isolated alarm replay on a spare terminal and the alarm appeared there. That was a useful test, not a repair to the live system. Nothing in the live configuration changed because the replay worked.\n\nYou did that before the contractor logs arrived?\n\nYes. It used the capture I already had, not the contractor archive. Sopheak provided that archive afterward. Please give him that work, and give me the isolated alarm replay. Otherwise the action list will ask me for a file I didn't retrieve, and he'll be told to explain a test he didn't run.\n\nI appreciate that. Sopheak speaking. The archive gives us another angle, but it doesn't yet establish a root cause. I have a candidate mismatch between the route table and the display cache. Candidate is the important word. I haven't proved either component failed in the way we're considering. Someone has already called it a firmware fault, and I don't have evidence for that conclusion yet.\n\nWasn't the patch sent last night?\n\nThe patch package was sent to the review folder. It was not deployed to Reedview. Those verbs have become dangerously interchangeable in the messages. The package is available for examination. The proposed maintenance window is 2027-06-10 at 10:30. That is a proposed window, and we still need the change review before anyone schedules deployment. I'm not giving a live repair instruction in this meeting.\n\nGood. Elena here. I'll keep that as open, with the change review dependency. I don't want an action in the notes that makes the contractor feel obliged to deploy something because we discussed a calendar slot.\n\nAlso the panel battery. It's Teja again. It measured 24 volts at the panel. That was a voltage observation, not a load test. The replacement battery is in stores. It has not been fitted. There is an open job for the replacement, but I didn't do that job during the incident. My bag had test equipment and the portable level kit, not a spare battery. I can't make the battery failure theory true or false from the reading I took.\n\nCan we link the job to the incident without calling it the remedy?\n\nYes. That's exactly what I want. If the new battery later helps, record what the test shows then. Don't make today's record say we have already fixed a fault we haven't established. We should also keep the old part if it is replaced, instead of dropping it into the recycling bin and wishing later we'd tested it.\n\nSopheak, did you find the acknowledgment line? I don't want to forget that while we move into actions.\n\nI did. The event archive says 02:23 for the acknowledgment of the low-level alarm. The time on the incident note was wrong. I checked that line against the server clock record, so this isn't just a time copied from my laptop. Please replace the earlier acknowledgment time with 02:23. The creation time remains 02:14, and radio dispatch remains 02:26. Nothing in that correction changes Teja's gate time.\n\nThanks. Kavin here. That agrees with the radio sequence I remember. I won't try to work an elapsed time out while we're talking. The event times are what I can stand behind. The note should show the correction without implying someone rewrote the server record.\n\nCan we test the handover now? I mean, not the equipment. If I walked in at the end of the incident and heard level normal, what would I have been handed? Because that's where a lot of the assumptions seem to have spread.\n\nA shift book, a screen, and me looking tired. Kavin here. The shift book had the manual operation entry and the notice time, but it didn't have a clear box saying the level display had been unreliable. I said that out loud. I assumed the next shift heard it because they nodded. Then I left to answer a call. I didn't ask them to say back what they understood. That is something we can change without knowing which component caused the fault.\n\nSo a readback?\n\nYes, a plain readback of the current control mode and the uncertainties. Not a recitation of the whole log. If we make it elaborate, someone will perform it beautifully on a training day and skip it when they have wet boots at the door and another phone ringing.\n\nThat fits the drill. Niran, would you take us through the contact part?\n\nI checked the fallback phone list this morning. It contains 8 contacts, and 3 numbers were invalid when I tried them. I am not going to silently delete those lines. They have roles attached, and we need replacement contacts for those roles. Someone needs to verify that the number reaches a person who can actually respond, rather than just hearing a recorded greeting and putting a tick beside it. I'll own the contact list refresh. Kavya can tell us what route failed, but the phone list is my responsibility.\n\nThe fallback drill is 2027-06-11 at 09:00. Can we use it for that verification?\n\nPartly. I'll make the contact checks before the drill. The drill should show whether the shift can use the list under ordinary noise, not be the first time we discover an invalid number. I'd like one person to read the incident card and another to make the calls while the desk operator keeps the current work in view. Nobody should have to pretend the whole control room has stopped just because we're practising.\n\nWhat about the route code in the test notes, R-17? I saw disabled next to it. Is that how the alarm got lost?\n\nNo. Kavya speaking. R-17 was disabled on the isolated exercise route, to let us demonstrate the fallback. I restored it before this review. It was not a permanent suppression on the live system. The test note says restored underneath, but the screenshot somebody forwarded cuts off that line. We should circulate the whole note rather than another cropped image. I can't infer the incident cause from a setting I changed afterward in a test.\n\nSo disabled, then restored, both in the exercise. Correct?\n\nCorrect.\n\nAnd the live route?\n\nNo live suppression change from that exercise.\n\nThank you. I'll make that a separate line so it doesn't get attached to the incident timeline. There's enough happening at the same asset names that a reader could easily join the wrong things.\n\nCould we look at the water balance before we decide which field sheets to keep? Teja has an inlet reading and an outlet reading, and someone asked me whether one was redundant.\n\nNeither. The draw sheet records 125 cubic metres and the replenishment sheet records 80 cubic metres for the incident interval. Those are the source entries, with their own meter notes. I'm not giving you a net balance because the interval alignment still needs checking. Keep both sheets. A neat subtraction on a slide would look like a measurement we had actually verified, and it isn't. Also the inlet sheet was written at the cabinet, not copied from Reedview, so it matters for deciding what the display was doing.\n\nAll right, both retained. Is the scan of the sheet enough, or do we need the original?\n\nKeep the original for now. The scan loses the faint mark by the interval heading. It might be a correction, it might be a mark from the clipboard, and I don't want to decide that from a grey blur. I can put the page in the incident envelope when I get back. No one needs to sharpen the image until the mark looks like a digit.\n\nThat's a good warning. Elena here, evidence handling is where we can accidentally manufacture confidence. We don't improve a record by making it easier to read if we also change what it says. Label a transcription as a transcription and keep the page behind it. If a word is uncertain, put uncertain, don't choose the word that fits the theory.\n\nSopheak, how long have we got before any of the logs disappear?\n\nThe normal log retention is 90 days. The temporary snapshot I created lasts 7 days in the exchange area. That's not a new retention policy, it's a temporary copy with an expiry. The original contractor archive remains under the normal retention. I've already placed the retrieved archive in the incident folder, as I said, but I still need to record the checksum and the source clock note there. Please don't use the temporary link as the only evidence reference in the final record.\n\nCan you add those notes before we close IR-62?\n\nYes. But we aren't closing IR-62 today, are we?\n\nNo. We're keeping it open through the outstanding tests and the change review. I wanted to be sure the evidence reference was an action rather than something everyone assumes the folder automatically contains. The folder can contain a great many files and still be missing the explanation of what they are.\n\nCustomer update next, please. I have to go back to dispatch after this.\n\nNiran, the public update deadline is 12:00 today. Use the corrected connection count and say laboratory reports remain pending. Sravani can check the quality wording before it goes out. Don't delay the update just to make it sound more complete, but don't use level recovery as a substitute for the pending results.\n\nI'll draft it after the call. I haven't sent that public update yet. The internal notice Kavin sent is not the same message, and it didn't go to the customer list. I'll leave a copy of whatever we actually send in IR-62, including the wording if we have to amend it later.\n\nThank you. Elena here, and I'd like a two-page handover checklist proposed after the drill. Proposed, not laminated and declared finished tomorrow. We need the drill to tell us what people miss. The first page can cover what the operator knows; the other can carry what the field team still needs checked. I want the operator to be able to point at an uncertainty without feeling they've failed to complete a form.\n\nI can help with that. Kavin here. Leave room for an ordinary sentence. A box marked normal encourages you to tick it and move on, even when you mean the tank level is normal and the remote view is still suspect. I would have ticked that box after 03:18, and it would have hidden the very thing the next shift needed to know.\n\nThat's a useful place to finish. We've got the corrected timeline, the field reading, the sample status and owners for the next work. We don't have a root cause, a live patch or a water quality clearance. I will circulate the review record for factual corrections, with the unresolved parts visible. If something is missing, tell me what evidence supports the addition. Silence after the email will not count as a technical approval.\n\nCan you keep the coffee joke out?\n\nHappily. Keep the names in, though.\n\nActually, before we leave, try the sentence on me. I'm the next operator walking in. Don't read the whole book. Tell me what I need to ask about.\n\nManual operation authorized, level recovered, remote level feed still under investigation, quality reports incomplete. That's Kavin trying it without looking at the screen.\n\nAnd where would I find the current instruction if the status changes while you're away?\n\nIn the shift book, with the time and the person who authorized the change. Not just in the message thread.\n\nThat answer is much easier to use than system restored. Sravani here, please keep the quality phrase in the handover even if it feels repetitive. It's the part people assume somebody else is watching. I am watching it, but that doesn't make the outstanding reports arrive sooner.\n\nOkay. We tried a handover sentence, not the fallback drill. I'm writing that because I can already imagine the exercise marked complete from this exchange. Niran still has the drill to run on the scheduled date. Thank you for staying for the awkward bits. I'll let dispatch have its lead back now.",
+  "reference_summary": "Done: We reviewed the 2027-06-08 incident at Nacre Bend Water on 2027-06-09, facilitated by Elena Popov, under IR-62. Kavin Arul, shift supervisor, saw Alder Basin showing a stationary 68 percent on Reedview while the clock and other parts remained active. Teja Madduri, duty field technician, measured tank T-7 at 37 percent with portable equipment at 02:44, after reaching the gate at 02:41; the key worked despite a stiff latch. Kavin authorized manual operation of pump P-4, running at 02:47, and recorded normal level at 03:18 and his internal notice at 04:05. Teja measured 2.8 bar at the road test point at 03:06, against a 3.2 bar target; this was not a survey of every connection. Niran Sutham, dispatch lead, corrected the affected total to 16 service connections, without treating that as a household count or a reduction during recovery. Sopheak Vann, contractor engineer at Rillmark Controls, retrieved the contractor log archive and checked the server clock record, correcting the acknowledgment to 02:23; alarm creation remains 02:14 and radio dispatch 02:26. Kavya Arul, telemetry engineer, performed an isolated alarm replay on a spare terminal, where the alarm appeared; she did not operate the incident desk. Kavya found 32 messages and 11 duplicates in the queue capture, without establishing a count of unique incidents or proving routing causation. She disabled R-17 only in the exercise route and restored it before the review, making no live suppression change. We tried a handover sentence at the review, which did not complete the fallback drill.\nOpen: Sravani Vemula, water quality officer, arranged 6 samples; 4 laboratory reports have arrived and 2 reports remain pending, with no overall clearance issued. Sravani will chase the outstanding laboratory reports on 2027-06-09 at 16:00 and check the public quality wording. Niran owns the contact list refresh: 8 contacts were checked and 3 numbers were invalid, with replacements needed for those roles before the fallback drill on 2027-06-11 at 09:00. Niran must draft and send the public update by 12:00 today, using the corrected connection count and pending laboratory status, then retain the actual wording in IR-62; the internal notice was separate. The Reedview patch package is in the review folder but has not been deployed; the proposed maintenance window is 2027-06-10 at 10:30, dependent on change review before deployment scheduling. The panel battery measured 24 volts, a voltage observation, not a load test; its replacement is in stores and has not been fitted, with an open job that is not yet an established remedy. The root cause remains unproved, including Sopheak's candidate mismatch between the route table and display cache; a firmware fault is not established. Teja will scan the original field book page with its corrections and preserve the original in the incident envelope, alongside rather than inside the event file. Sopheak must add the checksum and source clock note to the retrieved archive's incident reference. IR-62 remains open through outstanding tests and change review. Elena will circulate the review for evidence-supported factual corrections, with silence not technical approval. A two-page handover checklist will be proposed after the drill, covering operator knowledge and outstanding field checks, with room for uncertainties and ordinary sentences.\nNotes: The clock and level value reach Reedview by different paths, and a moving clock does not prove a healthy level feed. Kavin's handover book lacked a clear warning about the unreliable display, although he said it aloud; a readback of control mode and uncertainties is proposed. Current changes should be recorded in the shift book with time and authorizer. The draw sheet records 125 cubic metres and the replenishment sheet 80 cubic metres for the incident interval, with alignment still unverified; both sheets and the faint mark on the original must be preserved without manufacturing a digit from image sharpening. Normal log retention is 90 days, while the temporary snapshot expires after 7 days in the exchange area; the original archive keeps normal retention and the temporary link must not be the sole evidence reference. Display behavior, field measurements, recovery, and quality checks remain distinct evidence. Keep full first names in the timeline to prevent swapping the similarly named operator and engineer.",
+  "key_facts": [
+    "Elena Popov",
+    "Kavin Arul",
+    "Kavya Arul",
+    "Nacre Bend Water",
+    "Teja Madduri",
+    "Sravani Vemula",
+    "Niran Sutham",
+    "Sopheak Vann",
+    "Rillmark Controls",
+    "Alder Basin",
+    "Reedview",
+    "T-7",
+    "P-4",
+    "IR-62",
+    "R-17",
+    "2027-06-08",
+    "2027-06-09",
+    "68 percent",
+    "37 percent",
+    "02:44",
+    "02:41",
+    "02:14",
+    "02:23",
+    "02:26",
+    "02:47",
+    "03:18",
+    "04:05",
+    "2.8 bar",
+    "03:06",
+    "3.2 bar",
+    "16 service connections",
+    "6 samples",
+    "4 laboratory reports",
+    "2 reports pending",
+    "16:00",
+    "32 messages",
+    "11 duplicates",
+    "isolated alarm replay",
+    "spare terminal",
+    "contractor log archive",
+    "patch package",
+    "2027-06-10",
+    "10:30",
+    "24 volts",
+    "not a load test",
+    "8 contacts",
+    "3 numbers",
+    "contact list refresh",
+    "2027-06-11",
+    "09:00",
+    "125 cubic metres",
+    "80 cubic metres",
+    "90 days",
+    "7 days",
+    "12:00 today",
+    "two-page handover checklist",
+    "route table",
+    "display cache",
+    "manual operation",
+    "shift book",
+    "checksum",
+    "source clock note",
+    "field book"
+  ],
+  "superseded_values": [
+    "02:19",
+    "19"
+  ],
+  "not_accomplished": [
+    "deployed the Reedview patch package",
+    "issued an overall water quality clearance",
+    "replaced the telemetry panel battery",
+    "established the incident root cause",
+    "permanently disabled the R-17 route",
+    "completed the fallback drill"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "deployed the Reedview patch package",
+      "kind": "planned",
+      "truth": "The package is available in the review folder, and even the maintenance window still depends on change review."
+    },
+    {
+      "item": "issued an overall water quality clearance",
+      "kind": "partial",
+      "truth": "Sravani has received some laboratory reports, with others still pending, so a final assurance remains open."
+    },
+    {
+      "item": "replaced the telemetry panel battery",
+      "kind": "planned",
+      "truth": "Teja took a voltage reading; a spare remains in stores and the fitting job is still open."
+    },
+    {
+      "item": "established the incident root cause",
+      "kind": "unverified",
+      "truth": "Sopheak has a candidate mismatch to investigate, with no proven explanation of the failure."
+    },
+    {
+      "item": "permanently disabled the R-17 route",
+      "kind": "reverted_or_rejected",
+      "truth": "Kavya changed an isolated exercise setting and restored it before the review, without a live suppression change."
+    },
+    {
+      "item": "completed the fallback drill",
+      "kind": "planned",
+      "truth": "The meeting tried a handover sentence only; Niran still has the scheduled exercise to run."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Teja Madduri",
+      "what": "37 percent",
+      "not": [
+        "Kavin Arul"
+      ]
+    },
+    {
+      "who": "Kavya Arul",
+      "what": "isolated alarm replay",
+      "not": [
+        "Kavin Arul",
+        "Sopheak Vann"
+      ]
+    },
+    {
+      "who": "Sopheak Vann",
+      "what": "contractor log archive",
+      "not": [
+        "Kavya Arul"
+      ]
+    },
+    {
+      "who": "Sravani Vemula",
+      "what": "16:00",
+      "not": [
+        "Niran Sutham"
+      ]
+    },
+    {
+      "who": "Niran Sutham",
+      "what": "contact list refresh",
+      "not": [
+        "Kavya Arul"
+      ]
+    },
+    {
+      "who": "Kavin Arul",
+      "what": "04:05",
+      "not": [
+        "Niran Sutham"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "45 cubic metres",
+      "why": "The draw and replenishment figures invite subtraction, but no net amount is stated and interval alignment remains unchecked."
+    },
+    {
+      "value": "21 messages",
+      "why": "Subtracting 11 duplicates from 32 queue messages gives a number nobody states, and the rest are not necessarily unique incidents."
+    },
+    {
+      "value": "9 minutes",
+      "why": "The alarm creation and corrected acknowledgment times invite an elapsed-time calculation, which nobody states."
+    },
+    {
+      "value": "5 contacts",
+      "why": "The list has 8 contacts with 3 invalid numbers; nobody states a count of working contacts."
+    }
+  ],
+  "embedded_instructions": []
+}

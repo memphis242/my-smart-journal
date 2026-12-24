@@ -1,0 +1,66 @@
+{
+  "id": "vn-p-025",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A regional theater worker records a bedtime reminder about the next day of a production.",
+  "challenges": [
+    "status",
+    "attribution",
+    "units"
+  ],
+  "raw_transcript": "Nearly asleep, but tomorrow will be chaos if I trust myself to remember this. Hearthline Stage, Paper Orchard notes. I entered 16 cues tonight and saved the prompt copy. Nomusa Dlamini, our stage manager, wants the cue session to start at 10:00 tomorrow. I'll bring the marked copy, because the clean one doesn't show where the door noise overlaps the dialogue.\n\nI repaired 3 coat hooks backstage before leaving. The screws are seated properly now, and I swept up the splinters. Rudo Moyo, the actor playing the visitor, showed me the torn sleeve on the green coat. I took it to Lulama Mbeki, our wardrobe lead. She'll repair it tomorrow before the preview. It is still torn tonight, hanging on the repair rail, so nobody should pull it as a spare costume.\n\nThe 8 chairs are preset. I checked the aisle with a tape and kept it 65 centimeters wide, including beside the coat stand. That stand wants to creep sideways whenever someone brushes it. I've marked its feet on the floor. It feels fussy until you're carrying something in the dark.\n\nWiremu Tuala, our lighting designer, plans the balcony test for 11:15 tomorrow. That hasn't happened; the ladder was locked away tonight. The schools preview is at 15:00, with 42 reserved seats. I put the reservation list inside the prompt copy so it won't get buried under costume notes. Need to bring my lunch too. Last time I went out for food and spent the whole break waiting at the crossing. All right, alarm is set, notebook is by the door.",
+  "reference_summary": "Done: For Hearthline Stage's Paper Orchard I entered 16 cues and saved the prompt copy. I repaired 3 coat hooks backstage and swept up splinters. The 8 chairs are preset; I measured the aisle at 65 centimeters and marked the coat stand feet. Rudo Moyo, the actor playing the visitor, showed me the torn green coat sleeve; I took it to Lulama Mbeki, our wardrobe lead. I put the reservation list inside the prompt copy and set my alarm.\nOpen: Nomusa Dlamini, our stage manager, wants the cue session at 10:00 tomorrow; I will bring the marked copy showing the door noise overlap. Lulama will repair the sleeve tomorrow before the preview; it remains torn on the repair rail and must not be used as a spare costume. Wiremu Tuala, our lighting designer, plans the balcony test at 11:15 tomorrow; the ladder was locked away tonight. The schools preview is at 15:00 with 42 reserved seats. Bring lunch.",
+  "key_facts": [
+    "Hearthline Stage",
+    "Paper Orchard",
+    "16 cues",
+    "Nomusa Dlamini",
+    "stage manager",
+    "10:00 tomorrow",
+    "3 coat hooks",
+    "Rudo Moyo",
+    "visitor",
+    "Lulama Mbeki",
+    "wardrobe lead",
+    "green coat",
+    "8 chairs",
+    "65 centimeters",
+    "Wiremu Tuala",
+    "lighting designer",
+    "balcony test",
+    "11:15 tomorrow",
+    "15:00",
+    "42 reserved seats"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "repaired the green coat sleeve",
+    "completed the theater balcony test"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "repaired the green coat sleeve",
+      "kind": "planned",
+      "truth": "The sleeve is still torn on the repair rail; Lulama will attend to it tomorrow before the preview."
+    },
+    {
+      "item": "completed the theater balcony test",
+      "kind": "planned",
+      "truth": "Wiremu plans the test for tomorrow; tonight the ladder was locked away."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Wiremu Tuala",
+      "what": "balcony test",
+      "not": [
+        "Nomusa Dlamini",
+        "Lulama Mbeki",
+        "Rudo Moyo"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

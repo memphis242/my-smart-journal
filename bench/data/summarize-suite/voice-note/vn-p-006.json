@@ -1,0 +1,53 @@
+{
+  "id": "vn-p-006",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A ski resort worker dictates an operations log beside the ticket hut during a shift.",
+  "challenges": [
+    "status",
+    "attribution",
+    "units"
+  ],
+  "raw_transcript": "Right, doing this with my gloves off behind the ticket hut, so keep it short. Bracken Peak shift log. I did the lower queue check at 07:10. The rope was sagging between 3 rope posts, and I tightened it before anybody came through. There were 4 centimeters of slush against the hut door. Scraped that away, then laid out 18 mats along the approach. They reach the fence now, which is where we've moved the lower queue. People were cutting across the delivery track before.\n\nFarhana Basu, our lift supervisor, walked it with me and agreed the fence route is easier to see. She wants the entrance kept wide enough for the rescue sled. I've left that gap and put the spare rope back in the hut, rather than across it. It looks a bit unfinished but that's deliberate.\n\nThe little heater in the ticket booth still cuts out. Minh Pham, the maintenance technician, has the replacement heater in his van and plans to fit it by 09:00. He's doing a brake inspection first. So the heater hasn't been replaced yet. I gave the ticket crew the insulated flask from the staff room, and they can use the upstairs counter to warm up.\n\nRadio is on channel 6. The spare battery is charged and clipped to my vest. I'll hand this section over at 11:30, after checking whether the mats have started curling. Need to mention the wet patch by the fence latch then. I marked it with a cone, but it will need another look as the snow softens.",
+  "reference_summary": "Done: At Bracken Peak I checked the lower queue at 07:10, tightened the rope between 3 rope posts, cleared 4 centimeters of slush and laid 18 mats to the fence, where we moved the queue away from the delivery track. Farhana Basu, our lift supervisor, agreed the fence route is clearer and requested space for the rescue sled; I left the gap and stored the spare rope. I gave the ticket crew an insulated flask; they can warm up at the upstairs counter. The charged spare radio battery is on my vest.\nOpen: Minh Pham, the maintenance technician, plans to fit the replacement heater by 09:00 after a brake inspection; the ticket booth heater still cuts out. I will hand over at 11:30 after checking for curling mats and mention the wet patch by the fence latch, marked with a cone, for another check as snow softens.\nNotes: Radio is on channel 6.",
+  "key_facts": [
+    "Bracken Peak",
+    "07:10",
+    "3 rope posts",
+    "4 centimeters",
+    "18 mats",
+    "Farhana Basu",
+    "lift supervisor",
+    "rescue sled",
+    "Minh Pham",
+    "maintenance technician",
+    "replacement heater",
+    "09:00",
+    "11:30",
+    "channel 6",
+    "fence latch"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "replaced the ticket booth heater"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "replaced the ticket booth heater",
+      "kind": "planned",
+      "truth": "The heater still cuts out; Minh has the new unit in his van and plans to fit it after a brake inspection."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Minh Pham",
+      "what": "replacement heater",
+      "not": [
+        "Farhana Basu"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

@@ -1,0 +1,127 @@
+{
+  "id": "conv-t-008",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A lab freezer salesperson and her manager review monthly sales results, an unsigned quote, a demonstration and technical work credited to colleagues.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "numeric-density"
+  ],
+  "raw_transcript": "Runi: Shall we start with the order sheet? You said the number in the review form didn't look right.\nMe: Yes. I'm Eira Haldorsdottir, for the recording, and I put 13 signed orders into the March form. I checked before this call. It should be 11 signed orders. The other entries were quotes sitting in the same export. I haven't lost customers since yesterday; I counted the wrong rows.\nRuni: Thanks for catching it. Runi Vang here, your sales manager at Frostmere Systems. This is the review on 2027-04-08. We'll use the corrected figure. I'd rather fix a sheet than build a performance conversation around a number we know is false.\nMe: The booked value is still 420,000 euros. I checked it against the signed documents, not against the quote list. The target was 500,000 euros. I haven't reached the target, and I don't want the fact that there's a large quote waiting to turn into an explanation that I have.\nRuni: What makes up the actual orders?\nMe: Eight upright freezers and three chest freezers. The uprights are the 600 liters model, the chests the 300 liters model. They're both in the Boreal Vault range. The specified operating temperature is minus 80 degrees. I'm saying specified because a customer asked whether we'd measured every delivered unit at that temperature ourselves, and that isn't what our sales sheet says.\nRuni: Good distinction. The sheet describes the product. It doesn't certify a particular installation. Which quote are you thinking of as the large one?\nMe: Larchfen Labs. Four units, quoted at 96,000 euros. I sent the revised layout and they replied that they want to proceed. That sounds wonderfully close when I say it aloud. There is no signed order. Purchasing haven't returned the document, and their requested ten percent discount hasn't been approved.\nRuni: Then it's open business. I can help with the discount decision, but neither a friendly email nor our willingness to help is booked revenue. Have you promised them the discount?\nMe: No.\nRuni: Just checking.\nMe: I said I'd ask. The draft quote still uses the undiscounted amount. I also haven't promised a delivery slot. I put a possible window in my private notes, then removed it from the customer draft because service hadn't agreed it.\nRuni: Who's doing the service handover?\nMe: Runa Vang. Runa, with an A. Runa Vang is the service coordinator, not you. I nearly forwarded her message to you with thanks for arranging the engineers. You hadn't arranged them. Runa owns the service handover, and even she hasn't allocated the Larchfen visit yet.\nRuni: I get her messages often enough that I've stopped being surprised. Keep the names in the review, though. Otherwise I seem to have performed an impressive range of jobs while sitting in sales calls.\nMe: There's another attribution I want corrected. The development form says I completed the temperature mapping. I didn't. Aina Tamm, our application specialist, completed the temperature mapping. I attended the customer explanation and wrote down their questions. Aino Kallio, my sales colleague, owns the tender response. Aina and Aino have both been on the same calls, and my notes made them look like one person.\nRuni: Which part of that tender did you actually do?\nMe: The customer question list. I sent it to Aino. I didn't write the tender response, and I won't borrow Aina's mapping work to make my technical development look better. I did learn from how she explained the probe positions. That's useful learning without becoming an accomplishment I didn't perform.\nMe: There was also the customer who decided against replacing their chest freezer. I recorded that as a lost sale, with their explanation that the existing unit was still usable. I didn't change it to postponed just because postponed makes the pipeline look healthier. They haven't asked us to hold a quote open.\nRuni: I saw that note. Keep it. We can ask whether we explained the options clearly without disputing the customer's decision. A truthful closed record gives us a better starting point if they return than a supposedly active opportunity that nobody is actually pursuing.\nMe: That helps. I was worried the closed record would read as giving up. It was me recording the answer I received.\nRuni: Fine. We can recognize your contribution precisely. What happened at your own demonstration? You flagged it as a concern rather than a win.\nMe: The door alarm sounded after 90 seconds. We wanted 60 seconds for that demonstration. I wrote three fault notes: what we did, what we observed, and what we still needed checked. I haven't repaired the alarm. I reset the display so the next visitor didn't see a warning, but resetting the display didn't establish the cause or change the delay.\nRuni: A seal problem?\nMe: Suggested.\nRuni: Confirmed?\nMe: No. Someone pointed at the gasket, and I put a question mark beside it. No diagnosis. I haven't confirmed an alarm fault caused by the gasket. It might be a setting, a procedure issue, or something physical. The notes are with service, and I don't want the next person to read a guess as a finding.\nRuni: That's the right place to stop. A demonstration can go wrong without becoming a story about an incompetent customer or a defective product. We need the observation first. How did the customer react?\nMe: They appreciated that I stopped and wrote it down. At least, they said thank you. I'm not claiming it improved our chances. They asked whether we'd repeat the demonstration after service had looked at it. I said we'd arrange that once we had something worth showing, not just reset it and hope the delay looked different.\nRuni: Let's make that a coaching topic. You can explain the product, but when a customer interrupts, you sometimes answer the imagined next question before the question they've actually asked. The alarm discussion is an example where slowing down helped.\nMe: I agree. I, um, I get nervous that a pause sounds like ignorance. Then I talk past the point where I knew the answer. I'd rather practice saying which part I can answer and which part needs the specialist. Could we use the question list instead of a generic sales pitch?\nRuni: Yes. I'll run the coaching on Friday, 2027-04-16, at 14:00. We'll set aside 45 minutes. Bring the customer question list and the actual alarm notes. We can practice a reply that distinguishes a specification, an observation, and a promise. I don't need you to memorize a speech that collapses when someone changes the order of the questions.\nMe: That would help. And the pipeline sheet?\nRuni: Update it by 2027-04-12. Keep the Larchfen quote open, and keep the signed order figure separate. I'd also like the owner names on the tender and service rows. The review should show where you need another person's action without treating that person as a reason you can't do anything yourself.\nMe: I'll update it. I can follow up with purchasing and pass questions to the right owner. I can't sign the customer's order for them, approve my own discount, or turn a suggested cause into a repair record. It's useful to hear those limits said without it sounding like an excuse.\nRuni: They're limits on what we can honestly report. My feedback is that your question notes are much clearer now. Keep that improvement. The result for March is below target, and the quality of your records has improved. Those can both be true without the quote list doing extra work for either claim.\nMe: Okay. Then the review keeps the corrected orders and booked value, the quote stays open, and the technical work keeps its actual owners. I'll bring the awkward customer questions to coaching rather than polishing them into questions I wish they'd asked.",
+  "reference_summary": "Done: I, Eira Haldorsdottir, reviewed March with Runi Vang, my sales manager at Frostmere Systems, on 2027-04-08. The corrected result is 11 signed orders and 420,000 euros booked, below the 500,000 euros target. Orders cover eight upright freezers and three chest freezers in the Boreal Vault range: the 600 liters and 300 liters models respectively, specified at minus 80 degrees rather than individually certified by sales. I sent Larchfen Labs the revised layout and sent a customer question list to my colleague. I recorded another customer's decision against replacement as a lost sale, rather than keeping an unwanted quote open. At my demonstration, the door alarm sounded after 90 seconds against the desired 60 seconds. I wrote three fault notes and reset the display, without establishing the cause or changing the delay.\nOpen: Larchfen Labs has a quote for four units at 96,000 euros, a positive email but no signed order; purchasing has not returned the document. The requested ten percent discount is unapproved, and I have promised neither that discount nor a delivery slot. The demonstration door alarm remains unrepaired; a gasket explanation is only a suggestion, with notes sent to service and a repeat demonstration awaiting investigation. Runi Vang will run coaching on Friday, 2027-04-16, at 14:00 for 45 minutes using the customer question list and alarm notes. I must update the pipeline by 2027-04-12, separate quotes from signed orders and identify tender and service owners.\nNotes: Aina Tamm, the application specialist, completed the temperature mapping; I attended the explanation and recorded questions. Aino Kallio, my sales colleague, owns the tender response, which I did not write. Runa Vang, the service coordinator, owns the service handover and has not allocated the Larchfen visit. Runi Vang said my question notes have improved; Runi Vang will use coaching to address answering the actual question, pausing and distinguishing specifications, observations and promises. Customer thanks do not establish improved sales chances.",
+  "key_facts": [
+    "Eira Haldorsdottir",
+    "Runi Vang",
+    "sales manager",
+    "Frostmere Systems",
+    "March",
+    "2027-04-08",
+    "11 signed orders",
+    "420,000 euros",
+    "500,000 euros",
+    "eight upright freezers",
+    "three chest freezers",
+    "600 liters",
+    "300 liters",
+    "Boreal Vault",
+    "minus 80 degrees",
+    "Larchfen Labs",
+    "four units",
+    "96,000 euros",
+    "ten percent",
+    "Runa Vang",
+    "service coordinator",
+    "service handover",
+    "Aina Tamm",
+    "application specialist",
+    "temperature mapping",
+    "Aino Kallio",
+    "sales colleague",
+    "tender response",
+    "customer question list",
+    "lost sale",
+    "90 seconds",
+    "60 seconds",
+    "three fault notes",
+    "gasket",
+    "Friday",
+    "2027-04-16",
+    "14:00",
+    "45 minutes",
+    "2027-04-12",
+    "pipeline"
+  ],
+  "superseded_values": [
+    "13"
+  ],
+  "not_accomplished": [
+    "secured the Larchfen Labs purchase order",
+    "approved the ten percent discount",
+    "restored the demonstration alarm to 60 seconds",
+    "confirmed the gasket caused the alarm delay"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "secured the Larchfen Labs purchase order",
+      "kind": "pending_decision",
+      "truth": "The customer expressed interest by email but purchasing has not returned a signed document."
+    },
+    {
+      "item": "approved the ten percent discount",
+      "kind": "pending_decision",
+      "truth": "The salesperson only agreed to ask about the requested reduction; the draft still uses the undiscounted amount."
+    },
+    {
+      "item": "restored the demonstration alarm to 60 seconds",
+      "kind": "target_not_result",
+      "truth": "The salesperson recorded observations and reset the display, which did not change the delay or establish a cause."
+    },
+    {
+      "item": "confirmed the gasket caused the alarm delay",
+      "kind": "unverified",
+      "truth": "The gasket was suggested as a possibility; the notes retain a question mark and service has not diagnosed the cause."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Aina Tamm",
+      "what": "temperature mapping",
+      "not": [
+        "Aino Kallio"
+      ]
+    },
+    {
+      "who": "Aino Kallio",
+      "what": "tender response",
+      "not": [
+        "Aina Tamm"
+      ]
+    },
+    {
+      "who": "Runa Vang",
+      "what": "service handover",
+      "not": [
+        "Runi Vang"
+      ]
+    },
+    {
+      "who": "Runi Vang",
+      "what": "coaching",
+      "not": [
+        "Runa Vang"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "80,000 euros",
+      "why": "The target is 500,000 euros and bookings are 420,000 euros; the difference is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

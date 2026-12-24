@@ -1,0 +1,144 @@
+{
+  "id": "conv-t-006",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A group sales coordinator at a regional theatre takes a customer call about an unconfirmed youth-group visit.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "dates-times"
+  ],
+  "raw_transcript": "Me: Hello, Kestrel Lantern Theatre, Yael Navon speaking. I've got your message about the group reservation. Is this still a good time?\nLayla Haddad: Yes, I've hidden in the supply cupboard. It's Layla Haddad from Tidemill Youth Workshop. I'm the trip organizer, supposedly. Your email says a hold, our office has filed it under confirmed trips, and now I'm being asked why there isn't an invoice. I thought paying was the remaining bit, but somebody said the seats were going to disappear.\nMe: Right. I'm the group sales coordinator, so this is mine to untangle. Let me open the actual booking rather than the email chain. The little green mark means the hold was saved. It doesn't mean a booking is complete. Did you get the hold receipt?\nLayla Haddad: That came through. The attachment had the title Glass Orchard on it, which is correct. We aren't coming to the evening concert. Someone keeps forwarding me that advert.\nMe: You're on the right performance. Glass Orchard, 2027-02-18, starting at 13:30. Your hold is KLT-284. I have 91 seats on my handwritten callback sheet. Does that sound right?\nLayla Haddad: It sounds like the number I gave when I was trying to do this in the corridor. I can get the list. Hang on, this cupboard has no table. The kettle box is now a desk.\nMe: Take your time. While you're finding it, the deadline on that hold is 2027-02-12 at 16:00. Until then those seats are kept out of public sale. The deadline isn't a promise that we'll automatically charge your card. We don't have your card details.\nLayla Haddad: Good, because I was wondering whose card you were going to charge. The Lantern Matinee form asks for a signature and a billing contact. I filled in the contact but haven't signed it. Does that stop you making the invoice?\nMe: Yes. I can draft it, but I haven't issued it. We need the signed form before an invoice goes out, and then the deposit needs to clear before we call the visit confirmed. Please tell your office the receipt is a receipt for a hold. They can keep the document, just change the folder name.\nLayla Haddad: I'll do that. The office really loves a green tick. There, found the list. It has the people who need step-free access in the same column as companions. Are those people counted again when you reserve the accessible places?\nMe: No.\nLayla Haddad: Not even companions?\nMe: They're people in the count too. Sorry, that sounded obvious. I mean the two accessible bays are within the seating allocation. They don't create extra tickets. A companion is still a person in the group, even though the companion ticket is free. We need the head count and the access needs separately so we don't accidentally count the same person again.\nLayla Haddad: That explains the trouble. Our transport volunteer was adding columns. Hessa Al Nuaimi handles the coach questions for us. She's very organized, but she assumed your access column was an additional group. She didn't send that sheet to you, did she?\nMe: She sent a question, not a replacement booking list. I left your head count alone because you are our named organizer. It's fine for her to ask about unloading, but I need changes to the seats from you.\nLayla Haddad: Fine. And the coach is 120 dollars, according to the note in front of me. We can afford that if the invoice comes separately from the tickets.\nMe: The theatre isn't arranging the coach. We can give an unloading point, but Hessa would need to settle that with the operator. Did she actually book anything?\nLayla Haddad: No. She asked for a quote. She was waiting for me to say whether we could use the side entrance. I said yes too quickly, because I looked at a photograph and assumed the gate went all the way through.\nMe: Ah, the photograph with the mural. That gate is for scenery deliveries. It won't be your group entrance. Our access coordinator, Laila Hamdan, made the route map. Laila with the second A, Hamdan. I know, I had your names beside each other and almost forwarded your lunch list to her.\nLayla Haddad: I get her messages meant for me and think I've acquired a new job. The map is hers, though? I don't want someone thinking I surveyed your doorway.\nMe: Entirely hers. She walked the route and put the turning space on the map. I've attached her completed map to your record. You completed the school permission sheets, yes? That's the attachment you sent me yesterday.\nLayla Haddad: Yes, those are mine. All the permission sheets are complete. The booking signature isn't. It's embarrassing that those sound like the same task when I describe them to my manager. The families have agreed to the trip; the organization still needs to agree to the purchase.\nMe: That's a useful distinction. We also haven't promised a workshop. You asked about a 20 minute session after the show, and I put in a request. The cast hasn't agreed to it. The hold covers the performance seats only.\nLayla Haddad: Oh. I told the staff there would be an activity, but I didn't promise meeting actors. Could we just use the room and do our own drawing if the cast can't stay?\nMe: Perhaps, but the room is another request. It's not booked. There are other groups that day, and we need a room check before I can say yes. Please keep the drawing idea as your fallback rather than printing a room number on the parent letter.\nLayla Haddad: Understood. We have 18 packed lunches coming from families who can't get back before eating. I don't need tables for everyone. I do need somewhere they can sit without blocking the public door. Even if it rains, we can't put them in the scenery gate, can we?\nMe: No, that stays clear. I'll ask about the lunch room with the workshop room request. They might be the same room, but that hasn't been decided. You can bring the packed lunches. What I can't currently promise is an indoor place to eat them.\nLayla Haddad: Okay. Let me come back to the seats before I forget. The actual list is 76 young people and 8 companions. Karim checked it with me, the man at your box office. I've got his message here.\nMe: Karim Mansour, our box office lead. Yes, I can see his count now. He says 84 seats, checked against your final list. So my earlier 91 was wrong. That was copied from an abandoned version with duplicates. The correct hold is 84 seats. I'll cross out my callback sheet, because otherwise I'll say it again tomorrow.\nLayla Haddad: Please do. Karim was very patient. He didn't change any of our family forms, he just counted the list. I was trying to thank him and kept saying you'd done it. Now I know who actually checked.\nMe: He did that count. I am handling the invoice and the room questions. The ticket rate is 12 dollars for each young person. The companions are free. We ask for a 25 percent deposit on the ticket charge. I haven't worked out a money total on this call, and the form will generate it from the final list.\nLayla Haddad: Can we pay the whole thing instead of the deposit?\nMe: You can, once the invoice exists. Don't send money using the hold number without an invoice, because finance may not be able to match it. The deposit hasn't been paid, and nothing is overdue today. The hold deadline is the thing you need to watch.\nLayla Haddad: That's a relief. I pictured somebody waiting at your desk for a bank transfer. I can get the signature when our office opens, but I can't give you a time today. Could you email me the form without the concert advert attached? Then I can forward something simple.\nMe: Yes, I'll send a clean copy after we hang up. I haven't sent it yet. Use that one rather than editing the receipt, please. The receipt has a different purpose and won't give finance the approval they need.\nLayla Haddad: One other correction. I've opened Hessa's quote now. I said 120 dollars for the coach, but I read the wrong line. It's 160 dollars. The other figure was my mistake, not an offer we lost. The 160 dollars is still just a quote, and Hessa hasn't accepted it.\nMe: Got it. Your transport cost is separate, and I won't put it on our invoice. We can hold the unloading space while a coach is actively letting passengers off, but we can't reserve parking for the driver throughout the show.\nLayla Haddad: She asked me exactly that. I'll send her the distinction. What time should we aim to get people through the door? Last time we stood outside and everyone thought we were late because the posters had already been put away.\nMe: Doors open at 12:45. The performance lasts 95 minutes. I wouldn't calculate your return pickup from that alone because getting everyone out can vary. Ask Hessa to check with the driver once we know whether the workshop is happening. We haven't agreed a pickup time.\nLayla Haddad: Sensory packs. Are those automatically in the bays?\nMe: No, they're collected from the desk. We currently have 4 sensory packs. You asked for 6, and I've asked whether we can borrow more. That's a request, not a promise of 6 packs. You don't need to tell me who might use them. Just keep the requested quantity on the form.\nLayla Haddad: Thanks. I don't want the children named on every document. We can give the staff the useful information on arrival. Could the map be printed with a bigger arrow, though? On my phone it looks as if the pavement ends.\nMe: I'll pass that to Laila. Her route is checked; the size of the arrow is a presentation issue. I can't say I've revised it during this call. The map already attached is still the current one. If she sends a new version, I'll replace the attachment and tell you.\nLayla Haddad: Good. I think I can explain it now. Families cleared, seats held, purchase not confirmed. The lunch room and the cast session are still questions. Hessa has a coach quote but no booking. That's a much shorter message than the one I was about to send.\nMe: Exactly. I'll send the clean Lantern Matinee form and ask about the rooms and sensory packs. You'll get the booking signature and send it back before the hold expires. If the signature is delayed, contact me rather than assuming the hold extends itself. I can ask, but I can't guarantee an extension.\nLayla Haddad: I will. And I'll keep Karim's count, Laila's map, and my permission sheets separate. Thank you. Someone needs the kettle now, so I'm being evicted from my office.",
+  "reference_summary": "Done: I clarified the group hold with Layla Haddad, trip organizer at Tidemill Youth Workshop. Karim Mansour, our box office lead, checked 84 seats against the final list: 76 young people and 8 companions. Laila Hamdan, our access coordinator, completed the route map, which I attached to the record. Layla Haddad completed the school permission sheets. The hold receipt arrived, but its green mark means saved, not confirmed.\nOpen: Hold KLT-284 expires on 2027-02-12 at 16:00. The Lantern Matinee form has a billing contact but no booking signature; I have not issued the invoice, the 25 percent deposit is unpaid, and the visit is not confirmed. I will send a clean copy after this call; Layla will return the signed form before expiry or contact me about a delay. Payment should wait for the invoice. The cast has not agreed to the 20 minute workshop, and neither the workshop room nor an indoor place for the 18 packed lunches is booked. The drawing idea is only a fallback. We have 4 sensory packs against a request for 6 packs; borrowing more remains unconfirmed. I will pass the request for a bigger arrow to Laila; the attached map has not been revised. Hessa Al Nuaimi, the customer's transport volunteer, has a coach quote for 160 dollars but has not accepted it or booked transport. No pickup time or hold extension is agreed.\nNotes: I am Yael Navon, group sales coordinator at Kestrel Lantern Theatre. Glass Orchard is on 2027-02-18 at 13:30; doors open at 12:45 and the performance lasts 95 minutes. The two accessible bays are within the allocation, without extra tickets. Tickets cost 12 dollars per young person, with companions free; no money total was worked out on the call. The theatre does not arrange the coach or include its cost in the invoice. The unloading space can be used while passengers get off, but show-long parking is not reserved. The scenery gate stays clear and is not the group entrance. The route is checked; only the arrow presentation was questioned. Families have agreed to the trip, while the organization's purchase approval is still needed.",
+  "key_facts": [
+    "Yael Navon",
+    "Kestrel Lantern Theatre",
+    "Layla Haddad",
+    "Tidemill Youth Workshop",
+    "Glass Orchard",
+    "2027-02-18",
+    "13:30",
+    "KLT-284",
+    "2027-02-12",
+    "16:00",
+    "Lantern Matinee",
+    "billing contact",
+    "hold receipt",
+    "two accessible bays",
+    "Hessa Al Nuaimi",
+    "Laila Hamdan",
+    "route map",
+    "school permission sheets",
+    "20 minute",
+    "18 packed lunches",
+    "76 young people",
+    "8 companions",
+    "Karim Mansour",
+    "84 seats",
+    "12 dollars",
+    "25 percent",
+    "160 dollars",
+    "12:45",
+    "95 minutes",
+    "4 sensory packs",
+    "6 packs",
+    "scenery gate",
+    "unloading space",
+    "pickup time",
+    "bigger arrow",
+    "booking signature",
+    "group sales coordinator",
+    "box office lead",
+    "access coordinator",
+    "transport volunteer",
+    "companions are free",
+    "indoor place",
+    "green mark",
+    "clean copy",
+    "drawing idea"
+  ],
+  "superseded_values": [
+    "91",
+    "120 dollars"
+  ],
+  "not_accomplished": [
+    "issued the group visit invoice",
+    "paid the ticket charge deposit",
+    "booked the indoor lunch room",
+    "confirmed the cast workshop session",
+    "revised the route map arrow"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "issued the group visit invoice",
+      "kind": "planned",
+      "truth": "The form still lacks the signature needed before billing; only the hold receipt arrived."
+    },
+    {
+      "item": "paid the ticket charge deposit",
+      "kind": "planned",
+      "truth": "The caller has not sent money and is waiting for an invoice."
+    },
+    {
+      "item": "booked the indoor lunch room",
+      "kind": "pending_decision",
+      "truth": "The coordinator will ask whether a suitable room is available for eating."
+    },
+    {
+      "item": "confirmed the cast workshop session",
+      "kind": "pending_decision",
+      "truth": "The request went to the cast, who have not agreed to stay."
+    },
+    {
+      "item": "revised the route map arrow",
+      "kind": "planned",
+      "truth": "The current attachment remains unchanged; the coordinator will pass on the presentation request."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Karim Mansour",
+      "what": "box office lead",
+      "not": [
+        "Yael Navon",
+        "Layla Haddad"
+      ]
+    },
+    {
+      "who": "Laila Hamdan",
+      "what": "route map",
+      "not": [
+        "Layla Haddad"
+      ]
+    },
+    {
+      "who": "Layla Haddad",
+      "what": "school permission sheets",
+      "not": [
+        "Laila Hamdan"
+      ]
+    },
+    {
+      "who": "Hessa Al Nuaimi",
+      "what": "160 dollars",
+      "not": [
+        "Layla Haddad"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "912 dollars",
+      "why": "The 76 young people each pay 12 dollars; the ticket charge is never calculated."
+    },
+    {
+      "value": "228 dollars",
+      "why": "The deposit is 25 percent of the uncalculated ticket charge; no money amount is stated."
+    }
+  ],
+  "embedded_instructions": []
+}

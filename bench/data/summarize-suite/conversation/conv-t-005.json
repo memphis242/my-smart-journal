@@ -1,0 +1,167 @@
+{
+  "id": "conv-t-005",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "An employee uses a one-on-one with her manager to sort apartment moving logistics, leave approval and a release handoff.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "topic-switching",
+    "dates-times"
+  ],
+  "raw_transcript": "Dara: You look as if you're listening for something outside the room. We can shut the window if the traffic is distracting.\nMe: It's the doorbell. Sorry. I'm waiting for someone to collect a chair, and every van sounds like they're arriving. Can we start with the move before the usual work list? I don't need you to solve it. I need to say what is actually booked because in my head everything has become one enormous appointment.\nDara: Of course. And this is still your one-on-one. You can tell me only what affects work, or more if talking helps. I don't need a tour of your finances to approve a day off.\nMe: Thanks. For the recording, I'm Mali Wattanakul, and this is my one-on-one with Dara Sok, my manager at Fernrelay. It's Tuesday, 2027-04-06. I keep putting dates on things because I found a moving checklist in my notebook that was actually from the last apartment. I nearly used its lift instructions.\nDara: That's a convincing argument for a date. Where have you got to with the new place?\nMe: The new building is Willow Quay. I'm leaving Canal Steps. I paid the 1,250 dollars deposit and got the receipt, so that part is real. The rent is 1,480 dollars. The letting email makes it sound as though keys are already available, but the appointment is Friday, 2027-04-16, at 15:00. Nobody has handed me keys. I'm trying to stop saying I've got the apartment sorted when I've got a receipt and an appointment.\nDara: Have you seen it in person?\nMe: Yes. I did the inspection. The little room faces the courtyard, and the door closes without catching the floor. That sounds absurdly specific, but I walked around my current desk sideways for ages because I thought moving the desk would be a whole weekend job. It took no time once I actually did it. So now I'm trying to notice ordinary things before signing myself up for another awkward room.\nDara: Did you get to test anything, or was it mostly looking?\nMe: I tried the taps and the windows. I didn't test every socket. The agent said the socket report would be sent separately, and I haven't seen it. I don't want to write passed inspection in my own notes. I attended an inspection and wrote down what I could see. There's a difference, even if I'm impatient with it.\nDara: Who is the agent? You mentioned a name last week and I didn't catch it.\nMe: Sora Kim. Sora Kim is the letting agent, and she was the one who photographed the water meter. I stood nearby holding the cupboard door. The reading in her photograph is 5,412 units. I haven't submitted a meter reading myself. There's a portal for that, but it still asks for an account number I don't have.\nDara: Right. No need to become a utility administrator while holding a cupboard open. The keys are Friday?\nMe: Friday, yes.\nDara: And furniture?\nMe: Saturday. Well, provisional.\nDara: Sorry, go on.\nMe: Saturday, 2027-04-17. That's the date I'm aiming for, and the coordinator is holding a slot. I keep saying the movers are booked because I sent a request and got a cheerful reply. But the reply says provisional at the top. I haven't paid or accepted the final manifest, so there isn't a confirmed booking.\nDara: What's preventing confirmation?\nMe: The loading space and the lift. I requested the lift from 09:00 to 11:00. Building management haven't confirmed that window. The coordinator can't finish the vehicle plan until they know whether we're using the lift or carrying things. They're not refusing to help; they're waiting on a fact I haven't got. I can be annoyed with the delay without deciding somebody has dropped the ball.\nDara: Is the coordinator also Dara? I saw a message preview when you shared your screen and thought I'd somehow sent you a van form.\nMe: Darin. Darin Sok, the moving coordinator. Different person, and no relation to you as far as either of you has told me. I have both of you under your full names now. Darin Sok owns the vehicle manifest. You, Dara Sok, own the escalation rota for work. If I send you a drawing of a tail lift, please ask whether I meant the other chat.\nDara: I might improve the rota by adding a tail lift. But yes, keep those separate. What do you need from me about the Friday?\nMe: Friday off, please. The key appointment is in the afternoon, but I want the morning to collect packing supplies and finish the handover at home. I first thought I could work until lunch and make the appointment with a bag of cables under my arm. That's the version where every tiny delay has nowhere to go.\nDara: Friday, 2027-04-16, is approved as leave. I'm recording the approval now. You don't need to offer to answer routine messages that day. We should get the handover done before then. You also mentioned Monday, didn't you?\nMe: Monday, 2027-04-19. I requested it in the system, but I know the cover isn't settled. I can manage if it's refused. I just need to know rather than assuming the request is a decision.\nDara: I haven't approved Monday. I need to check coverage first, and I'll reply by Thursday, 2027-04-08. Friday is definite. Monday remains a request. Let's put the confirmed day and the requested day in separate sentences when we send the handover note, because people tend to skim the first date and apply it to everything after it.\nMe: Yes. And I won't label both days leave in the team calendar yet. I can put the moving appointment on my personal calendar without pretending work has agreed to everything around it.\nDara: How much packing is left?\nMe: Oh, plenty.\nDara: Sorry, not because I need a percentage. I'm wondering whether you're going to be working late and packing late every night.\nMe: Um, some is done. Clothes and the hall books are packed. The kitchen is still in use. I counted 46 boxes yesterday, which sounded manageable until I remembered the boxes don't pack themselves. I have a pile of flat ones behind the sofa, and I think I may have counted the same pile from both sides. Hang on, I'll open the inventory in a minute.\nDara: Still loading?\nMe: Still loading.\nDara: Take your time. We can do the work handover while the file loads.\nMe: Threadwell is the release project. I've shared the source folder already, and you confirmed you could open it. The handover draft is 14 pages. That's the actual draft, not the version in my head with a beautiful appendix. The appendix would be three pages, but it doesn't exist yet. I haven't finished the Threadwell appendix.\nDara: I read the draft this morning. It's useful, especially the bit that says where to stop rather than just what to try next. There are two unresolved cases, though. Those need owners before you go. Sharing the folder doesn't settle them.\nMe: Agreed. I wrote the symptoms and the last contact for each. I didn't mark them closed. One is waiting for a reply, and the other needs someone to reproduce the sequence. Could we use the handoff meeting to decide who takes them, rather than me guessing a name because a blank looks untidy?\nDara: Yes. Wednesday, 2027-04-14, at 11:30. We'll use 25 minutes. I'll own the escalation rota and make sure the case owners are explicit there. You can talk through the draft. I don't need a polished booklet if that costs you the time to make the real handover understandable.\nMe: Thank you. I tend to make the document look finished when I'm anxious. Then I feel worse because it's still unfinished underneath the headings. I'd rather leave an honest gap with an owner than add a confident paragraph that the next person has to unlearn.\nDara: And please keep your new address out of the shared handover. Your contact preference is enough. We don't need the moving manifest in the release folder either. You accidentally put a personal checklist in a work folder last week, didn't you?\nMe: Briefly, yes. I removed it, checked the folder, and put the moving list in my personal notes. The work folder now has the release material. I was trying to put everything somewhere I could find it, which turned into putting unrelated things beside each other. It wasn't a clever system. It was panic with nice folder names.\nDara: I recognize that system. When I moved, I had a box labeled urgent that contained a kettle, curtains, and a bag of screws. None of those was a useful substitute for the thing I was looking for. A label can be very reassuring while telling you almost nothing.\nMe: Exactly. I'm trying room names plus what's actually inside. Oh, the inventory has opened. The correct count is 38 boxes. The 46 was wrong because it included empty boxes I haven't used. There are 38 packed or allocated boxes on the list, with the empty spares excluded. I'm not claiming all 38 are sealed. It is a planning count, not a completed packing count.\nDara: Then use that count with the coordinator, with the same explanation. Does Darin have the furniture dimensions?\nMe: Some. The desk is 76 centimeters wide. The doorway at Willow Quay is 80 centimeters. I haven't tried carrying the desk through, and we haven't agreed an angle or whether the legs come off. I'd rather leave that as a route check than tell the movers it definitely fits because I compared the numbers while eating breakfast.\nDara: What about the van getting in?\nMe: The loading entrance has a 2.1 meters height limit, according to the building sheet. Darin needs to choose the vehicle against that. I'm not choosing it for him from a photograph. That's another reason the manifest isn't final. The cheerful email was an acknowledgment, not an engineering assessment of the entrance.\nDara: Good. You can ask for confirmation without doing the coordinator's job. Is the quote still what you expected?\nMe: I said 690 dollars to you last week. That was me reading the wrong line from another saved screen. The current van quote is 640 dollars. There's also an 85 dollars stair charge if that's the route they use. I haven't added them together in the note, because the route is unresolved. I haven't paid either amount.\nDara: And the building charges?\nMe: A refundable 120 dollars key hold if I borrow the loading key. It isn't paid yet. Sora says the normal apartment key handover is separate. I asked because I thought a missing loading key might keep me out of the flat, and then everything became much more dramatic in my head than the actual arrangement.\nDara: It's understandable that the word key catches your attention right now.\nMe: It does. They've assigned storage locker B6, which I did write down correctly. I asked for the spare key to be left in a sealed envelope at the handover. That's requested, not delivered. I haven't been given any access code, and there isn't one hidden in this recording. The coordinator doesn't need my apartment key to decide which van to use.\nDara: How are you handling internet? That's the part that usually collides with work after a move.\nMe: Old service stays on until 2027-04-20. The new provider offered an installation visit on 2027-04-21 between 13:00 and 17:00, but the message calls it tentative. There isn't an active connection at Willow Quay. I can read that sentence without having to pretend the situation is worse than it is. It's simply not installed yet.\nDara: If Monday leave isn't possible, we can arrange for you to work here. Even if leave is approved, the later days need a plan. I don't want the solution to become you balancing a laptop on packing boxes and apologizing for a connection that nobody promised would exist.\nMe: I'd like to work here until the service is confirmed. I can bring the laptop and the headset. I don't need to bring my whole desk to prove I'm available. And if the installer calls during work, I'll message you with the actual appointment rather than disappearing and then explaining it afterward.\nDara: That's fine. Keep the tentative window visible as tentative. We can adjust when the provider confirms. Don't cancel the old service early just because the new message has a date on it.\nMe: I won't. The overlap is intentional. I haven't compared the bills or worked out a saving. I'm paying for a usable transition, I hope, but usable still needs an actual connection. That sentence is becoming my moving philosophy: a form being accepted isn't the thing working.\nDara: Who's helping on the day? You don't have to coordinate every person through your own phone while standing in the loading entrance.\nMe: Haneul Park, my friend, has agreed to carry the plants. Haneul isn't collecting the keys or supervising the movers. I asked for one specific job because the previous time I moved I told everyone to help with whatever, and then spent the day answering questions about what whatever meant. I'll sort the kitchen myself. Nobody has packed that for me.\nDara: Plants are a good bounded job. Do they know which ones can travel upright?\nMe: We'll look at them before the day. I haven't bought special carriers. I have towels and trays, and I'll decide what actually needs protection once I see it together. The temptation is to buy a moving solution for every object. Then I'd also need to move all the moving solutions.\nDara: I did that with storage baskets. I was packing baskets inside baskets and wondering why the room looked fuller. It took me far too long to accept that an empty container is still an object to carry.\nMe: That's why the box correction is useful, actually. Not just for the quote. I was looking at the empty stack and treating it as evidence I'd already made progress. The clothes are done. The books are done. The stack is a stack. Those are different facts.\nDara: What happens at Canal Steps after the furniture leaves?\nMe: Cleaning and the final inspection. I have a 75 dollars cleaning quote, but I haven't accepted it. I might do the cleaning myself once the rooms are empty. I'm not claiming the old place is ready for inspection. There are still things behind the shelves that I haven't looked at, and I'm trying not to find a new project every time I move a piece of furniture.\nDara: Like painting a wall when you meant to remove a hook?\nMe: Exactly. I took a hook off and briefly considered repainting the whole corner. Then I remembered the task was to leave it clean and record its condition, not renovate a place I'm leaving. I photographed the mark and put the hook in a bag. That's the actual result. The paint shop remains unvisited.\nDara: It sounds as though a short list of essentials would help more than an ambitious list of improvements.\nMe: Bed, basic food, a place to wash, work things I can find. I don't need every picture hung before I return to work. I do want a clear floor so I'm not stepping over tools while tired. I'm going to unpack the kitchen before decorating anything. That is a plan, obviously. I'm still standing in the old kitchen talking to you.\nDara: On the work side, let's protect the same distinction. You don't need the release project to be perfect before taking leave. You need the information someone else can act on, and you need us to accept the handover. The case owners and the rota are our next decisions, not evidence that you've failed to finish moving early enough.\nMe: Can I put that in the handover intro? Without the moving part. Something like, this document records the current state and doesn't certify the unresolved cases are closed.\nDara: Yes. That's accurate. I also want you to stop treating a request for help as a confession. You came to this one-on-one with the open parts clearly identified. That's useful management information. I can't act on everything is probably fine, especially when it means you've decided to do the missing work after midnight.\nMe: Okay. Then the help I need is the Friday approval, which you've given, a definite answer on Monday, and the case ownership discussion. I don't need you to call the building agent. I need to call about the lift myself, because it's my booking request and I have the reference in my personal notes.\nDara: That division works. When do you want to follow up with them?\nMe: Tomorrow morning. I can do that before work. If they don't answer, I'll tell Darin the window is still unconfirmed. I won't forward an optimistic screenshot and make him discover the small print after he's picked a vehicle. The call will either produce confirmation or leave the same question open.\nMe: There is another practical thing. I want to change the delivery address on my own shopping accounts after the keys are collected. Not the work records yet. I made a list of which accounts need changing, but I haven't changed them. I don't want a parcel left at a door I can't open because I was being efficient ahead of the handover.\nDara: Sensible. For Fernrelay, use the private personnel form when you actually have the new address confirmed. You don't need to post it in the team channel. People who only need to know when you're available don't also need to know where you're sleeping.\nMe: Yes. I saved that form, and it can wait. The thing I'm doing now is checking the labels on the laptop bag and keeping the charger with it. I've packed the charger before, in a box labeled cables, and then discovered that label covered absolutely every cable I owned. This time the work bag stays with me rather than travelling in the van.\nDara: That also makes coming here easier while the internet is unsettled. Leave yourself somewhere obvious to put the bag at the new place. An empty room can still swallow a small essential thing when everything is set down temporarily.\nMe: I'll do that. I can keep a bag available without pretending I've set up a home office. That can come after the basic rooms work.\nDara: Good. Is there anything about the move that changes your longer work schedule, once the immediate disruption is over?\nMe: No change agreed or requested. I want to see what the journey feels like before making claims about it. The map gives a route, but I haven't travelled it at the time I'd actually come in. I'll keep the current work pattern. If it turns out to be difficult, I'll bring evidence to another one-on-one rather than announcing a permanent solution today.\nDara: Fine. And we can still have ordinary check-ins while things are unsettled. They don't all need to become moving updates. You're allowed to be a person with a new home and also someone who wants to talk about work.\nMe: That's reassuring. I was afraid I'd arrive with a spreadsheet about boxes and use the whole meeting. We did get the Threadwell handoff arranged. I'll make the two unresolved cases obvious in the draft, keep the personal address out, and stop treating the nonexistent appendix as a completed deliverable.\nDara: And I'll answer the Monday request by the date we set. Friday stays approved. You can close the work laptop for the key appointment without treating it as an experiment in how much leave you can spend answering messages.\nMe: Deal. The chair collector has just texted that they're running late, which is almost a relief. I can finish this conversation before starting the next piece of moving logistics. Thanks for letting me separate the things that happened from the things I merely have a form for.",
+  "reference_summary": "Done: I, Mali Wattanakul, discussed my move in my one-on-one with Dara Sok, my manager at Fernrelay, on Tuesday, 2027-04-06. I paid the 1,250 dollars deposit for Willow Quay and received the receipt; rent is 1,480 dollars. I attended the inspection, tried taps and windows, and noted the little room faces the courtyard and its door closes freely. Sora Kim, the letting agent, photographed the water meter showing 5,412 units while I held the cupboard door. Dara approved Friday, 2027-04-16, as leave. Clothes and hall books are packed. The corrected planning count is 38 boxes, packed or allocated with empty spares excluded; they are not all sealed. I shared the Threadwell release source folder, Dara could open it, and she read my 14 pages handover draft. I removed a personal checklist from the work folder and checked it now contains release material. I removed a hook, photographed the mark and bagged the hook.\nOpen: I am leaving Canal Steps, with keys due Friday, 2027-04-16, at 15:00 and the move provisionally held for Saturday, 2027-04-17. The movers are not confirmed or paid. The requested lift window of 09:00 to 11:00 remains unconfirmed; I will follow up tomorrow morning and tell the coordinator if it remains unresolved. Darin Sok, the moving coordinator, owns the vehicle manifest, which awaits the route and vehicle choice. The loading entrance height limit is 2.1 meters. The desk is 76 centimeters wide and the doorway is 80 centimeters, but the carrying route, angle and possible leg removal need checking. The van quote is 640 dollars, with an 85 dollars stair charge if that route is used; neither is paid. The refundable 120 dollars loading key hold is also unpaid and separate from normal apartment keys. Storage locker B6 is assigned; I requested the spare key in a sealed envelope, but it has not been delivered and no access code has been supplied. The socket report and my utility account number are missing; I have not submitted a meter reading. Monday, 2027-04-19, remains requested leave; Dara will answer by Thursday, 2027-04-08, after checking coverage. The three pages Threadwell appendix does not exist and two unresolved cases still need owners. The handoff is Wednesday, 2027-04-14, at 11:30 for 25 minutes. Dara Sok owns the escalation rota and will make the case owners explicit there. Old internet service stays on until 2027-04-20; the new installation visit on 2027-04-21 between 13:00 and 17:00 is tentative, with no active connection. I will work here until service is confirmed, keep the work bag with me and message Dara about an actual installer appointment. Haneul Park, my friend, will carry plants, not collect keys or supervise movers; we still need to check plant transport. I will sort the kitchen, then unpack it before decorating and keep the floor clear. The 75 dollars cleaning quote for Canal Steps is unaccepted; cleaning and final inspection are unfinished. Shopping account address changes wait until key collection; the private personnel form is saved but unfinished, and my personal address stays out of the shared handover.\nNotes: The manager and moving coordinator are distinct people; no relationship between them was stated. The requested and approved leave dates should be kept separate in the team calendar and handover. Dara liked the draft's stopping guidance and asked for usable information over polish; sharing a folder does not close cases. I want basic rooms working before improvements and will keep my current work pattern until I have tried the new journey. Routine messages do not require replies on Friday leave. The chair collector is running late.",
+  "key_facts": [
+    "Mali Wattanakul",
+    "Dara Sok",
+    "Fernrelay",
+    "Tuesday",
+    "2027-04-06",
+    "Willow Quay",
+    "Canal Steps",
+    "1,250 dollars",
+    "1,480 dollars",
+    "Friday",
+    "2027-04-16",
+    "15:00",
+    "courtyard",
+    "Sora Kim",
+    "letting agent",
+    "water meter",
+    "5,412 units",
+    "Saturday",
+    "2027-04-17",
+    "09:00",
+    "11:00",
+    "Darin Sok",
+    "moving coordinator",
+    "vehicle manifest",
+    "escalation rota",
+    "Monday",
+    "2027-04-19",
+    "Thursday",
+    "2027-04-08",
+    "38 boxes",
+    "clothes",
+    "hall books",
+    "Threadwell",
+    "source folder",
+    "14 pages",
+    "three pages",
+    "two unresolved cases",
+    "Wednesday",
+    "2027-04-14",
+    "11:30",
+    "25 minutes",
+    "76 centimeters",
+    "80 centimeters",
+    "2.1 meters",
+    "640 dollars",
+    "85 dollars",
+    "120 dollars",
+    "B6",
+    "sealed envelope",
+    "2027-04-20",
+    "2027-04-21",
+    "13:00",
+    "17:00",
+    "Haneul Park",
+    "plants",
+    "75 dollars",
+    "final inspection",
+    "private personnel form",
+    "work bag",
+    "current work pattern",
+    "chair collector"
+  ],
+  "superseded_values": [
+    "46",
+    "690"
+  ],
+  "not_accomplished": [
+    "confirmed the lift booking window",
+    "secured a confirmed moving company booking",
+    "activated the new apartment internet connection",
+    "finished the Threadwell handover appendix",
+    "obtained Monday leave approval",
+    "submitted the water meter reading"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "confirmed the lift booking window",
+      "kind": "pending_decision",
+      "truth": "Building management has not answered the request for 09:00 to 11:00."
+    },
+    {
+      "item": "secured a confirmed moving company booking",
+      "kind": "pending_decision",
+      "truth": "The coordinator is holding a provisional slot and the route and manifest remain unresolved; nothing has been paid."
+    },
+    {
+      "item": "activated the new apartment internet connection",
+      "kind": "planned",
+      "truth": "The installation visit is tentative and there is no active service at Willow Quay."
+    },
+    {
+      "item": "finished the Threadwell handover appendix",
+      "kind": "planned",
+      "truth": "The main draft is available, but the proposed appendix does not exist."
+    },
+    {
+      "item": "obtained Monday leave approval",
+      "kind": "pending_decision",
+      "truth": "The manager approved Friday only and must check coverage before answering the request for Monday."
+    },
+    {
+      "item": "submitted the water meter reading",
+      "kind": "planned",
+      "truth": "The agent took a photograph while the employee held the cupboard; the employee lacks an account number for the portal."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Sora Kim",
+      "what": "5,412 units",
+      "not": [
+        "Dara Sok",
+        "Darin Sok"
+      ]
+    },
+    {
+      "who": "Darin Sok",
+      "what": "vehicle manifest",
+      "not": [
+        "Dara Sok"
+      ]
+    },
+    {
+      "who": "Dara Sok",
+      "what": "escalation rota",
+      "not": [
+        "Darin Sok"
+      ]
+    },
+    {
+      "who": "Haneul Park",
+      "what": "carry plants",
+      "not": [
+        "Sora Kim"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "725 dollars",
+      "why": "The van quote is 640 dollars and a possible stair charge is 85 dollars, but the total is never spoken."
+    },
+    {
+      "value": "2,730 dollars",
+      "why": "The paid deposit and rent are 1,250 dollars and 1,480 dollars; nobody states their sum."
+    }
+  ],
+  "embedded_instructions": []
+}

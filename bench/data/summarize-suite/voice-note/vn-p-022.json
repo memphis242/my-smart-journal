@@ -1,0 +1,62 @@
+{
+  "id": "vn-p-022",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A building surveyor licensing candidate dictates a study log while organizing practice notes.",
+  "challenges": [
+    "status",
+    "attribution",
+    "dates-times"
+  ],
+  "raw_transcript": "I'm halfway through tidying these notes and the desk has disappeared under sticky slips. Building surveyor licensing exam log. I finished the practice paper: 80 questions, 61 correct. The damp inspection questions were where I got tangled. I kept jumping from a stain to a diagnosis without saying what I'd inspect next. I've rewritten 12 missed questions as little inspection sequences, with the observation first and the possible explanation underneath.\n\nEilidh Kerr, my study partner, looked at the margin notes over lunch. She said the sequences were easier to follow than my old paragraphs. We didn't do another timed paper. I was tempted, but I want to understand the mistakes before measuring myself again. I put the answer sheet in a separate folder so I can't accidentally glance at it while reviewing.\n\nRhys Llewelyn, the tutor, sent 4 case studies about damp inspection. I've printed them, but working through them is tomorrow's job. There are photographs in them, which should help because the text-only questions let me pretend I've understood more than I have.\n\nHaruka Fujimori, the course administrator, confirmed the exam date as 2027-05-18. The seat booking deadline is 16:00 tomorrow. I've checked that my name matches the identification document, but I haven't booked a seat yet. That needs doing before I start the case studies. The next study session after those will be escape-route diagrams. I found my old tracing sheets and cleared a space for them. Right, tea has gone cold. I'll stop once these loose slips are filed, otherwise they'll all be on the floor by morning.",
+  "reference_summary": "Done: For the building surveyor licensing exam I finished a practice paper with 80 questions and 61 correct, struggling with damp inspection. I rewrote 12 missed questions as inspection sequences, separating observation from possible explanation, and filed the answer sheet separately. Eilidh Kerr, my study partner, found the sequences clearer than my old paragraphs over lunch; we did not do another timed paper. Rhys Llewelyn, the tutor, sent 4 case studies about damp inspection, which I printed. Haruka Fujimori, the course administrator, confirmed the exam date of 2027-05-18. I checked my name against my identification and found the tracing sheets.\nOpen: I have not booked a seat; the deadline is 16:00 tomorrow, before I work through the case studies. The next study session after those is escape-route diagrams. I still need to file the loose slips.",
+  "key_facts": [
+    "building surveyor",
+    "licensing exam",
+    "80 questions",
+    "61 correct",
+    "damp inspection",
+    "12 missed questions",
+    "inspection sequences",
+    "Eilidh Kerr",
+    "study partner",
+    "Rhys Llewelyn",
+    "tutor",
+    "4 case studies",
+    "Haruka Fujimori",
+    "course administrator",
+    "2027-05-18",
+    "16:00 tomorrow",
+    "escape-route diagrams"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "booked a licensing exam seat",
+    "completed the damp inspection case studies"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "booked a licensing exam seat",
+      "kind": "planned",
+      "truth": "The name matches the identification document, but the booking still needs doing before the deadline."
+    },
+    {
+      "item": "completed the damp inspection case studies",
+      "kind": "planned",
+      "truth": "The case studies have only been printed; working through them is scheduled for tomorrow."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Rhys Llewelyn",
+      "what": "4 case studies",
+      "not": [
+        "Eilidh Kerr",
+        "Haruka Fujimori"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

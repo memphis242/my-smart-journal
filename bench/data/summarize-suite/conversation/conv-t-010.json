@@ -1,0 +1,112 @@
+{
+  "id": "conv-t-010",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A transit agency app product lead phones an integration supplier to reconcile a misleading release email with sandbox results and pending launch work.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Jamie Mercer: Amanpreet? It's Jamie Mercer, product lead for PocketPlatform at Larkford Transit. I have your release email open, and I need to know what ready means before our director repeats it at the board meeting.\nAmanpreet Shah: Hi, Jamie. Amanpreet Shah at RouteWoven. I'm the integration coordinator. Ready means the sandbox package is ready for review. It doesn't mean we have moved your production feed. I can see how the subject line made it sound broader.\nJamie Mercer: It says launch complete.\nAmanpreet Shah: Yes. That's our internal label for finishing a package. Poor label for an email to a client. I'll correct the subject when I send the review link. Please don't treat it as a public launch announcement.\nJamie Mercer: Fine. I have 174 stops in that package. I was going to quote that as the coverage figure.\nAmanpreet Shah: Let me check the export. No, the file has 147 stops. The 174 figure on the cover sheet is a typing mistake, not additional coverage. I'll replace the sheet. There are 23 flagged stops within that file which still need your agency's decision about display names. I haven't made an approved list by subtracting them.\nJamie Mercer: Right, I won't do that either. Flagged doesn't automatically mean unusable. Some have temporary names that the service team might want to keep. We need to look at each case. Is the ferry stop in there? The one where the map pin appears in the water?\nAmanpreet Shah: It's in the review queue. I haven't claimed the location is fixed. The marker follows the coordinates your feed supplies. We can show you where that value enters our parser, but moving the point needs an agreed source correction. Otherwise it will spring back with the next import.\nJamie Mercer: That explains the springing. I moved it in a screenshot yesterday and nearly sent that as proof it was repaired. A screenshot is a suggestion, not the source. Put that one in the review, then. On the spoken labels, did you do the test or did Amrita?\nAmanpreet Shah: Amrita Shah did the spoken label test. She's your accessibility tester, not my teammate, despite us sharing a surname. Amrita sent the test notes from the agency devices. RouteWoven repaired the feed parser. Those are different bits of work.\nJamie Mercer: Yes, I know, but our release note says Shah checked it and I can't tell which Shah without opening the attachment. I'll rewrite that. Amrita Shah tested the spoken labels. Your company repaired the parser. Did the test cover the large text layout too?\nAmanpreet Shah: No. Her notes explicitly exclude the large text layout. We have a suggested layout change in the package, but nobody has verified it on the agency devices. Don't roll the spoken label result into a claim that the whole accessibility review passed.\nJamie Mercer: Understood. The pilot is still proposed for 2027-06-08. That's in our calendar as a hold, with no rider invitations sent. I need the large text check before I can confirm it. Can we review the flagged names at 10:30 tomorrow?\nAmanpreet Shah: Yes, 10:30 tomorrow. I'll bring the review queue, and you bring someone who can approve names. I can explain what the importer did; I can't choose the official wording for a stop. We had a client once who expected us to know what people called the corner outside the old library. We didn't even know which library was the old one.\nJamie Mercer: That's exactly our problem. The temporary terminal has a nickname that predates the terminal. I'll ask service planning for someone. Morgan Price, our procurement officer, is dealing with the purchase order. Morgan told me it was in the signing queue, which I translated into paid when I spoke to the director. It isn't signed, and no payment has gone out.\nAmanpreet Shah: Thanks for clarifying. The quote is 680 dollars setup and 95 dollars monthly. Those remain separate charges. I haven't invoiced a combined opening amount. The purchase order needs to say which billing period starts the monthly service, because sandbox access isn't the start of the paid period.\nJamie Mercer: Can you put that on the revised quote?\nAmanpreet Shah: Yes. I'll send that by 15:00 today. I can also include a short description of the production migration. It's still waiting for your authorization. Nothing in this call authorizes me to switch the feed, just to prepare the wording and review material.\nJamie Mercer: Correct. I'll take the migration decision after the device checks and name review. Also, the feedback form. I opened it in the sandbox and submitted a test response, and the response appeared in the review inbox. That's an actual result we can keep. It isn't evidence of real rider feedback.\nAmanpreet Shah: Good distinction. I'll remove the sample comments before anything public, but that cleanup is still on my list. Do you want the test response kept for the review?\nJamie Mercer: Yes, until we've shown the support team where it lands. Then remove it. I'll rewrite the board note with those boundaries. The director wants a confident sentence, but confidence will have to fit what we've actually checked.\nAmanpreet Shah: Fair enough. Revised quote today, review tomorrow, and no production switch yet. I'll change that subject line first.",
+  "reference_summary": "Done: I, Jamie Mercer, product lead for PocketPlatform at Larkford Transit, clarified the release email with Amanpreet Shah, integration coordinator at RouteWoven. The sandbox package is ready for review, not publicly launched. The corrected file count is 147 stops, including 23 flagged stops needing agency decisions on display names; no approved list has been calculated. Amrita Shah, the agency accessibility tester, tested the spoken labels on agency devices. RouteWoven repaired the feed parser. I submitted a sandbox feedback form test response and saw it in the review inbox, which demonstrates the test rather than real rider feedback.\nOpen: The ferry stop marker remains in the review queue and follows source coordinates; my edited screenshot did not repair the source. Large text layout remains unverified despite a suggested change. The proposed pilot on 2027-06-08 is only a hold, without rider invitations; confirmation depends on device checks and name review. We agreed to review names at 10:30 tomorrow, with Amanpreet bringing the queue and me seeking service planning approval. Morgan Price, our procurement officer, is handling the unsigned purchase order in the signing queue; nothing is paid. The quote separates 680 dollars setup from 95 dollars monthly; no combined opening amount is invoiced and the paid billing period needs specifying. Amanpreet Shah will send a revised quote and production migration description by 15:00 today. Production migration still awaits my authorization after the checks. The supplier will remove sample comments after the support team sees where the test response lands; cleanup remains pending. I will rewrite the board and release notes, and Amanpreet will correct the launch complete email subject.\nNotes: Source correction, rather than a screenshot edit, is needed to keep the ferry point from reverting on import. Sandbox access does not begin the monthly paid period.",
+  "key_facts": [
+    "Jamie Mercer",
+    "PocketPlatform",
+    "Larkford Transit",
+    "Amanpreet Shah",
+    "RouteWoven",
+    "integration coordinator",
+    "sandbox package",
+    "147 stops",
+    "23 flagged stops",
+    "display names",
+    "ferry stop",
+    "source correction",
+    "Amrita Shah",
+    "accessibility tester",
+    "spoken labels",
+    "feed parser",
+    "large text layout",
+    "2027-06-08",
+    "10:30 tomorrow",
+    "Morgan Price",
+    "procurement officer",
+    "purchase order",
+    "680 dollars",
+    "95 dollars",
+    "15:00 today",
+    "production migration",
+    "review inbox",
+    "sample comments"
+  ],
+  "superseded_values": [
+    "174 stops"
+  ],
+  "not_accomplished": [
+    "launched PocketPlatform for real riders",
+    "verified the large text layout",
+    "signed the transit purchase order",
+    "completed the production feed migration"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "launched PocketPlatform for real riders",
+      "kind": "planned",
+      "truth": "The package is available only in the sandbox and the proposed pilot has no invitations."
+    },
+    {
+      "item": "verified the large text layout",
+      "kind": "unverified",
+      "truth": "The suggested layout change has not been checked on agency devices."
+    },
+    {
+      "item": "signed the transit purchase order",
+      "kind": "planned",
+      "truth": "Procurement has the document waiting in a signing queue and no money has gone out."
+    },
+    {
+      "item": "completed the production feed migration",
+      "kind": "planned",
+      "truth": "A switch still needs agency authorization after review."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Amrita Shah",
+      "what": "spoken labels",
+      "not": [
+        "Amanpreet Shah"
+      ]
+    },
+    {
+      "who": "Amanpreet Shah",
+      "what": "15:00 today",
+      "not": [
+        "Amrita Shah"
+      ]
+    },
+    {
+      "who": "Morgan Price",
+      "what": "purchase order",
+      "not": [
+        "Jamie Mercer"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "124 stops",
+      "why": "Subtracting 23 flagged stops from 147 stops invites an approved-stop count, which nobody states or endorses."
+    },
+    {
+      "value": "775 dollars",
+      "why": "The setup and monthly prices invite a combined opening cost, but no such amount is stated."
+    }
+  ],
+  "embedded_instructions": []
+}

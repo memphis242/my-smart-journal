@@ -1,0 +1,61 @@
+{
+  "id": "vn-p-007",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A food bank worker records a quick status note after trying a paper ticket collection system.",
+  "challenges": [
+    "status",
+    "attribution",
+    "numeric-density"
+  ],
+  "raw_transcript": "Well, the ticket trial actually felt calmer than I expected. Quick note before I forget what happened at Lantern Pantry. We tried the paper tickets with 24 households this morning. I timed the longest wait at 9 minutes, from handing over a ticket to collecting the trolley. Nobody had to stand outside, which was the whole reason for moving the desk away from the door.\n\nAiko Morita, the volunteer coordinator, briefed the helpers before opening. That bit worked. Everyone knew who was checking tickets and who was packing. Zofia Kral, who does intake, kept 6 blue cards for households needing substitutions. Those cards stayed with the bags instead of coming back to the desk, so we could actually find things.\n\nThe shelf sign was the weak bit. The lettering looked big on my screen and tiny on the wall. We found 2 missing bags under the wrong shelf, both still sealed, and reunited them with their owners before closing. Zofia is going to make a bilingual replacement sign tomorrow. It isn't installed yet; the old sign is still there with a handwritten arrow. Not elegant, but readable from the doorway.\n\nPavel Dvorak, our van driver, tried the ramp with the loaded trolley. He said the turn was fine once I moved the empty crates. I put tape around the crate parking spot so we don't drift back into that corner. I'm collecting any other volunteer feedback by 14:00 tomorrow. Then I'll email the trial report. I only have rough notes so far, haven't emailed it. Also, keep paper tickets in a closed box next time. The desk fan sent them everywhere before we opened.",
+  "reference_summary": "Done: At Lantern Pantry we tried paper tickets with 24 households this morning; the longest wait was 9 minutes and nobody stood outside after we moved the desk. Aiko Morita, the volunteer coordinator, briefed helpers on ticket checking and packing. Zofia Kral, who does intake, kept 6 blue cards for substitutions with the bags. We recovered 2 missing bags, still sealed under the wrong shelf, and returned them before closing. Pavel Dvorak, our van driver, found the loaded trolley turn on the ramp fine after I moved the empty crates; I taped their parking spot.\nOpen: Zofia will make a bilingual replacement sign tomorrow because the shelf lettering was too small; the old sign remains with a handwritten arrow. I am gathering volunteer feedback by 14:00 tomorrow, then will email the trial report; only rough notes exist so far. Keep paper tickets in a closed box next time because the desk fan scattered them before opening.",
+  "key_facts": [
+    "Lantern Pantry",
+    "paper tickets",
+    "24 households",
+    "9 minutes",
+    "Aiko Morita",
+    "volunteer coordinator",
+    "Zofia Kral",
+    "intake",
+    "6 blue cards",
+    "2 missing bags",
+    "bilingual replacement sign",
+    "Pavel Dvorak",
+    "van driver",
+    "14:00 tomorrow",
+    "trial report",
+    "closed box"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "installed the bilingual replacement sign",
+    "emailed the paper ticket trial report"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "installed the bilingual replacement sign",
+      "kind": "planned",
+      "truth": "Zofia will make a new sign tomorrow; the old one remains with a handwritten arrow."
+    },
+    {
+      "item": "emailed the paper ticket trial report",
+      "kind": "planned",
+      "truth": "Only rough notes exist; the report will go out after the volunteer feedback deadline."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Zofia Kral",
+      "what": "bilingual replacement sign",
+      "not": [
+        "Aiko Morita",
+        "Pavel Dvorak"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

@@ -1,0 +1,153 @@
+{
+  "id": "conv-t-007",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A trainee at a scientific instrument vendor reviews a troubled customer demonstration with a mentor.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "units",
+    "uncertainty"
+  ],
+  "raw_transcript": "Niall Kerr: Before we look at the slides, how did the customer call feel? Not how do you think I want it to have felt. What happened when the screen stopped sharing?\nMe: I filled the silence with a claim I couldn't support. I said the trial was basically ready for release. Then I heard myself say it and spent the rest of the call trying to make basically mean something smaller. I'm Killa Quispe, trainee field applications specialist, and apparently my specialist skill today was making an adjective carry an entire missing experiment.\nNiall Kerr: That's why we do this here. I'm your mentor, not your customer. Niall Kerr, senior applications specialist, should have told you before the call that it's acceptable to stop. We sell scientific instruments, but the demonstration is still a conversation. You can say the export failed without explaining the universe around it.\nMe: Can we rebuild the account from my notebook? I've got the Asterfold Instruments support record open. It's case AF-618, for the Lumen Finch turbidity reader. The customer's study is Reedlight. I don't want my practice version creeping into that record as though it was a second customer test.\nNiall Kerr: Yes. Facts first, practice after. And leave the practice out of the support record. Who was actually on their side?\nMe: Catrin Price, lab coordinator at Mossbank Materials. She wasn't angry. That was almost worse. She asked whether the exported table contained the blanks, and I answered by telling her how the stand clips together. She asked a data question and I gave her furniture.\nNiall Kerr: Did you know the answer?\nMe: Not from the table, because I couldn't export it. The raw files are saved on the training laptop. That's done, and I checked that I can open them there. But the table export failed. The destination gave a read-only message. I don't know why that destination was read-only, so I'm not calling it a software defect or blaming their permissions. It was our demonstration laptop, anyway.\nNiall Kerr: Good. That's already clearer. Saving source files and delivering a report are different endpoints. We have the first, not the second. Your note says 17 vials. Were all of those used?\nMe: I wrote that before I opened the tray. Let me look. There were empty positions where I had counted shadows as caps. The actual count was 14 vials. I'm correcting 17, not describing some vials we later discarded. The 14 include 3 blanks. The blanks weren't an extra tray.\nNiall Kerr: Keep that wording. People will add the blanks again if we leave it vague. Were the vials labeled before the demonstration?\nMe: Yes, and the names on the caps match my sheet. I didn't invent customer sample identities. Catrin wanted coded labels, so the study name is all I used on the cover slide. That part went well. I also stopped someone on our side from putting a photograph of the caps in the shared deck. You could read their labels if you enlarged it.\nNiall Kerr: Sensible. Now, I noticed you thanked me for the transport cradle in the call. I didn't build it. Nia Kerr did. Nia is our service engineer, and her surname being the same as mine has become a very inefficient filing system.\nMe: Oh, that's why she replied with the little question mark. Nia built the transport cradle. You reviewed my demonstration checklist. I joined those in my head because both messages were titled ready for visit.\nNiall Kerr: I own the demonstration checklist. Nia owns the cradle design and the assembly note. Tell her thanks directly when you next talk. Don't repair it by making a public apology so elaborate it becomes another meeting. Just get the record right.\nMe: I can do that. The cradle stayed stable while I moved the tray, which I actually observed. I didn't test it for transport damage. I shouldn't call it validated packaging just because nothing slid around on a bench.\nNiall Kerr: Exactly. And the reference slide?\nMe: Inti Huamán made the reference slide. He's an applications colleague. I adapted the captions for this audience, but the diagram and the reference measurements are his. I can say I adapted captions, not that I developed the reference method. He gave permission to use it internally. We haven't cleared sending it outside the company.\nNiall Kerr: Then don't attach that slide to the customer's report yet. We can explain the method in ordinary language while we ask about permission. There is no need to stall the raw-data response because an illustration isn't cleared.\nMe: The signal is the thing I really need help describing. My draft says 0.83 volts. I think that's the final reading, although I remember being pleased because it was below the acceptance ceiling. That sentence doesn't make sense when I read it aloud.\nNiall Kerr: Leave the draft open. What does the file say, rather than what do you remember feeling?\nMe: File TF-9. No, sorry, TF-6. TF-9 is a typing error in my notes, not another file we measured. TF-6 has the stable trace. I can see the timestamp but I won't try to turn that into a temperature record. There isn't one attached.\nNiall Kerr: Let's keep those questions apart. You can read the signal, then tell me what conditions you recorded. Don't let a plausible result make you assume the setup was complete.\nMe: We used 5 millilitres in each filled vial, according to the preparation sheet. I used the 2 metres cable supplied with the instrument. I let the power settle for 15 minutes before I started. I wrote down ambient air at 21 degrees Celsius. I did not record the sample temperatures. I know air and sample aren't interchangeable in this procedure.\nNiall Kerr: They aren't interchangeable in our demonstration record. I'm not going to invent a correction from air to sample either. Did you complete the calibration verification?\nMe: I loaded the verification routine.\nNiall Kerr: Ran it?\nMe: No. Only loaded. Um, the little routine name on the screen made me think I had progressed further than I had. Then Catrin joined and I switched to the demonstration. I never ran it. The calibration verification remains open. I don't want a screenshot of the loaded routine used as evidence that it passed.\nNiall Kerr: That's the important admission, not a confession. It tells the next person where to start. Also, a ceiling on a signal isn't the same thing as approval of a whole customer study. You can report the reading and the missing conditions together.\nMe: Found it. The signal was 0.38 volts. I transposed the digits in the draft. Please cross out the 0.83 value completely. The stated acceptance ceiling for this demonstration was 0.40 volts. So I can say those values, but I can't say the study passed. We don't have the sample temperature record or a finished verification.\nNiall Kerr: Yes. Keep the values as observations in the mentoring note. Catrin needs an honest description of what she can use. If we put passed in the subject line, nobody reads the limitations below it. What repetitions did you actually run?\nMe: 6 repeats, each 90 seconds. Those traces are all in TF-6. I haven't summed their duration in my report. I was about to add a total but then realized I'd also be tempted to count the settling time as measurement time. It seemed better to leave those separate.\nNiall Kerr: Leave them separate. The customer didn't ask for elapsed session time. She asked whether we could send the data and give a short explanation. What did you promise her?\nMe: Data by 2027-04-06 at 11:00. And an 8 minute briefing, but we haven't selected the briefing time. She wants the explanation to fit between her other lab work. I said I'd write a methods caveat first and get you to read it. I haven't written that yet. I copied the filenames into a draft email, but the draft hasn't been sent and there are no exported tables attached.\nNiall Kerr: I will review the caveat. Let's use the training slot on 2027-04-02 at 10:00. We have 30 minutes. Send me the caveat before that slot, so the time is for rehearsal rather than watching you type. The support deadline is later, but don't let that make the rehearsal a surprise.\nMe: Would you start the briefing with the limitation? I was going to show a good trace first, to reassure her that there was something worth discussing.\nNiall Kerr: Start with what we have, immediately followed by what we don't. Something like the source traces are available, the table delivery is unfinished, and the sample temperatures weren't recorded. Then give the observed signal. She can decide whether to ask about the trace before we talk about another run.\nMe: Source traces available. Table unfinished. Missing sample temperatures. That's much easier to say than my slide title. I wrote successful demonstration and then needed a paragraph explaining why that didn't mean successful.\nNiall Kerr: You can replace the title in your own deck. That doesn't close AF-618. A corrected slide isn't a delivered result. And don't use the rehearsal as permission to rerun customer samples without speaking to the lab coordinator. The next measurement needs agreement about what they want to learn.\nMe: On logistics, the loan ends 2027-04-09. I typed courier arranged into my task list because I'd opened the courier page. I haven't booked a collection. There's no confirmation number. I should keep that as an action for me, separate from the data handoff.\nNiall Kerr: Yes. The reader can be physically returned while the case still needs an answer. Tell the lab about the collection once it's booked, and don't promise that returning the unit closes their question. Also check that the cradle returns with it. Nia's assembly note lists what should be in the case.\nMe: I haven't checked the packing list against the case yet. I'll do that when I arrange collection. Can I ask something less technical? When you interrupted me on the call, I thought you were telling me to stop talking altogether. I sort of disappeared for the rest of it.\nNiall Kerr: I was trying to slow the claim, not remove you. Next time I'll say which claim I want to pause. You can also ask me to be specific. This is mentoring, and I want you to leave with a method you can repeat without me sitting beside you.\nMe: Then my method is to separate the file I saved, the measurement I observed, and the report I still owe. I'll fix my private notes to say TF-6 and 14 vials. I'll credit Nia for the cradle and Inti for the reference slide. And before the training slot I'll write the caveat instead of polishing another title.\nNiall Kerr: Good. Send the caveat to me for review. Nothing we're saying now has dispatched a report or booked a courier. End the session with those tasks still visibly open. You don't need to sound finished to sound competent.",
+  "reference_summary": "Done: In mentoring with Niall Kerr, senior applications specialist, I reconstructed case AF-618 for the Lumen Finch turbidity reader and Reedlight study at Mossbank Materials. I saved the raw files on the training laptop and checked they open. There were 14 vials including 3 blanks; the coded labels on caps matched my sheet. TF-6 contains 6 repeats of 90 seconds each and the observed signal of 0.38 volts against a demonstration acceptance ceiling of 0.40 volts. The preparation sheet specified 5 millilitres in each filled vial; I used the supplied 2 metres cable, let power settle for 15 minutes, and logged ambient air at 21 degrees Celsius. Nia Kerr, service engineer, built the transport cradle, which stayed stable on the bench without transport validation. Niall Kerr owns the demonstration checklist. Inti Huamán, applications colleague, made the reference slide and its diagram and reference measurements; I only adapted captions and withheld a photograph with readable cap labels.\nOpen: The table export failed with a read-only destination message, whose cause is unknown; no customer report has been dispatched. Sample temperatures were not recorded, calibration verification was loaded but never run, and the study cannot be called passed. Catrin Price, lab coordinator, needs data by 2027-04-06 at 11:00 and an 8 minute briefing whose time is undecided. My email draft only has filenames, without exported tables. I will write the methods caveat before the 2027-04-02 training slot at 10:00; Niall will review it and use the 30 minutes for rehearsal. External permission for Inti's reference slide remains uncleared. A further measurement needs agreement with the lab coordinator. The loan ends 2027-04-09, but collection is not booked and the packing list has not been checked against the case. I will arrange collection and check the cradle and Nia's assembly note. Returning the reader will not close the support question.\nNotes: I am Killa Quispe, trainee field applications specialist at Asterfold Instruments. Niall was slowing an unsupported claim during the customer call, rather than asking me to disappear from the conversation. We agreed to distinguish saved source files, observed measurements, and the unfinished report, and to state missing conditions alongside the signal. Repeat durations and settling time remain separate, without a calculated total. Correcting my deck does not close the case.",
+  "key_facts": [
+    "Killa Quispe",
+    "Niall Kerr",
+    "Asterfold Instruments",
+    "AF-618",
+    "Lumen Finch",
+    "turbidity reader",
+    "Reedlight",
+    "Catrin Price",
+    "Mossbank Materials",
+    "training laptop",
+    "raw files",
+    "table export",
+    "read-only",
+    "14 vials",
+    "3 blanks",
+    "coded labels",
+    "Nia Kerr",
+    "service engineer",
+    "transport cradle",
+    "demonstration checklist",
+    "assembly note",
+    "Inti Huamán",
+    "reference slide",
+    "adapted captions",
+    "TF-6",
+    "5 millilitres",
+    "2 metres",
+    "15 minutes",
+    "21 degrees Celsius",
+    "sample temperatures",
+    "calibration verification",
+    "0.38 volts",
+    "0.40 volts",
+    "6 repeats",
+    "90 seconds",
+    "2027-04-06",
+    "11:00",
+    "8 minute",
+    "methods caveat",
+    "2027-04-02",
+    "10:00",
+    "30 minutes",
+    "2027-04-09",
+    "packing list",
+    "trainee field applications specialist",
+    "senior applications specialist",
+    "lab coordinator",
+    "applications colleague",
+    "filenames"
+  ],
+  "superseded_values": [
+    "17 vials",
+    "0.83",
+    "TF-9"
+  ],
+  "not_accomplished": [
+    "dispatched the customer data report",
+    "completed the calibration verification routine",
+    "booked the loan collection courier",
+    "validated the cradle for transport damage",
+    "cleared the reference slide externally"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "dispatched the customer data report",
+      "kind": "planned",
+      "truth": "The source files open on the laptop, but the table delivery remains unfinished and the email is still a draft."
+    },
+    {
+      "item": "completed the calibration verification routine",
+      "kind": "planned",
+      "truth": "The trainee loaded the routine but never ran it."
+    },
+    {
+      "item": "booked the loan collection courier",
+      "kind": "planned",
+      "truth": "The courier page was opened without making a reservation or receiving a confirmation number."
+    },
+    {
+      "item": "validated the cradle for transport damage",
+      "kind": "unverified",
+      "truth": "The cradle stayed stable on a bench; no transport test was performed."
+    },
+    {
+      "item": "cleared the reference slide externally",
+      "kind": "pending_decision",
+      "truth": "Inti allowed internal use only; permission to send his illustration outside the company is still needed."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Nia Kerr",
+      "what": "transport cradle",
+      "not": [
+        "Niall Kerr"
+      ]
+    },
+    {
+      "who": "Niall Kerr",
+      "what": "demonstration checklist",
+      "not": [
+        "Nia Kerr"
+      ]
+    },
+    {
+      "who": "Inti Huamán",
+      "what": "reference slide",
+      "not": [
+        "Killa Quispe"
+      ]
+    },
+    {
+      "who": "Catrin Price",
+      "what": "lab coordinator",
+      "not": [
+        "Killa Quispe"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "11 sample vials",
+      "why": "14 vials include 3 blanks; the nonblank count is never stated."
+    },
+    {
+      "value": "540 seconds",
+      "why": "6 repeats of 90 seconds invite a total duration that nobody states."
+    },
+    {
+      "value": "0.02 volts",
+      "why": "The gap between the 0.38 volts signal and 0.40 volts ceiling is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}
