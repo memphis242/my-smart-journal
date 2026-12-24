@@ -1,0 +1,124 @@
+{
+  "id": "conv-p-006",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "plain",
+  "setting": "A candidate interviews with the people operations manager for a winter operations coordinator role at a ski resort.",
+  "challenges": [],
+  "raw_transcript": "Niko: Thanks for making the time. I’m Niko Vuković. I applied for the winter operations coordinator role at Kallisto Ridge. I know you’ve got my application, but the recorder’s on, so I’ll start with the obvious. I’m glad to be here.\n\nEleni: I’m Eleni Marković, people operations manager. Petar Jovanović is our mountain operations director. He normally joins these, but he’s out on the hill today, so it’s just us. You can ask us things too. Maybe start with what you think the job is.\n\nNiko: Keeping the place safe and open, I suppose. That sounds too broad. I mean the daily rhythm: weather, lifts, patrol, snowmaking, guest services, maintenance, and then someone has to notice when one of those departments is making a plan that quietly depends on another department being ready. I’ve worked in smaller places where the radio is basically the whole organization.\n\nEleni: What was the largest one?\n\nNiko: Vardar Peak, in Montenegro. Smaller than here, but busy on weekends. Five lifts, 31 marked runs, and a staff housing block that was always colder than the lodge. I was a shift supervisor there for four winters. The title makes it sound like I sat in an office. I was outside most of the day.\n\nEleni: What did you personally own?\n\nNiko: The morning readiness board, for one. At 5:15 I’d get the overnight report, check the wind and temperature, and make sure the lift leads, patrol, and snowmaking foreperson had actually read the same forecast. Then I’d walk the base area. I didn’t decide whether a lift opened. That was the mountain manager’s call, with patrol clearance. I coordinated the information and made sure the person who had authority had it in time.\n\nEleni: Give me an example where that distinction mattered.\n\nNiko: One morning the lower chair looked fine on the gauge, but the patrol lead had found a slick patch under the unload ramp. The lift mechanic thought it was a little water from the hose. Patrol said it was glaze. I stopped the opening board from going green while they checked. It was ice. We salted the surface, let patrol inspect it again, and opened 22 minutes later. I didn’t order a closure in the formal sense. I held the status until the two people with the right authority agreed.\n\nEleni: How did guests hear about the delay?\n\nNiko: We had one person at the maze with a sign and I put a short note on the resort app. The app note said the lower chair was delayed for a safety inspection, not that it was broken. I had to correct a colleague who wanted to say “mechanical issue.” It wasn’t. People are less annoyed when you tell them what’s true and give them a next update time. We said 8:40, then posted at 8:38 that it would open at 8:42. I remember because I thought we’d made a promise we couldn’t keep, and then we did.\n\nEleni: What if we can’t give a time?\n\nNiko: Say when you’ll update, not when the equipment will be fixed. “We’ll update at 10” is honest. “It’ll be open at 10” is a prediction. I’ve had to learn that because I like giving people a clean answer, and the mountain does not care what answer I like.\n\nEleni: Tell us about a mistake.\n\nNiko: I once put the wrong run count on the morning board. I wrote 18 open, when it was 16. I’d counted two connectors as runs. A patrol person caught it before the first public update. I changed it and then made the board show the list, not just the total. It was embarrassing, but it was a small mistake that could have become a bigger one if somebody used the number to route a lesson group.\n\nEleni: Here we have 9 lifts, and our main concern is the wind. What tools have you used?\n\nNiko: A weather station, radio logs, a spreadsheet, and a very old work-order system that made you sign in twice. I haven’t used your platform, RidgeLine, so I’d need training. I’ve used avalanche bulletins, but I’m not a forecaster. I can read the product and make sure the relevant people receive it. I can’t turn that into a technical call that belongs to patrol.\n\nEleni: That’s useful. We need somebody who knows what not to claim. Tell us about snowmaking coordination.\n\nNiko: At Vardar Peak, snowmaking wanted to run the west fan guns overnight. Maintenance knew a pump seal was due for replacement, and guest services had a private event on the terrace the next morning. I asked each lead what they needed, then wrote down the conflict. We moved the fan guns to the east face for that night. I didn’t approve the maintenance work, and I didn’t tell the snowmaking team how to operate a gun. The foreperson made that call. I got the event people to move their delivery van window from 6:00 to 6:30 so the snow crew could clear the access lane first.\n\nEleni: What happened to the seal?\n\nNiko: Maintenance replaced it the following afternoon. I’d said “that night” earlier, sorry, no, the work was scheduled for the following afternoon because the pump had to be isolated and drained. The west fan guns stayed off until then. That was a good example of not treating a work order as done just because it’s on the board.\n\nEleni: How do you manage a team when it’s busy?\n\nNiko: Short check-ins, then clear handoffs. Not a speech at 5 a.m. I ask the leads to say what changed since yesterday, what they need from another team, and what could stop them. If somebody says “nothing,” I ask one more question, because usually there is something. I write the owner and time next to it. If I can’t decide, I identify who can. I used to take every problem personally and try to solve it myself. That made people wait for me. Now I ask, “Is this mine to decide, or mine to connect?”\n\nEleni: What would you do if a lift lead says the chair is ready, but patrol hasn’t signed off?\n\nNiko: It stays not ready. I’d ask patrol for the current status and tell the lift lead we’re waiting. If they disagree about what inspection is required, I’d bring in the mountain manager. I would not quietly change the board to green because we were behind schedule.\n\nEleni: We have seasonal staff from a lot of places. Have you worked across language differences?\n\nNiko: Yes. Serbian and Croatian were both spoken at Vardar Peak, plus Albanian and English. I speak Serbian and English, and enough Croatian to understand the operational conversation. I try not to pretend I understand a safety instruction when I don’t. I repeat the important part back. On a radio, short and boring is good. Names, location, request, readback. No clever phrasing.\n\nEleni: How about a conflict between a guest and an employee?\n\nNiko: First, get them out of the traffic flow, unless there’s an immediate safety issue. Let the employee give their account without making them perform in front of the guest. Then hear the guest. I don’t promise a refund or discipline before I know who has authority. At Vardar Peak I had a guest yelling because a lesson met at the wrong flag. The instructor had followed the printed map, which was outdated. We got the family to the right group, and I made sure the map issue went to the lesson manager. I didn’t blame the instructor in front of the guest.\n\nEleni: What did you change after that?\n\nNiko: We added the flag color to the daily instructor sheet and put the map revision date in the corner. I don’t remember the exact date, and I won’t make one up. That helped the next day. We still had to reprint the public map later.\n\nEleni: Our base lodge is being renovated this summer. The opening target is November 21. What would you want to inspect before staff training?\n\nNiko: The staff route from locker rooms to work areas, radios and charging, signage, accessible paths, first aid access, where deliveries cross guest routes, and how a person reports a hazard when the office is closed. I’d want a walk with the departments, not just a contractor handover. I’d also ask who owns the punch list. A room can look finished and still have a door that catches a radio belt or a mat that curls.\n\nEleni: Suppose the renovation slips. How do you adjust training?\n\nNiko: Separate what can be trained in the temporary room from what requires the actual space. Don’t teach a route people can’t walk yet as if it’s fixed. Mark the provisional route, give it an owner, and revisit it after the walk-through. I’d tell staff what is temporary. I would not call the lodge open based on a contractor’s date alone.\n\nEleni: Let’s talk numbers. The coordinator would help us reduce morning delays. Last season the average first lift opening was 8:17, against a target of 8:05. How would you approach that?\n\nNiko: First I’d check how the average is calculated and what counts as an opening. Then I’d look by lift and by cause, not just one resort-wide average. A wind hold and a late crew shouldn’t look like the same problem. I’d ask the lift leads to verify the start times for a sample of days, compare the radio log with the system, and identify a few controllable causes. I’d avoid promising a new average until we’ve seen the baseline.\n\nEleni: We have 42 seasonal employees returning and 18 new hires on the list right now. The list is not final. When would you want to start orientation?\n\nNiko: I’d plan around the first week of November, but I would confirm once the hiring list and the renovation schedule are stable. The new hires need the core safety session before their first shift. Returning staff still need the changed route and radio protocol. I wouldn’t assume “returning” means trained on the new setup.\n\nEleni: We currently think the first all-team orientation is November 4. That’s a working date, not booked.\n\nNiko: Okay, I’d put November 4 in the draft and mark it provisional. I wouldn’t send invitations until someone confirms the room and the roster. We could still prepare the content.\n\nEleni: How do you deal with a disagreement about an incident report?\n\nNiko: Keep observation separate from interpretation. “I saw a guest fall near the west stairs at 11:20” is different from “the stairs caused the fall.” Get each witness to write what they saw independently. Don’t edit their account into one shared story. If there’s video, preserve it through the right process. I’ve never been the investigator for a serious injury, and I wouldn’t pretend I have. I have completed the initial report and notified the duty manager.\n\nEleni: If the duty manager is you?\n\nNiko: Then I’d use the escalation procedure and call the person on duty above me. The job description says this role may be the evening duty contact, but I’d want to understand the chain before the first evening. I’m comfortable coordinating a response. I don’t want to invent an authority I don’t have.\n\nEleni: What is a part of the job you might find difficult?\n\nNiko: Saying no when the answer disappoints somebody. A group wants to get on a lift, a department wants to keep a route open, or a manager wants a number that looks better. I can do it, but I have to be precise and calm. I’d rather say “we can’t open this yet, and we’ll update at 10:15” than make a vague promise and lose trust.\n\nEleni: And what would you need from us in your first month?\n\nNiko: A named supervisor, time with each department lead, current emergency procedures, access to the work-order and weather systems, and permission to shadow the morning opening process before I’m expected to run it. I’d also want the current radio channel plan. I can learn software. I don’t want to learn the emergency escalation tree by guessing.\n\nEleni: We have a written onboarding plan. It includes 3 shadow mornings.\n\nNiko: With the opening coordinator?\n\nEleni: Yes, 3 mornings with the opening coordinator, then a review. I was about to say 4, but the approved plan says 3. We can discuss an extra one if the schedule permits. We don’t need to decide that today.\n\nNiko: Three is a sensible starting point. I’d rather have three with a clear checklist than four where I’m just standing nearby. I’d like to see one normal morning and one morning with a weather complication if that happens naturally. I wouldn’t create a complication for training.\n\nEleni: Fair. Do you have a question about the role?\n\nNiko: Is the coordinator expected to write the daily operations email, or does each lead send their own piece?\n\nEleni: The coordinator compiles it. The leads send their updates by 6:45, and the coordinator publishes the email by 7:00. We’re still deciding whether the guest-facing version will come from the same screen.\n\nNiko: So I’d be responsible for the internal compilation, but not necessarily the public post?\n\nEleni: Correct. Guest services owns the public post. The coordinator checks that the facts match, then guest services publishes.\n\nNiko: Great, that’s clearer. Who is the guest services lead?\n\nEleni: Mira Petrović. She’s not in today, but you’d meet her if there’s a second interview.\n\nNiko: Thanks. And who owns the final call on a weather closure?\n\nEleni: The mountain manager, with patrol input. If it’s a lift-specific mechanical closure, the lift lead reports status and the mountain manager decides the operational response. The coordinator records and communicates it.\n\nNiko: That helps. I’ve seen people assume whoever has the radio has the authority. It’s better to make that clear before a stressful morning.\n\nEleni: We have a few minutes left. What’s your availability if we move forward?\n\nNiko: My seasonal contract ends October 12. I can start October 20. I’d need to arrange housing, so I’d appreciate knowing by September 18 if possible. I said September 15 on the form, but that was my optimistic date before I checked the contract end. September 18 is the realistic date I’m asking for, not a deadline you’ve promised.\n\nEleni: We expect to finish interviews by September 12. I handle the formal notice. I’ll send an update by September 16, even if it’s only that we need more time. I can’t promise an outcome today.\n\nNiko: That’s helpful. I appreciate a date for an update. I have one other question: what does success look like after the first season?\n\nEleni: Reliable handoffs, clean status reporting, fewer preventable late openings, and trust from the leads. We’re not going to judge one person on the weather. We will expect the records to be accurate and the actions to have owners.\n\nNiko: That matches how I think about it. I’d add that people should know where to find the current answer. If the radio says one thing and the board another, we don’t have a shared status. I’ve been the person who made that confusing, so I’m not saying it as a slogan.\n\nEleni: No, that’s a good example. Is there anything in your application you want to clarify?\n\nNiko: Just the first aid certificate. It expires March 31. I’m already registered for a renewal course on October 26, but I haven’t completed it yet. The form asked whether I had current certification and I answered yes because it is current today. If you need a copy, I can send the card after this call. I don’t want anyone to infer the renewal is finished.\n\nEleni: Good to know. The role requires it to stay current through the season. I’ve got the date. Niko, thank you. We’ll compare notes and I’ll follow up by September 16.\n\nNiko: Thanks for your time. I’m interested in the role, and I appreciate that you were clear about who decides what.\n\nEleni: Thanks, Niko. Take care.",
+  "reference_summary": "Done: I, Niko Vuković, interviewed for winter operations coordinator at Kallisto Ridge with Eleni Marković, people operations manager. Petar Jovanović is mountain operations director. I supervised shifts at Vardar Peak in Montenegro for four winters, with five lifts and 31 marked runs, and owned the morning readiness board. At 5:15 I gathered the overnight report and forecast; the mountain manager, with patrol clearance, decided openings. I held the lower chair status while patrol and the mechanic checked ice under the unload ramp; we salted it, obtained another patrol inspection and opened 22 minutes later. I posted a safety inspection delay on the resort app, promised an 8:40 update, and posted at 8:38 that opening would be 8:42. I corrected a run count to 16 open before the public update and changed the board to list runs. During a snowmaking conflict, we moved west fan guns to the east face for the night on the foreperson’s call; I arranged a delivery van window change from 6:00 to 6:30. Maintenance replaced the pump seal the following afternoon; west fan guns stayed off until then. After an outdated map sent a lesson to the wrong flag, we got the family to the right group, added flag color to the instructor sheet and added the map revision date. I have completed an initial incident report and notified the duty manager, but have never investigated a serious injury.\nOpen: The base lodge renovation targets November 21. The first all-team orientation is provisionally November 4, with no booking; the roster has 42 returning seasonal employees and 18 new hires and is not final. I would plan orientation around the first week of November and confirm the room and roster before invitations. The written onboarding plan has 3 shadow mornings with the opening coordinator, then a review; an extra morning is undecided. My seasonal contract ends October 12, I can start October 20 and need to arrange housing. I requested an answer by September 18, revising my earlier September 15 request; no outcome is promised. Interviews are expected to finish by September 12; Eleni Marković will send an update by September 16 even if more time is needed. A second interview and a meeting with Mira Petrović, guest services lead, are conditional. My first aid certificate expires March 31; I am registered for an October 26 renewal course but have not completed it. I can send the current card after the call. I need training on RidgeLine. For onboarding I would need a named supervisor, department time, emergency procedures, system access, opening-process shadowing and the radio channel plan. Whether the guest-facing version comes from the same screen as the internal email is undecided. I proposed verifying opening definitions, logs and causes before promising an improvement. My proposed renovation checks cover staff routes, charging, signage, accessible paths, first aid access, deliveries and hazard reporting; temporary training routes need owners and later verification.\nNotes: Kallisto Ridge has 9 lifts and wind concerns. Last season's average first lift opening was 8:17 against an 8:05 target. I have used a weather station, radio logs, a spreadsheet, a work-order system and avalanche bulletins, but am not a forecaster. Serbian, Croatian, Albanian and English were spoken at Vardar Peak; I speak Serbian and English and understand enough Croatian for operational conversation. I favor readbacks, clear handoffs, patrol clearance and escalation over assuming authority. The coordinator compiles the daily operations email from leads' updates by 6:45 and publishes by 7:00; guest services owns the public post, with the coordinator checking consistency. The mountain manager makes weather closure decisions with patrol input. Success means reliable handoffs, accurate records, fewer preventable late openings and trust from leads. I would give an update time, such as 10:15, rather than an unsupported opening promise.",
+  "key_facts": [
+    "Niko Vuković",
+    "Eleni Marković",
+    "Petar Jovanović",
+    "Mira Petrović",
+    "Kallisto Ridge",
+    "RidgeLine",
+    "Vardar Peak",
+    "Montenegro",
+    "31 marked runs",
+    "five lifts",
+    "9 lifts",
+    "four winters",
+    "22 minutes",
+    "8:40",
+    "8:38",
+    "8:42",
+    "16 open",
+    "5:15",
+    "6:00",
+    "6:30",
+    "42 seasonal employees",
+    "18 new hires",
+    "November 21",
+    "8:17",
+    "8:05",
+    "November 4",
+    "3 shadow mornings",
+    "6:45",
+    "7:00",
+    "October 12",
+    "October 20",
+    "September 18",
+    "September 12",
+    "September 16",
+    "March 31",
+    "October 26",
+    "lower chair",
+    "safety inspection",
+    "west fan guns",
+    "east face",
+    "following afternoon",
+    "pump seal",
+    "winter operations coordinator",
+    "people operations manager",
+    "mountain operations director",
+    "guest services lead",
+    "morning readiness board",
+    "weather station",
+    "radio logs",
+    "work-order system",
+    "avalanche bulletins",
+    "radio channel plan",
+    "daily operations email",
+    "public post",
+    "Serbian",
+    "Croatian",
+    "Albanian",
+    "English"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "completed the October 26 renewal course",
+    "booked the November 4 orientation",
+    "learned the RidgeLine platform",
+    "confirmed a second interview"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed the October 26 renewal course",
+      "kind": "planned",
+      "truth": "I am registered for renewal on October 26 but have not completed it."
+    },
+    {
+      "item": "booked the November 4 orientation",
+      "kind": "planned",
+      "truth": "November 4 is only a working date; the orientation has no booking."
+    },
+    {
+      "item": "learned the RidgeLine platform",
+      "kind": "planned",
+      "truth": "I have not used RidgeLine and would need training."
+    },
+    {
+      "item": "confirmed a second interview",
+      "kind": "pending_decision",
+      "truth": "A meeting with Mira Petrović depends on whether there is a second interview."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Eleni Marković",
+      "what": "people operations manager",
+      "not": [
+        "Petar Jovanović"
+      ]
+    },
+    {
+      "who": "Petar Jovanović",
+      "what": "mountain operations director",
+      "not": [
+        "Mira Petrović"
+      ]
+    },
+    {
+      "who": "Mira Petrović",
+      "what": "guest services lead",
+      "not": [
+        "Eleni Marković"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}
