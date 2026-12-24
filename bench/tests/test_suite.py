@@ -28,8 +28,8 @@ from msj_bench.suite_report import collect_scores, score_summary
 
 FIXTURES: Final = sorted((BENCH_ROOT / "data" / SUITE).glob("*/*.json"))
 MIN_ITEMS: Final[Mapping[str, int]] = {
-    "voice-note": 1, "memo": 1, "meeting": 1, "meeting-unlabeled": 1,
-    "conversation": 1, "lecture": 1, "digressive": 1, "embedded-instructions": 1,
+    "voice-note": 51, "memo": 39, "meeting": 54, "meeting-unlabeled": 33,
+    "conversation": 31, "lecture": 20, "digressive": 22, "embedded-instructions": 25,
 }
 
 
@@ -53,8 +53,6 @@ def test_loader_accepts_the_whole_suite():
 @pytest.mark.parametrize("category", SUITE_CATEGORIES)
 def test_category_has_enough_items(category):
     counts = Counter(item.category for item in load_dataset(SUITE))
-    if not counts[category] and MIN_ITEMS[category] == 1:
-        pytest.skip(f"{category} fixtures are still being authored")
     assert counts[category] >= MIN_ITEMS[category]
 
 

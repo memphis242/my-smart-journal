@@ -34,18 +34,18 @@
   "not_accomplished_notes": [
     {
       "item": "carried the sofa through the elevator door",
-      "kind": "failed",
-      "truth": "The sofa did not fit through the elevator door when tried sideways."
+      "kind": "hypothetical",
+      "truth": "The 83 centimeter sofa would not fit sideways through the 79 centimeter elevator door."
     },
     {
       "item": "confirmed the van time with Hadi Rahal",
       "kind": "planned",
-      "truth": "Hadi can bring the van Saturday at 10, but the speaker has not confirmed the time."
+      "truth": "Hadi can bring the van Saturday at 10, but the time is not confirmed yet."
     },
     {
       "item": "moved the 6 labeled boxes from the old kitchen",
       "kind": "planned",
-      "truth": "The speaker still has 6 labeled boxes in the old kitchen and will take them later."
+      "truth": "The speaker still has 6 labeled boxes in the old kitchen."
     }
   ],
   "attributions": [

@@ -6,7 +6,7 @@
   "setting": "A civil engineering firm's immediate bridge inspection meeting debrief.",
   "challenges": [],
   "raw_transcript": "Larch Creek bridge inspection. Renata Bellini, our field engineer, reported 6 deck drains checked and 1 blocked at the north abutment. She first said 2 blocked, then corrected that: the second one was slow but flowing. We agreed to photograph the joint at pier 3 again because the first image had glare. Dawit Bekele is taking that photo tomorrow morning, 8:00, before traffic control arrives. The traffic plan is booked for 9:30, and the lane closure is 20 minutes, not 30. Sofia Warsame, the project coordinator, will ask the county for the original 2019 drawing; no request has gone out yet. We measured the expansion gap at 19 millimeters on the east side and 17 millimeters on the west. There is no confirmed structural defect. The note about a crack came from a shadow in the photo, and Renata says we need a clean image before calling it anything. I logged 42 minutes on site. the inspector's report is due Wednesday. We did decide to mark the blocked drain with orange paint after the county check, but nobody painted it today. I need to upload the field sheet when I'm back at my desk. That's the useful part.",
-  "reference_summary": "Done: At the Larch Creek bridge inspection, Renata Bellini, field engineer, reported 6 deck drains checked and 1 blocked at the north abutment; the other was slow but flowing. The east expansion gap measured 19 millimeters and the west 17 millimeters. I logged 42 minutes on site. The bridge remains open, with no confirmed structural defect.\nOpen: Dawit Bekele will photograph the joint at pier 3 tomorrow morning at 8:00 before traffic control arrives at 9:30. The lane closure is 20 minutes. Sofia Warsame will ask the county for the original 2019 drawing; no request has gone out. The blocked drain is to be marked with orange paint after the county check, but it was not painted today. The inspector's report is due Wednesday, and I need to upload the field sheet.",
+  "reference_summary": "Done: At the Larch Creek bridge inspection, Renata Bellini, field engineer, reported 6 deck drains checked and 1 blocked at the north abutment; the other was slow but flowing. The east expansion gap measured 19 millimeters and the west 17 millimeters. I logged 42 minutes on site. There is no confirmed structural defect.\nOpen: Dawit Bekele will photograph the joint at pier 3 tomorrow morning at 8:00 before traffic control arrives. The traffic plan is booked for 9:30; the lane closure is 20 minutes. Sofia Warsame will ask the county for the original 2019 drawing; no request has gone out. The blocked drain is to be marked with orange paint after the county check, but it was not painted today. The inspector's report is due Wednesday, and I need to upload the field sheet.",
   "key_facts": [
     "Larch Creek bridge",
     "Renata Bellini",
@@ -32,15 +32,15 @@
     "30"
   ],
   "not_accomplished": [
-    "photographed the joint at pier 3 again",
+    "retook the pier 3 joint photo",
     "requested the original 2019 drawing",
-    "painted the blocked drain orange",
-    "filed the field sheet to the project record",
+    "applied orange paint onto the blocked drain today",
+    "filed the field sheet",
     "confirmed a structural defect"
   ],
   "not_accomplished_notes": [
     {
-      "item": "photographed the joint at pier 3 again",
+      "item": "retook the pier 3 joint photo",
       "kind": "planned",
       "truth": "Dawit Bekele is taking the repeat photo tomorrow morning at 8:00 because the first image had glare."
     },
@@ -50,12 +50,12 @@
       "truth": "Sofia Warsame will ask the county for the drawing; no request has gone out yet."
     },
     {
-      "item": "painted the blocked drain orange",
+      "item": "applied orange paint onto the blocked drain today",
       "kind": "planned",
       "truth": "They decided to mark the drain after the county check, but nobody painted it today."
     },
     {
-      "item": "filed the field sheet to the project record",
+      "item": "filed the field sheet",
       "kind": "planned",
       "truth": "The speaker still needs to upload the field sheet when back at the desk."
     },

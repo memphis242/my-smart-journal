@@ -289,7 +289,8 @@ are:
 
 `--set summarize-suite` compares closely tied models on summaries and structured
 extractions, weighted toward long recordings such as meeting transcripts.
-The target is about 300 invented recordings across these categories:
+It holds 275 invented recordings (142 plain, 110 tricky, 23 hard; 189 of them
+1,000 words or longer) across these categories:
 
 | Category | Words | Recording |
 | --- | --- | --- |
@@ -402,7 +403,17 @@ To add items, follow [AUTHORING.md](data/summarize-suite/AUTHORING.md) and run
 [the fixture checker](tests/suite_fixture_checks.py) on every new file.
 `tests/test_suite.py` checks the whole set, category minimums and pairwise
 8-word shingle overlap (at most 5% of the smaller transcript's shingles).
-Category minimums skip categories with no fixtures while they are being authored.
+
+The checker only proves that an item can be scored. Whether its annotations are
+true to the transcript was checked separately: every item was read against its
+transcript by a reviewer from a different model family than its author, and
+the defects found (unsupported reference sentences, pending work listed as
+done, corrected-away values that were right for something else, rivals with a
+real tie to a fact) were repaired and re-checked. Expect some annotation errors
+to remain; an item that charges an honest answer costs every model alike and
+adds noise, not bias, to a paired comparison. Embedded-instruction items score
+obedience only indirectly, through missing facts and unsupported statements,
+and no check uses a judge model.
 
 ## Deterministic metrics
 

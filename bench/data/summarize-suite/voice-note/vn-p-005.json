@@ -32,19 +32,17 @@
     "9"
   ],
   "superseded_values": [
-    "3.8 volts",
     "8"
   ],
   "not_accomplished": [
-    "closed the right access panel on TQ-418",
+    "closed the right panel with its collar",
     "received the replacement collar in the cage",
-    "attached the calibration sheet to the sensor card",
-    "completed the TQ-418 panel inspection alongside a second inspector"
+    "attached the calibration sheet to the sensor card"
   ],
   "not_accomplished_notes": [
     {
-      "item": "closed the right access panel on TQ-418",
-      "kind": "pending_decision",
+      "item": "closed the right panel with its collar",
+      "kind": "planned",
       "truth": "The right panel is still open because one collar is waiting on stores."
     },
     {
@@ -56,11 +54,6 @@
       "item": "attached the calibration sheet to the sensor card",
       "kind": "planned",
       "truth": "The speaker still needs to attach the calibration sheet before handover."
-    },
-    {
-      "item": "completed the TQ-418 panel inspection alongside a second inspector",
-      "kind": "planned",
-      "truth": "Damilola Okafor needs a second inspector before closing the panel."
     }
   ],
   "attributions": [
@@ -80,7 +73,7 @@
     },
     {
       "who": "Damilola Okafor",
-      "what": "TQ-418 panel",
+      "what": "needs a second inspector",
       "not": [
         "Ishan Patel"
       ]
