@@ -1,0 +1,123 @@
+{
+  "id": "lec-p-005",
+  "fictional": true,
+  "category": "lecture",
+  "difficulty": "plain",
+  "setting": "An accounting lead teaches January close evidence and journal controls to a trainee management accountant and trainee financial analyst using a training ledger.",
+  "challenges": [
+    "numeric-density",
+    "status",
+    "attribution",
+    "dates-times",
+    "negation"
+  ],
+  "raw_transcript": "Eri Matsunaga: Can you see the word training above the period selector? Good. Leave that window there. I nearly started with the bank tab, but the important bit is which ledger we're in. I'm Eri Matsunaga, accounting lead at Cinderleaf Exhibits. This is January Close Lab, our internal training session on Tuesday, 2027-02-02. We're using LedgerNest and the Jan close workbook. January ended on 2027-01-31. The production ledger remains open. I have copied the working figures into this training copy so we can discuss entries without posting them into the live accounts. Please don't follow along in another window unless you have checked the banner there as well.\nMarta Szymek: Mine has training in the top corner.\nEri Matsunaga: Thank you. Marta Szymek is our trainee management accountant, and Pavel Hradek is our trainee financial analyst. This is meant to show how the evidence connects to the entries, not how quickly we can fill in a checklist. If an amount balances because you have put the unexplained bit into an expense account, that isn't a reconciliation. It is a balanced problem you've made harder to find. We'll start with work that is actually complete, then use the training copy for adjustments that still need review. You can ask at any point which of those we're looking at. I would much rather answer that than discover later that a demonstration was treated as approval.\nEri Matsunaga: The bank reconciliation is prepared. The statement balance is 98,420 dollars. The cash ledger balance, before this reconciliation, is 100,170 dollars. We have 2,400 dollars of deposits in transit and 650 dollars of outstanding payments. Adding the deposits and subtracting the outstanding payments gives an adjusted bank balance of 100,170 dollars. The adjusted bank and ledger agree. Pavel prepared this reconciliation, matched 86 transactions to their evidence, and saved it. That preparation is done. My review signoff isn't done yet. The workbook has a prepared status, so nobody should read a saved file as a signed reconciliation. A file can exist and still be waiting for the person whose name goes in the review box.\nPavel Hradek: What are the orange lines, then?\nEri Matsunaga: The 3 unresolved card charges, totaling 180 dollars. They're already included in both balances. We know the cash went out; we don't yet know the correct expense classification. So they are not an unexplained difference between the bank and the ledger. Marta owns those card charge classifications by 2027-02-03 at 12:00. She needs supporting descriptions and receipts, then a proposed coding. Marta, if the receipt doesn't arrive, leave the status unresolved and explain what you asked for. Don't pick the most likely department just to remove the orange color. We can have a reconciled cash balance and unfinished classification work at the same time. Those statements do not cancel each other out.\nMarta Szymek: Right. So I shouldn't change the bank total to clear them.\nEri Matsunaga: Correct. You'll work on the classification, with an audit trail, after the evidence is checked. Now move to the transport tab. The booth transport service was completed on 2027-01-29, but we do not have the supplier invoice. The supported estimate is 4,800 dollars. Junpei Kurose, our accounts payable analyst, has the service confirmation and is seeking the supplier's amount confirmation by Wednesday, 2027-02-03, at 10:00. That answer is still outstanding. The service happened in January, so we're looking at a January accrual. We're not moving it into a later month just because an invoice hasn't appeared in the inbox. Timing of the paperwork and timing of the service are separate questions.\nEri Matsunaga: I'll demonstrate the proposed entry here: debit freight expense and credit accrued liabilities for 4,800 dollars. There, you can see the entry in the training copy. Nothing has been posted in production. The description points to the service confirmation, and the supporting note says that the amount is an estimate pending supplier confirmation. Don't delete that qualification when you tidy the description. When Junpei gets the answer, I will review the support and decide whether the proposed amount needs changing before approval. His reply does not automatically authorize a production journal. The person preparing evidence and the person approving the entry have different jobs, even when we're all looking at the same screen.\nPavel Hradek: Would the eventual invoice get coded to freight as well?\nEri Matsunaga: We will match it to the accrual and follow the documented clearing treatment, so we don't recognize the same expense again without addressing the accrual. That's why the reference and description matter. A journal saying month end adjustment makes the next person guess what they are clearing. In this workbook the service date, the evidence reference, and the basis of the estimate stay together. You don't have to write a story in the journal line, but you do have to leave enough of a trail that someone who wasn't in this room can understand it. If support changes, preserve the earlier evidence and explain the revision rather than replacing the file silently.\nEri Matsunaga: Next, prepaid insurance. The annual payment was 12,000 dollars, covering 2027-01-01 through 2027-12-31. The schedule shows a January expense of 1,000 dollars and a remaining prepaid balance of 11,000 dollars. Those figures are already on the schedule; you don't need to invent a different allocation while we're teaching the close process. I have saved the example schedule in the training workbook. The production journal is still pending. Pavel owns the prepaid schedule review by 2027-02-03 at 15:00. Check the policy evidence, the coverage dates, the expense, and the remaining balance. A formula giving the right arithmetic answer doesn't establish that the coverage belongs to the period we're closing.\nMarta Szymek: Do we put the annual payment through expense first and fix it afterward?\nEri Matsunaga: Use the documented treatment in the actual payment record. For this exercise we're starting from the prepaid asset and recognizing the January portion. Don't assume every payment starts in expense just because the bank description says insurance. The entry should follow the account history and supporting policy. If the opening balance doesn't agree with the schedule, stop and investigate. Do not make the final month absorb a difference you never understood. Review is more than checking that the bottom cell agrees with a figure somebody told you to expect. You should be able to explain what the balance represents after the adjustment, using the coverage evidence rather than the color of the cell.\nEri Matsunaga: Revenue cutoff is on the next tab. We received a 9,600 dollars customer advance on 2027-01-28 for an event on 2027-02-12. There was no January delivery for that event. The full advance remains deferred revenue for January. Receiving cash isn't the same event as earning revenue, and issuing an invoice doesn't establish delivery either. In this case we have an advance and a future event, so there is no January revenue from it. I want that negation left in your working note. A note saying customer payment checked could be accurate about cash and dangerously vague about what happened to revenue. State what the evidence supports about the service as well.\nPavel Hradek: The receivable below it is the same customer?\nEri Matsunaga: It is a separate example, and we're not identifying a customer by name in this session. The receivable invoice is EX412 for 3,300 dollars, issued on 2027-01-15 and due on 2027-02-14. At today's session it is not overdue. Don't use the age of the invoice as a substitute for its due date. We have no collection promise recorded for it, so don't write that the customer agreed to pay tomorrow. If a collection conversation happens later, we'll record what was actually said. For this review the invoice, amount, issue date, due date, and current status are enough. We don't improve a receivables report by inventing a reassuring conversation that nobody had.\nEri Matsunaga: When you attach a report, keep its extraction time and its selected period visible. Also keep the setting that shows whether it includes unposted entries. A trial balance from the training copy can look very similar to a production report when someone trims the heading off. Please don't crop away the information that tells the reviewer what they're looking at. If your report and someone else's report disagree, compare those settings before proposing a correcting journal. Sometimes you're looking at different populations rather than an accounting error.\nMarta Szymek: And after an approved posting, the old report stays?\nEri Matsunaga: Yes. Regenerate the report for the updated package and retain the earlier output with its status clear. The earlier report explains what was reviewed before the change. We haven't regenerated a production report during this session. I'm describing the handoff after approval, not adding another completed step to today's close. Changing a filter on a screen doesn't change the ledger, but it certainly changes what a reader thinks they are seeing.\nEri Matsunaga: Let me show you the evidence area before we get to the deadlines. Keep the original exports. If you filter a bank export to investigate something, save your working view separately and keep the source intact. An exported statement is not improved by deleting the lines you matched. We need to be able to retrace the population you worked from. The workbook links to evidence rather than being the only place the evidence exists. If a link points to your own desktop, it may work beautifully for you and fail completely for the reviewer. Use the shared location and check the link from the review copy. Don't paste an approval into the file unless that approval actually exists.\nEri Matsunaga: The preparer and reviewer must be separate people for these close checks. A person's name typed into the reviewer field isn't itself evidence of a review. We use the review record to show what was checked and what exceptions remain. If you're the preparer, make the evidence easy to follow, including the questions you couldn't settle. Hiding a question in a private message means the package stops explaining itself as soon as someone is away. If you're reviewing, don't just replace the preparer's figure and move on. Record the point, get the correction explained, and preserve the trail. The next close should start from a balance we can understand rather than a number everyone is afraid to touch.\nMarta Szymek: Can I attach a receipt after the review, if it comes in late?\nEri Matsunaga: Yes, but you record when it arrived and flag whether it changes the conclusion. Don't quietly make the reviewed package look as if the evidence was always there. If it supports the existing classification, the trail should say so. If it changes the classification or amount, that needs the appropriate further approval. We're training the habit of telling the next reader what happened. Late evidence is manageable. A file that changes without explanation is much harder to trust. The same applies if an email confirms only that a service took place but says nothing about price. Keep the limits of the evidence visible instead of treating every reply as confirmation of every question.\nEri Matsunaga: For my own deadline, bank reconciliation signoff and production journal approvals are due Thursday, 2027-02-04, at 16:00. Those are my tasks. The closing package target is Friday, 2027-02-05, at 09:00. A target is not a report that the package has already gone out. If an exception is still open, bring it into the status note with its owner and next action. Don't wait until the package deadline to mention that an approval was missing. Junpei's supplier confirmation, Marta's classifications, and Pavel's review all feed into that package, but none of their work removes the requirement for my approval. We can prepare in parallel without treating silence as permission to post.\nPavel Hradek: And the lock button stays alone?\nEri Matsunaga: Yes. I will lock the January period only after review. The period is not locked now. Don't press the button in production because you finished your own tab. A period lock affects other people's work, including entries they may still be preparing. In training you can see where it sits, but the control is not part of today's exercise. If something needs correction after an approved lock later, we follow the authorized process and keep the record of that decision. We do not casually reopen a period because the button happens to be visible to someone with access. Access and approval aren't the same thing.\nEri Matsunaga: I've saved a read-only snapshot of this training workbook now. That snapshot is complete. The bank reconciliation preparation is complete. The demonstrated accrual and the example insurance schedule belong to the training copy; production posting is still pending, and the actual January close is unfinished. Before you log out, check that your notes say which world each result belongs to. I don't need a beautifully written account of everything I clicked. I need the figures, evidence, remaining questions, and owners to survive when the screen is closed. You can leave the training copy where it is. We'll return to the outstanding items when their support and review are ready.",
+  "reference_summary": "Done: I, Eri Matsunaga, accounting lead at Cinderleaf Exhibits, ran January Close Lab on Tuesday, 2027-02-02, using LedgerNest and the Jan close workbook training copy for the period ended 2027-01-31. Pavel Hradek prepared and saved the bank reconciliation, matching 86 transactions: statement balance 98,420 dollars, deposits in transit 2,400 dollars, and outstanding payments 650 dollars give an adjusted bank balance of 100,170 dollars, matching the cash ledger balance before reconciliation. The 3 unresolved card charges totaling 180 dollars are already in both balances and concern classification, not an unexplained cash difference. I demonstrated a 4,800 dollars debit to freight expense and credit to accrued liabilities in training, saved the example insurance schedule, and saved a read-only training workbook snapshot.\nOpen: Junpei Kurose, accounts payable analyst, is seeking supplier amount confirmation by Wednesday, 2027-02-03, at 10:00 for the booth transport completed on 2027-01-29, estimated at 4,800 dollars; the supplier invoice is absent, confirmation remains outstanding, and I must review the support before approving the production accrual. Marta Szymek, trainee management accountant, owns card charge classifications by 2027-02-03 at 12:00, with receipts and supporting descriptions; unsupported items remain unresolved. Pavel Hradek, trainee financial analyst, owns the prepaid schedule review by 2027-02-03 at 15:00, including policy, dates, expense, and remaining balance. My bank reconciliation signoff and production journal approvals are due Thursday, 2027-02-04, at 16:00. Production posting remains pending, including the insurance journal. The closing package target is Friday, 2027-02-05, at 09:00. The actual January close is unfinished, and the production ledger remains open; I will lock the January period only after review. No production report was regenerated during the session.\nNotes: Annual prepaid insurance is 12,000 dollars for 2027-01-01 through 2027-12-31; January expense is 1,000 dollars and remaining prepaid balance 11,000 dollars. The 9,600 dollars advance received on 2027-01-28 for the 2027-02-12 event remains entirely deferred revenue: there was no January delivery or January revenue from it. Separate receivable invoice EX412 is 3,300 dollars, issued 2027-01-15 and due 2027-02-14; it is not overdue and has no collection promise recorded. Match the eventual transport invoice against the accrual to avoid recognizing the expense again. Preserve original exports, earlier evidence, report extraction time, period, posting-status settings, and links in shared storage. Keep training and production reports identifiable, retain earlier outputs after approved changes, and compare report settings before proposing corrections. Preparers and reviewers must be separate; record reviews, exceptions, later evidence, and revisions rather than silently replacing files or assuming replies authorize journals. A saved workbook, an account with access, or a completed tab does not confer approval to post or lock a period.",
+  "key_facts": [
+    "Eri Matsunaga",
+    "Cinderleaf Exhibits",
+    "January Close Lab",
+    "Tuesday",
+    "2027-02-02",
+    "LedgerNest",
+    "Jan close workbook",
+    "2027-01-31",
+    "Marta Szymek",
+    "Pavel Hradek",
+    "98,420 dollars",
+    "100,170 dollars",
+    "2,400 dollars",
+    "650 dollars",
+    "86 transactions",
+    "3 unresolved card charges",
+    "180 dollars",
+    "card charge classifications",
+    "2027-02-03",
+    "12:00",
+    "2027-01-29",
+    "4,800 dollars",
+    "Junpei Kurose",
+    "Wednesday",
+    "10:00",
+    "freight expense",
+    "accrued liabilities",
+    "training copy",
+    "12,000 dollars",
+    "2027-01-01",
+    "2027-12-31",
+    "1,000 dollars",
+    "11,000 dollars",
+    "prepaid schedule review",
+    "15:00",
+    "9,600 dollars",
+    "2027-01-28",
+    "2027-02-12",
+    "deferred revenue",
+    "no January delivery",
+    "EX412",
+    "3,300 dollars",
+    "2027-01-15",
+    "2027-02-14",
+    "not overdue",
+    "extraction time",
+    "original exports",
+    "Thursday",
+    "2027-02-04",
+    "16:00",
+    "Friday",
+    "2027-02-05",
+    "09:00",
+    "read-only snapshot"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "posted the production transport accrual",
+    "locked the January period",
+    "obtained supplier amount confirmation"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "posted the production transport accrual",
+      "kind": "planned",
+      "truth": "Eri demonstrated the estimated freight entry in training and is awaiting supplier confirmation before approval."
+    },
+    {
+      "item": "locked the January period",
+      "kind": "planned",
+      "truth": "The live ledger remains open; Eri will use the period control only after review."
+    },
+    {
+      "item": "obtained supplier amount confirmation",
+      "kind": "planned",
+      "truth": "Junpei has service evidence but the answer about the estimated price is still outstanding."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Junpei Kurose",
+      "what": "supplier amount confirmation",
+      "not": [
+        "Marta Szymek",
+        "Pavel Hradek"
+      ]
+    },
+    {
+      "who": "Marta Szymek",
+      "what": "card charge classifications",
+      "not": [
+        "Pavel Hradek",
+        "Junpei Kurose"
+      ]
+    },
+    {
+      "who": "Pavel Hradek",
+      "what": "prepaid schedule review",
+      "not": [
+        "Marta Szymek",
+        "Junpei Kurose"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}
