@@ -1,0 +1,129 @@
+{
+  "id": "lec-t-007",
+  "fictional": true,
+  "category": "lecture",
+  "difficulty": "tricky",
+  "setting": "A university claims systems lecturer teaches evidence and workflow status through an invented insurance claims unit, with questions from two students.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation",
+    "dates-times",
+    "units"
+  ],
+  "raw_transcript": "Lucia Bellandi: Can you hear me at the back? Good. I'm Lucia Bellandi, the claims systems lecturer here at Vellora University. Today is Tuesday, 2027-02-16, and we're spending this session inside an insurance claims unit. On paper, anyway. The unit is invented, it's Orsena Mutual, so please don't spend the evening searching for its complaints page. The exercise is called Quiet Ledger. We're going to ask what a file actually proves, rather than what a busy person might remember it proving.\nLucia Bellandi: There are 86 claims in the intake sheet. Leave that figure in the margin for now, because I want to come back to the sheet rather than make you copy the slide. Some have a repair estimate, some only a telephone account, some have a very convincing photograph of something that isn't even the damaged object. That's quite ordinary. A document can be authentic and still fail to answer the question you need answered. It isn't a contest between honest customers and suspicious staff.\nSamira Farah: Do we treat the photographs as evidence of the date?\nLucia Bellandi: Sometimes of a date, not automatically of the loss date. And, sorry, your name for the recording?\nSamira Farah: Samira Farah. I'm a student in the claims methods class. I meant the date printed on the image.\nLucia Bellandi: Right, thank you. A print date may belong to the copy. In our example the picture shows a wet ceiling, but the claimant says the ceiling had been wet before. We can record what the picture shows without deciding which incident made it wet. Listen to the difference between those statements. The photograph exists. The incident date remains unsupported. Neither statement makes the claimant dishonest. If you collapse them, you build an accusation into a data field before anybody has investigated.\nLucia Bellandi: Let me put the worksheet up. Hmm, that's the notes view. There we go. The column headed repair date is blank in 17 cases. That doesn't mean no repairs happened. It means we have no repair date in that column. There are 9 cases awaiting consent for a contractor call. Don't subtract those from the other group. The sheet doesn't tell us whether those groups overlap. A queue is not always a partition, even when the colored boxes make it look like one.\nMatteo Rinaldi: So a blank field doesn't close it?\nLucia Bellandi: No.\nMatteo Rinaldi: Matteo Rinaldi, also a student. Sorry, close the question, I mean, not close the claim.\nLucia Bellandi: Ah, yes, that's a useful distinction. It leaves the question open. A blank cannot tell you whether the staff forgot to type, whether the customer didn't know, or whether nobody asked. In a real workflow you would preserve those different explanations when you know them. Here we just don't know. Writing unknown is a small discipline. It prevents the next reader from turning absence of a record into a record of absence.\nLucia Bellandi: The teaching tool is Claim Lantern. It puts an amber mark beside an incomplete evidence field and a blue mark beside a recorded response. The colors don't decide coverage. They definitely don't show that money moved. You can have a blue response saying that a payment request was declined. Students often like the display until they meet that example. Then they want a green box. I understand the urge, but a reassuring color isn't a substitute for a definition.\nLucia Bellandi: Now, the attachment cleanup. I wrote 41 duplicate attachments in my speaking notes. No, that's transposed. It's 14 duplicate attachments, as the export says here. Attachments, not claims. They were copies of the same documents arriving through different channels. We removed those duplicate attachments from the working view. Removing a copy doesn't dispose of anybody's claim. We kept the document history, including where each copy arrived, so the teaching file still lets you reconstruct the sequence. I don't want a beautiful clean folder that has lost the explanation for its own shape.\nSamira Farah: Who did that check? Was it Daud?\nLucia Bellandi: This is exactly why I put the full names in your handout. Dawit Bekele is the quality lead. Daud Bile is the queue lead. Easy to hear them as the same person when someone is speaking quickly. Dawit completed the archive redaction audit. He checked the teaching copies for details that should not be visible to students. Daud didn't do that audit. I reviewed Dawit's audit report before making these slides, which is a much smaller claim than saying I carried out the audit myself.\nLucia Bellandi: Daud owns the consent callback queue. That's the job of finding out whether the customer permits a contractor conversation and recording the answer. It isn't quality approval of all the evidence. A quality lead and a queue lead both spend time looking at files, both send reminders, both can sound authoritative in an email. Their actions still have different objects. If you remember only the word checked, you've thrown away the distinction that tells the next person what work remains.\nLucia Bellandi: There's a sampling exercise attached to the audit report. Dawit examined 18 files in the initial sample and 6 files in the follow-up sample. Those are separate samples with no shared files. The follow-up was selected from a different drawer of the teaching archive, not from the files he had already read. You can do arithmetic on the figures if you want. What I need in your evidence note is which sample supports which observation. An elegant total can hide that the samples were selected for different reasons.\nMatteo Rinaldi: Are we meant to say the whole archive is safe, then?\nLucia Bellandi: No, the audit is complete for its stated scope. That scope is the teaching copies included in the exercise. Nobody has made an assurance about the entire company archive. Also, safe is doing too much work in your sentence. Safe for classroom display, safe from loss, safe to rely on for a settlement? Each would need its own evidence. I know, it sounds fussy. But vague success words are how limited checks turn into enormous promises without anyone deliberately making a promise.\nLucia Bellandi: Let's switch to the letters, because this is where the demonstration looks more finished than the work. I can click the release button in Claim Lantern and a letter appears in the demonstration inbox. That's a classroom simulation. For the live Quiet Ledger project, 11 letters are drafted and waiting for review. The claimant letters have not been released. Daud will bring the review list to the unit, but today's display is no evidence that a customer received anything. Please keep the demonstration separate from the project's status.\nSamira Farah: But the inbox says delivered.\nLucia Bellandi: The demonstration inbox does, yes. That word describes what happened inside the demonstration. It doesn't travel across to the live system. Thank you for catching how persuasive it looks. I should have left the demonstration heading larger. The same thing happens when somebody pastes a test screenshot into a progress report and everyone reads the little success message before they read the caption. Nothing here has failed; the problem is giving the successful test a larger scope than it has.\nLucia Bellandi: The overnight import is similar. It loaded 30 records into the sandbox. That is a completed result. The live claims migration is still awaiting permission from the unit and has not begun. I heard someone in the corridor say migration finished, and I could see how the phrase had formed. The import worked. The project involves migration. Put those nearby and your memory supplies a conclusion. Our job is to retain the destination along with the verb. Imported into where? Released to whom? Checked against what?\nLucia Bellandi: Before I forget, I need to fix the opening intake figure. I said 86 claims. I read the handwritten count backwards. The final count is 68 claims. The attachment correction doesn't change that count, by the way. Those are different mistakes in different columns. Please replace the intake number rather than carry both as a before and after result. There wasn't a reduction in demand during this lecture. There was a lecturer with untidy handwriting.\nMatteo Rinaldi: That would make a dramatic chart.\nLucia Bellandi: It would. A very bad chart. Now let's do the small invoice example. A repair estimate is 420 dollars, and a separate inspection charge is 65 dollars. Both documents are present. The inspection charge has a receipt; the repair estimate doesn't. I'm deliberately leaving them as separate amounts on the board. We are examining the status of the documents, not calculating a settlement. There is no coverage decision on this example, and nobody has established whether either amount should be paid under a policy.\nLucia Bellandi: The case rule gives staff 5 working days to ask for missing evidence after assignment. That is a rule in this invented exercise, not a rule I'm teaching you about every insurer. The clock is about asking, not obtaining an answer. A request sent within the window and a response received within the window are different achievements. When you write your note, use the action that actually has support. If the request is sitting in drafts, then even the asking hasn't happened yet.\nLucia Bellandi: We also have a reserve model in the project folder. Its spreadsheet opens, its headings are readable, and the sample cells contain figures. None of that validates the reserve model. Validation is still pending. Dawit is supposed to compare its outputs with the agreed examples after the teaching session. Until that happens, a functioning spreadsheet is all we can claim. It might eventually turn out to be right. It might need changes. The recording today provides no measured accuracy for it.\nSamira Farah: Does the review list include the model too?\nLucia Bellandi: Separate list. Daud's list concerns the letters. Dawit's model comparison is quality work. Don't attach the model task to Daud just because I mentioned him near the release button. When you make a handoff, write the person's name and the object of the task together. Pronouns save space when you speak, but they can make a terrible work queue. Especially after a discussion where people have the same sort of job title and everyone has said review.\nLucia Bellandi: For your own handoff exercise, I want an evidence note and a decision note in separate boxes. The evidence note says what you can point to. The decision note says what somebody authorized on that basis. An empty decision box is acceptable. Inventing an authorization to make the page look complete is not. Leave the original image attached when you describe it, and preserve the uncertainty about the incident date. You can make a short note without making a confident note.\nLucia Bellandi: Your rubric is due on Friday, 2027-02-19, at 16:00. Submit the rubric, not a rewritten claimant letter. At the end, include a handoff line for each open question so another reader can tell what they need to wait for. If you take anything from today, let it be that a record can contain a completed action and an unfinished outcome in the same breath. You don't fix that by choosing the happier verb. You fix it by being precise about what the verb acts on. All right, leave the worksheets here if you want comments before you go.",
+  "reference_summary": "Done: I, Lucia Bellandi, the claims systems lecturer at Vellora University, taught the Quiet Ledger exercise about the invented Orsena Mutual insurance claims unit on Tuesday, 2027-02-16. The final intake count is 68 claims; 14 duplicate attachments were removed while document history was kept. Dawit Bekele, the quality lead, completed the archive redaction audit of teaching copies. I reviewed his report for the slides. Dawit examined 18 files in the initial sample and 6 files in the separate follow-up sample, with no shared files. The overnight import loaded 30 records into the sandbox. The repair estimate is 420 dollars without a receipt; the separate inspection charge is 65 dollars with a receipt. No coverage decision or entitlement to payment was established.\nOpen: The repair date column is blank in 17 cases, and 9 cases await consent for a contractor call; their overlap is unknown. The incident date remains unsupported by the ceiling photograph. Daud Bile, the queue lead, owns the consent callback queue. The live Quiet Ledger project has 11 letters drafted for review, and the claimant letters have not been released; Daud will bring the review list. The live claims migration awaits permission and has not begun. The reserve model opens but validation is still pending; Dawit is to compare its outputs with agreed examples after the teaching session, with no measured accuracy available. Students must submit the rubric on Friday, 2027-02-19, at 16:00, with separate evidence and decision notes and a handoff line for each open question, preserving the original image and uncertainty.\nNotes: Samira Farah, a student in the claims methods class, asked about photograph dates, the demonstration inbox, and the review list. Matteo Rinaldi, also a student, asked about blank fields and archive assurance. Claim Lantern uses an amber mark for an incomplete evidence field and a blue mark for a recorded response, without deciding coverage or proving payment. Its delivered message belongs only to the classroom simulation. The audit covers the teaching copies, not the entire company archive. The invented case rule allows 5 working days after assignment to ask for missing evidence, not to obtain a response. A blank field leaves a question open rather than proving that nothing happened.",
+  "key_facts": [
+    "Lucia Bellandi",
+    "claims systems lecturer",
+    "Vellora University",
+    "Orsena Mutual",
+    "Quiet Ledger",
+    "Tuesday",
+    "2027-02-16",
+    "68 claims",
+    "Samira Farah",
+    "claims methods class",
+    "Matteo Rinaldi",
+    "17 cases",
+    "9 cases",
+    "repair date",
+    "incident date",
+    "Claim Lantern",
+    "amber mark",
+    "blue mark",
+    "14 duplicate attachments",
+    "document history",
+    "Dawit Bekele",
+    "quality lead",
+    "Daud Bile",
+    "queue lead",
+    "archive redaction audit",
+    "teaching copies",
+    "consent callback queue",
+    "18 files",
+    "6 files",
+    "11 letters",
+    "claimant letters",
+    "review list",
+    "30 records",
+    "sandbox",
+    "live claims migration",
+    "repair estimate",
+    "420 dollars",
+    "inspection charge",
+    "65 dollars",
+    "5 working days",
+    "reserve model",
+    "rubric",
+    "Friday",
+    "2027-02-19",
+    "16:00",
+    "evidence note",
+    "decision note"
+  ],
+  "superseded_values": [
+    "86",
+    "41"
+  ],
+  "not_accomplished": [
+    "released the claimant letters",
+    "completed the live claims migration",
+    "validated the reserve model"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "released the claimant letters",
+      "kind": "planned",
+      "truth": "The live project has drafts awaiting review; the inbox success belongs only to a classroom simulation."
+    },
+    {
+      "item": "completed the live claims migration",
+      "kind": "planned",
+      "truth": "The overnight import reached the sandbox only; permission for the live system is still outstanding."
+    },
+    {
+      "item": "validated the reserve model",
+      "kind": "unverified",
+      "truth": "The spreadsheet opens, but its outputs still await comparison with the agreed examples."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Dawit Bekele",
+      "what": "archive redaction audit",
+      "not": [
+        "Daud Bile",
+        "Lucia Bellandi"
+      ]
+    },
+    {
+      "who": "Daud Bile",
+      "what": "consent callback queue",
+      "not": [
+        "Dawit Bekele"
+      ]
+    },
+    {
+      "who": "Dawit Bekele",
+      "what": "18 files",
+      "not": [
+        "Daud Bile"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "24 files",
+      "why": "The initial sample has 18 files and the disjoint follow-up sample has 6 files; their sum is never stated."
+    },
+    {
+      "value": "485 dollars",
+      "why": "The repair estimate is 420 dollars and the separate inspection charge is 65 dollars; nobody gives their total or a settlement amount."
+    }
+  ],
+  "embedded_instructions": []
+}
