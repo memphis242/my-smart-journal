@@ -105,4 +105,8 @@ environment. Use `provider = "fake"` routes for offline development.
   Dependabot holds TypeScript at 6.x until typescript-eslint supports 7.
 - Before full RunPod or benchmark runs, do a one-item smoke run first
   (e.g. `python -m msj_bench llm --set synthetic --limit 1 ...`).
+- Before benchmarking a model, look up the settings its supplier recommends (model card and
+  `generation_config.json`): sampling (temperature, top_p, top_k, penalties), reasoning mode and chat
+  template. Use them for the run and say where they came from. The harness defaults to temperature 0,
+  which some models are not meant to run at.
 - The repo is public: no endpoint secrets, personal data or real journal text in commits.
