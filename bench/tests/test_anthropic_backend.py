@@ -3,7 +3,7 @@ import json
 import httpx2
 import pytest
 
-from msj_bench.anthropic_backend import AnthropicBackend, anthropic_http_client
+from msj_bench.anthropic_backend import AnthropicBackend, AnthropicBatchBackend, anthropic_http_client
 from msj_bench.run import main
 from msj_bench.runpod_client import BenchmarkError
 
@@ -68,3 +68,43 @@ def test_cli_settings_are_validated_before_any_request(tmp_path, monkeypatch, ex
     _written = dataset.write_text(json.dumps([{"id": "a", "raw_transcript": "Mira tested v2."}]))
     assert main(["llm", "--set", str(dataset), "--backend", "anthropic", "--tasks", "summarize", "--label", "x",
                  "--out-dir", str(tmp_path / "out"), *extra]) == 1
+
+
+def test_batch_is_submitted_once_and_failures_are_sent_again(tmp_path, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-not-a-real-key")
+    submitted, failing = [], [True]
+
+    def handler(request):
+        path = request.url.path
+        batch = {"id": "msgbatch_1", "type": "message_batch", "processing_status": "ended", "created_at": "2026-01-01T00:00:00Z",
+                 "expires_at": "2026-01-02T00:00:00Z", "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_1/results",
+                 "request_counts": {"processing": 0, "succeeded": 0, "errored": 0, "canceled": 0, "expired": 0}}
+        if request.method == "POST":
+            submitted.append(json.loads(request.content)["requests"])
+            return httpx2.Response(200, json=batch)
+        if not path.endswith("/results"):
+            return httpx2.Response(200, json=batch)
+        rows = []
+        for sent in submitted[-1]:
+            text = sent["params"]["messages"][0]["content"]
+            message = {"id": "m", "type": "message", "role": "assistant", "model": "claude-test", "stop_reason": "end_turn", "stop_sequence": None,
+                       "content": [{"type": "text", "text": f"answer to {text}"}], "usage": {"input_tokens": 3, "output_tokens": 4}}
+            result = {"type": "expired"} if text == "two" and failing[0] else {"type": "succeeded", "message": message}
+            rows.append(json.dumps({"custom_id": sent["custom_id"], "result": result}))
+        return httpx2.Response(200, content="\n".join(reversed(rows)).encode())
+    requests = [([{"role": "system", "content": "s"}, {"role": "user", "content": text}], None) for text in ("one", "two")]
+
+    def run(wanted):
+        client = anthropic_http_client(http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
+        backend = AnthropicBatchBackend(client, model="claude-test", effort="low", state=tmp_path / "batch.json")
+        backend.submit(wanted, max_tokens=10)
+        return backend
+    backend = run(requests)
+    assert backend.generate(requests[0][0], max_tokens=10).text == "answer to one"
+    with pytest.raises(BenchmarkError, match="expired"):
+        backend.generate(requests[1][0], max_tokens=10)
+    failing[0] = False
+    assert run(requests[1:]).generate(requests[1][0], max_tokens=10).text == "answer to two"
+    assert [len(batch) for batch in submitted] == [2, 1]
+    _again = run(requests[1:])  # the saved batch holds the same requests, so nothing new is paid for
+    assert len(submitted) == 2

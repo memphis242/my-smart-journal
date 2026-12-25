@@ -422,6 +422,7 @@ numbers of simultaneous requests, to pick N and the GPU.
 `--backend anthropic` runs a Claude model as a reference point, with the key in `ANTHROPIC_API_KEY`:
 `--model claude-sonnet-5-6 --reasoning-effort medium --concurrency 12`. These requests are paid. No sampling
 settings are sent (Claude rejects them) and no fallback model is asked for, so a refusal counts as a failed item.
+`--batch` sends them through the half-price batch service instead (usually under an hour, no timings).
 
 To add items, follow [AUTHORING.md](data/summarize-suite/AUTHORING.md) and run
 [the fixture checker](tests/suite_fixture_checks.py) on every new file.

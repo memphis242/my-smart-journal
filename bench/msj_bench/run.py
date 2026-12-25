@@ -18,7 +18,7 @@ from typing import Any, Final, TextIO
 from dotenv import load_dotenv
 import httpx
 
-from .anthropic_backend import CLAUDE_EFFORTS, AnthropicBackend, anthropic_http_client
+from .anthropic_backend import CLAUDE_EFFORTS, AnthropicBackend, AnthropicBatchBackend, anthropic_http_client
 from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence,
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
@@ -56,6 +56,9 @@ def parser() -> argparse.ArgumentParser:
             sub.add_argument("--concurrency", type=int, default=1,
                              help="Items in flight at once (openai and anthropic backends; default 1). A self-hosted server needs as many slots, and "
                                   "per-request timings are then not comparable with one-at-a-time runs")
+            sub.add_argument("--batch", action="store_true",
+                             help="anthropic backend: use the half-price Message Batches API, which can take up to 24 hours. "
+                                  "Tasks that read another task's output cannot be batched, and no timings are recorded")
             sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
                                               "puts runs of one series on one row (default: the label)")
             sub.add_argument("--stream", action="store_true",
@@ -301,6 +304,8 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError("--concurrency must be at least 1")
         if args.concurrency > 1 and args.backend == "runpod":
             raise BenchmarkError("--concurrency applies to --backend openai and anthropic")
+        if args.batch and (args.backend != "anthropic" or "review" in tasks or "compile" in tasks):
+            raise BenchmarkError("--batch applies to --backend anthropic with --tasks cleanup, summarize or extract")
         if args.backend == "anthropic":
             if not args.model or reasoning_effort not in CLAUDE_EFFORTS:
                 raise BenchmarkError(f"--backend anthropic needs --model and --reasoning-effort {'|'.join(CLAUDE_EFFORTS)}")
@@ -375,6 +380,12 @@ def benchmark(args: argparse.Namespace) -> int:
         kept = {(record["item_id"], record["task"]): record for record in records}
         interrupted = False
         write_lock: Final = threading.Lock()
+        if args.command == "llm" and args.batch:
+            assert reasoning_effort is not None, "validated with the arguments"
+            batch = AnthropicBatchBackend(anthropic_http_client(), model=requested_model, effort=reasoning_effort, state=directory / "batch.json")
+            batch.submit([(messages_for(task, item.raw_transcript), task_schema(task))
+                          for item in items for task in tasks if (item.id, task) not in kept], max_tokens=max_tokens)
+            llm = batch
 
         def run_item(item: Any, handle: TextIO) -> None:
             """Run one item's missing tasks in order; a review reads the cleanup made just before it."""
