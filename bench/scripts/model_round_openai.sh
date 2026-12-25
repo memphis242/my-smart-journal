@@ -18,6 +18,10 @@
 #   MSJ_BENCH_SUITE=1 also runs summarize-suite; only runs smoke then just the suite, regardless of MSJ_BENCH_HARD.
 #   MSJ_BENCH_SUITE_MAX_TOKENS overrides its output cap (see "Summarization suite" in the README).
 #   MSJ_BENCH_SUITE_RESUME resumes the summarize-suite run in the given run directory, retrying failed requests.
+#   MSJ_BENCH_CONCURRENCY=N keeps N items in flight in every set (the smoke test stays at one); the server needs N slots.
+#   MSJ_BENCH_MODEL names the requested model, for servers that check it (vLLM).
+#   MSJ_BENCH_JSON_MODE=prompt writes schemas into the prompts, validates the answers and sends invalid ones back,
+#   instead of having the server enforce the format; use it with vLLM. See "One round on a B200 (vLLM)" in the README.
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
 if [[ $# -ne 3 ]]; then
@@ -54,6 +58,9 @@ if [[ -n "${MSJ_BENCH_SAMPLING:-}" ]]; then
   extra+=("${sampling_args[@]}")
 fi
 
+if [[ -n "${MSJ_BENCH_MODEL:-}" ]]; then extra+=(--model "$MSJ_BENCH_MODEL"); fi
+if [[ -n "${MSJ_BENCH_JSON_MODE:-}" ]]; then extra+=(--json-mode "$MSJ_BENCH_JSON_MODE"); fi
+
 run() {
   "$py" -m msj_bench llm --backend openai --base-url "$base_url" --expect-model "$expect" \
     --out-dir "$out" "${extra[@]}" "$@"
@@ -63,6 +70,7 @@ run() {
 # reasoning output, unsupported schema) stops here, before the full sets.
 run --set synthetic --limit 1 --tasks cleanup,extract --label "smoke-$series" --series "smoke-$series"
 echo "smoke ok: $series"
+if [[ -n "${MSJ_BENCH_CONCURRENCY:-}" ]]; then extra+=(--concurrency "$MSJ_BENCH_CONCURRENCY"); fi
 
 failed=()
 if [[ "$hard" != "only" && "$suite" != "only" ]]; then

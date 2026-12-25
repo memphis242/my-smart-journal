@@ -23,6 +23,7 @@ from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, 
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
 from .datasets import BENCH_ROOT, REVIEW_TRAP_BASES, SUITE, SUITE_TASKS, JournalItem, load_dataset, load_compile_dataset
+from .json_mode import JSON_MODES, generate_json
 from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_EFFORTS, JUDGE_MODEL, JUDGE_MODELS, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
 from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
@@ -56,6 +57,10 @@ def parser() -> argparse.ArgumentParser:
             sub.add_argument("--concurrency", type=int, default=1,
                              help="Items in flight at once (openai and anthropic backends; default 1). A self-hosted server needs as many slots, and "
                                   "per-request timings are then not comparable with one-at-a-time runs")
+            sub.add_argument("--json-mode", choices=JSON_MODES, default="enforced",
+                             help="How structured tasks get their schema: enforced sends it as the response format; prompt writes it "
+                                  "into the prompt, validates each answer and sends invalid ones back (--json-retries)")
+            sub.add_argument("--json-retries", type=int, default=2, help="Correction requests per invalid answer with --json-mode prompt (default 2)")
             sub.add_argument("--batch", action="store_true",
                              help="anthropic backend: use the half-price Message Batches API, which can take up to 24 hours. "
                                   "Tasks that read another task's output cannot be batched, and no timings are recorded")
@@ -180,8 +185,10 @@ def _fingerprint(items: tuple[JournalItem, ...]) -> str:
 RESUME_FIELDS: Final = (
     "label", "series", "metrics_version", "backend", "dataset", "dataset_sha256", "item_ids", "requested_tasks",
     "requested_model", "endpoint_id", "max_tokens", "stream", "thinking_allowed", "reasoning_effort", "sampling",
-    "config_sha256", "prompt_sha256", "schema_sha256",
+    "config_sha256", "prompt_sha256", "schema_sha256", "json_mode", "json_retries",
 )
+# What a run whose metadata lacks the field did.
+RESUME_DEFAULTS: Final[dict[str, Any]] = {"json_mode": "enforced", "json_retries": 0}
 
 
 def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -232,6 +239,7 @@ def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]
 
 
 def _check_resume_metadata(stored: dict[str, Any], expected: dict[str, Any]) -> None:
+    stored = {**RESUME_DEFAULTS, **stored}
     differences = [field for field in RESUME_FIELDS if field not in stored or stored[field] != expected[field]]
     model_ids: list[set[str] | None] = []
     for metadata in (stored, expected):
@@ -304,6 +312,10 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError("--concurrency must be at least 1")
         if args.concurrency > 1 and args.backend == "runpod":
             raise BenchmarkError("--concurrency applies to --backend openai and anthropic")
+        if args.json_retries < 0:
+            raise BenchmarkError("--json-retries must be 0 or more")
+        if args.batch and args.json_mode != "enforced":
+            raise BenchmarkError("--batch cannot send answers back; use it with --json-mode enforced")
         if args.batch and (args.backend != "anthropic" or "review" in tasks or "compile" in tasks):
             raise BenchmarkError("--batch applies to --backend anthropic with --tasks cleanup, summarize or extract")
         if args.backend == "anthropic":
@@ -325,6 +337,7 @@ def benchmark(args: argparse.Namespace) -> int:
     _loaded = load_dotenv(BENCH_ROOT.parent / ".env", override=False)
     backend_name = "runpod" if args.command == "stt" else args.backend
     concurrency: Final[int] = args.concurrency if args.command == "llm" else 1
+    json_mode: Final[str] = args.json_mode if args.command == "llm" else "enforced"
     cancelled: Final = threading.Event()
     with httpx.Client(follow_redirects=False, limits=httpx.Limits(max_connections=concurrency + 1)) as http:
         llm: LLMBackend | None = None
@@ -359,6 +372,7 @@ def benchmark(args: argparse.Namespace) -> int:
             "requested_model": requested_model,
             "endpoint_id": (config.stt_endpoint if args.command == "stt" else config.llm_endpoint) if backend_name == "runpod" else None,
             "max_tokens": max_tokens if args.command == "llm" else None, "concurrency": concurrency,
+            "json_mode": json_mode, "json_retries": args.json_retries if json_mode == "prompt" else 0,
             "gpu_hourly_usd": config.hourly_usd if backend_name == "runpod" else None,
             "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
             "prompt_sha256": {task: hashlib.sha256(resource_path("prompts", f"{task}.txt").read_bytes()).hexdigest() for task in tasks if task != "stt"},
@@ -400,6 +414,7 @@ def benchmark(args: argparse.Namespace) -> int:
                 source_text = item.source if task == "compile" else item.raw_transcript
                 record: dict[str, Any] = {"item_id": item.id, "task": task, "source": source_text,
                                           "reference_cleaned": getattr(item, "reference_cleaned", None), "status": "ok"}
+                attempts = 1
                 try:
                     if task == "stt":
                         assert whisper is not None and item.audio is not None
@@ -415,8 +430,12 @@ def benchmark(args: argparse.Namespace) -> int:
                             record["review_candidate"] = candidate
                             record["review_candidate_origin"] = "cleanup" if "cleanup" in tasks else "reference_cleaned"
                         prompt_source = json.dumps({"period": item.period, "purpose": item.purpose, "entries": list(item.entries)}, ensure_ascii=False) if task == "compile" else item.raw_transcript
-                        generation = llm.generate(messages_for(task, prompt_source, candidate=candidate),
-                                                  max_tokens=max_tokens, schema=compile_schema_for([e["date"] for e in item.entries]) if task == "compile" else task_schema(task))
+                        messages = messages_for(task, prompt_source, candidate=candidate)
+                        schema = compile_schema_for([e["date"] for e in item.entries]) if task == "compile" else task_schema(task)
+                        if schema is not None and json_mode == "prompt":
+                            generation, attempts = generate_json(llm, messages, max_tokens=max_tokens, schema=schema, retries=args.json_retries)
+                        else:
+                            generation = llm.generate(messages, max_tokens=max_tokens, schema=schema)
                         # Some servers echo the request's model name; then only the preflight listing identifies the model.
                         echoed = served_models is not None and generation.model == requested_model
                         if args.expect_model and not echoed and args.expect_model.casefold() not in (generation.model or "").casefold():
@@ -435,7 +454,8 @@ def benchmark(args: argparse.Namespace) -> int:
                         metrics = score_output(task, item, answer)
                         metrics["thinking_detected"] = evidence is not None
                     record.update(output=answer, server_model=generation.model, metrics=metrics,
-                                  performance=performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None))
+                                  performance={**performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None),
+                                               "attempts": attempts})
                 except BenchmarkError as exc:
                     record.update(status="error", error=str(exc))
                     print(f"{item.id}/{task}: {exc}", file=sys.stderr, flush=True)

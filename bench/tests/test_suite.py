@@ -434,12 +434,15 @@ def test_round_script_suite_modes(tmp_path, hard, suite, expected):
            "MSJ_BENCH_MAX_TOKENS": "2048", "MSJ_BENCH_HARD_MAX_TOKENS": "8192",
            "MSJ_BENCH_SUITE_MAX_TOKENS": "16384", "MSJ_BENCH_PYTHON": str(interpreter), "ROUND_LOG": str(log)}
     env["MSJ_BENCH_SUITE_RESUME"] = str(tmp_path / "suite run")
+    env |= {"MSJ_BENCH_CONCURRENCY": "128", "MSJ_BENCH_JSON_MODE": "prompt", "MSJ_BENCH_MODEL": "served"}
     result = subprocess.run(["bash", str(BENCH_ROOT / "scripts" / "model_round_openai.sh"), "series", "fake", "http://fake/v1"],
                             env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     calls = [json.loads(line) for line in log.read_text().splitlines()]
     assert [call[call.index("--set") + 1] for call in calls] == expected
     assert all("--resume" not in call for call in calls[:-1])
+    assert all(call[call.index("--json-mode") + 1] == "prompt" and call[call.index("--model") + 1] == "served" for call in calls)
+    assert "--concurrency" not in calls[0] and all(call[call.index("--concurrency") + 1] == "128" for call in calls[1:])
     last = calls[-1]
     for flag, value in (("--label", "series-suite"), ("--series", "series"), ("--tasks", "summarize,extract"), ("--max-tokens", "16384")):
         index = max(index for index, argument in enumerate(last) if argument == flag)
