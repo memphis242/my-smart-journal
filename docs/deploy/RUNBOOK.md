@@ -1215,7 +1215,7 @@ locked can still say so. The cost: anyone who reads the file can send false
 | What | Command |
 |---|---|
 | API, worker | `journalctl -u msj-serve -u msj-worker` (the API runs with no access log; app logs avoid entry content) |
-| Caddy, certificates | `journalctl -u caddy` (no access log on purpose: request lines carry entry ids and search terms) |
+| Caddy, certificates | `journalctl -u caddy` (no access log, and error messages omit the URL and headers, on purpose: they carry entry ids and search terms) |
 | Jobs | `journalctl -u msj-backup -u msj-backup-verify -u msj-restore-drill -u msj-cert-check -u msj-health` |
 | Deploys | `journalctl -u msj-migrate` |
 | Security updates | `journalctl -u dnf-automatic` |

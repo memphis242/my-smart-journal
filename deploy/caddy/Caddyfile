@@ -19,6 +19,17 @@
 	default_bind {$MSJ_BIND_IP}
 	# There is no port 80 to redirect from, and no HTTP-01 challenge.
 	auto_https disable_redirects
+	# Error and proxy messages carry the request; drop its URI (entry ids and
+	# search terms) and headers (Referer repeats the URI).
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>uri delete
+				request>headers delete
+			}
+		}
+	}
 	servers {
 		# HTTP/1.1 and HTTP/2 over TCP only; no UDP listener for HTTP/3.
 		protocols h1 h2
@@ -56,5 +67,6 @@
 		flush_interval -1
 	}
 
-	# No access log: request lines carry entry ids and search terms.
+	# No access log: request lines carry entry ids and search terms. The log
+	# filter in the global options keeps them out of error messages too.
 }
