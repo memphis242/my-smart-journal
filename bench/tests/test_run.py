@@ -1,4 +1,5 @@
 import json
+import threading
 from pathlib import Path
 
 import httpx
@@ -349,3 +350,44 @@ def test_resume_missing_directory_is_rejected_before_preflight(tmp_path, monkeyp
     monkeypatch.setattr("msj_bench.run.httpx.Client", unexpected_client)
     assert main([*_one_item(tmp_path), "--resume", str(tmp_path / "missing")]) == 1
     assert "run.json and results.jsonl" in capsys.readouterr().err
+
+
+def test_parallel_run_overlaps_requests_and_keeps_item_order(tmp_path, monkeypatch):
+    dataset = tmp_path / "many.json"
+    ids = [f"item-{n}" for n in range(6)]
+    _written = dataset.write_text(json.dumps([{"id": i, "raw_transcript": "Mira tested v2."} for i in ids]))
+    # Every wave of three must be in flight together, or the barrier breaks and the requests fail.
+    barrier = threading.Barrier(3)
+    def chat(request):
+        _index = barrier.wait(timeout=10)
+        return _reply("Mira tested v2.")
+    _bodies = _serve(monkeypatch, chat)
+    args = ["llm", "--set", str(dataset), "--backend", "openai", "--tasks", "cleanup,summarize",
+            "--out-dir", str(tmp_path / "out"), "--label", "x", "--concurrency", "3"]
+    assert main(args) == 0
+    directory, = (tmp_path / "out").iterdir()
+    records = [json.loads(line) for line in (directory / "results.jsonl").read_text().splitlines()]
+    assert [(r["item_id"], r["task"]) for r in records] == [(i, t) for i in ids for t in ("cleanup", "summarize")]
+    assert json.loads((directory / "run.json").read_text())["concurrency"] == 3
+
+
+@pytest.mark.parametrize("extra", [["--concurrency", "0"], ["--concurrency", "2", "--backend", "runpod"]])
+def test_concurrency_is_validated(tmp_path, monkeypatch, extra):
+    bodies = _serve(monkeypatch, lambda request: _reply("x"))
+    assert main([*_one_item(tmp_path), *extra]) == 1
+    assert not bodies
+
+
+def test_prompt_json_mode_retries_within_a_run_and_is_part_of_the_resume_settings(tmp_path, monkeypatch, capsys):
+    answers = ["{}", json.dumps({"unsupported_claims": []})]
+    bodies = _serve(monkeypatch, lambda request: _reply(answers[min(len(bodies), 2) - 1]))
+    dataset = tmp_path / "one.json"
+    _written = dataset.write_text(json.dumps({"id": "one", "raw_transcript": "Mira tested v2.", "reference_cleaned": "Mira tested v2."}))
+    args = ["llm", "--set", str(dataset), "--backend", "openai", "--tasks", "review", "--label", "x", "--out-dir", str(tmp_path / "out")]
+    assert main([*args, "--json-mode", "prompt"]) == 0
+    directory, = (tmp_path / "out").iterdir()
+    record = json.loads((directory / "results.jsonl").read_text())
+    assert record["performance"]["attempts"] == 2 and record["metrics"]["schema_valid"]
+    assert len(bodies) == 2 and all("response_format" not in body for body in bodies)
+    assert main([*args, "--resume", str(directory)]) == 1
+    assert "json_mode" in capsys.readouterr().err

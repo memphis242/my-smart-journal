@@ -487,6 +487,8 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
         if len({sampling_label(by_series[series][0]) for series in present}) > 1:
             warnings.append(f"{task} on {dataset}: runs used different sampling settings "
                             f"({', '.join(f'{series}: {sampling_label(by_series[series][0])}' for series in present)})")
+        if len({by_series[series][0].get("json_mode") or "enforced" for series in present}) > 1 and task in ("extract", "review", "compile"):
+            warnings.append(f"{task} on {dataset}: some runs had their JSON format enforced by the server, others only validated it and retried")
         if len({by_series[series][0].get("max_tokens") for series in present}) > 1:
             warnings.append(f"{task} on {dataset}: runs used different max_tokens")
         if len({tuple(sorted(r["item_id"] for r in by_series[series][1])) for series in present}) > 1:
@@ -499,6 +501,8 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
 
 def sampling_label(summary: Mapping[str, Any]) -> str:
     """"greedy" for temperature 0 with nothing else set, else the set parameters. Runs without a record were greedy."""
+    if summary.get("backend") == "anthropic":
+        return "the API's own"
     sampling = summary.get("sampling") or {}
     settings = {"temperature": 0, **sampling}
     if settings == {"temperature": 0}:

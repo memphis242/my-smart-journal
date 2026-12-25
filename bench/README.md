@@ -86,6 +86,21 @@ completion tokens than the visible text can hold. Such an item is recorded as
 an error (counts only, no text) unless `--allow-thinking` is given, which
 records `thinking_detected` instead.
 
+### One round on a B200 (vLLM)
+
+`scripts/vllm_b200_round.sh muse|qwen4` is the fast way to run any of these sets: it starts a B200 Pod with vLLM and
+the model's drafter, runs `model_round_openai.sh` with 128 items in flight, and always deletes the Pod (a separate
+timer deletes it after `MSJ_POD_MAX_MINUTES`, default 75, if the script dies). It needs `runpodctl` signed in with a key
+that may manage Pods. The same variables choose the sets: `MSJ_BENCH_SUITE=only` for the summarization suite,
+`MSJ_BENCH_SUITE=1 MSJ_BENCH_HARD=1` for everything. Starting the Pod can take over 20 minutes, so put every set you
+want into one round.
+
+It uses `--json-mode prompt`: the schema is written into the prompt, each structured answer is validated, and an
+invalid one goes back to the model with the violated constraints, up to `--json-retries` times (default 2).
+vLLM's own schema enforcement was measured at about 730 tokens/s for extraction against 11,900 without it, and
+some answers were invalid all the same. `performance.attempts` records how many requests each answer took. Quality
+scores compare with one-at-a-time runs of the same quantization; per-request timings do not.
+
 Built-in sets are `synthetic`, `synthetic-long`, `compile`, `review-traps`,
 their `-hard` variants, `summarize-suite`, and `user`. You can also pass a JSON
 file or a directory containing JSON entries or paired recordings.
@@ -413,6 +428,16 @@ served model IDs, token cap, streaming, thinking and reasoning settings, samplin
 and config, prompt and schema hashes. Use the original settings and files;
 differences are refused. A truncated final result line is discarded. Reports,
 rating sheets and suite scores are regenerated even if every pair already succeeded.
+
+`--concurrency N` keeps N items in flight on a server started with at least N slots (`-np N --kv-unified`, with
+`-c` sized for all of them together). Quality scores stay comparable, but per-request timings do not, and an
+interrupted run can be resumed as usual. `scripts/throughput_sweep.py` measures total tokens per second at rising
+numbers of simultaneous requests, to pick N and the GPU.
+
+`--backend anthropic` runs a Claude model as a reference point, with the key in `ANTHROPIC_API_KEY`:
+`--model claude-sonnet-5-6 --reasoning-effort medium --concurrency 12`. These requests are paid. No sampling
+settings are sent (Claude rejects them) and no fallback model is asked for, so a refusal counts as a failed item.
+`--batch` sends them through the half-price batch service instead (usually under an hour, no timings).
 
 To add items, follow [AUTHORING.md](data/summarize-suite/AUTHORING.md) and run
 [the fixture checker](tests/suite_fixture_checks.py) on every new file.
