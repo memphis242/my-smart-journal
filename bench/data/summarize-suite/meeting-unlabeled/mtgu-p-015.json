@@ -1,0 +1,133 @@
+{
+  "id": "mtgu-p-015",
+  "fictional": true,
+  "category": "meeting-unlabeled",
+  "difficulty": "plain",
+  "setting": "Five staff at a fictional ambulance dispatch center debrief a storm response and agree on record review, equipment checks and training.",
+  "challenges": [
+    "attribution",
+    "status",
+    "numeric-density"
+  ],
+  "raw_transcript": "I can hear myself coming back. Is that the room speaker? Turn that off, please. There, better. This is the debrief at Pucara Reach dispatch, 2027-03-15. I'm Mariela Quispe, shift supervisor. We are looking at the storm response yesterday, Sunday, 2027-03-14. There isn't a disciplinary question hidden in this. I want the sequence while people still remember which screen they were looking at. Start with what kept working, Inti, because otherwise we'll spend the whole meeting staring at the radio failure.\n\nInti Huamán, dispatcher. The phone queue stayed live. The map stayed live too, but the vehicle positions went stale, which is a different thing. You could still see the roads. You couldn't assume the little ambulance symbol was where the crew actually was. I put a paper strip below my screen saying positions stale, and that helped when somebody leaned across to ask where a vehicle was. We should make a proper strip. Mine was the back of a cereal packet. It did the job, though. Yes, it did, Mariela. I'm not criticizing the packet.\n\nEilidh, can you give the radio times? Eilidh Kerr, radio coordinator. Primary radio went down at 18:42 and came back at 19:06. That's 24 minutes. A fallen mast spur on Ladera road was reported by the maintenance team. That was their description of the damage, not something we inspected ourselves. We moved to the Lantern fallback talkgroup. The crews heard the move, but the fixed handset had static at 2 desks. The portable beside my desk was clear. We used that for the repeatbacks rather than having people shout into a handset they couldn't hear through.\n\nWas the phone line affected by the same thing? No. Separate service. Okay. I'm asking because someone in the corridor was calling it the total outage, and that phrase has already started spreading. It wasn't total. Eilidh, were the spare batteries actually usable? We checked 4 packs. There were 3 ready and 1 flat. The flat pack is on the marked shelf now, out of the available bin. I didn't throw it away; the bench needs to establish whether the pack or the charger is at fault. The charger light being green is not an answer to that question.\n\nCall volume next. Inti, you had the event window? Yes, 18:30 to 20:00. We took 36 calls relating to 21 incidents. Of those incidents, 8 were storm related and 13 were ordinary calls that happened during the storm. Please keep those together when you describe workload. The ordinary calls didn't stop because the weather was dramatic. The incident outcomes on our dispatch board were 9 transports, 7 assessed without transport, and 5 cancellations before dispatch. That's what the board says. We haven't matched those transport entries to hospital arrival records, so it isn't a statement about arrival completion.\n\nDuplicate reports were linked to the existing incident. We didn't discard the callers without checking their location. One caller could see flashing lights and assumed nobody had been sent because the ambulance hadn't reached their end of the road. Once we understood that, we linked the report and passed the access detail along. The extra phone conversation is real work even though it doesn't create an extra incident. Rhys, your audit should keep that visible. Yes. Rhys Llewelyn, quality analyst. I'll sample the call links as well as the dispatch fields. Otherwise our quietest looking records can hide quite a lot of work.\n\nHow many vehicles did we have available? Inti here. There were 11 ambulances on the roster. We held 2 at the east station because the crossing was blocked, leaving 9 available. The held crews were reachable; they just couldn't safely use that crossing. We didn't move the symbol across the bridge to make the coverage display look better. Good. The blocked crossing belongs on the incident timeline. It wasn't a crew delay. I want the distinction in the learning note without anyone's personal remarks pasted underneath it.\n\nCan we walk through the highest priority call without the patient's details? Logged at 18:49, assigned at 18:51, crew arrived at 19:03. That's from the call record and the crew's radio report. I haven't compared it with a service target, so please don't turn this into a claim that the target was met. The useful point for us is that the assignment went through while we were on fallback. Did they have to ask again? They asked for the entrance description again. The dispatcher repeated it and got a repeatback. Nothing in that exchange suggests we should leave the entrance field blank next time because the map exists.\n\nThere was another entrance problem, incident C407. Different call. Inti here. The caller had given the main building door, but the crew needed the side gate. I called back and got the correction. That callback took 6 minutes, including waiting for the caller to answer. The corrected access detail was sent to the crew. We should keep the reason for the callback in the training example. Otherwise it just looks like a dispatcher took a very long time to ask a simple question. No address in the example, please. Just the shape of the misunderstanding.\n\nWhat did we tell Rumi Bridge? I sent the disruption notice to Rumi Bridge clinic at 19:12, Eilidh speaking. They acknowledged receipt. That is not confirmation that any patient reached them. And all crews had checked back by 20:18. We had their operational status then. I don't have a medical outcome report and I'm not offering one. Understood. I think we can keep this debrief to dispatch operations. If someone needs clinical follow-up, that goes through the proper review with the actual records, not our memory of a busy desk.\n\nRhys, how far did you get this morning? I checked 12 records so far. All had dispatch times. There are 3 missing fallback channel fields. The paper timestamps are still clipped to the shift sheet, so we can compare before filling anything in. I haven't audited all 21 incidents. I'll finish that audit by 2027-03-17 and keep any later additions marked as later additions. Don't make a clean record that pretends nobody ever had to reconstruct a field. Mariela, can I take copies of the paper sheet rather than carrying the only original around? Yes, put the original back in the shift envelope before you leave.\n\nNuala, what would you want people to practice? Nuala Keane, training lead. The awkward handover, honestly. People know the fallback name when they're sitting comfortably. They need to practice saying the channel change, hearing the repeatback, and writing a paper time while the next call is already ringing. I'll run a rehearsal on 2027-03-18 at 07:30 for 25 minutes, with 6 trainees. No pretend patient names, no real call recordings. We'll use an invented road closure and a blank desk. I'd like the cereal packet strip copied in something that doesn't curl up beside the keyboard.\n\nWe can afford labels. I've authorized 180 dollars for fallback labels, Mariela here. Nothing has been purchased. Nuala can choose the wording with Eilidh before the request goes in. The big text should be what to do, not the name of the department that paid for it. Can the handset labels be removable? Yes, so the bench can get at the screws. Which reminds me, Eilidh, when is the repair booking? The fixed handsets are booked onto the bench for 2027-03-17. That's a booking, not a repair result. We will keep the portable in the agreed position until the static has been checked after repair.\n\nNuala, one more thing for your exercise. The temporary paper log should travel with the desk handover, not with the person going home. Yes. I watched someone put a sheet under their notebook simply to keep it safe, and then everyone else thought the sheet had gone missing. We found it before the handover, so no record was lost. In the rehearsal I will ask the incoming dispatcher to point to the temporary log and explain which electronic fields still need checking. That should expose a gap much sooner than asking whether they understand everything and getting a polite yes.\n\nAnything we have missed? Break cover. We did get everyone off the desk for a rest, but it was messy asking who could cover when nobody could leave their headset. I don't have a number to add to that. Could the shift sheet just have a space for who is covering? Yes. Bring a draft to the review rather than adding another form tonight. People are tired. And please use the normal welfare check with the crews. This meeting isn't a way to decide how somebody felt from the tone of a radio transmission.\n\nThen our review is 2027-03-19 at 14:00. Rhys will bring the completed audit if it is ready, Nuala the rehearsal notes, Eilidh the bench result or an honest statement that it is still open. The public statement still awaits clearance. Nobody has sent it, and I won't ask the night shift to improvise wording for callers who ask about yesterday. Use the approved service notice that is already on the desk. Keep the paper strips, keep the original shift envelope, and get some food before you try to write elegant explanations. We can make the explanations elegant after we've made them accurate.",
+  "reference_summary": "Done: Mariela Quispe, shift supervisor at Pucara Reach dispatch, held the 2027-03-15 debrief of the storm response on Sunday, 2027-03-14. Inti Huamán, dispatcher, reported that the phone queue and map stayed live but vehicle positions went stale; a paper reminder helped. Eilidh Kerr, radio coordinator, reported primary radio loss from 18:42 to 19:06, lasting 24 minutes, with crews moved to the Lantern fallback talkgroup. Maintenance reported a fallen mast spur on Ladera road; dispatch did not inspect it. Fixed handsets had static at 2 desks, while the portable was clear. Of 4 battery packs checked, 3 were ready and 1 flat; the flat pack was isolated for diagnosis. Inti Huamán reported 36 calls for 21 incidents during 18:30 to 20:00: 8 storm related and 13 ordinary calls, with 9 transports, 7 assessed without transport and 5 cancellations before dispatch. Duplicate reports were linked after location checks. Of 11 rostered ambulances, 2 were held at the east station by the blocked crossing, leaving 9 available. The highest priority call was logged at 18:49, assigned at 18:51 and reached at 19:03; no service-target comparison was made. For incident C407, a 6 minutes callback corrected the entrance to the side gate and the access detail reached the crew. Eilidh sent the disruption notice to Rumi Bridge clinic at 19:12 and received acknowledgment; all crews checked back by 20:18. Rhys Llewelyn, quality analyst, checked 12 records: all had dispatch times, with 3 missing fallback channel fields. The temporary sheet was found before handover, with no record lost. Everyone got a rest, though break cover was awkward. Mariela authorized 180 dollars for fallback labels.\nOpen: Rhys Llewelyn will finish the audit of all 21 incidents by 2027-03-17, also examining call links and comparing paper timestamps before filling gaps; later additions must remain marked, and the original sheet stays in the shift envelope. Nuala Keane, training lead, owns the rehearsal on 2027-03-18 at 07:30 for 25 minutes with 6 trainees, using an invented closure rather than real recordings or patient names. It will practice channel changes, repeatbacks, paper timestamps and an explicit temporary paper log handover. Labels have not been purchased; wording will be agreed before requesting removable handset labels. Fixed handsets have a bench booking for 2027-03-17, not a completed repair, and the portable remains in position pending post-repair checks. The review is 2027-03-19 at 14:00 for audit, rehearsal and repair status, plus a draft break-cover space on the shift sheet. The public statement awaits clearance and has not been sent; callers should receive the existing approved service notice.\nNotes: Dispatch-board transports have not been matched to hospital arrival records; the clinic acknowledgment and crew status reports establish no medical outcomes. Learning material should explain the access misunderstanding without addresses or personal remarks. Staff welfare uses normal checks rather than assumptions from radio tone.",
+  "key_facts": [
+    "Mariela Quispe",
+    "Pucara Reach",
+    "2027-03-15",
+    "Sunday",
+    "2027-03-14",
+    "Inti Huamán",
+    "phone queue",
+    "vehicle positions",
+    "Eilidh Kerr",
+    "18:42",
+    "19:06",
+    "24 minutes",
+    "Ladera road",
+    "Lantern",
+    "2 desks",
+    "4 packs",
+    "3 ready",
+    "1 flat",
+    "18:30 to 20:00",
+    "36 calls",
+    "21 incidents",
+    "8 storm related",
+    "13 ordinary calls",
+    "9 transports",
+    "7 assessed without transport",
+    "5 cancellations",
+    "Rhys Llewelyn",
+    "11 ambulances",
+    "9 available",
+    "east station",
+    "18:49",
+    "18:51",
+    "19:03",
+    "C407",
+    "6 minutes",
+    "side gate",
+    "Rumi Bridge",
+    "19:12",
+    "20:18",
+    "12 records",
+    "3 missing fallback channel fields",
+    "2027-03-17",
+    "Nuala Keane",
+    "2027-03-18",
+    "07:30",
+    "25 minutes",
+    "6 trainees",
+    "180 dollars",
+    "temporary paper log",
+    "2027-03-19",
+    "14:00",
+    "public statement"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "audited all 21 incidents",
+    "eliminated static from the fixed handsets",
+    "purchased the fallback labels",
+    "sent the public statement"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "audited all 21 incidents",
+      "kind": "partial",
+      "truth": "Rhys has checked 12 records and plans to finish the remaining review by 2027-03-17."
+    },
+    {
+      "item": "eliminated static from the fixed handsets",
+      "kind": "planned",
+      "truth": "A bench booking exists for 2027-03-17; no repair result is available."
+    },
+    {
+      "item": "purchased the fallback labels",
+      "kind": "planned",
+      "truth": "Mariela has authorized spending, but nothing has been bought."
+    },
+    {
+      "item": "sent the public statement",
+      "kind": "pending_decision",
+      "truth": "The statement awaits clearance; callers should receive the existing service notice."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Inti Huamán",
+      "what": "36 calls",
+      "not": [
+        "Eilidh Kerr",
+        "Rhys Llewelyn"
+      ]
+    },
+    {
+      "who": "Eilidh Kerr",
+      "what": "24 minutes",
+      "not": [
+        "Inti Huamán",
+        "Nuala Keane"
+      ]
+    },
+    {
+      "who": "Rhys Llewelyn",
+      "what": "12 records",
+      "not": [
+        "Mariela Quispe",
+        "Inti Huamán"
+      ]
+    },
+    {
+      "who": "Nuala Keane",
+      "what": "6 trainees",
+      "not": [
+        "Rhys Llewelyn",
+        "Eilidh Kerr"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

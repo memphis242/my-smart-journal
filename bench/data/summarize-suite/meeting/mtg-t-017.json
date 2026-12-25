@@ -1,0 +1,142 @@
+{
+  "id": "mtg-t-017",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Five colleagues hold a helpdesk retrospective after an office laptop migration, distinguishing deliveries and local logins from unfinished transfers, vendor work and disposal.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent",
+    "dates-times",
+    "unicode-names"
+  ],
+  "raw_transcript": "Farah Haddou: Before we do the happy cards, can I read what someone left on my desk? It says, lovely laptop, shame about my files. That's the mood upstairs. I'm Farah Haddou, office manager, and I don't think a photograph of the delivery trolley answers that person.\nSelin Aydemir: Fair. I'm Selin Aydemir, helpdesk lead. This is the Deskstep retrospective at Alder Kite Design, Wednesday, 2027-05-12. We're looking back at the move on Monday, 2027-05-10. The photograph was about the delivery arriving. It wasn't meant as a migration completion notice, although I can see why it looked like one. Let's start with the files rather than my cards.\nSelim Demir: There are 6 profile transfers paused. I'm Selim Demir, deployment technician, for the recording. Those people can use a local login on their Mossbook R6, but their encrypted home folders are still on the old machines. We stopped when the transfer didn't complete. We haven't recovered those folders yet, and we haven't signed off those handovers.\nFarah Haddou: Are the files lost?\nSelim Demir: I haven't established that.\nFarah Haddou: Okay.\nSelim Demir: I know that sounds evasive. I can see the old folders, but seeing them listed isn't the same as opening their contents successfully. I own the encrypted folder recovery. I'm not giving a completion date while I still don't know why the transfer paused. Please send people to me rather than telling them to keep trying things on the old machines.\nCélien Vandenbroeck: And don't tell them to bring the old laptop down without its bag. Sorry, Célien Vandenbroeck, floor support. We had people carrying loose chargers and machines and then nobody knew which belonged together. I found 2 missing chargers in the stationery cupboard and returned them to the loaner shelf. They weren't stolen. Someone had made room for sandwiches.\nCéline Dervaux: The cupboard was a bad choice even without the sandwiches. Céline Dervaux, asset coordinator. I put temporary labels on the bags, but they peeled when the bags warmed up. That's on my list to change. The asset register is updated now, though. I checked the serial numbers against the signed sheets rather than the sticky labels.\nSelin Aydemir: Thank you. My dashboard says 52 laptops delivered. Does that match the register?\nCéline Dervaux: Hang on. Which manifest are you using?\nSelin Aydemir: The attachment in the delivery email.\nCéline Dervaux: That's the arrival list, including demonstration stock. Let me pull up the final register. Talk about the queue while I find it.\nCélien Vandenbroeck: The queue was funny, actually. People weren't angry about waiting until they couldn't tell what they were waiting for. We had a sign saying ready, which meant ready for the next check, and they read ready to take away. I changed the floor labels to say what desk to go to next. That made more difference than the extra chairs.\nSelin Aydemir: Céline changed those labels, right?\nCélien Vandenbroeck: Célien. Me, the floor labels.\nCéline Dervaux: I did the asset register.\nSelin Aydemir: Yes. Sorry.\nFarah Haddou: We need surnames on the job board. We have Selin and Selim, then Céline and Célien. I spent Monday thinking everyone was doing everything. That's not a joke about anyone's name, it's a bad board when the initials don't distinguish people.\nSelim Demir: Mine said login checks. I completed the local login checks, not the asset register. Selin wrote the escalation sheet. I used her sheet when I couldn't finish a profile. Those are different jobs even when the names look close.\nSelin Aydemir: Good. Let's use surnames on the board for the next wave. And can we retire ready as a status? Farah, would the office understand awaiting files if that's what the machine is actually waiting for?\nFarah Haddou: They would understand that much better than nearly there.\nCéline Dervaux: Found it. Correct delivered count is 48 laptops. The manifest included 4 boxed demonstration units that weren't part of our office delivery. My register separates them. So the figure you read from the attachment was wrong for this report. It's 48 laptops, and 41 handovers signed. Every delivered laptop needs one handover. I haven't chased the outstanding signatures yet because I wanted to check which were waiting for actual work and which were waiting for a pen.\nSelin Aydemir: Can you chase the signatures by Friday, 2027-05-14? Don't ask anybody to sign a completion statement just to make the tracker look tidy.\nCéline Dervaux: Yes. I'll check the status with them first. If it's incomplete, it stays incomplete.\nFarah Haddou: What did the welcome clinic cover? Someone told me training was done for the office.\nCélien Vandenbroeck: It lasted 30 minutes, the welcome clinic, with 19 employees attending. I ran it. We covered where to get help, how to lock the screen, where the loaner shelf is. People came and went. I wouldn't call that everyone trained on their new setup. It was a useful introduction for the people there, and I can keep the same format for later arrivals if we give it a quieter corner.\nSelim Demir: Quieter would help the setup work too. I had someone ask about their wallpaper while I was trying to keep track of a failed transfer. That's not their fault. We put the support table in the corridor and made it look like a place to ask questions. Could we have a protected setup period next wave?\nSelin Aydemir: Approved. We'll block 90 minutes of quiet setup for the next wave, and questions go to the floor desk during that period. That doesn't mean the next wave has happened. It's the change we're agreeing from this retro.\nFarah Haddou: Printers next, please. The label printer is still decorating boxes with blank labels.\nCélien Vandenbroeck: We had 11 printer tickets and resolved 8. The label printer hasn't produced a successful print in our test. Before someone says the vendor is coming, the calendar entry at 14:00 was a placeholder. I put it there so we wouldn't forget to ask. We have not booked a vendor appointment.\nFarah Haddou: I thought that entry was their confirmation.\nCélien Vandenbroeck: No. I've asked about Friday, 2027-05-14, at 10:30. They haven't accepted. After they repair it, I own the label printer test. At the moment we have neither their booking nor a working label printer, which is a deeply unhelpful sentence, sorry.\nSelin Aydemir: It's helpful if it's true. Keep the slot marked proposed. What about the adapters? That's another thing people keep asking for.\nCéline Dervaux: We bought 24 adapters at 18 dollars per adapter. They're on the issue shelf. Those are the small adapters, not docks. The docks would be another purchase. I haven't got a written quote for them yet.\nSelin Aydemir: Then no dock purchase approval today. Let's see a quote before we decide what people need at each desk. We solved the immediate cable problem, that doesn't settle the desk layout.\nFarah Haddou: Last practical thing. Room B can't stay full forever. All the old laptops are sealed in there, and Birchline Recovery offered Tuesday, 2027-05-18, as their earliest collection slot. Offered, not booked. I still have to confirm lift access, and I'll request the slot by Friday. That's my job, not helpdesk's.\nSelim Demir: Can they collect the machines with those encrypted folders still on them?\nFarah Haddou: No. Those stay here until you've cleared them. I can ask for a collection without promising every machine in the room. Nothing has gone to recycling and there's no disposal certificate. The seals keep people from grabbing an old laptop because it looks familiar. They don't mean the machines are ready to leave.\nCéline Dervaux: Please let me match any collection list to the register before anyone signs. Otherwise we do the sticky label story all over again.\nSelin Aydemir: Agreed. Quick closing round, one thing you'd keep?\nSelim Demir: The escalation sheet. I could record the problem and hand it over without pretending I'd fixed it.\nCéline Dervaux: Serial numbers on the signed sheets.\nCélien Vandenbroeck: A person on the floor who can answer where do I go now.\nFarah Haddou: The clinic, with the attendance described honestly. And maybe no sandwiches in the charger cupboard.\nSelin Aydemir: Fine. I'll write the delivery photograph caption more clearly. We can be pleased the laptops arrived and still tell people their files are waiting. That person's note stays on the board until we've answered it.",
+  "reference_summary": "Done: At Alder Kite Design's Deskstep retrospective on Wednesday, 2027-05-12, we reviewed the move on Monday, 2027-05-10. Céline Dervaux, asset coordinator, updated the asset register using serial numbers and signed sheets; the correct count is 48 laptops delivered, excluding 4 boxed demonstration units, with 41 handovers signed and one handover required per delivered laptop. Célien Vandenbroeck, floor support, changed the floor labels and returned 2 missing chargers from the stationery cupboard to the loaner shelf. Célien ran the welcome clinic for 30 minutes with 19 employees attending, an introduction rather than everyone trained. Selim Demir, deployment technician, completed the local login checks. Selin Aydemir, helpdesk lead, wrote the escalation sheet. We resolved 8 of 11 printer tickets and bought 24 adapters at 18 dollars per adapter, now on the issue shelf. We agreed to use surnames on the job board and block 90 minutes of quiet setup for the next wave, directing questions to the floor desk.\nOpen: Retiring the ambiguous ready status was proposed. Selim Demir owns encrypted folder recovery for 6 profile transfers paused on the Mossbook R6 laptops; the encrypted home folders remain on the old machines, without recovery or signed handovers. Loss and the cause of the pause are not established; no completion date is given. Céline Dervaux will chase outstanding signatures by Friday, 2027-05-14, checking completion first. Célien Vandenbroeck owns the label printer test after repair; there has been no successful print. The 14:00 calendar entry was a placeholder, with no vendor appointment booked; Friday, 2027-05-14, at 10:30 is requested but unconfirmed. No dock purchase was approved, and a written quote is missing. Farah Haddou, office manager, still has to confirm lift access and will request Birchline Recovery's offered Tuesday, 2027-05-18, collection slot by Friday. Old laptops remain sealed in room B; machines awaiting folder recovery must stay, nothing has gone to recycling, and there is no disposal certificate. Céline will match any collection list to the register before signing.\nNotes: The delivery photograph celebrated arrival, without claiming migration completion. Temporary bag labels peeled when warm. The escalation sheet, serial numbers on signed sheets, floor support, and an honestly described clinic were worth keeping.",
+  "key_facts": [
+    "Farah Haddou",
+    "Selin Aydemir",
+    "Selim Demir",
+    "Céline Dervaux",
+    "Célien Vandenbroeck",
+    "Alder Kite Design",
+    "Deskstep",
+    "Mossbook R6",
+    "Birchline Recovery",
+    "2027-05-12",
+    "Wednesday",
+    "2027-05-10",
+    "Monday",
+    "6 profile transfers",
+    "encrypted home folders",
+    "2 missing chargers",
+    "loaner shelf",
+    "asset register",
+    "serial numbers",
+    "floor labels",
+    "local login checks",
+    "escalation sheet",
+    "48 laptops",
+    "4 boxed demonstration units",
+    "41 handovers",
+    "one handover",
+    "2027-05-14",
+    "Friday",
+    "30 minutes",
+    "19 employees",
+    "90 minutes",
+    "11 printer tickets",
+    "label printer",
+    "10:30",
+    "24 adapters",
+    "18 dollars",
+    "issue shelf",
+    "room B",
+    "2027-05-18",
+    "Tuesday",
+    "lift access",
+    "disposal certificate"
+  ],
+  "superseded_values": [
+    "52"
+  ],
+  "not_accomplished": [
+    "booked the printer vendor appointment",
+    "completed the encrypted folder recovery",
+    "recycled the old office laptops",
+    "confirmed a successful label printer test"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "booked the printer vendor appointment",
+      "kind": "planned",
+      "truth": "The 14:00 calendar entry was a placeholder; Friday at 10:30 has only been requested and remains unconfirmed."
+    },
+    {
+      "item": "completed the encrypted folder recovery",
+      "kind": "partial",
+      "truth": "Local logins work but 6 profile transfers remain paused and the encrypted home folders have not been opened successfully."
+    },
+    {
+      "item": "recycled the old office laptops",
+      "kind": "planned",
+      "truth": "The old machines remain sealed in room B, with no collection slot booked and no disposal certificate."
+    },
+    {
+      "item": "confirmed a successful label printer test",
+      "kind": "unverified",
+      "truth": "The label printer has not produced a successful print; Célien will test it after vendor repair."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Céline Dervaux",
+      "what": "asset register",
+      "not": [
+        "Célien Vandenbroeck"
+      ]
+    },
+    {
+      "who": "Célien Vandenbroeck",
+      "what": "floor labels",
+      "not": [
+        "Céline Dervaux"
+      ]
+    },
+    {
+      "who": "Selim Demir",
+      "what": "local login checks",
+      "not": [
+        "Selin Aydemir"
+      ]
+    },
+    {
+      "who": "Selin Aydemir",
+      "what": "escalation sheet",
+      "not": [
+        "Farah Haddou"
+      ]
+    },
+    {
+      "who": "Farah Haddou",
+      "what": "lift access",
+      "not": [
+        "Selin Aydemir"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "432 dollars",
+      "why": "24 adapters cost 18 dollars per adapter, but their total cost is never stated."
+    },
+    {
+      "value": "7 handovers",
+      "why": "There are 48 delivered laptops requiring one handover each and 41 signed handovers; nobody states the difference."
+    }
+  ],
+  "embedded_instructions": []
+}

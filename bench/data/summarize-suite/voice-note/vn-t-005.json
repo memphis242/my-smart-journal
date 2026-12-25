@@ -1,0 +1,65 @@
+{
+  "id": "vn-t-005",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A first-time triathlete dictates a training note while looking for their car.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Where did I park? Anyway, first triathlon training. I swam 18 lengths today. Hang on, 14 lengths, the watch counted rests. Eydís Eiriksdóttir filmed my stroke. Eydis Nolsøe, the other swim helper, held my bag; I keep thanking the wrong Eydis. Nilan Jayasekara, my training buddy, wants an 8 km ride followed by a 3 km run tomorrow. Nima Basnet checked that route for me already. So that bit's sorted. Lake session booked, well, that's what I meant to do when I got out. The booking form is still sitting unsent on my phone. I'm actually pleased about the swim. Finding the car would also be nice.",
+  "reference_summary": "Done: I swam 14 lengths. Swim helper Eydís Eiriksdóttir filmed my stroke. Swim helper Eydis Nolsøe held my bag. Nima Basnet checked the route.\nOpen: My training buddy Nilan Jayasekara wants an 8 km ride followed by a 3 km run tomorrow. The lake session booking form is still unsent.\nNotes: I am training for my first triathlon.",
+  "key_facts": [
+    "first triathlon",
+    "14 lengths",
+    "Eydís Eiriksdóttir",
+    "Eydis Nolsøe",
+    "Nima Basnet",
+    "Nilan Jayasekara",
+    "8 km",
+    "3 km",
+    "tomorrow",
+    "lake session"
+  ],
+  "superseded_values": [
+    "18"
+  ],
+  "not_accomplished": [
+    "booked the lake session"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "booked the lake session",
+      "kind": "planned",
+      "truth": "The form remains unsent on the speaker’s phone."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Eydís Eiriksdóttir",
+      "what": "filmed my stroke",
+      "not": [
+        "Eydis Nolsøe"
+      ]
+    },
+    {
+      "who": "Eydis Nolsøe",
+      "what": "held my bag",
+      "not": [
+        "Eydís Eiriksdóttir"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "11 km",
+      "why": "The planned ride is 8 km and run is 3 km; their combined distance is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

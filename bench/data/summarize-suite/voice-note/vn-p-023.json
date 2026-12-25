@@ -1,0 +1,85 @@
+{
+  "id": "vn-p-023",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A cofounder dictates a quick hardware startup test status after a bench run.",
+  "challenges": [],
+  "raw_transcript": "Driftpin bench status. Enclosure stayed dry through 20 minutes of spray. Sensor started at 101 kilopascals, dipped to 98 at minute 17, then recovered. Imani Wekesa ran the rig. Farid Daryani watched the serial log and noticed the status LED is hard to see in daylight. That 100 kilopascals was the target, not the reading. We skipped the drop test because the foam insert hasn't arrived. Board stayed connected over Bluetooth for 46 minutes; pack label says 3.7 volts. Ezra Omondi wants a second test Thursday with the port cap removed. I haven't booked the chamber. I should ask the industrial designer about a brighter lens and send the photos after lunch. Rev B enclosure. We photographed the pressure gauge and wrote the room temperature on the paper log before packing up.  I wrote the result in ink.",
+  "reference_summary": "Done: Rev B Driftpin stayed dry through 20 minutes of spray. Sensor went from 101 to 98 kilopascals at minute 17, then recovered. Board stayed connected over Bluetooth for 46 minutes; battery label is 3.7 volts. Imani Wekesa ran the rig. Farid Daryani watched the serial log and noted the status LED is hard to see in daylight.\nOpen: Drop test awaits the foam insert. Ezra Omondi wants a second test Thursday with the port cap removed; chamber is not booked. I should ask the industrial designer about a brighter lens and send photos after lunch.\nNotes: 100 kilopascals was the target.",
+  "key_facts": [
+    "Driftpin",
+    "Rev B",
+    "20 minutes",
+    "101 kilopascals",
+    "minute 17",
+    "98",
+    "Imani Wekesa",
+    "Farid Daryani",
+    "Bluetooth",
+    "46 minutes",
+    "3.7 volts",
+    "drop test",
+    "foam insert",
+    "Ezra Omondi",
+    "Thursday",
+    "port cap",
+    "status LED",
+    "daylight",
+    "100 kilopascals"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "ran the drop test with the foam insert",
+    "booked the chamber for Thursday",
+    "sent the photos after lunch"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ran the drop test with the foam insert",
+      "kind": "planned",
+      "truth": "They skipped the drop test because the foam insert has not arrived."
+    },
+    {
+      "item": "booked the chamber for Thursday",
+      "kind": "planned",
+      "truth": "The speaker has not booked the chamber."
+    },
+    {
+      "item": "sent the photos after lunch",
+      "kind": "planned",
+      "truth": "The speaker says they should send photos after lunch."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Imani Wekesa",
+      "what": "ran the rig",
+      "not": [
+        "Farid Daryani"
+      ]
+    },
+    {
+      "who": "Farid Daryani",
+      "what": "watched the serial log",
+      "not": [
+        "Imani Wekesa"
+      ]
+    },
+    {
+      "who": "Ezra Omondi",
+      "what": "second test Thursday",
+      "not": [
+        "Imani Wekesa"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "3 kilopascals",
+      "why": "The reading moves from 101 to 98, but no difference is stated."
+    }
+  ],
+  "embedded_instructions": [],
+  "summary": "Done: The Rev B Driftpin enclosure stayed dry through 20 minutes of spray. The sensor started at 101 kilopascals, dipped to 98 at minute 17, then recovered. The board stayed connected over Bluetooth for 46 minutes; the pack label says 3.7 volts. Imani Wekesa ran the rig. Farid Daryani watched the serial log.\nOpen: The drop test awaits the foam insert. Ezra Omondi wants a second test Thursday with the port cap removed; I have not booked the chamber. Farid Daryani noticed the status LED is hard to see in daylight. I should ask the industrial designer about a brighter lens and send photos after lunch.\nNotes: 100 kilopascals was the target, not the reading."
+}

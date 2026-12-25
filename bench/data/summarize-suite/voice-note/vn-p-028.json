@@ -1,0 +1,86 @@
+{
+  "id": "vn-p-028",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A sales representative's note after a call about lab freezer equipment.",
+  "challenges": [],
+  "raw_transcript": "FrostVale freezer call. I spoke with Leilani Taufua at Koru Coast Diagnostics, she manages purchasing. Their current unit is 430 liters, and she wants a replacement that holds minus 20 Celsius with an alarm contact. I said our FZ-410 is 412 liters, then checked the spec sheet while she was on the line: it's 415 liters. That's the correct capacity. She asked for pricing on 2 units, one for the main lab and one for sample receiving. The quoted base price is 6,800 dollars each, delivery not included. Her budget line is 14,000 dollars, but she has not confirmed whether that includes delivery or installation. Offered to send the energy sheet and the noise rating by Thursday. I have not sent either yet. Mateo Ribeiro from applications said the unit needs a dedicated 15 amp outlet; Leilani says receiving only has a 10 amp circuit now. No electrician date yet. We discussed a demo for March 12 at 13:30, but she needs her lab director to approve the room booking. She asked whether the door can reverse, and yes, the spec says reversible door. We don't have a service engineer in her town every week, so I told her I'd check the next route with dispatch. I forgot to ask if their doorway is wide enough. Put that on tomorrow's list, along with confirming whether the old unit can be hauled away. No purchase order or demo booking came out of the call.",
+  "reference_summary": "Done: Leilani Taufua, purchasing manager at Koru Coast Diagnostics, discussed replacing a 430-liter unit with the FrostVale FZ-410. I checked the specification during the call. The corrected capacity is 415 liters. Leilani asked for pricing on 2 units; the quoted base price is 6,800 dollars each, with delivery excluded. The specification confirms a reversible door.\nOpen: Leilani wants a replacement that holds minus 20 Celsius with an alarm contact. Leilani has not confirmed whether her 14,000-dollar budget includes delivery or installation. I offered to send the energy sheet and noise rating by Thursday, but have not sent them. Mateo Ribeiro, applications, said the unit needs a dedicated 15 amp outlet; receiving has a 10 amp circuit now, and no electrician date is set. A March 12 demo at 13:30 needs lab director approval for the room. I will check dispatch's next service route, ask about doorway clearance, and confirm whether the old unit can be hauled away. No purchase order or demo booking resulted from the call.",
+  "key_facts": [
+    "FrostVale",
+    "Leilani Taufua",
+    "Koru Coast Diagnostics",
+    "430 liters",
+    "FZ-410",
+    "415 liters",
+    "2 units",
+    "6,800 dollars",
+    "14,000 dollars",
+    "Thursday",
+    "Mateo Ribeiro",
+    "15 amp outlet",
+    "10 amp circuit",
+    "March 12",
+    "13:30",
+    "energy sheet",
+    "noise rating",
+    "reversible door",
+    "dispatch",
+    "purchase order"
+  ],
+  "superseded_values": [
+    "412"
+  ],
+  "not_accomplished": [
+    "sent the energy sheet and noise rating",
+    "booked the March 12 demo",
+    "installed a 15 amp outlet",
+    "confirmed doorway clearance",
+    "arranged disposal for the old unit",
+    "received a purchase order"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the energy sheet and noise rating",
+      "kind": "planned",
+      "truth": "The speaker offered to send both by Thursday and says neither has been sent yet."
+    },
+    {
+      "item": "booked the March 12 demo",
+      "kind": "pending_decision",
+      "truth": "Leilani needs her lab director to approve the room booking."
+    },
+    {
+      "item": "installed a 15 amp outlet",
+      "kind": "planned",
+      "truth": "Receiving currently has a 10 amp circuit and no electrician date is set."
+    },
+    {
+      "item": "confirmed doorway clearance",
+      "kind": "planned",
+      "truth": "The speaker forgot to ask whether the doorway is wide enough and put it on tomorrow's follow-up list."
+    },
+    {
+      "item": "arranged disposal for the old unit",
+      "kind": "planned",
+      "truth": "The speaker needs to confirm whether the old unit can be hauled away."
+    },
+    {
+      "item": "received a purchase order",
+      "kind": "pending_decision",
+      "truth": "No purchase order or demo booking came out of the call."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Leilani Taufua",
+      "what": "2 units",
+      "not": [
+        "Mateo Ribeiro"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

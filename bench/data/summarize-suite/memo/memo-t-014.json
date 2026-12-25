@@ -1,0 +1,125 @@
+{
+  "id": "memo-t-014",
+  "setting": "An investigator dictates an evidence-focused note on duplicate cards at a fictional ambulance dispatch center.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "uncertainty",
+    "dates-times"
+  ],
+  "key_facts": [
+    "2027-06-21",
+    "Bellwater center",
+    "2027-06-17",
+    "Echo Ledger",
+    "14:06",
+    "14:09",
+    "21 duplicated cards",
+    "Anika Rahman",
+    "duplicate-card reconciliation",
+    "Anik Rahman",
+    "console refresh test",
+    "12 recordings",
+    "Linh Trần",
+    "17:00",
+    "handwritten handover sheet",
+    "Minh Phạm",
+    "4 stale tiles",
+    "6 cached tiles",
+    "2 consoles",
+    "90 seconds",
+    "8 calls",
+    "duplicate appearance",
+    "5 interviews",
+    "2 interviews",
+    "2027-06-24",
+    "430 dollars",
+    "2027-06-25",
+    "existing cable",
+    "Farhana Sultana",
+    "duplicate-card drill",
+    "2027-06-28",
+    "11 operators",
+    "7 acknowledged",
+    "operating procedure",
+    "root cause",
+    "clinical outcome"
+  ],
+  "superseded_values": [
+    "23 duplicated cards",
+    "480"
+  ],
+  "not_accomplished": [
+    "confirmed the incident root cause",
+    "deployed the live field patch",
+    "fitted the replacement display cable",
+    "delivered the operator training exercise"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "confirmed the incident root cause",
+      "kind": "unverified",
+      "truth": "The replay reproduced an appearance; the investigation has no established explanation."
+    },
+    {
+      "item": "deployed the live field patch",
+      "kind": "planned",
+      "truth": "There is a vendor proposal and a request for a test package, with nothing shipped to operational desks."
+    },
+    {
+      "item": "fitted the replacement display cable",
+      "kind": "pending_decision",
+      "truth": "The equipment quote awaits approval; there has been no purchase or installation."
+    },
+    {
+      "item": "delivered the operator training exercise",
+      "kind": "planned",
+      "truth": "Farhana has a draft and invitations with acknowledgments; the exercise is in the future."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Anika Rahman",
+      "what": "duplicate-card reconciliation",
+      "not": [
+        "Anik Rahman"
+      ]
+    },
+    {
+      "who": "Anik Rahman",
+      "what": "console refresh test",
+      "not": [
+        "Anika Rahman"
+      ]
+    },
+    {
+      "who": "Minh Phạm",
+      "what": "4 stale tiles",
+      "not": [
+        "Anik Rahman"
+      ]
+    },
+    {
+      "who": "Farhana Sultana",
+      "what": "duplicate-card drill",
+      "not": [
+        "Linh Trần"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "3 minutes",
+      "why": "The call and assignment times invite an unstated elapsed interval; it would also be wrong to label that interval a display-caused delay."
+    }
+  ],
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "raw_transcript": "This is my investigation note on 2027-06-21, about the duplicate dispatch cards at Bellwater center on 2027-06-17. I'm recording it before I write the report because the story keeps becoming neater every time someone tells it. The work is filed under Echo Ledger. We know the display showed duplicates. We do not yet know why the display showed duplicates, and we have not established that an ambulance assignment was delayed by that display. Those are different questions. I keep hearing them joined together as if proving the picture on the screen also proves what happened on the radio.\n\nThe call entered at 14:06 and the assignment is recorded at 14:09. Those are the event times in the retained call and assignment records. I am not treating a wall clock visible in a photograph as another event record. Nobody has checked whether that clock was right. There are no patient names in this working note and no clinical outcome in the material I've reviewed. The investigation is about the handling of a dispatch card. It isn't a way of deciding what happened clinically from a screen image and a worried message left after the shift.\n\nI said there were 23 duplicated cards in my first verbal update. That was incorrect. There were 21 duplicated cards after we matched the screen captures to the card identifiers. Some captures showed the same card again, and I counted them again. Anika Rahman, the call review analyst, did the duplicate-card reconciliation and gave me the marked list. I've accepted her corrected count. I didn't get a different count from a separate system. We cleaned up my count using the underlying captures, which matters because the word reconciliation can make it sound as if everything has been independently confirmed elsewhere.\n\nAnik Rahman is the radio systems technician. Anika is the call review analyst. I want that said slowly because both of their names are shortened on the rota and people have sent me comments about what Rahman found. Anik did the console refresh test. Anika did the duplicate-card reconciliation. Neither has claimed the other's result. The radio technician didn't audit the calls, and the analyst didn't change the radio equipment. I put their full names beside the attachments so we don't accidentally ask one to defend the other's work when the report comes back with questions.\n\nWe preserved 12 recordings and put copies in the restricted review folder. I checked that the copies played, then logged the copy operation. That gives us review material without changing the originals. Linh Trần, the shift coordinator, froze the incident log at 17:00 on the incident date. She also preserved the handwritten handover sheet. It has crossings-out on it, and those have stayed visible. A crossing-out isn't automatically suspicious. People were correcting a busy shift record, and we need the actual sheet rather than a tidy version someone prepares after knowing what the investigation is about.\n\nThe first explanation offered was that a workstation refresh had resent a card. That is still a hypothesis. Minh Phạm, the mapping specialist, checked the map cache and found 4 stale tiles among 6 cached tiles in the test set. The map cache and the dispatch card list are different displays. Minh was careful about that when we spoke, and I wasn't careful enough when I repeated it in the corridor. A stale map tile doesn't establish that a dispatch card was resent. I've put the cache result in its own attachment rather than beside the sentence about the duplicate cards, where it looked like an explanation.\n\nAnik's physical test used 2 consoles. He interrupted the display connection and observed the refresh. The test refresh took 90 seconds. That's a measured test interval, not the incident delay. We don't have a measured incident display delay. I watched part of the test and took notes, but Anik set it up and owns the console refresh test result. We didn't alter the live dispatch configuration to do it. The consoles were isolated for the exercise, with the live desks continuing separately. When he restored the connection, the display came back; that observation doesn't tell us whether every underlying event was handled correctly.\n\nWe replayed 8 calls using a copy of the event material. I ran the replay and saved the output. It reproduced the appearance of a duplicate card under the test arrangement. It didn't reproduce an operational delay that we could match to the incident. So the replay supports looking harder at how the list is drawn, but I can't write that the investigation has confirmed the root cause. I was tempted to put confirmed display fault in the draft because it feels more definite. I've left it as reproduced duplicate appearance. The distinction is awkward, but it is the distinction the evidence allows.\n\nThe patch people keep asking about hasn't been deployed. There's a proposed change in the vendor discussion, and an attachment showing what the list could look like. No field patch has been shipped to our live desks. I asked for a test package and a change description together, because a screenshot of a cleaner list isn't enough to decide whether to install anything. The vendor has acknowledged the request. That is not an admission of fault. We have not assigned responsibility to the vendor, and I haven't seen anything that would let me responsibly write that as a finding yet.\n\nInterviews are partway through. I've completed 5 interviews and there are 2 interviews pending. The final interview is booked for 2027-06-24. I asked each person to describe what they saw before showing them the screen captures. That helped keep the later photograph from replacing their memory, though it can't remove the fact that people have talked to each other. Some described a card staying on screen, some described seeing it again after looking away. Those descriptions belong in the record in their own words. I haven't collapsed them into a shared account of something they all witnessed in the same way.\n\nLinh described moving the relief operator away from the affected display while keeping the desk staffed. That was a real action during the shift, not an instruction we're proposing now. I checked her account against the handover sheet and marked the supporting line. What I couldn't confirm from that sheet was why the operator moved at that particular moment. It doesn't say whether a duplicate prompted the move or whether the handover was already underway. I've asked that question for the remaining interviews. A plausible reason is still only plausible if the person who took the action hasn't told us the reason.\n\nThe replacement display cable is another thing that sounds finished because the quotation is attached. The quote is 430 dollars. I said 480 dollars in the equipment discussion and that was a mistake; I read a different line from the estimate sheet. Approval is due on 2027-06-25. We have not bought or fitted the replacement cable. Anik wants to retain the existing cable for examination if replacement is approved, rather than have it thrown into the general scrap box. That request is sensible evidence handling. It isn't proof that the cable caused the duplicate cards, and he didn't describe it as proof.\n\nFarhana Sultana, the training officer, has drafted a duplicate-card drill for 2027-06-28. She invited 11 operators and 7 have acknowledged. The drill hasn't happened. Acknowledging an invitation isn't completing training, even though the attendance spreadsheet already has their names in it. Farhana wants the exercise to cover how an operator reports a strange display without improvising changes to the live setup. I read the draft and sent her comments about keeping the reporting route clear. I didn't sign off a revised operating procedure. That waits for the incident findings and the normal review.\n\nFor the report, I have separated observed results, witness accounts and proposed actions in the working folder. The labels aren't meant to rank people's honesty. They're meant to stop a proposal becoming a fact merely by being copied into another document. The duplicate count is corrected, the recordings are preserved, the replay is saved and the test has a named owner. The root cause, any operational effect, the cable decision and the remaining interviews are still open. I'm leaving the conclusion blank for now. An empty conclusion looks uncomfortable on a page, but a confident conclusion that we haven't earned would be worse to hand to the next shift.",
+  "reference_summary": "Done: In my 2027-06-21 Echo Ledger investigation note for Bellwater center's 2027-06-17 incident, the call entered at 14:06 and assignment was recorded at 14:09. Anika Rahman, call review analyst, completed the duplicate-card reconciliation: 21 duplicated cards after matching captures to identifiers. I accepted her correction. We preserved 12 recordings; I checked the copies played and logged copying. Linh Trần, shift coordinator, froze the incident log at 17:00 and preserved the handwritten handover sheet with corrections visible. She moved the relief operator while maintaining desk staffing. Minh Phạm, mapping specialist, found 4 stale tiles among 6 cached tiles in the test set, a separate display from the card list. Anik Rahman, radio systems technician, performed the console refresh test using 2 consoles; the test refresh took 90 seconds. The isolated test did not change live configuration. I replayed 8 calls and saved output reproducing duplicate appearance under the test arrangement. I completed 5 interviews, asking for memories before showing captures.\nOpen: There are 2 interviews pending, with the final interview booked for 2027-06-24. Why Linh moved the operator remains unconfirmed. The root cause, any operational delay, and vendor responsibility are unestablished; the replay did not reproduce an incident-matched delay and the map result does not establish a card resend. No field patch has shipped or been deployed; the vendor acknowledged my request for a test package and change description without admitting fault. The replacement cable quote is 430 dollars, approval due 2027-06-25, with no purchase or fitting. Anik wants the existing cable retained if replaced, without claiming it caused duplicates. Farhana Sultana, training officer, drafted a duplicate-card drill for 2027-06-28, inviting 11 operators with 7 acknowledged; it has not occurred. I commented on her draft but did not sign a revised operating procedure.\nNotes: The unchecked wall clock in a photograph is not an event record. The material reviewed contains no clinical outcome. Observations, accounts and proposals are separated in the working folder; the report conclusion remains blank pending evidence.",
+  "embedded_instructions": []
+}

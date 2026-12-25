@@ -1,0 +1,95 @@
+{
+  "id": "vn-p-011",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "Immediate product team debrief after a bookkeeping app meeting.",
+  "challenges": [],
+  "raw_transcript": "Quick debrief from the LedgerLoom meeting. We were looking at the receipt import release. Bruno Azevedo, who owns mobile, showed the Android flow, and he got 86 receipts through in the sample run. The first slide said 68 receipts, that was from the earlier build; the run today was 86. Nabila Sarker from design wants the merchant name above the total, and the team agreed to move it there for the next build. We did not agree to put the category chips on the first screen. They stay behind the details tap. The duplicate warning is still too loud, so Hugo Reis, our QA lead, is going to compare the wording against the current error message by Friday. He has not changed it yet. The export team reported 14 seconds for a 40-row CSV on the test account. That is on staging, not production. I asked whether we could ship on April 7, but nobody committed; Bruno said he needs the accessibility pass first. The accessibility review is booked for April 3. Also we found that scans over 12 megabytes fail, while the limit in the help text says 15 megabytes. Nabila will update that text after we confirm whether engineering can raise the limit. No answer today. The pilot group has 24 bookkeepers and 6 have opted in to the new import screen. Next check-in is Tuesday at 11:30. I need to put the open questions in the tracker before lunch tomorrow.",
+  "reference_summary": "Done: The LedgerLoom team reviewed receipt import. Bruno Azevedo, mobile owner, showed 86 receipts through the Android sample run. Nabila Sarker asked to put the merchant name above the total, and the team agreed to do that in the next build; category chips remain behind the details tap. The export team reported 14 seconds for a 40-row CSV on staging. The pilot group has 24 bookkeepers, with 6 opted in.\nOpen: Hugo Reis, QA lead, owns comparing the duplicate warning wording with the current error message by Friday. Accessibility review is booked for April 3, and Bruno needs that pass before anyone commits to an April 7 ship date. Scans over 12 megabytes fail while help text says 15 megabytes. Nabila will update the help text after engineering confirms whether the limit can be raised. I need to put the open questions in the tracker before lunch tomorrow. Next check-in is Tuesday at 11:30.",
+  "key_facts": [
+    "LedgerLoom",
+    "Bruno Azevedo",
+    "Android",
+    "86 receipts",
+    "Nabila Sarker",
+    "merchant name",
+    "total",
+    "category chips",
+    "details tap",
+    "Hugo Reis",
+    "Friday",
+    "14 seconds",
+    "40-row CSV",
+    "staging",
+    "April 3",
+    "April 7",
+    "12 megabytes",
+    "15 megabytes",
+    "24 bookkeepers",
+    "6 opted in",
+    "Tuesday",
+    "11:30",
+    "tracker"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "changed the duplicate warning wording",
+    "shipped the release on April 7",
+    "raised the scan limit",
+    "updated the help text",
+    "recorded the open questions in the tracker"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "changed the duplicate warning wording",
+      "kind": "planned",
+      "truth": "Hugo Reis will compare the wording by Friday and has not changed it yet."
+    },
+    {
+      "item": "shipped the release on April 7",
+      "kind": "pending_decision",
+      "truth": "Nobody committed to shipping on April 7; Bruno needs the accessibility pass first."
+    },
+    {
+      "item": "raised the scan limit",
+      "kind": "pending_decision",
+      "truth": "Engineering has not confirmed whether it can raise the limit."
+    },
+    {
+      "item": "updated the help text",
+      "kind": "planned",
+      "truth": "Nabila will update the text after engineering confirms whether the limit can be raised."
+    },
+    {
+      "item": "recorded the open questions in the tracker",
+      "kind": "planned",
+      "truth": "The speaker still needs to put the open questions in the tracker before lunch tomorrow."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Bruno Azevedo",
+      "what": "86 receipts",
+      "not": [
+        "Hugo Reis"
+      ]
+    },
+    {
+      "who": "Nabila Sarker",
+      "what": "merchant name",
+      "not": [
+        "Bruno Azevedo"
+      ]
+    },
+    {
+      "who": "Hugo Reis",
+      "what": "duplicate warning",
+      "not": [
+        "Nabila Sarker"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

@@ -1,0 +1,104 @@
+{
+  "id": "vn-p-021",
+  "setting": "A parent dictates an end-of-day recap about a child’s school and activities.",
+  "raw_transcript": "Today was a lot of driving, so quick recap while the lunchbox is still on the counter. Greta Vogel had library day at Maple Crossing School. Her class borrowed 18 books for the room, and Greta brought home one book called The Moon Cartographer. The return date on the slip is January 12. She says she has already read the first 3 chapters, but I have not checked the book bag for the permission form the teacher asked us to return.\n\nAt pickup, Mr. David Miller, the school music teacher, told me the winter concert is Thursday, December 17 at 18:30 in the small gym. Greta is assigned the triangle part in the opening song. He said students need to arrive by 18:00, wearing a plain white shirt and dark trousers. I wrote down 17:30 at first, then checked his paper and changed it to 18:00. The family calendar still needs updating.\n\nAfter school we went to North Creek Swim Club. Coach Elsie Hart said Greta completed 6 lengths without stopping, which is her first time doing that. She was proud and asked if she can move into the blue lane group. Elsie said the group change gets reviewed next week, and no move has been approved. The next lesson is Monday at 16:15. I paid the 48 dollar monthly fee online, and the receipt came through.\n\nThere was also a note from school about the science fair. Greta wants to build a cardboard bridge with her friend Noah Brooks, but the teacher has not approved the partner list yet. They are supposed to bring a sketch by Friday. We found a shoebox for the base, but did not start building. I need to check the garage for thicker cardboard.\n\nWe had dinner with Aunt Maren and she reminded me that the dentist appointment is February 3 at 10:20. I had that in my phone already. Greta’s blue mittens are still missing; she thinks they fell out near the playground, but we did not find them. She has another pair in the closet for tomorrow. I signed the reading log, put the swim receipt in my wallet, and left the library book beside her backpack so it goes back in the morning.",
+  "reference_summary": "Done: Greta Vogel brought home The Moon Cartographer from Maple Crossing School and says she has read the first 3 chapters; it is due January 12. Mr. David Miller, school music teacher, gave the winter concert details: Thursday, December 17 at 18:30 in the small gym, with arrival at 18:00 and white shirt and dark trousers. Greta is assigned the triangle part in the opening song. At North Creek Swim Club, Coach Elsie Hart reported that Greta completed 6 lengths without stopping. I paid the 48 dollar monthly fee online and received the receipt. I signed the reading log and put the library book by her backpack.\nOpen: I need to check the book bag for the teacher’s permission form and update the family calendar. Greta’s blue lane group request awaits next week’s review; her next lesson is Monday at 16:15. Greta wants to build a cardboard bridge with Noah Brooks. The science fair sketch is due Friday, but the partner list is not approved and building has not started. I need to look for thicker cardboard. The blue mittens are missing; another pair is ready for tomorrow.\nNotes: Her class borrowed 18 books for the room. Aunt Maren reminded me that the dentist appointment is February 3 at 10:20.",
+  "key_facts": [
+    "Greta Vogel",
+    "Maple Crossing School",
+    "18 books",
+    "The Moon Cartographer",
+    "January 12",
+    "3 chapters",
+    "Mr. David Miller",
+    "Thursday",
+    "December 17",
+    "18:30",
+    "small gym",
+    "triangle part",
+    "18:00",
+    "white shirt",
+    "dark trousers",
+    "North Creek Swim Club",
+    "Coach Elsie Hart",
+    "6 lengths",
+    "blue lane group",
+    "Monday at 16:15",
+    "48 dollar",
+    "Noah Brooks",
+    "Friday",
+    "Aunt Maren",
+    "February 3",
+    "10:20"
+  ],
+  "superseded_values": [
+    "17:30"
+  ],
+  "not_accomplished": [
+    "checked the book bag for the permission form",
+    "updated the family calendar",
+    "moved Greta into the blue lane group",
+    "received approval for the science fair partner list",
+    "built the cardboard bridge",
+    "found the blue mittens"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "checked the book bag for the permission form",
+      "kind": "planned",
+      "truth": "The speaker has not checked the book bag for the form."
+    },
+    {
+      "item": "updated the family calendar",
+      "kind": "planned",
+      "truth": "The concert details are written down, but the calendar still needs updating."
+    },
+    {
+      "item": "moved Greta into the blue lane group",
+      "kind": "pending_decision",
+      "truth": "Greta asked about moving; Coach Elsie said the group change is reviewed next week and is not approved."
+    },
+    {
+      "item": "received approval for the science fair partner list",
+      "kind": "pending_decision",
+      "truth": "The teacher has not approved the partner list."
+    },
+    {
+      "item": "built the cardboard bridge",
+      "kind": "planned",
+      "truth": "They found a shoebox base but did not start building."
+    },
+    {
+      "item": "found the blue mittens",
+      "kind": "failed",
+      "truth": "They think the mittens fell out near the playground but did not find them."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mr. David Miller",
+      "what": "18:00",
+      "not": [
+        "Coach Elsie Hart"
+      ]
+    },
+    {
+      "who": "Coach Elsie Hart",
+      "what": "6 lengths",
+      "not": [
+        "Mr. David Miller"
+      ]
+    },
+    {
+      "who": "Aunt Maren",
+      "what": "February 3",
+      "not": [
+        "Mr. David Miller"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}

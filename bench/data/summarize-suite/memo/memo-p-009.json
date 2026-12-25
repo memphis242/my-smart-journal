@@ -1,0 +1,51 @@
+{
+  "id": "memo-p-009",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "setting": "A horse handler dictates an investigation of a difficult rescue horse training session.",
+  "challenges": [],
+  "raw_transcript": "I want to work through what went wrong with Nura's training session on Saturday, October 17, because I keep landing on different explanations. Nura is our rescue mare, and we've been doing groundwork in the east paddock since late August. The goal for this month was to walk calmly through the blue gate and stand while I clipped the lead rope. We have managed that on four sessions. Saturday was the first time I tried it after the farrier visit.\n\nThe farrier, Luca Bianchi, came Friday at 2:00. Nura stood for the front feet, but pulled back when he lifted the right hind. He did not finish that hoof. He said the sole looked tender and recommended that I call the vet if she stayed uneven the next morning. I initially wrote that he trimmed all four feet, but he only finished three. The right hind still needs attention. She was walking evenly by Saturday morning, so I did not call the vet. That may have been too quick a conclusion, but I didn't see a limp.\n\nAt 9:15 on Saturday, I took her to the east paddock. I had a new lead rope, 12 feet long, and the old one was 10 feet. I thought I had brought the old one, but the blue tag on the new rope was obvious. The blue gate was open about 3 feet. I usually close it to about 18 inches for the exercise. I can't say that caused the problem, but it changed the approach. Nura walked up, stopped, and looked toward the feed shed. I asked her to come forward. She backed up twice, then swung her hindquarters toward me.\n\nI stepped out of the way and dropped the rope. I did not get kicked. She went through the open gate and walked to the water trough. I had left the trough valve running, and there was water on the ground by the post. The soil was slick. I had not noticed it before we started. I led her back after she drank, but she backed away from the gate again. I ended the session and put her in the smaller paddock. That was the right call, even though I was frustrated.\n\nI asked Sofia Conti, the barn manager, to watch the camera clip with me. The camera clock is 7 minutes fast, so the time stamp that reads 9:31 is really 9:24. Sofia noticed that Nura's right hind lands short in three frames, but the clip doesn't show a clear limp. She asked me not to use the clip as a diagnosis. I had thought she said the horse was lame, but she said she couldn't tell. She suggested we check her on firm ground before another gate session.\n\nThe trough leak is real. I shut the valve and found the gasket cracked. The repair kit cost 18 euros, and I bought it at the farm shop on Saturday afternoon. I haven't installed it. The trough is now off, and I filled the bucket by hand twice on Sunday. I texted the owner, Abdi Hassan, about getting a replacement gasket. He said he would check whether the repair kit fits the older valve, but he has not checked yet. I shouldn't treat my purchase as a repair.\n\nOn Sunday, I walked Nura on the gravel lane for 8 minutes. She was even on all four legs for the first pass. On the second pass she shortened the right hind step once, then walked normally. I stopped there. I did not try the gate. The gravel lane is flat, but not the same footing as the paddock. Sofia wants me to repeat the walk on Tuesday, October 20, and send her a short video. She did not say to resume training then. I need to confirm whether the farrier can return Wednesday or Thursday.\n\nI also reviewed the tack. The new rope has a stiff snap, and I may have been holding it too close to her cheek. I could hear it click when I shortened the lead. That is a possible contributor, not something we proved. I can use the old rope next time if it is clean. I found the old rope in the wash stall, and it is still damp. I hung it up to dry. I had planned to replace the gate latch last weekend, but I didn't do it; the latch still sticks unless I lift it.\n\nNext steps, then: keep Nura in the smaller paddock until we know more, check the gasket fit with Abdi, and get the farrier's opinion on the right hind. No more gate work until Sofia has seen the Tuesday walk and we have decided what the foot needs. I also need to clean the mud off the new rope. The session was not a disaster, but I don't want to explain it away as just a bad mood or a noisy snap. There are several things to check, and none of them is confirmed as the cause.\n",
+  "reference_summary": "Done: Nura's goal is calm passage through the blue gate and standing for a lead clip; she managed it on four sessions since late August. Luca Bianchi came Friday at 2:00 and finished three feet. On Saturday, October 17 at 9:15, the gate was open about 3 feet, and Nura backed away, swung her hindquarters, then walked to the trough. I ended the session and used the smaller paddock. Sofia Conti reviewed the camera clip, whose clock is 7 minutes fast; she could not diagnose lameness. The trough gasket was cracked. An 18 euro repair kit was bought Saturday, and the trough is off. On Sunday, Nura walked the flat gravel lane for 8 minutes, shortening the right hind step once on the second pass.\nOpen: The right hind still needs attention. Ask Abdi Hassan to confirm the repair kit fits the older valve; it has not been installed. Repeat the firm-ground walk Tuesday, October 20 and send Sofia Conti a short video, but do not resume gate training without a decision. Confirm whether Luca Bianchi can return Wednesday or Thursday. The old 10 feet rope is damp; the new rope is 12 feet and its snap may have contributed, unconfirmed. The gate latch still sticks and was not replaced. Keep Nura in the smaller paddock until the foot and training plan are reviewed.",
+  "key_facts": [
+    "Nura",
+    "blue gate",
+    "four sessions",
+    "late August",
+    "Luca Bianchi",
+    "Friday at 2:00",
+    "three feet",
+    "right hind",
+    "Saturday, October 17",
+    "9:15",
+    "3 feet",
+    "Sofia Conti",
+    "7 minutes",
+    "Abdi Hassan",
+    "18 euro",
+    "Sunday",
+    "8 minutes",
+    "Wednesday",
+    "Thursday",
+    "10 feet",
+    "12 feet",
+    "smaller paddock",
+    "flat"
+  ],
+  "superseded_values": [
+    "four feet"
+  ],
+  "not_accomplished": [
+    "installed the trough gasket"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "installed the trough gasket",
+      "kind": "planned",
+      "truth": "The repair kit was purchased, but it has not been installed."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

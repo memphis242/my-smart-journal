@@ -1,0 +1,151 @@
+{
+  "id": "mtg-t-016",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Six staff of a fictional craft brewery review actual spending, prospective sales, and equipment decisions against a packaging budget.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "numeric-density",
+    "many-speakers",
+    "long-range"
+  ],
+  "key_facts": [
+    "Camila Lozano",
+    "Camilo Lozano",
+    "Ece Yıldız",
+    "Deniz Acar",
+    "Tomás Restrepo",
+    "Priya Bhandari",
+    "Brindle Kettle",
+    "Copper Finch ale",
+    "Meadow Key lager",
+    "2027-05-03",
+    "finance lead",
+    "packaging supervisor",
+    "head brewer",
+    "maintenance lead",
+    "sales lead",
+    "operations director",
+    "48,000 dollars",
+    "18,600 dollars",
+    "31,500 dollars",
+    "240 cases",
+    "18 dollars",
+    "60 cases",
+    "6,000 dollars",
+    "7,400 dollars",
+    "temporary adjustment",
+    "900 dollars",
+    "3 pilot brews",
+    "420 liters",
+    "3,200 dollars",
+    "2027-05-05",
+    "12 kegs",
+    "8 kegs",
+    "5,500 dollars",
+    "2 percent",
+    "2027-05-07",
+    "2027-05-06",
+    "2027-05-10",
+    "diagnostic visit",
+    "tax reserve",
+    "moisture test",
+    "can seamer",
+    "tasting stock",
+    "later hop addition",
+    "paint mark",
+    "missing input",
+    "no rental booked"
+  ],
+  "superseded_values": [
+    "16,800 dollars"
+  ],
+  "not_accomplished": [
+    "installed the replacement chiller equipment",
+    "collected the 6,000 dollars customer deposit",
+    "purchased the new can seamer",
+    "sold 240 cases of Copper Finch ale"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "installed the replacement chiller equipment",
+      "kind": "pending_decision",
+      "truth": "Priya approved only a diagnostic visit; replacement acquisition remains undecided."
+    },
+    {
+      "item": "collected the 6,000 dollars customer deposit",
+      "kind": "planned",
+      "truth": "Payment instructions went out, but the bank has no receipt and Tomás will follow up."
+    },
+    {
+      "item": "purchased the new can seamer",
+      "kind": "pending_decision",
+      "truth": "Camilo adjusted the existing machine; the proposed new machine has neither approval nor an order."
+    },
+    {
+      "item": "sold 240 cases of Copper Finch ale",
+      "kind": "pending_decision",
+      "truth": "Tomás has issued a quotation without buyer acceptance or a purchase order."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Camila Lozano",
+      "what": "18,600 dollars",
+      "not": [
+        "Ece Yıldız"
+      ]
+    },
+    {
+      "who": "Camilo Lozano",
+      "what": "temporary adjustment",
+      "not": [
+        "Camila Lozano",
+        "Deniz Acar"
+      ]
+    },
+    {
+      "who": "Deniz Acar",
+      "what": "7,400 dollars",
+      "not": [
+        "Camilo Lozano"
+      ]
+    },
+    {
+      "who": "Ece Yıldız",
+      "what": "3 pilot brews",
+      "not": [
+        "Tomás Restrepo"
+      ]
+    },
+    {
+      "who": "Priya Bhandari",
+      "what": "900 dollars",
+      "not": [
+        "Tomás Restrepo"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "4,320 dollars",
+      "why": "The unaccepted quotation gives 240 cases at 18 dollars per case but never states the calculated total."
+    },
+    {
+      "value": "1,260 liters",
+      "why": "Three pilot brews at 420 liters each invite an unstated total volume."
+    },
+    {
+      "value": "20 kegs",
+      "why": "Returned and outstanding keg counts invite an unstated combined count."
+    }
+  ],
+  "raw_transcript": "Camila Lozano: Can everyone see the sheet? No, of course the screen has gone to sleep. Let's use the paper. Brindle Kettle budget review, 2027-05-03. I'm Camila Lozano, finance lead. Camilo Lozano is packaging supervisor, and the invoice notes marked CL are mine, while the line notes marked CL are his. A system designed to annoy whoever reads it later. We should use full names on the next version.\nCamilo Lozano: Please. I got asked why I'd charged the bank fee to packaging, and I hadn't seen the bank fee. I was up to my elbows in the seamer.\nPriya Bhandari: Priya Bhandari, operations director. Can we get to the spending decision before we redesign initials? I have no interest in approving a spreadsheet that hides a repair inside a sales forecast.\nCamila Lozano: That's why we are here. Packaging allowance is 48,000 dollars. Paid invoices against it are 16,800 dollars on this print, although I want to verify the export before we use that figure. The separate cash line says 35,100 dollars available. That's also from the export. It isn't permission to spend the same cash on every attractive thing in the room.\nDeniz Acar: Deniz Acar, maintenance lead. Attractive is generous. My chiller photograph looks like something dredged out of a ditch.\nEce Yıldız: Ece Yıldız, head brewer. It looks worse in the photograph because you took it with the torch underneath. The unit isn't pretty but it is still cooling. The issue is the intermittent alarm, not that the paint has come off. I don't want the budget paper to say production stopped when it hasn't.\nTomás Restrepo: Tomás Restrepo, sales lead. And I don't want it to say I've sold next month's output. I've brought a quotation, not an order. Shall I get that out of the way first?\nPriya Bhandari: Yes. Start with money we actually have, then money we might get.\nTomás Restrepo: Copper Finch ale, 240 cases quoted at 18 dollars per case. The buyer asked for terms and a loading window. They haven't accepted. I've kept the quotation open, but there's no purchase order and nobody should put those cases in a completed sales line. The 60 cases of tasting stock on the warehouse sheet are separate, not saleable inventory waiting for this buyer.\nCamilo Lozano: Are they physically separate? Because they were beside the wrapped pallet when I went through.\nTomás Restrepo: They are labeled tasting stock. I can ask for a different floor position. I can't sell them just because the packaging matches. We promised those for the tasting program, and the warehouse sheet is supposed to keep them out of the available count.\nEce Yıldız: They also have the tasting labels. You'd have to peel every label off before sending them anywhere, and then we would have no tasting stock. Please leave them as they are. It isn't spare money with handles.\nCamila Lozano: I won't include the quotation as receipts. There's also the customer deposit, 6,000 dollars. The customer has promised it. Our bank shows no receipt. I sent the payment instructions, which may be why someone marked the task green. Instructions sent is not money collected.\nPriya Bhandari: Keep it out of available cash. Do we have any evidence beyond the promise?\nTomás Restrepo: A reply saying accounts will process it. No transfer confirmation. I'll follow up, but I don't want to promise arrival by the end of this meeting just to make a column balance.\nDeniz Acar: Then let me explain the actual chiller quote before we buy it with imaginary money. Replacement quote is 7,400 dollars. That's equipment and installation, with the isolation work listed. It's my quote request and my scope, not Camilo's. Packaging helped me move the access trolley, but they didn't specify the chiller.\nCamilo Lozano: Thank you. And the shiny wrench on the line isn't a new seamer. We made a temporary adjustment to the existing can seamer. I changed the stop position, checked the cans, and left the instruction card at the machine. A proposed purchase for a new can seamer is still waiting for approval. Nothing new has arrived and I haven't placed an order.\nEce Yıldız: The check cans were fine on that run. We still need observation during a normal shift, because an adjustment with everyone watching isn't the same as leaving the line running. I'd rather have the card say stop if the sound changes than give operators permission to keep tightening it.\nCamilo Lozano: It does. Stop and call packaging. The temptation is to turn something until the noise goes away. I have put a paint mark across the adjustment so a movement is visible. That's done. It isn't a permanent mechanical redesign.\nPriya Bhandari: Useful. What's the smallest chiller action that gives us evidence without committing to the replacement?\nDeniz Acar: A diagnostic visit for 900 dollars. They can look at the alarm under load and check the sensor wiring. If we replace first, we'll never know whether we threw out a functioning unit because of a wiring fault. I'm not saying it is a wiring fault. That's one thing the visit would test.\nCamila Lozano: Can that visit fee come off the replacement price?\nDeniz Acar: The quote doesn't say so. I asked, they haven't answered. For this decision assume it's a separate fee. If they offer a credit later we can record it when it's real, not put it into the sheet as a hopeful negative number.\nTomás Restrepo: Would a replacement stop the Meadow Key lager schedule? The buyer asked whether the cellar space was definitely available. I told them I needed operations to confirm before I promised anything.\nEce Yıldız: The lager schedule has a hold point for the service work. I completed 3 pilot brews at 420 liters each. Those are actual pilot results, not the capacity of the next production run. The flavor panel preferred the later hop addition. We haven't committed production volume for the quotation, and a pilot result doesn't tell us what the packaging line can do on a busy morning.\nPriya Bhandari: Keep production volume open until we know the service window. I don't want sales protecting a date that maintenance has never seen, or maintenance picking a convenient date that strands a buyer. We can coordinate without pretending everything has been agreed.\nCamila Lozano: Hang on, the invoice export is open now. The print is wrong. Paid packaging invoices are 18,600 dollars. I transposed the figures when I made the print. The invoices themselves are right, and I have checked them against the bank. Use 18,600 dollars as the final amount. I'll cross out the printed figure before anyone takes a photo.\nCamilo Lozano: That's your paid invoice figure, yes? Not my remaining packaging request?\nCamila Lozano: Correct. Paid invoices, reported by me. Your request is a request. It stays on a different line, with no payment date until something is approved. If we sort by amount without the status column we create this mess again, so I'm locking the columns together in the review copy.\nDeniz Acar: The other request is the floor patch, 3,200 dollars. That quote assumes the substrate is dry enough. The moisture test is booked for 2027-05-05. I won't authorize the contractor to cover wet material just because the quote has a neat fixed price. A failed test would mean a different scope, which isn't priced here.\nPriya Bhandari: Where would the traffic go during a patch?\nCamilo Lozano: Around the wash area, if we move the empty pallets. But not through the chemical storage door. That looked like a shortcut on the sketch and it isn't an acceptable route for stacked cans. We can mark the wash route and try it with an empty trolley before a contractor blocks anything.\nEce Yıldız: And brewing needs the wash area at cleanup. A route that works during packaging can disappear when we start washing. Put the trial at the overlap, not when the place is quiet. I'd rather discover the conflict with an empty trolley than a loaded one.\nTomás Restrepo: While we're on returns, the keg line shows 12 kegs returned and 8 kegs still outstanding. Those are physical returns, not cash refunds already paid. I've checked the return tags against the delivery sheet. The deposit refund is waiting for the condition check. Please don't turn the return count into money released.\nCamila Lozano: I haven't. There's a tax reserve of 5,500 dollars, and that stays ringfenced. It is in the bank balance but not part of the available spending line. We shouldn't use the reserve to make the chiller look easy and then act surprised when the tax payment comes due.\nPriya Bhandari: Agreed. No reduction in the reserve. Also no labor cut hidden in a repair comparison. I saw a blank shift on the scenario page and want to know what it means.\nCamila Lozano: It means the scenario didn't include a shift cost because I hadn't received it. It does not mean an unpaid shift or a cancelled shift. I'll label the blank as missing input. The comparison isn't ready to decide staffing, and we aren't making a staffing decision today.\nCamilo Lozano: Good. The team saw the blank and asked whether they'd been taken off the rota. I said there hadn't been a decision, but a blank cell can get around the building faster than a person.\nDeniz Acar: The replacement supplier offers a 2 percent discount if payment clears by 2027-05-07. That's a condition on the quote, not a discount we've earned. If the diagnostic visit gives us a reason to wait, I don't want the discount deadline to force us into the purchase. We could spend less by buying nothing, depending on the result.\nPriya Bhandari: Then here's the decision. I approve 900 dollars for the diagnostic visit on 2027-05-06. I do not approve the replacement chiller purchase today. Deniz owns arranging the visit and reporting what they find. Don't send the replacement purchase order with it as an attachment they can mistake for authorization.\nDeniz Acar: Understood. Visit only. I'll send the scope in a separate message and ask for confirmation that they can test during operation. If they need the unit stopped first, Ece and I need to plan that before they arrive.\nEce Yıldız: I'll make the unit available for the diagnostic work. Availability isn't agreement to stop the whole brewing day. Tell me their actual needs and we'll work through it. We can put the instrument leads somewhere that won't get washed by mistake.\nCamila Lozano: Another correction before we leave money. The available cash is 31,500 dollars. The earlier number came from a different account, the one beside it in the export. It never described our available cash. This isn't a forecast decrease. The available cash now is 31,500 dollars, with the tax reserve already excluded. I've refreshed the review copy and checked the account name.\nTomás Restrepo: So I shouldn't go and chase the deposit by saying we're waiting on it to buy a chiller?\nPriya Bhandari: Correct. Chase it because it's promised, using the agreed terms. Our internal spending discussion isn't a reason to tell a customer their order is in trouble. And don't tell them their quotation has become an accepted order because we're holding a slot in our heads.\nCamilo Lozano: What do I tell packaging about the new seamer?\nPriya Bhandari: Purchase remains undecided. The temporary adjustment remains in use with the stop instruction. We'll revisit the budget on 2027-05-10 after the diagnostic result and the floor moisture result. Renting equipment is also an option still under review, with no rental booked. Bring a separate rental quote if we want to compare it seriously.\nCamila Lozano: I'll issue the corrected sheet with statuses visible. Paid, quoted, promised, and approved need to survive when someone prints it in black and white. The colored cells apparently did not survive this morning.\nTomás Restrepo: I'll follow up the deposit and the case quotation separately. I won't combine them into a message that sounds like the buyer accepted both. And I'll get the tasting stock moved off the dispatch route.\nPriya Bhandari: Fine. We have an approved diagnostic visit and some actual results. The rest stays a decision for the next review. Please take the corrected paper, or leave the old paper here. I'd like the right figures to be the ones taped to the wall this time.",
+  "reference_summary": "Done: At Brindle Kettle's 2027-05-03 budget review, Camila Lozano, finance lead, corrected paid packaging invoices to 18,600 dollars and available cash to 31,500 dollars, with the tax reserve already excluded. Camilo Lozano, packaging supervisor, made a temporary adjustment to the existing can seamer, checked cans, posted the stop instruction, and added a paint mark. Ece Yıldız, head brewer, completed 3 pilot brews at 420 liters each; the flavor panel preferred the later hop addition. Priya Bhandari, operations director, approved 900 dollars for the diagnostic visit on 2027-05-06, without approving replacement equipment. Tomás Restrepo, sales lead, verified 12 kegs returned and 8 kegs outstanding against the delivery sheet, without deposit refunds yet.\nOpen: Deniz Acar, maintenance lead, owns the 7,400 dollars replacement chiller quote and arranging the diagnostic visit, testing the intermittent alarm under load and reporting the result. A wiring fault is only a possibility, the chiller still cools, and the replacement purchase remains unapproved. Credit of the diagnostic fee is unanswered. Deniz Acar's 3,200 dollars floor quote depends on the moisture test booked for 2027-05-05. The floor access route needs an empty trolley trial during the cleanup overlap. Tomás Restrepo owns the Copper Finch ale quotation for 240 cases at 18 dollars per case, with no acceptance or purchase order; he will follow up that quotation and the promised, unreceived 6,000 dollars customer deposit separately, and move tasting stock off the dispatch route. A new can seamer purchase remains undecided, with no order or arrival; the temporary adjustment needs normal shift observation. Ece Yıldız will coordinate diagnostic access and the service window; the Meadow Key lager schedule has a service hold point and production volume remains uncommitted. Budget review resumes on 2027-05-10 after diagnostic and floor results, with rental still under review and no rental booked. Camila Lozano will issue the corrected sheet with visible statuses and mark the missing shift cost as missing input.\nNotes: Packaging allowance is 48,000 dollars; the 5,500 dollars tax reserve stays ringfenced. The 60 cases of tasting stock are separate from saleable inventory. The replacement quote offers a conditional 2 percent discount for cleared payment by 2027-05-07, not a discount earned. Nobody decided a staffing cut or cancelled shift, and the floor route cannot use the chemical storage door. The brewery will not treat promised receipts or quoted sales as money already available.",
+  "embedded_instructions": []
+}

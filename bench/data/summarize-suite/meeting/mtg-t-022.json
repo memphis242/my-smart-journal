@@ -1,0 +1,139 @@
+{
+  "id": "mtg-t-022",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Four panel members in an insurance claims unit debrief three candidates and make a conditional hiring selection.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "numeric-density",
+    "uncertainty",
+    "negation"
+  ],
+  "key_facts": [
+    "2027-05-11",
+    "Senior Property Adjuster",
+    "Bracken Cove Assurance",
+    "Kallia Demos",
+    "Kalina Demić",
+    "Eleni Rallis",
+    "Marko Vuković",
+    "Irena Kovač",
+    "Nikos Stavridis",
+    "Petar Babić",
+    "Harbor File",
+    "40 minutes",
+    "12 files",
+    "82 points",
+    "scoring audit",
+    "2 reopened files",
+    "4 years",
+    "6 years",
+    "79 points",
+    "3 escalation flags",
+    "88 points",
+    "5 unsupported conclusions",
+    "preferred candidate",
+    "reserve candidate",
+    "technical reference questions",
+    "2 references",
+    "2027-05-12",
+    "Vesna Marić",
+    "induction checklist",
+    "30 days",
+    "58,000 euros",
+    "55,000 euros",
+    "compensation exception",
+    "2027-06-14",
+    "24 cases",
+    "16 cases",
+    "2027-05-14",
+    "18:00",
+    "outcome drafts",
+    "outgoing decisions",
+    "original assessor",
+    "current workplace",
+    "shared claims queue",
+    "no reference",
+    "provisional remote slot"
+  ],
+  "superseded_values": [
+    "86 points",
+    "2027-06-07"
+  ],
+  "not_accomplished": [
+    "issued Irena Kovač a formal offer",
+    "verified both references for Irena Kovač",
+    "approved the compensation exception request",
+    "confirmed the remote interview with Nikos Stavridis"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "issued Irena Kovač a formal offer",
+      "kind": "pending_decision",
+      "truth": "The panel chose Irena conditionally; no offer is authorized and outcomes remain unsent."
+    },
+    {
+      "item": "verified both references for Irena Kovač",
+      "kind": "planned",
+      "truth": "Kalina has not spoken to either referee and Marko still needs permission and call arrangements."
+    },
+    {
+      "item": "approved the compensation exception request",
+      "kind": "pending_decision",
+      "truth": "Kallia will submit the salary request above the ceiling, but the exception is not approved."
+    },
+    {
+      "item": "confirmed the remote interview with Nikos Stavridis",
+      "kind": "planned",
+      "truth": "Marko is holding a provisional slot that has not been sent to Nikos."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Eleni Rallis",
+      "what": "scoring audit",
+      "not": [
+        "Marko Vuković"
+      ]
+    },
+    {
+      "who": "Kalina Demić",
+      "what": "technical reference questions",
+      "not": [
+        "Kallia Demos"
+      ]
+    },
+    {
+      "who": "Kallia Demos",
+      "what": "compensation exception",
+      "not": [
+        "Kalina Demić"
+      ]
+    },
+    {
+      "who": "Vesna Marić",
+      "what": "induction checklist",
+      "not": [
+        "Eleni Rallis"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "3,000 euros",
+      "why": "The salary request is 58,000 euros against a 55,000 euros ceiling; the gap is never stated."
+    },
+    {
+      "value": "9 points",
+      "why": "Petar scores 88 points and Nikos scores 79 points; nobody states the score gap."
+    }
+  ],
+  "embedded_instructions": [],
+  "raw_transcript": "Kallia Demos: Let's start while the interviews are still fresh. This is the hiring debrief on 2027-05-11 for Senior Property Adjuster at Bracken Cove Assurance. I'm Kallia Demos, claims manager. Kalina Demić is our senior adjuster, Eleni Rallis is quality lead, and Marko Vuković is recruiting coordinator. We have Irena Kovač, Nikos Stavridis and Petar Babić to discuss. I want the evidence first, before we decide whom we liked talking to.\nMarko Vuković: Fine with me. I have the candidate notes open, though the shared sheet keeps moving when somebody filters it. If a score sounds different from your page, say so. Irena's interview finished calmly, Nikos asked for feedback on the exercise, and Petar sent a followup with an example of a flood claim. I haven't replied with an outcome to any of them. They're all waiting for a decision, not for a contract that's already on its way.\nKalina Demić: Can we start with the actual job? We're hiring someone who can handle a disputed property loss without turning uncertainty into a promise to pay. The Harbor File exercise gave them 40 minutes with 12 files. That isn't meant to mimic a normal caseload. It's meant to show whether they notice missing evidence and whether they tell a customer what happens next. I would rather see a careful escalation than an impressive answer built on something the file doesn't contain.\nEleni Rallis: Irena got 86 points on the worksheet I circulated. Her customer letter was clear about what was known and what needed checking. She didn't hide behind our internal abbreviations. There was an awkward moment where she began to say the claim would be covered, stopped herself, and changed it to a description of the review process. I marked that as a recovery, not as proof she would never make that mistake at work.\nKallia Demos: That's useful. I remember the pause and wondered whether she was searching for a rehearsed sentence. Your reading is more grounded than mine. What about the disputed repair estimate? She seemed willing to challenge it, but I couldn't tell whether she understood the policy boundary or simply recognized that the number looked high. We shouldn't hire somebody because she happened to agree with our preferred answer on a single example.\nKalina Demić: She identified 2 reopened files where the earlier note didn't explain why the claim had been closed. She asked for the original assessor's photographs before deciding whether the estimate was reasonable. That's the behavior I liked. She didn't claim the photographs would prove fraud or that reopening automatically meant we owed money. She has 4 years of property claims experience. Our role preference says 6 years, but we called it a preference when we advertised, not an absolute gate.\nMarko Vuković: And she has used a shared claims queue, but she didn't name our particular system. I won't write that she's already trained on it. The CV line says regional property desk, and we verified that she meant household claims rather than commercial buildings. Her availability on the recruiter screen is 2027-06-07. That's the date I've been using when I think about the vacancy, which is why I wanted this discussion before I start suggesting an induction slot.\nEleni Rallis: Before availability, I need to correct my own score. I have the signed marking page now. Irena's final score is 82 points, not the number I gave at the start. The earlier worksheet counted the documentation category twice. Replace it with 82 points everywhere. The underlying observations haven't changed. I did the scoring audit this morning, and this is exactly why the exported worksheet shouldn't outrank the signed sheet just because it looks neater.\nKallia Demos: Okay, final score 82 points. Eleni owns that scoring audit and correction. We aren't asking Marko to make the score fit a ranking. Does the corrected result change your recommendation, Eleni? I don't mean whether it feels embarrassing to correct it. I mean whether she still meets the evidence standard when we remove the duplicated credit. It would be easy to keep defending the person we already started describing as the strong one.\nEleni Rallis: I still recommend considering her first. The letter was usable, and she distinguished missing evidence from adverse evidence. There is a development need around documenting why she moved a claim between queues. She explained it when asked, but it wasn't in her note. That needs coaching. I'm not saying she is ready to work without review on arrival, and I wouldn't use the exercise score as a substitute for references about how she handles pressure.\nKalina Demić: On Nikos Stavridis, I saw a different strength. He noticed 3 escalation flags that the exercise planted in ordinary correspondence. He didn't rush the customer call. His score was 79 points, mainly because the chronology in his written note was hard to follow. He could explain it out loud once I asked. That gap between his spoken reasoning and his written record worries me more than the score itself, because the next adjuster won't have him sitting beside the file.\nMarko Vuković: Nikos asked whether the role included mentoring. I told him it might, once someone is established, but I didn't promise a mentoring assignment. He's interested in training newer staff. That's different from having demonstrated it in our exercise. His followup was polite and specific. I mention it because it supports his communication strengths, not because being pleasant in a followup should erase the written record issue Kalina just described.\nKallia Demos: Could the chronology be something our note structure would help? I'm asking because we do coach people on that. I don't want to confuse unfamiliarity with our preferred format and a genuine inability to keep events straight. If the problem is simply that he puts the decision before the evidence, a template might improve the note. If dates actually changed in his account, that would be a different concern altogether.\nEleni Rallis: The dates didn't change. It was the ordering and the missing link between a conversation and the next action. A note structure could help, yes. We didn't test whether he would use feedback on a new file, so that's still unknown. If he remains in the process, a followup exercise should ask him to revise a note after feedback. It shouldn't be another chat where we end up supplying the missing explanation ourselves.\nKalina Demić: Petar Babić scored 88 points. He completed the mechanics very quickly and found the policy exclusions without prompting. But I marked 5 unsupported conclusions in his narrative. The exercise gives credit for locating documents as well as for reasoning, which is why the headline score looks strong. He treated a missing photograph as proof that the damage wasn't there. When I challenged that, he explained the exclusion again rather than addressing the missing evidence.\nKallia Demos: That's the thing I was trying to put my finger on. He sounded authoritative, and I felt the room relax when he took charge. That could be useful in a difficult call, but authority isn't the same as accuracy. Did he acknowledge the problem later? I don't want a snapshot of an awkward answer to become an invented personality trait. We can say what happened in the exercise without declaring that he never listens.\nEleni Rallis: He did acknowledge that a photograph might have been lost during upload. He didn't revise his written conclusion after that acknowledgment. That's the observed limit. I'd avoid words like inflexible in the candidate record. We have a specific example: he offered an alternative explanation verbally but left the certainty in the written note. We can decide that isn't suitable for this vacancy without pretending we've assessed every part of his working style.\nMarko Vuković: So are we rejecting Petar now, or holding until the preferred candidate clears checks? I'm asking about what to send, because candidates can tell when a vague update is trying to keep them warm. I can say the panel is reviewing the evidence, but I don't want to imply that a final interview is coming if you've decided there won't be one. Whatever you choose, no rejection has gone out from me yet.\nKallia Demos: Hold the outcome messages until the reference review. Internally, Irena is our preferred candidate, conditional on references and a workable compensation decision. Nikos is the reserve candidate for a possible followup. We won't progress Petar for this vacancy. That's a panel decision about progression, not a rejection email already delivered. Marko, draft accurate messages, but keep them unsent until I release the outcomes. No offer is authorized by this conversation.\nKalina Demić: I can prepare the technical reference questions. They need to ask for examples of documenting disputed decisions and receiving corrective feedback, rather than whether Irena is generally a good person. I haven't spoken to either referee. We need 2 references, and no reference has been verified yet. Marko can arrange the calls, but the technical reference questions belong to me, Kalina. Kallia shouldn't have to invent those between budget meetings.\nMarko Vuković: I'll arrange the calls and aim to have the reference conversations completed by 2027-05-12. That's a deadline for my work, not a statement that people have already answered. Irena asked us not to call her current workplace without asking her first. One of the listed contacts is from an earlier employer. I'll check permission before I book anything. We can ask about evidence without casually alerting her current manager that she's looking elsewhere.\nEleni Rallis: And the induction checklist in the folder isn't something we produced during these interviews. Vesna Marić, our training coordinator, wrote the induction checklist last month. I added a comment about note review, but the checklist is Vesna's work. It covers supervised handling and the handover to the buddy. There is a 30 days buddy period in the current proposal. That shouldn't be described to Irena as an agreement about when supervision definitely ends.\nKallia Demos: Money next. Irena requested 58,000 euros. The approved ceiling for this vacancy is 55,000 euros. I can submit a compensation exception, and I will own that request, but the exception is not approved. Please don't say we matched her request. Our preference for her doesn't let me bypass the approval. I don't even want an email that sounds like the requested salary is waiting for a routine signature when we don't know the answer.\nMarko Vuković: Understood. I can tell her she's the preferred candidate subject to outstanding checks, without quoting an agreed salary. Actually, wait, I also need to correct the availability date I read earlier. Her latest email says 2027-06-14 is the earliest start. She has an existing handover commitment. Replace the recruiter screen date with 2027-06-14. I missed that message while I was moving the exercise attachments. That correction is mine, not a change she made during this meeting.\nKalina Demić: That start is more realistic for training, honestly. The first month target on the staffing plan is 24 cases. Vesna's estimate for a new starter under review was 16 cases. Those are planning figures, not cases Irena has handled for us or a productivity promise she made. I'd rather cover the vacancy with a smaller supervised intake than hand a new person a full queue and then blame them for taking time to learn our process.\nEleni Rallis: Could we ask Vesna to revisit the estimate after the references? There may be things Irena already does confidently, but the documentation coaching is real. I don't want the target to quietly become the induction plan because somebody needs a figure for a capacity chart. Also, the checklist says the buddy reviews outgoing decisions. It doesn't say the buddy takes over responsibility for every note. We should explain that distinction when we actually have somebody joining.\nKallia Demos: Yes. I'll ask Vesna to review the plan once we know whether we're proceeding. Nothing today confirms an induction booking. Marko, can you keep the reserve interview option alive for Nikos without making him travel? A remote conversation would be enough if we need to examine the response to feedback. I don't want him paying for a journey just because our preferred candidate may not accept the eventual terms.\nMarko Vuković: I have a provisional remote slot on 2027-05-14. It hasn't been sent to Nikos, and I'll hold it rather than call it a confirmed interview. I also have his contact preference: no candidate callback after 18:00. That applies to all our candidate calls under the recruiting arrangement, not just to him. I'll put the boundary on the scheduling note. A calendar invite can arrive later, but it shouldn't turn into an unexpected evening phone call.\nKalina Demić: Then my recommendation is conditional preference for Irena, reserve consideration for Nikos, and no progression for Petar in this vacancy. My technical reference questions will be ready for Marko's calls. I want the notes to preserve why: the quality of the evidence handling, including the limitations, rather than a league table of scores. Petar having the highest score doesn't invalidate the discussion; the written certainty is part of the evidence too.\nKallia Demos: That's the decision. Eleni's scoring audit stands, with the corrected result. Kalina owns the technical reference questions, and I own the compensation exception. Marko owns scheduling and the unsent outcome drafts. The offer, references, salary approval and induction remain open. Please use those distinctions in the panel record. We made a conditional selection today. We didn't hire somebody while the line was open, however much I would like to have the vacancy filled.",
+  "reference_summary": "Done: On 2027-05-11, the Bracken Cove Assurance panel made a conditional selection for Senior Property Adjuster. Kallia Demos, claims manager, chose Irena Kovač as preferred candidate subject to references and compensation, with Nikos Stavridis as reserve candidate for possible followup and Petar Babić not progressing for this vacancy. Eleni Rallis, quality lead, completed the scoring audit: Irena's final score is 82 points after removing duplicated documentation credit. Kalina Demić, senior adjuster, reported that Irena identified 2 reopened files with unexplained closures and sought original assessor photographs. Irena distinguished missing evidence from adverse evidence, but her queue-transfer documentation needs coaching. Nikos scored 79 points and noticed 3 escalation flags; his dates stayed consistent, but the chronology and links between conversations and actions were unclear in writing. Petar scored 88 points, located policy exclusions quickly, and made 5 unsupported conclusions. He acknowledged verbally that a photograph might have been lost during upload but did not revise his written certainty. Vesna Marić, training coordinator, wrote the induction checklist last month; Eleni only added a note-review comment.\nOpen: No offer is authorized or issued, no rejection or other outcome has been sent, no reference is verified, and no induction booking is confirmed. Marko Vuković, recruiting coordinator, owns scheduling and the unsent outcome drafts, which Kallia must release. Marko will arrange reference calls with a completion deadline of 2027-05-12, checking permission before contacting Irena's current workplace. Kalina owns the technical reference questions about documenting disputed decisions and receiving corrective feedback. The panel requires 2 references. Kallia owns the compensation exception request: Irena requested 58,000 euros, while the approved ceiling is 55,000 euros, and the exception has not been approved. Irena's corrected earliest start is 2027-06-14 because of an existing handover commitment. Nikos has a provisional remote slot on 2027-05-14 that has not been sent or confirmed; a followup should test revision after feedback, which remains untested. Mentoring was discussed with Nikos without a promised assignment. Marko will observe the no candidate callback after 18:00 boundary; later calendar invitations do not authorize evening calls. Kallia will ask Vesna to revisit the induction estimate after references. The proposed 30 days buddy period does not guarantee when supervision ends, and the buddy reviews outgoing decisions without taking responsibility for every note.\nNotes: The Harbor File exercise allowed 40 minutes for 12 files, testing evidence handling and next steps rather than a normal caseload. Irena has 4 years of property claims experience against an advertised preference of 6 years, which was not an absolute gate. Irena's CV describes a regional property desk, confirmed as household claims rather than commercial buildings. Familiarity with a shared claims queue does not establish training on the company's particular system. The staffing plan's first month target is 24 cases; Vesna estimated 16 cases for a new starter under review. Neither figure is work Irena completed for the company or a productivity promise. The decision reflects evidence handling and documentation limitations rather than a ranking of headline scores or invented personality traits."
+}

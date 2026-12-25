@@ -1,0 +1,65 @@
+{
+  "id": "vn-p-029",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A homebrewer dictates an end-of-day recap after transferring a new batch to a fermenter.",
+  "challenges": [
+    "status",
+    "attribution",
+    "units"
+  ],
+  "raw_transcript": "Kitchen is finally clean. End-of-day note for Copper Finch, the homebrew batch. I got 18 liters into the fermenter and took an original gravity reading of 1.048 before adding the yeast. I wrote it on the bucket label as well as in the notebook. Last time the notebook stayed dry but the label became completely unreadable, so this one is above the handle.\n\nTemperature was 19 degrees when I added 8 grams of yeast. The lid is on and the airlock is fitted. I cleaned and sanitized the transfer hose before using it, then washed the pot and put it away after everything had cooled. Olli Saarinen, my neighbor, lent me his scale because mine kept switching off. I've wiped his down and left it by the door to return tomorrow.\n\nMaarika Tamm, from the brewing club, advised leaving the lid closed instead of opening it to check for bubbles. I'll follow that. I can see the airlock without disturbing anything. The bucket is in the cupboard away from the radiator, with a tray underneath in case it gets enthusiastic.\n\nEleni Vardaki, my friend, proposed a tasting on 2027-04-24. I haven't agreed to that date. We'll see how the batch develops before inviting anyone. There's no bottling date yet either, and nothing has been bottled. I stacked the clean bottles on the shelf, that's all. Used 2 liters of rinse water on the garden after checking there was no cleaner in it. The floor is dry, the tap is off, and I am having water now. Enough fussing over a bucket for today.",
+  "reference_summary": "Done: For Copper Finch I transferred 18 liters to the fermenter and recorded original gravity of 1.048 before adding yeast, on both the bucket label and notebook. Temperature was 19 degrees when I added 8 grams of yeast. The lid and airlock are fitted; I cleaned and sanitized the transfer hose before use, washed the pot after cooling, and stacked clean bottles. Olli Saarinen, my neighbor, lent a scale because mine switched off; I wiped his and left it by the door. I used 2 liters of rinse water with no cleaner on the garden; the floor is dry and tap off.\nOpen: Return the scale tomorrow. Eleni Vardaki, my friend, proposed a tasting on 2027-04-24, but I have not agreed; we will wait for the batch to develop. There is no bottling date and nothing is bottled.\nNotes: Maarika Tamm, from the brewing club, advised keeping the lid closed, which I will follow. The bucket is in a cupboard away from the radiator with a tray beneath.",
+  "key_facts": [
+    "Copper Finch",
+    "18 liters",
+    "original gravity",
+    "1.048",
+    "19 degrees",
+    "8 grams",
+    "yeast",
+    "airlock",
+    "transfer hose",
+    "Olli Saarinen",
+    "neighbor",
+    "scale",
+    "Maarika Tamm",
+    "brewing club",
+    "lid closed",
+    "Eleni Vardaki",
+    "friend",
+    "2027-04-24",
+    "2 liters",
+    "rinse water"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "bottled the Copper Finch batch",
+    "confirmed the tasting with Eleni Vardaki"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "bottled the Copper Finch batch",
+      "kind": "pending_decision",
+      "truth": "Only clean bottles have been stacked; the batch remains in its fermenter and there is no bottling date yet."
+    },
+    {
+      "item": "confirmed the tasting with Eleni Vardaki",
+      "kind": "pending_decision",
+      "truth": "Eleni proposed a date, but the speaker has not agreed and will wait to see how the batch develops."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Maarika Tamm",
+      "what": "lid closed",
+      "not": [
+        "Olli Saarinen",
+        "Eleni Vardaki"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

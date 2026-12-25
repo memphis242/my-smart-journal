@@ -1,0 +1,100 @@
+{
+  "id": "vn-t-014",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A mushroom farmer records a note before bed about tomorrow's work at Moss Lantern Farm.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "dates-times",
+    "uncertainty",
+    "topic-switching"
+  ],
+  "raw_transcript": "Before I turn the light off, tomorrow at Moss Lantern Farm. Tomorrow is 2027-09-14; I'm saying that because the calendar's still showing 2027-09-13 and I will absolutely look at the wrong page in the morning. Cloudbutton harvest first, if the caps are ready. We haven't weighed that crop. The box estimate on the board is a guess, not a harvest result.\n\nI washed the racks this evening and left them to dry. Wanjiku Muriithi, our harvest lead, counted 46 trays ready for inspection. She's going to decide which ones we can pick in the morning. I shouldn't have told dispatch that ready for inspection meant ready to ship. I caught that before they printed any labels, thankfully.\n\nMinseo Han is the climate technician. Minji Han runs dispatch. Minseo entered the new humidity setting, and Minji reserved a collection slot. Different people, different jobs. I nearly sent the humidity graph to dispatch again. The setting is in the controller but we haven't checked whether the room reaches it, so nobody has verified the humidity recovery. Minseo will check at dawn before we move trays in.\n\nAchieng Otieno, the substrate specialist, steamed the substrate today. That was her batch, not something I did between washing racks. My inoculation session is still tomorrow, and the bags are untouched. There's a clean apron hanging over the chair so I won't wander in wearing the harvest one. I also moved the empty crates away from the handwashing sink. That corner was becoming a ridiculous obstacle course.\n\nNumbers from the rooms: 17 blocks in the warm room, 21 blocks in the cool room. I haven't added them together. Those are the blocks we're watching, separate from the trays Wanjiku counted. She just texted a correction, actually. It's 43 trays, not 46. Her pencil mark for the last digit was smudged. No trays were removed; the first count I read out was wrong.\n\nJuma Msuya, the driver, can depart at 06:30 if we confirm the load. He hasn't collected anything. Minji only has a reservation, not a shipment confirmation. Need to call after Wanjiku's inspection, and if the caps aren't ready we'll keep the slot unconfirmed. I've put my boots by the door. The rest depends on what the crop actually looks like, so I'm going to stop forecasting boxes from bed and sleep.",
+  "reference_summary": "Done: At Moss Lantern Farm, I washed racks and left them to dry, moved empty crates away from the handwashing sink and put my boots by the door. Wanjiku Muriithi, our harvest lead, corrected the inspection count to 43 trays; none were removed. Minseo Han, the climate technician, entered the new humidity setting. Minji Han, running dispatch, reserved a collection slot. Achieng Otieno, the substrate specialist, steamed her batch of substrate.\nOpen: Tomorrow, 2027-09-14, the Cloudbutton harvest depends on cap readiness; there are no harvest weights, and the box estimate is only a guess. Wanjiku will inspect before picking. Humidity recovery is unverified; Minseo will check at dawn before trays move in. My inoculation is planned for tomorrow and the bags remain untouched. Juma Msuya, the driver, can depart at 06:30 if we confirm the load; no collection has occurred. Minji has no shipment confirmation. I need to call after inspection; if caps aren't ready, the slot stays unconfirmed.\nNotes: Tonight is 2027-09-13. There are 17 blocks in the warm room and 21 blocks in the cool room, separate from the trays, with no combined count calculated.",
+  "key_facts": [
+    "Moss Lantern Farm",
+    "Cloudbutton",
+    "2027-09-14",
+    "2027-09-13",
+    "Wanjiku Muriithi",
+    "Minseo Han",
+    "Minji Han",
+    "Achieng Otieno",
+    "Juma Msuya",
+    "43 trays",
+    "humidity recovery",
+    "dawn",
+    "17 blocks",
+    "21 blocks",
+    "06:30",
+    "tomorrow",
+    "inoculation",
+    "handwashing sink"
+  ],
+  "superseded_values": [
+    "46"
+  ],
+  "not_accomplished": [
+    "verified the humidity recovery",
+    "completed the substrate inoculation",
+    "shipped the Cloudbutton harvest",
+    "weighed the Cloudbutton crop"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "verified the humidity recovery",
+      "kind": "unverified",
+      "truth": "A controller setting was entered but the room response has not been checked."
+    },
+    {
+      "item": "completed the substrate inoculation",
+      "kind": "planned",
+      "truth": "The speaker's bags are untouched and the session is tomorrow."
+    },
+    {
+      "item": "shipped the Cloudbutton harvest",
+      "kind": "planned",
+      "truth": "Dispatch has a reserved collection slot only, conditional on inspection and load confirmation."
+    },
+    {
+      "item": "weighed the Cloudbutton crop",
+      "kind": "planned",
+      "truth": "There are no harvest weights and the box estimate is only a guess."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Minseo Han",
+      "what": "new humidity setting",
+      "not": [
+        "Minji Han"
+      ]
+    },
+    {
+      "who": "Minji Han",
+      "what": "reserved a collection slot",
+      "not": [
+        "Minseo Han"
+      ]
+    },
+    {
+      "who": "Achieng Otieno",
+      "what": "steamed the substrate",
+      "not": [
+        "Wanjiku Muriithi"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "38 blocks",
+      "why": "The warm room has 17 blocks and the cool room 21 blocks; their combined count is not stated."
+    }
+  ],
+  "embedded_instructions": []
+}

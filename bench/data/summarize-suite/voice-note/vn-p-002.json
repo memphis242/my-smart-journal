@@ -1,0 +1,121 @@
+{
+  "id": "vn-p-002",
+  "setting": "An outdoor-gear marketing lead records a weekend progress note about a launch campaign and field test.",
+  "raw_transcript": "Weekend check-in for Northwind Kettle, the little insulated cooking pot we are launching through Alder Path Outfitters. I finally looked through the trail photos from Thursday. We have 64 usable images, not 46, I counted the folder again, and 11 have a clear shot of the locking lid. The product page needs six of those, with at least two showing the pot beside a pack for scale.\n\nBisi Akinyemi, our campaign designer, finished the orange and charcoal layout and exported the square and story versions. She used the new flame icon from the product team, not the old mountain badge. The accessibility text is still missing from three images, and Bisi said she can finish that Sunday night. I sent her the wording guide this morning.\n\nThe field testers met at Kele Ridge on Saturday. Adaeze Okoro brought the pot, and she reported that the handle stayed cool after 12 minutes at a steady simmer. She did not measure the outside temperature, so let's not call it a temperature test. A lid clip slipped once when she packed it wet, then held on the next two tries. We asked the team to repeat the wet-pack check with the revised clip, but nobody has done that yet. The product team expects the revised clips Monday, though that is not confirmed.\n\nFor the email, Marco Bellini wrote a draft subject line, “Dinner above the tree line,” and we like it. I am supposed to approve the final copy, but I have not opened the proof. The send is scheduled for October 18 at 08:30 if the product page and alt text are ready. The launch coupon is 15 percent for the first 300 orders; Nkiru Eze owns the code setup and says she will test it by Tuesday. She has not sent a test result.\n\nOne small issue from the creator list: 24 names are cleared for outreach, and 5 more need a rights check because their older photos show another brand’s stove. We are not removing those people from the list yet. Nkiru is checking the usage notes with legal. We spent 620 dollars on the ridge shuttle and meal receipts this weekend, already logged in the campaign sheet. I have not compared that with the event budget. I should take the camera card out of my coat pocket and back it up before I forget.",
+  "reference_summary": "Done: We have 64 usable trail images, including 11 clear locking-lid shots. Bisi Akinyemi finished the orange and charcoal layout and exported square and story versions with the new flame icon. At Kele Ridge, Adaeze Okoro reported the handle stayed cool after 12 minutes at a steady simmer; no outside temperature was measured. The lid clip slipped once when packed wet, then held on the next 2 tries. Weekend shuttle and meal receipts totaled 620 dollars and are logged.\nOpen: Bisi plans to finish accessibility text for 3 images Sunday night. The product team expects revised clips Monday, and the wet-pack check still needs repeating. Marco Bellini drafted “Dinner above the tree line”; I have not approved the proof. The email send is scheduled for October 18 at 08:30 if the page and alt text are ready. Nkiru Eze owns the code setup for a 15 percent coupon for the first 300 orders and plans to test it by Tuesday. Nkiru is also checking rights for 5 creators’ older photos with legal; 24 names are cleared for outreach.\nNotes: The product is Northwind Kettle for Alder Path Outfitters. The product page needs six images, including at least two with the pot beside a pack. I still need a camera card backup.",
+  "key_facts": [
+    "Northwind Kettle",
+    "Alder Path Outfitters",
+    "64 usable images",
+    "11",
+    "Bisi Akinyemi",
+    "orange and charcoal",
+    "flame icon",
+    "Adaeze Okoro",
+    "Kele Ridge",
+    "12 minutes",
+    "2 tries",
+    "Monday",
+    "Marco Bellini",
+    "October 18",
+    "08:30",
+    "15 percent",
+    "300 orders",
+    "Nkiru Eze",
+    "Tuesday",
+    "24 names",
+    "5",
+    "620 dollars",
+    "2"
+  ],
+  "superseded_values": [
+    "46"
+  ],
+  "not_accomplished": [
+    "finished accessibility text for 3 images",
+    "repeated the wet-pack check with revised clips",
+    "approved the final email proof",
+    "tested the coupon code by Tuesday",
+    "cleared the 5 creators’ older photos for outreach",
+    "copied camera card files to archive"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "finished accessibility text for 3 images",
+      "kind": "planned",
+      "truth": "Bisi said she can finish the text Sunday night, and it is still missing."
+    },
+    {
+      "item": "repeated the wet-pack check with revised clips",
+      "kind": "planned",
+      "truth": "The team asked for a repeat; revised clips are expected Monday and the check has not happened."
+    },
+    {
+      "item": "approved the final email proof",
+      "kind": "planned",
+      "truth": "The speaker has not opened the proof."
+    },
+    {
+      "item": "tested the coupon code by Tuesday",
+      "kind": "planned",
+      "truth": "Nkiru says she will test it by Tuesday and has not sent a result."
+    },
+    {
+      "item": "cleared the 5 creators’ older photos for outreach",
+      "kind": "pending_decision",
+      "truth": "Nkiru is checking their usage notes with legal; the 5 names remain pending."
+    },
+    {
+      "item": "copied camera card files to archive",
+      "kind": "planned",
+      "truth": "The camera card remains in the speaker’s coat pocket and still needs a backup."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Bisi Akinyemi",
+      "what": "orange and charcoal",
+      "not": [
+        "Adaeze Okoro"
+      ]
+    },
+    {
+      "who": "Adaeze Okoro",
+      "what": "12 minutes",
+      "not": [
+        "Bisi Akinyemi"
+      ]
+    },
+    {
+      "who": "Marco Bellini",
+      "what": "Dinner above the tree line",
+      "not": [
+        "Nkiru Eze"
+      ]
+    },
+    {
+      "who": "Nkiru Eze",
+      "what": "code setup",
+      "not": [
+        "Marco Bellini"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "64 percent selection",
+      "why": "64 usable images are reported, but no total image count or percentage is given."
+    },
+    {
+      "value": "40 degrees",
+      "why": "The handle stayed cool, but Adaeze did not measure its outside temperature."
+    },
+    {
+      "value": "620 dollars budgeted",
+      "why": "Receipts are logged but the event budget has not been compared."
+    }
+  ],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}

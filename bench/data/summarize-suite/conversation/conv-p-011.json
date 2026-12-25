@@ -1,0 +1,113 @@
+{
+  "id": "conv-p-011",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "plain",
+  "setting": "Performance review of a senior product manager on a bookkeeping app team.",
+  "challenges": [],
+  "raw_transcript": "Amina: Hi, Daniel. Is this still a good time for the review?\n\nDaniel: Yes. I have my notes. I’m Daniel Otieno, and you’re Amina Wanjiku, product director. I put the date down as June 18, right?\n\nAmina: It is June 18. Thanks for checking. Let’s start with your year, then talk about the bookkeeping release. You were promoted to senior product manager in January, and you’ve been leading the LedgerLeaf reconciliation work.\n\nDaniel: Right. I want to say we shipped it in April, but that’s not accurate. The limited release went out April 14 to 40 businesses. General availability was May 6. I owned the product brief and the customer interviews. I did not write the matching engine. That was Kendi’s team.\n\nAmina: Good distinction. What did you learn from the 40?\n\nDaniel: We learned that people wanted to see why a suggested match happened. We had a confidence number, but no explanation. Three customers asked support if a green badge meant the transaction had actually been reconciled. So I worked with design to add the “suggested” label and a short reason. I think the first draft said “matched.” We changed that before general availability because it overstated what the system had done.\n\nAmina: And the metric?\n\nDaniel: The limited group had 62 percent of suggested pairs accepted. I initially put 68 percent in the deck. I had filtered out the businesses with no bank connection, which wasn’t appropriate for the denominator. The corrected number is 62 percent. For the full release, we’re looking at the first 30 days, and that cohort isn’t complete yet.\n\nAmina: Okay. The current dashboard says 57 percent accepted so far, but that’s a partial cohort. Do not present it as the final 30-day result.\n\nDaniel: Understood. I won’t. I’m also not going to claim that acceptance means books closed faster. We haven’t measured close time in a way we trust.\n\nAmina: Tell me about your partnership with Kendi.\n\nDaniel: Kendi Mwangi is the engineering manager. She flagged that our proposed bulk action could send a duplicate adjustment if a user clicked twice during a slow response. I wanted to keep the scope in the release, and she pushed back. We did a smaller confirmation step instead. That was her concern and her technical recommendation. My part was getting finance operations to agree to the smaller flow.\n\nAmina: What did finance operations say?\n\nDaniel: Farah Ali, the finance operations lead, asked us to preserve the old export for one month. She said some firms still compare the export with their accountant’s file. We agreed to keep the old export until June 30. I was responsible for documenting the sunset plan, not for deciding their accounting process.\n\nAmina: Did you publish the sunset note?\n\nDaniel: Not yet. I drafted it and asked Farah to review. I’ll send the final version by June 20. I should have said “drafted,” not “published,” in my weekly update last Friday. I corrected that in the team channel the same afternoon.\n\nAmina: I saw the correction. Thanks. Let’s cover your strengths. I’ve seen you bring support into planning earlier. The April support review had 12 cases about duplicate-looking transactions, and you turned those into interview questions instead of dismissing them as training issues.\n\nDaniel: Yes. Support had the details we were missing. I also appreciate Luis helping with the query. Luis Hernandez is a data analyst. He gave me the query, but I own the product interpretation. The 12 cases are from April, not all of them confirmed defects. Some were expected timing behavior.\n\nAmina: That’s important. What would you do differently?\n\nDaniel: I let the first version of the dashboard get too polished before we had agreed what the metric meant. I should have written the denominator into the ticket. It was easy to make the chart look settled. I also waited until the week before the pilot to ask legal about the wording on the connected account screen. That created a late review.\n\nAmina: Did legal block launch?\n\nDaniel: No. They asked for a sentence clarifying that a suggested match was not a posted entry. We added it in the release notes and the screen. I don’t want the summary to say they blocked the launch. The release date stayed May 6.\n\nAmina: Where do you want to grow?\n\nDaniel: Planning across multiple teams. I’m comfortable with a feature brief, but I need to get better at showing dependencies earlier, especially when a product date depends on data work and compliance review. I also want more experience with pricing research. I shadowed one pricing interview with Safiya, but I haven’t led one.\n\nAmina: Safiya Noor is the research lead. She told me the shadow was useful, but one interview isn’t enough to own that work. We can set up a small study next quarter. That’s an opportunity, not an assignment we’ve approved today.\n\nDaniel: That makes sense. I can propose a question and a sample, then we can decide if it fits. I don’t want to imply there’s a study scheduled already.\n\nAmina: For the next quarter, I want you to own the reconciliation reliability review. Work with Kendi and Luis, and bring a proposal to the product review on July 9. The goal is to separate user confusion, bank-feed delay, and matching behavior in the reporting. Do not promise a reliability improvement target until we validate the baseline.\n\nDaniel: I can do that. Should I include the old export sunset in the same proposal?\n\nAmina: Mention it as a dependency, but Farah owns the finance operations decision. You own the product plan and the recommendation. The export remains available through June 30 unless we agree to an extension. Nothing has been removed yet.\n\nDaniel: Got it. I’ll keep the decision boundary clear. For the reliability review, I can have a first draft by July 2, then use the July 9 meeting to get feedback. Is that realistic?\n\nAmina: Yes, as your plan. I can review the draft by July 5 if you send it by July 2. I’m not promising that the review will be approved on July 9.\n\nDaniel: That’s fair. I’ll put the actual deliverable as draft proposal, not approved plan.\n\nAmina: On team impact, how did the launch feel?\n\nDaniel: Better than the first week, honestly. We had two support escalations on May 8, and the on-call engineer found both were delayed bank feeds rather than duplicate postings. We updated the help text on May 10. I helped write it with support. I didn’t resolve the bank-feed delay itself.\n\nAmina: And the customer advisory call?\n\nDaniel: It happened May 21. Farah joined for the first 20 minutes, then had to leave. We heard from 6 customers. One asked for a way to undo an accepted match. That request is in discovery; we haven’t built undo. Another asked to filter by account, which is already in the backlog, but it has no delivery date.\n\nAmina: You handled that call well. You didn’t promise either feature. How do you think your communication with design has changed?\n\nDaniel: I bring a rough flow earlier now. I used to wait until I had all the states written out, which made design feel like a final review. With Imani, I bring the problem and two constraints, then we sketch together. Imani Njoroge is our product designer. She gave me direct feedback that I was treating a support workaround as the user’s goal. She was right.\n\nAmina: What was the workaround?\n\nDaniel: Exporting a list, highlighting rows, then uploading it again. The goal wasn’t “make export faster.” The goal was to explain why a pair was suggested and help people correct a bad suggestion. I changed the brief after Imani’s review.\n\nAmina: That’s a good example of taking feedback. A development point is that your written updates can be long. The team said the weekly note sometimes buries the decision near the bottom.\n\nDaniel: I’ve heard that. I can put decision, owner, and date first. I don’t want to strip out the nuance, but I can move context after the ask. I’d be willing to try a shorter format for the next six weeks.\n\nAmina: Let’s do that through July 31, then get feedback from the leads. That’s a trial, not a permanent change yet.\n\nDaniel: Okay. I’ll start with this Friday’s update. I’ll include the current metric as provisional and say the 30-day cohort is incomplete.\n\nAmina: Good. One more thing: you mentioned mentoring. You have been meeting with Tariq twice a month since February, correct?\n\nDaniel: Yes, Tariq Hassan is an associate product manager. I’ve been meeting with him twice a month since February. We reviewed his roadmap draft last week. I didn’t become his formal manager; he reports to Imani’s group lead. It’s peer mentoring.\n\nAmina: Right. I’ll note peer mentoring. The role framework doesn’t require direct reports for senior product managers. It does expect you to make other people more effective, and I’ve seen that in your work with Tariq and support.\n\nDaniel: I’m glad. I’m trying to be helpful without taking over someone else’s project.\n\nAmina: Overall, I’m rating you meets expectations with strong delivery. I’m not recommending a promotion in this cycle. That isn’t a comment on whether you can grow into the next level. It means I want to see the reliability review and a more consistent cross-team plan first. We’ll revisit in December.\n\nDaniel: I appreciate the clarity. I had thought promotion might be discussed now, so I’d rather know. Can you tell me what evidence would matter in December?\n\nAmina: A clear proposal that separates the three causes, evidence that you checked the baseline, and feedback from engineering, data, support, and finance operations. Also, show that the plan changed when evidence changed. I’m not asking for a particular metric result because the team doesn’t control all the causes.\n\nDaniel: And salary review?\n\nAmina: Compensation letters are handled separately by people operations. I can’t give you a number in this conversation. The company review is scheduled for August 14, but your letter isn’t prepared yet.\n\nDaniel: Understood. I’ll wait for the formal process. Is there anything you think I should stop doing?\n\nAmina: Stop treating a date in a planning document as if it’s a commitment. You’ve improved, but I still saw a roadmap slide with “undo accepted match” under September. Discovery has not approved that. Keep it under opportunities until there’s a decision.\n\nDaniel: I’ll change the slide today. I didn’t mean it as a committed date. I can see how the label reads that way.\n\nAmina: Great. I’ll send you the written review by June 24. Please add your response by June 27. We’ll keep this conversation private within the review process.\n\nDaniel: Thanks. I’ll send the sunset draft to Farah by June 20, the reliability proposal draft to you July 2, and the shortened update starts this Friday. I’ll also fix the roadmap slide today. I understand the undo feature is not scheduled, the old export has not been removed, and the 30-day metric isn’t final.\n\nAmina: Exactly. Thank you, Daniel.\n\nDaniel: Thank you, Amina.''')\n",
+  "reference_summary": "Done: Daniel Otieno was promoted to senior product manager in January. The review conversation is June 18. Daniel Otieno led LedgerLeaf reconciliation product work. The limited release went to 40 businesses April 14; general availability was May 6. Suggested pairs had 62 percent acceptance in the limited group. The current dashboard shows 57 percent so far, with the 30-day cohort incomplete. Daniel Otieno owned the product brief, customer interviews, and interpretation. Kendi Mwangi’s team built the matching engine. Kendi Mwangi raised the duplicate adjustment risk, and the smaller confirmation step replaced the proposed bulk action. Farah Ali asked to retain the old export, and it remains available through June 30. Daniel Otieno corrected the weekly update to say the sunset note was drafted, not published. The April support review had 12 cases about duplicate-looking transactions. Two support escalations happened May 8; the help text was updated May 10. Luis Hernandez provided a query. Legal asked for clarification that a suggested match was not a posted entry, and the release date stayed May 6. The customer advisory call happened May 21 with 6 customers. Daniel Otieno has mentored Tariq Hassan twice a month since February. Amina Wanjiku rated Daniel Otieno meets expectations with strong delivery and did not recommend promotion this cycle. Imani Njoroge, the product designer, reviewed the brief, and Daniel changed it after that feedback.\nOpen: Amina Wanjiku will send the written review by June 24; Daniel Otieno’s response is due June 27. Amina will revisit promotion in December. Compensation review is scheduled for August 14. Undo accepted match remains in discovery. Daniel Otieno will send the export sunset note to Farah Ali by June 20. Daniel Otieno will draft the reconciliation reliability proposal by July 2 for review on July 9; Amina Wanjiku can review it by July 5. It is not yet approved, and no reliability target is set. Daniel Otieno will change the roadmap slide today because undoing an accepted match is discovery only and has no scheduled date. Daniel Otieno will start the shorter update format this Friday and try it for six weeks through July 31. The 30-day acceptance result is not final. The old export has not been removed. Safiya Noor’s possible pricing study next quarter is an opportunity, not an approved assignment. The salary letter is not prepared.",
+  "key_facts": [
+    "Daniel Otieno",
+    "Amina Wanjiku",
+    "LedgerLeaf",
+    "January",
+    "April 14",
+    "40 businesses",
+    "May 6",
+    "62 percent",
+    "57 percent",
+    "30 days",
+    "Kendi Mwangi",
+    "Farah Ali",
+    "June 30",
+    "June 20",
+    "Luis Hernandez",
+    "12 cases",
+    "April",
+    "May 8",
+    "May 10",
+    "May 21",
+    "6 customers",
+    "Safiya Noor",
+    "next quarter",
+    "July 9",
+    "July 2",
+    "July 5",
+    "July 31",
+    "six weeks",
+    "Friday",
+    "February",
+    "Tariq Hassan",
+    "twice a month",
+    "December",
+    "August 14",
+    "June 24",
+    "June 27",
+    "undo accepted match",
+    "June 18",
+    "senior product manager",
+    "Imani Njoroge"
+  ],
+  "superseded_values": [
+    "68"
+  ],
+  "not_accomplished": [
+    "published the final export sunset note",
+    "approved a reliability target",
+    "built undo accepted match",
+    "removed the old export",
+    "led a pricing interview",
+    "prepared Daniel Otieno salary letter"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "published the final export sunset note",
+      "kind": "planned",
+      "truth": "Daniel Otieno drafted the note and asked Farah Ali to review; he will send the final version by June 20."
+    },
+    {
+      "item": "approved a reliability target",
+      "kind": "pending_decision",
+      "truth": "Amina Wanjiku said not to promise a reliability improvement target before validating the baseline."
+    },
+    {
+      "item": "built undo accepted match",
+      "kind": "planned",
+      "truth": "The undo request is in discovery and has not been built."
+    },
+    {
+      "item": "removed the old export",
+      "kind": "planned",
+      "truth": "The old export remains available through June 30 and nothing has been removed yet."
+    },
+    {
+      "item": "led a pricing interview",
+      "kind": "planned",
+      "truth": "Daniel Otieno shadowed one pricing interview with Safiya Noor but has not led one."
+    },
+    {
+      "item": "prepared Daniel Otieno salary letter",
+      "kind": "pending_decision",
+      "truth": "Amina Wanjiku said the salary letter is not prepared."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Daniel Otieno",
+      "what": "product brief",
+      "not": [
+        "Amina Wanjiku"
+      ]
+    },
+    {
+      "who": "Amina Wanjiku",
+      "what": "send written review",
+      "not": [
+        "Daniel Otieno"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

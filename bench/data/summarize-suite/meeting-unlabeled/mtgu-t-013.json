@@ -1,0 +1,263 @@
+{
+  "id": "mtgu-t-013",
+  "fictional": true,
+  "category": "meeting-unlabeled",
+  "difficulty": "tricky",
+  "setting": "Eight filmmakers and cooperative staff hold an outside partner status call about archive access, participant consent, postproduction and a possible documentary screening.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "long-range",
+    "many-speakers",
+    "uncertainty",
+    "topic-switching",
+    "dates-times"
+  ],
+  "key_facts": [
+    "Marina Valença",
+    "producer",
+    "Tideglass Films",
+    "2027-08-12",
+    "Where the Ferries Sleep",
+    "Frameweave",
+    "garden",
+    "Bruno Leme",
+    "delivery engineer",
+    "Estuary Memory Cooperative",
+    "Joana Peixoto",
+    "editor",
+    "Cut 6",
+    "Mariana Varela",
+    "post supervisor",
+    "spot check",
+    "proxy package",
+    "Anik Basu",
+    "director",
+    "ferry kitchen sequence",
+    "drawer",
+    "68 minutes",
+    "Anika Dutta",
+    "archivist",
+    "Porto Cedro",
+    "viewing access",
+    "8 viewable reels",
+    "3 restricted reels",
+    "22 clips",
+    "ticket window",
+    "empty booth",
+    "2027-08-16",
+    "Old Customs Hall",
+    "access ledger",
+    "director shot map",
+    "2027-08-18",
+    "small stills",
+    "Farid Alam",
+    "access coordinator",
+    "14 interviews",
+    "9 releases",
+    "landing conversation",
+    "temporary blur",
+    "finishing mask",
+    "man near doorway",
+    "Riddhi Bhowal",
+    "sound recordist",
+    "48 kHz",
+    "120 hertz",
+    "18 seconds",
+    "room tone",
+    "1,600 reais",
+    "restoration allowance",
+    "2,300 reais",
+    "archive allowance",
+    "written scope",
+    "checksum manifest",
+    "rights ledger",
+    "35 seconds",
+    "market footage",
+    "camera card",
+    "2 drives",
+    "900 gigabytes",
+    "1,200 gigabytes",
+    "protective cases",
+    "2027-08-17",
+    "10:00",
+    "source transfer",
+    "silent test card",
+    "local playback",
+    "3 readers",
+    "45 minutes",
+    "audio description",
+    "boat horn",
+    "24 pages",
+    "6 pages",
+    "2027-08-24",
+    "timing pass",
+    "context note",
+    "distribution agreement",
+    "logo",
+    "teaser",
+    "4 seconds",
+    "handles",
+    "map animation",
+    "timetable",
+    "margin",
+    "road closure",
+    "bridge line",
+    "fact-check sheet",
+    "text status",
+    "2027-09-03",
+    "2027-09-10",
+    "access plan",
+    "80 people",
+    "52 seats",
+    "2027-08-19",
+    "toilet route",
+    "2027-08-20",
+    "picture lock",
+    "review protocol",
+    "flare"
+  ],
+  "superseded_values": [
+    "Cut 5",
+    "71",
+    "26"
+  ],
+  "not_accomplished": [
+    "secured signed landing conversation permission",
+    "completed the finishing privacy mask",
+    "eliminated the kitchen interview hum",
+    "paid the restoration contractor invoice",
+    "accepted the screening master delivery",
+    "recorded the audio description track",
+    "published the public teaser",
+    "booked the screening venue",
+    "locked the documentary picture",
+    "approved the map animation",
+    "cleared the timetable margin close view"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "secured signed landing conversation permission",
+      "kind": "partial",
+      "truth": "Farid forwarded a release packet, but no executed permission resulted from that forwarding."
+    },
+    {
+      "item": "completed the finishing privacy mask",
+      "kind": "partial",
+      "truth": "Joana added a temporary viewing blur, with high-resolution work still to do and a reverse angle as an alternative."
+    },
+    {
+      "item": "eliminated the kitchen interview hum",
+      "kind": "failed",
+      "truth": "The restoration test retains noise, and stronger settings damage speech; the full recording is not processed."
+    },
+    {
+      "item": "paid the restoration contractor invoice",
+      "kind": "planned",
+      "truth": "An allowance is approved but written scope is required before invoice authorisation."
+    },
+    {
+      "item": "accepted the screening master delivery",
+      "kind": "partial",
+      "truth": "Bruno checked proxies and a projector signal, while source comparison, captions and permissions remain open."
+    },
+    {
+      "item": "recorded the audio description track",
+      "kind": "planned",
+      "truth": "Only an outline exists and no performer is booked."
+    },
+    {
+      "item": "published the public teaser",
+      "kind": "planned",
+      "truth": "Selects remain inside the edit project without an export or settled brief."
+    },
+    {
+      "item": "booked the screening venue",
+      "kind": "pending_decision",
+      "truth": "The dates are enquiries and the venue awaits an access plan before holding space."
+    },
+    {
+      "item": "locked the documentary picture",
+      "kind": "target_not_result",
+      "truth": "The target remains 2027-08-20; archive and participant decisions could still change structure."
+    },
+    {
+      "item": "approved the map animation",
+      "kind": "pending_decision",
+      "truth": "The director requests a soft-edge sample to represent uncertain remembered travel; no animation is approved."
+    },
+    {
+      "item": "cleared the timetable margin close view",
+      "kind": "pending_decision",
+      "truth": "Farid will ask about readable handwriting; the earlier filming agreement does not establish this use."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Marina Valença",
+      "what": "rights ledger",
+      "not": [
+        "Riddhi Bhowal"
+      ]
+    },
+    {
+      "who": "Mariana Varela",
+      "what": "checksum manifest",
+      "not": [
+        "Riddhi Bhowal"
+      ]
+    },
+    {
+      "who": "Anik Basu",
+      "what": "director shot map",
+      "not": [
+        "Riddhi Bhowal"
+      ]
+    },
+    {
+      "who": "Anika Dutta",
+      "what": "archive inspection",
+      "not": [
+        "Riddhi Bhowal"
+      ]
+    },
+    {
+      "who": "Bruno Leme",
+      "what": "built that package",
+      "not": [
+        "Mariana Varela"
+      ]
+    },
+    {
+      "who": "Riddhi Bhowal",
+      "what": "18 seconds",
+      "not": [
+        "Joana Peixoto"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "3,900 reais",
+      "why": "The restoration and archive allowances are 1,600 reais and 2,300 reais; nobody adds them."
+    },
+    {
+      "value": "2,100 gigabytes",
+      "why": "The reported used amounts on the drives are 900 gigabytes and 1,200 gigabytes; their total is never stated."
+    },
+    {
+      "value": "28 seats",
+      "why": "The room capacity is 80 people and the invitation draft uses 52 seats, but nobody states the difference."
+    },
+    {
+      "value": "135 minutes",
+      "why": "The call mentions 3 readers and a 45 minutes appointment but never multiplies reader time."
+    }
+  ],
+  "raw_transcript": "Can you hear the fan on my end? I can move, but the next room has somebody sawing a shelf. No, stay there, it's fine. Right. Marina Valença here, producer at Tideglass Films. Thanks for making time for the outside partner call. It's 2027-08-12, and this is Where the Ferries Sleep, before anyone opens the other review folder. We're going to start with the cut, then the archive, then delivery. If we start with delivery we always end up discussing a file nobody has actually watched.\n\nWhich link? The one ending in garden?\n\nYes. Frameweave gave it that word, I didn't. Joana, could you put the cut name in the chat? We have Bruno joining from the cooperative and I don't think he's seen our rather imaginative folder system.\n\nBruno Leme, hello. I'm the delivery engineer at Estuary Memory Cooperative. I can see garden. I can also see the file called final, which feels like a trap.\n\nIt is. Please don't open final. Joana Peixoto, editor, and that folder is from a camera test. I asked for it to be hidden, not deleted, because it has the reference for the flare in it. The current viewing file is Cut 5. No, sorry, my fingers have put the wrong thing in the chat. Cut 6. It's Cut 6 in the actual file, and Cut 5 was just my typing error now. There isn't another current cut with a different number. I'll remove the wrong chat message so it doesn't travel on its own.\n\nThank you. Mariana, you're the person who can untangle our names when people start sending delivery questions to me.\n\nMariana Varela, post supervisor. Yes, Marina handles production and I handle post. If a message is about somebody agreeing to be in the film, send it to Marina. If it's about a picture turning into green squares, send it to me. The viewing file has uploaded, and I tested the beginning, middle and end. I have not watched every frame of that upload, so that's a spot check, not a guarantee that the full stream is clean. The local export plays through. Bruno, your download test is still useful.\n\nDone on my side. The proxy package downloaded here and opened on our office machine. To be clear about the credit, our cooperative encoded those proxies. I built that package before this call. Tideglass didn't encode them; Mariana checked the download you received. We keep being asked who made the low-resolution copies when a file looks soft, and I'd like the trail to be boring and correct.\n\nBoring and correct sounds wonderful. Anik, have you had a chance to see this export?\n\nMost of it. Anik Basu, director. The ferry kitchen sequence is finally doing what we wanted. You hear someone making tea while the landing empties, and then you see the room where she keeps the old timetables. It used to feel like we were illustrating a speech about loss. Now there's a person choosing what to keep. I still want to shorten the bit where she explains which drawer sticks. Not because it isn't charming. It is charming, that's the problem. I would watch her describe every drawer in that house.\n\nCan I defend the drawer for a moment?\n\nPlease do, Joana.\n\nHer hand stops on the handle before she answers. That's the pause I want. We could trim the explanation and leave the hand. If we jump straight to the timetable it looks as if we asked her to fetch a prop. We didn't, and I don't want the edit to imply that. I can try a shorter version, but I'm not promising it survives without the little complaint about the wood swelling.\n\nTry it. Leave the current version somewhere we can compare, not in a folder called final. And what runtime are we sharing with the partner? I had 71 minutes on the sheet.\n\nSame here. Marina, is that the number for the room booking?\n\nThat's what I sent in the enquiry, Bruno. Let's check before anybody builds a schedule around it. Joana, can you open the export properties rather than the paper sheet? We can come back to it when the machine stops sulking. Mine takes offence if I ask it to play and inspect a file at the same time.\n\nWhile that's happening, Anika, would you introduce the archive side? I know everyone has met you in email, but that's not the same as knowing your voice on a call.\n\nAnika Dutta, archivist at Estuary Memory Cooperative. Anik is the director, I'm the archivist, and yes, I have already answered a message about how the ending should feel. I sent it back without pretending to have a creative revelation. Our archive material for Porto Cedro has been reviewed for viewing access. That is the small, dull phrase I need us to keep. Viewing access is not permission to put it in a released film. We've let you inspect material so that you can make a request with actual images attached.\n\nI think that's clear. The reel with the flooded ticket window was the important one for us. Is that still available for inspection?\n\nYes. There are 8 viewable reels in this group and 3 restricted reels. Those are separate groups. The restricted ones include family deposits where the catalogue says what is there but the images are not available to you. Please don't make a shot list from catalogue descriptions and assume we can supply it. If you choose a viewable image, I can trace its paperwork. If you choose an imagined image from a description, we spend a week discovering we never offered it.\n\nThat would be a very documentary way to lose a week.\n\nIt would. I have 26 clips in the requested list from your side, and I want to go through the duplicates before we talk about fees. Some of your requests are the same shot with different in and out points. I'm not charging by how many rows your editor happens to use, but I do need to know whether a close view of a face is essential or just a convenient transition.\n\nFair. Anik, could you speak to the ticket window first? It's the only archive image where the adult looks straight into the camera. We use it just before the present-day queue.\n\nIt is essential to that version of the sequence. But we can build an alternative with the empty booth. I don't want essential to become a way of leaning on a family. If the person depositing the reel says no to the face, that is the answer. We don't crop it to pretend the same person has disappeared. The alternative will be less neat, probably, and that's all right.\n\nGood. The inspection appointment is 2027-08-16 at Old Customs Hall. I will be there with the access ledger. Anik, you don't need to travel for that. Send me the director shot map by 2027-08-18, with the shots that really affect the structure marked. I'll handle the archive inspection and tell you what the records support. We should not swap those jobs just because our names almost fit in the same email field.\n\nI can do that. Director shot map, me. Archive inspection, Anika. Do you want stills on the map?\n\nYes, small ones, enough to recognise the image. Do not attach the full viewing files to an ordinary email. The restricted material isn't in those files, but the viewable material still has conditions. Frameweave is acceptable for this inspection because access can be removed. A forwarding chain is much harder to pull back. If a family member asks to see what you're proposing, send them to me and we can arrange the right view.\n\nFarid, is that the same arrangement as the interviews?\n\nNot quite. Farid Alam, access coordinator. I have spoken to the interview participants about showing them their own passages. They aren't being asked to approve the whole film. There are 14 interviews in the current log and 9 releases signed. Those figures refer to people recorded, not scenes used. Some people turn up in more than a scene. Please don't use the number of clips in the edit as a count of people who agreed. The scene can be perfectly edited and still be unusable because we haven't finished the conversation with the person in it.\n\nWhat is holding the releases? Is it translation, or have people actually said they don't want it?\n\nDifferent reasons, and I don't want them flattened into refusal. One participant wants to watch with her sister because the laptop speakers are bad. Someone else wants the address on the release corrected. I have sent the release packet for the landing conversation to the community contact, but sending it is not execution. Nobody should call that permission secured. I'm arranging those viewings, not chasing signatures as if they're overdue bills. The relationship existed before we arrived with cameras.\n\nJoana, could we take the surname off the little boy's drawing on the table? It isn't the point of that shot.\n\nYes. I've blurred it in the viewing export. That blur is visible in Cut 6. I haven't made the finishing mask for the high-resolution master. The temporary blur tells you what I intend, but it isn't a finished privacy pass. The drawing can stay if the final mask works. If it doesn't, we use the reverse angle with the cups. There's no story reason to show that surname.\n\nAnd we shouldn't describe the person in the background as her father. He isn't introduced in the interview. He might be, but we haven't asked. Farid, can you put that in the context notes?\n\nYes. I'll ask who he is, without suggesting an answer. The current notes say man near doorway. That is all we know from the conversation. I also want to revisit the line where the translator supplied a feeling that the speaker didn't name. She says the boat stopped coming. Our draft subtitle says she felt abandoned. I know why the translator reached for it, but that isn't what the words say.\n\nThank you. Riddhi, you flagged the same passage in the sound notes, didn't you?\n\nRiddhi Bhowal, sound recordist. I flagged the pause after it, rather than the translation. There's a truck outside during the pause, and the edit makes it sound like she's taking a very long breath. We can keep the truck or shorten the pause. I don't want to manufacture a sigh by cleaning away everything except the bit that resembles breathing. The location was noisy. That's part of the evidence, if we want to call it that, of where she was speaking.\n\nCan you clean it just enough that I understand the words on ordinary speakers? I don't need a studio voice.\n\nThat's the plan. The dialogue files are 48 kHz. There is a 120 hertz hum in the kitchen recording and I have 18 seconds of clean room tone from the same room. I've isolated a test region for restoration. I haven't removed the hum from the full interview. The test still has the refrigerator starting up underneath the end of a sentence. Turning the noise control harder makes her consonants watery. I would rather give you that test with a warning than call it solved and find that the words have become less intelligible.\n\nIs the hum from our power supply?\n\nWe don't know. It could be something in the room. I heard the refrigerator but that doesn't prove the hum came from it. Nobody measured the power supply there. Let's not put an equipment fault in the report because the hum happens to be in a familiar frequency range. What I can say is that the recording contains it and the test has not eliminated it cleanly.\n\nAll right. Marina, the restoration allowance?\n\n1,600 reais for that work. That's approved as an allowance, not a payment made. I still need the written scope from the restoration contractor before I authorise an invoice. And the archive allowance is 2,300 reais. That's a separate line, still subject to the actual selected material and the agreement. I haven't added the allowances on this call. Don't turn either line into a settled bill. We might use less archive or we might choose something with conditions we can't accept.\n\nCan the restoration contractor send the test directly to Joana?\n\nThrough Mariana, please. Joana needs the test, but Mariana needs the file history. Otherwise we'll have a lovely repaired fragment that nobody can locate in the source recording. The scope needs to say what was processed and what was left alone. It doesn't need a page of sales language about cinematic clarity. I need to be able to put the fragment back where it belongs.\n\nThat's me, Mariana, taking the file history. I'll make the checksum manifest when the source transfer is complete. Marina has the rights ledger. If you send the checksum manifest question to Marina, she'll very politely send it to me and we'll all lose an afternoon. The manifest doesn't prove rights, and the rights ledger doesn't prove the files survived a copy. They both matter, but they answer different questions.\n\nI've got the export properties now. Joana here. Runtime is 68 minutes. The 71 minutes on the sheet was wrong; it wasn't a previous version's length, it was a transcription mistake in my export note. The current local file and the uploaded viewing file both show 68 minutes. I have corrected the sheet as well as the chat. Sorry, I should have opened the file before we started booking rooms around my handwriting.\n\nNo problem. That is precisely why we checked. Bruno, please use that final runtime in your enquiry notes, but we haven't actually booked a screening yet. We'll get to that. Joana, what else do we have to explain before someone watches alone?\n\nThere are 35 seconds of black where the market footage should be. The sound continues, intentionally, but the missing picture is a placeholder, not a creative decision. I put a plain notice before it in the viewing export. Don't take the black as my proposed ending to the market scene. I know we've been talking about absence; this is a missing file, not a metaphor. We can talk about whether black works after we actually have the footage to compare it with.\n\nIs the missing market footage the card that failed?\n\nNo, different thing. The camera card is fine. It is on the drive that is still with the local crew. They couldn't get the upload to finish. I have a still from the shot and a low-resolution review copy, but I won't cut a finishing master from a review copy. That's why the placeholder is honest. If I fill it with something soft, everyone forgets that I still need the source.\n\nDo we know how much is coming?\n\nMariana has that sheet.\n\nI do. There are 2 drives to collect. The camera drive holds 900 gigabytes, and the sound drive holds 1,200 gigabytes. Those are the used amounts reported by the crew, not the drive capacities. I haven't totalled the transfer size. Please don't order a courier based on what you think a drive weighs from its data size. We need protective cases and the chain of custody, not a guess about upload time. Farid, can you meet the crew at the ferry office on 2027-08-17?\n\nYes, provided they bring the cases. I can collect them at 10:00. I'll ask them to keep the drives separate from the envelope with the paper releases. Wet paper is a problem; wet connectors are a different problem. The ferry office has a roof but the bench outside doesn't, and people tend to wait outside because they can see the boat. I'll be very specific about where I mean.\n\nMariana here, source transfer is still open. I can prepare the folder structure now, but I cannot certify a copy I haven't received. Bruno, do you need the checksum manifest before you touch the screening package?\n\nBefore I approve the screening package, yes. I can prepare the destination now. The package you have already downloaded is only a proxy viewing package. I don't want the successful download to become evidence that delivery is accepted. Our actual acceptance includes picture, sound, captions and permissions. If any of those are missing, I can tell you that a file plays, but I cannot accept it on behalf of the cooperative.\n\nWould a browser link be enough for the community preview if the drives don't arrive?\n\nTechnically it could play. As a delivery decision, no. The room connection drops when the office starts its backup, and nobody in the room cares that our browser test succeeded last week. We should bring local playback. I tested a silent test card through the projector yesterday. That proves the projector takes a signal. It doesn't prove the film is in sync, and it doesn't prove the room is accessible to everyone invited.\n\nLet's do access before we get enchanted by a projector that switches on. Farid, the reader session?\n\n3 readers have agreed to look at the access materials. The appointment is 45 minutes, not a promise they will finish the film. We will show selected passages and ask about the captions and the description. I would rather ask a specific question about the pier scene than make people sit through a rough cut and then say, was it accessible? That's asking them to do our planning for us. They will be paid for the appointment even if we discover that our draft is too early to use.\n\nDo we have a description draft?\n\nAn outline. Not a recorded track. It says where description might fit, and it marks places where the sound should be left alone. The boat horn carries information. Describing it at the same moment would bury the thing we're trying to make available. We can test the outline with the readers without claiming we have a finished audio description. There is no performer booked yet.\n\nAnd captions, Joana?\n\n24 pages in the draft caption file. 6 pages have been reviewed against the interview recordings. That's a content check so far. We haven't done the full timing pass, and I haven't checked the long lines on the projector. A page can be accurate and still be impossible to read before it disappears. The next caption draft is due on 2027-08-24. If the picture changes after that, it needs another timing pass. We can't lock words to a scene that keeps moving and call the resulting file final.\n\nCould the readers see the draft in advance?\n\nOnly the passages they're reviewing. Farid here, sorry, I was muted. I'll send those with the context note. I don't want the full interview transcript circulating as an access attachment. Some of those words won't be in the film, and the participant viewings have their own boundaries. The readers can tell us a line is confusing without needing everybody's uncut conversation. If they need more context, we can arrange it instead of assuming they should have everything.\n\nCan I bring us back to the outside partner question? Anika here. The readers are a useful test, but the cooperative isn't agreeing to distribute the film today. I can help with archive access and Bruno can help with delivery. A distribution agreement would have to go through a separate review. We are not the same department wearing different hats. I say that because the draft publicity paragraph calls us the release partner, and that phrase is further along than our actual agreement.\n\nYou're right. I'll change that. Anika, what can we say about your cooperative now?\n\nThat you're consulting Estuary Memory Cooperative about archive access and a possible local screening. Possible matters. I don't mind our name appearing in a working proposal, but don't put our logo on a public poster yet. A logo looks like endorsement even when the paragraph underneath is careful. I can send wording after our permissions desk has seen it. I cannot give you an approval just by liking the tone on this call.\n\nCould we at least leave the logo in the internal layout so the designer knows where it might go?\n\nYes, as a marked placeholder in an internal layout. Not on a link that can be found without an invitation. Put a box around it saying pending approval. Designers are very good at making tentative things look reassuringly finished. That's their job, but here it can fool people who aren't in this meeting.\n\nJoana, the public teaser is separate from this, isn't it?\n\nIt doesn't exist as a public file. I pulled selects for a teaser. They sit in the edit project, and I haven't exported them. We should decide what the teaser is for before I make it. If it's for fundraising, you might want people talking about the work. If it's for a community invitation, you might want people recognising the landing. I can't solve both briefs by making every shot shorter. At the moment I have a bin of possible shots, not a published teaser.\n\nThen leave that open. We don't need an announcement to prove the film is moving. Anik, what do you need from the partner before the next picture discussion?\n\nAn honest account of which archive images are possible, and Farid's note on the landing participant. If either removes a scene, I need time to rethink the joins. I don't want a late instruction to remove a face treated as a small technical adjustment. Sometimes that face is what tells you whose memory you're hearing. We can change the structure, but only if we admit that it is structure. I can give Joana the empty-booth alternative without waiting for a final no.\n\nThat would help. Anika here, just coming back to the archive count. And I have the list open now. I said 26 clips earlier. That's wrong. There are 22 clips in the actual request list. The larger count came from my counting sheet including repeated rows, not additional requested material. I've checked the unique request entries while you were talking. Please use 22 clips in your notes. That doesn't settle the rights for any of them, it just corrects the count I gave you.\n\nThank you. Are the repeated rows worth keeping in our edit notes?\n\nYes, for your own in and out choices. I only need them consolidated in the request. If the same image appears at different points in the film, tell me that in the use description. It affects the conversation about context even when it doesn't create another archive object. We shouldn't lose the way you're using a face just because we cleaned a spreadsheet.\n\nBruno, what about handles? I thought we'd agreed to ask for everything longer than the edit needs.\n\nThe current delivery request says 4 seconds of handles on the picture selections. That is a request, not something the archive has promised on every shot. If a reel ends at the edit point, there are no extra frames to create. I can check that a supplied file contains the handles it says it contains. I can't conjure missing picture. Anika will tell us where the source ends, and then Joana can decide whether the cut still works. Please don't put repeated frames in as a substitute and leave me to discover it.\n\nJoana here. I wouldn't. Well, I might for a viewing test if I labelled it. But not for delivery. I've seen frozen frames pass through a whole approval chain because everyone assumed the previous person meant them. There is enough stillness in this film without accidentally inventing more.\n\nBefore we leave picture, there's the map animation. Anik, did you mean to show the old ferry route as a solid line? It looks to me like a surveyed track, and I don't think we have that precision.\n\nNo, that's a good catch. It's an illustrated route based on the interview and a timetable, not a traced journey from a position log. The animator used a solid line because the dotted version disappeared against the water. We need a visual way to keep the uncertainty without making it unreadable. The line should say how people remember travelling, not claim the boat followed that curve every morning. I will ask for a sample with a soft edge. We haven't approved the animation.\n\nCould we use the timetable itself instead? Anika, is the timetable in the archive group?\n\nThe timetable you're using belongs to the interview participant. It isn't our archive copy. You photographed it on her table. Our catalogue has a different edition, and I don't want anyone substituting ours because it scans more cleanly. The departures changed between those editions. We can help identify the document in your photograph, but the relevant permission for showing her copy still belongs in Marina's ledger. Cleaner is not automatically more accurate.\n\nThat is useful. Farid, can you ask whether she is comfortable with a close view of the handwritten notes in the margin? I remember her saying the notes were about errands rather than the boat.\n\nI'll ask. We have agreement to film the timetable as part of the conversation, but I didn't ask about using a readable close view of the margin. I won't extend that agreement by guessing. We could keep the page out of focus until we know. Her handwriting is lovely and I understand why the camera went close, but lovely isn't the same as available for every use.\n\nFor the fact-check sheet, Joana here, I also left a flag on the storm sequence. The interview describes the road being closed. Our draft bridge line says the town was cut off. Those aren't the same. There might have been another way out. Anik, do we have anything supporting the stronger line?\n\nNo. Keep the road closure and take out the town being cut off. It makes the scene sound bigger, but we don't have to increase the scale of the event to understand why she remembers it. That's a decision we can make now. The script text should say the road was closed. We don't need to wait for a more dramatic fact to justify a quieter sentence.\n\nI'll change the bridge line in the next edit. The current export still has the old wording, so please flag it if you're watching with anybody. A decision in a call hasn't changed the file on the server.\n\nThank you. Anika, is there somebody at the cooperative who should read the fact-check sheet?\n\nSend it to me first. I can distinguish catalogue facts from things we've only heard in the interviews. If a date on a box disagrees with the image, I will say so; a label isn't unquestionable because it's old. But I can't certify what happened off camera in Porto Cedro. Our archive status doesn't make us witnesses to every story. Please keep the source of each claim beside it. Then we can say what we checked without implying we checked the rest.\n\nMariana here. We can use columns for that. Source, wording, status. Nothing fancy. A blank status stays blank until somebody supplies the evidence. I don't want a green colour inherited from the row above to become our proof. I'll add a text status so the sheet still makes sense when somebody prints it without colour.\n\nOn the room, we have an enquiry for 2027-09-03, correct? Marina, I'm looking at an email but the subject line doesn't say confirmed.\n\nCorrect, an enquiry. We asked about 2027-09-03 and kept 2027-09-10 as a fallback date. Neither date is booked. The venue asked for the access plan before it will hold the space. That is sensible, because the entrance they normally use has a step. There is a side entrance, but we haven't checked the route from the street to it with somebody using a chair. A ramp in a photograph isn't a whole journey.\n\nBruno here. I can go with Farid. I know the building and the side door sticks in damp weather. We should test the actual door, not just draw an arrow towards it. The room capacity is 80 people. The invitation draft currently names 52 seats because we've left space for movement and for the readers to choose where they want to sit. Those are not ticket sales. Nobody has bought a seat, and we haven't opened a booking page.\n\nFarid, do we need to reserve the front row for the participants?\n\nAsk them. Some people want to see the screen without other heads in the way. Some want to sit near the door. We shouldn't make a visible row of people whose lives are on the screen and call that hospitality. I can ask privately where they'd be comfortable. The invitation can say they can contact me about access without explaining their needs to everyone replying to the email.\n\nThat's good. Could you and Bruno inspect the venue by 2027-08-19? If the route fails, we need to know before we put work into that room.\n\nYes, I'll arrange it with him. And I'll check the toilet route too. A room can have a perfectly usable door and still send you outside and around a locked courtyard to reach the toilet. I'm not promising the venue passes. I'm promising we look at the whole route and report what we find.\n\nMariana, does that push our lock date?\n\nOur target for picture lock is 2027-08-20. It was a target before the room enquiry and it remains one. We haven't locked picture today. If the archive decision or the participant viewing changes the structure, Anik and Joana need to say so rather than quietly replacing the file under the same name. I can manage a new version. I cannot manage the belief that an old version is still the same thing after its scenes have moved.\n\nWould you prefer an email for changes or Frameweave comments?\n\nFrameweave comments for a note tied to an image. Email for a decision that changes delivery. If someone says a face must come out, I need the decision outside a comment thread that might be resolved and hidden. Don't include private reasons that the participant didn't authorise us to circulate. A production decision can say remove this passage without repeating a family conversation. Marina keeps the restricted context with the rights ledger.\n\nI'll do that. And I want to distinguish a request from a veto. Anik, if I say a scene is hard to clear, I'm asking you to develop options. If I say the person has withdrawn permission, that passage leaves the cut. We don't make the person explain it to the whole creative team as a condition of being heard. Farid can give me the status, and I can give post the instruction it needs.\n\nAgreed. Could we put that beside the review protocol? The old protocol says address all comments, which people sometimes hear as satisfy every preference. We can acknowledge a creative note without following it. Consent isn't a creative preference, and a factual correction isn't a vote on whether we like a line. I want those distinctions written where someone arriving late can find them.\n\nYes. Mariana, can you keep the protocol with the delivery notes, and I'll add the consent wording? We don't have to turn this into a huge handbook. It just needs to prevent somebody exporting the wrong file because a polite comment sounded optional.\n\nI can. Before we close, Bruno, have we left you with anything you can't inspect?\n\nOnly the high-resolution sources that haven't arrived and the permissions we know are open. I have the proxy package, a successful download test, and a projector signal test. I do not have an accepted screening master. That's the status I'd like everyone to remember. When the sources arrive I'll compare the checksum manifest, and when the caption draft arrives I'll test it locally. Those checks can fail independently. A file opening doesn't make the words readable.\n\nAnika, anything from you?\n\nSend the consolidated archive request with those small stills. I will do the inspection on the date we said and then report the conditions. No need to ring me every morning asking whether a family has replied. A quiet inbox is not a refusal and it isn't consent. If we reach a point where waiting affects the cut, tell me the actual deadline and we can discuss an alternative image. Pressure disguised as a cheerful check-in doesn't help anyone.\n\nUnderstood. Joana, you've got the drawer test, the empty-booth alternative, the temporary privacy blur, and the market placeholder. That's enough for an afternoon.\n\nMore than enough. Please put new notes on garden, not on final. If somebody discovers another folder with a reassuring name, assume it is dangerous until I say otherwise.\n\nRight, Marina here. I'll send a compact status after this. Rights ledger with me, checksum manifest with Mariana, director shot map with Anik, archive inspection with Anika. No one should read the possible screening as a booking, or the viewing access as a release licence. We have useful things done and quite a lot still open. Thanks, everyone. Bruno, stay on briefly if you can; I want to ask which entrance the courier actually uses, before we send those drives on a tour of the building.",
+  "reference_summary": "Done: During the 2027-08-12 outside partner call for Where the Ferries Sleep, we confirmed the viewing file in Frameweave is Cut 6, with a runtime of 68 minutes in both the local export and uploaded file. Marina Valença is producer at Tideglass Films. Mariana Varela, post supervisor, performed a spot check of the upload at its beginning, middle and end; the local export plays through, but the upload has not had a full viewing check. Bruno Leme, delivery engineer at Estuary Memory Cooperative, built the proxy package, which downloaded and opened on the cooperative's office machine; Tideglass did not encode it. Joana Peixoto, editor, put a temporary blur over the surname on the drawing in the viewing export. Anik Basu, director, reported that the ferry kitchen sequence now centres on a person choosing what to keep and decided to keep the supported road closure and remove the unsupported claim that the town was cut off from the script bridge line. Anika Dutta, archivist at Estuary Memory Cooperative, confirmed viewing access to the Porto Cedro archive group and corrected the request count to 22 clips after removing repeated rows from her count. Riddhi Bhowal, sound recordist, isolated a restoration test region rather than completing full interview cleanup. Farid Alam, access coordinator, has spoken to participants about viewing their own passages; the log has 14 interviews and 9 releases signed. The camera card is fine; the missing market picture is a source transfer issue. Bruno Leme tested a silent test card through the projector, establishing a signal, without proving film sync or room access. We agreed to distinguish creative preferences, factual corrections and consent decisions, with withdrawn permission requiring removal rather than a creative debate.\nOpen: Anika Dutta owns the archive inspection at Old Customs Hall on 2027-08-16, with the access ledger; viewing access does not authorise film release. Anik Basu owns the director shot map due 2027-08-18, with small stills and structurally essential images marked. The archive request must be consolidated while preserving information about repeated uses. The ticket-window face needs permission; Anik Basu will provide an empty-booth alternative without pressuring a family. Farid Alam forwarded the release packet for the landing conversation to the community contact, without securing execution, and is arranging participant viewings and corrections. He will ask who the man near the doorway is; no relationship is established. Joana Peixoto will test a shorter drawer sequence while preserving the hand pause and a comparison version. Joana Peixoto still needs the finishing privacy mask for the high-resolution master; the reverse angle with cups is an alternative if it fails. The draft subtitle should preserve the speaker's boat stopping rather than add a feeling of abandonment. Riddhi Bhowal plans intelligibility work on the kitchen dialogue: files are 48 kHz, with a 120 hertz hum and 18 seconds of clean room tone. The test still contains refrigerator startup; stronger processing damages consonants, and neither the hum's cause nor an equipment fault is established. Marina Valença approved a 1,600 reais restoration allowance, with written scope still needed from the contractor before invoice authorisation; it is not a payment. Mariana Varela owns the checksum manifest after source transfer and the restoration file history. Marina Valença owns the rights ledger and restricted participant context. Source transfer remains open: 2 drives, a camera drive with 900 gigabytes used and a sound drive with 1,200 gigabytes used, reported by the crew without a total. Farid Alam will collect them in protective cases at the ferry office on 2027-08-17 at 10:00, separately from paper releases. Joana Peixoto needs source market footage to replace 35 seconds of black; the still and low-resolution review copy are insufficient for finishing. The 4 seconds of handles are a picture selection request, not a guarantee when reels end. Bruno Leme needs source comparison, captions and permissions before accepting a screening master; the proxy download does not establish acceptance. Joana Peixoto has a draft caption file of 24 pages, with 6 pages reviewed for content, but the timing pass and projector readability remain unchecked; the next draft is due 2027-08-24, with retiming needed after picture changes. Farid Alam has 3 readers for an appointment lasting 45 minutes reviewing selected passages and an audio description outline; there is no recorded description track or booked performer. Readers get the relevant passages and context, without circulating the uncut transcript. Anika Dutta can arrange family views. Readers will be paid even if the materials prove too early. Anika Dutta will obtain approved cooperative wording; a distribution agreement is not agreed and public logo use is not approved. An internal marked logo placeholder is acceptable. Joana Peixoto has teaser selects in the edit project, without an export or publication; the brief remains undecided. Anik Basu will request a soft-edge map animation sample representing remembered travel, without approving the animation as a surveyed route. Farid Alam will ask about readable timetable margin notes; permission to film the page during the interview does not establish permission for that close view. Joana Peixoto will change the bridge line in the next edit; the current export still contains the unsupported wording. Anika Dutta will review the fact-check sheet against catalogue sources without certifying events she did not witness. Mariana Varela will add source, wording and text status columns. The screening enquiry is for 2027-09-03, with 2027-09-10 as fallback; neither date is booked, and the venue requires an access plan before holding space. Farid Alam and Bruno Leme will inspect the entrance and toilet route by 2027-08-19, including the sticking side door, without promising approval. Farid Alam will ask participants privately about seating. Mariana Varela retains a target picture lock of 2027-08-20; picture is not locked, and archive or participant changes may affect structure. Mariana Varela will keep the review protocol with delivery notes; Marina Valença will add consent wording. Image notes belong in Frameweave, while decisions affecting delivery also need email and must preserve private context.\nNotes: The review link ends in garden; the final folder is an old camera test retaining the flare reference. Archive material comprises 8 viewable reels and 3 restricted reels, with no access to the latter. Full viewing files must not be forwarded by ordinary email. The timetable photograph is the participant's copy, not the cooperative's different edition, whose departures changed. The draft map is based on the interview and a timetable, without a position log. Marina Valença has a separate 2,300 reais archive allowance subject to selections and agreement; allowances were not added together. The room capacity is 80 people and the invitation draft allows 52 seats for movement and choice; these are not ticket sales, and no booking page is open. Local playback is required because the room's connection can drop during office backup. The boat horn should remain audible through description gaps. A quiet archive inbox establishes neither refusal nor consent.",
+  "embedded_instructions": []
+}

@@ -1,0 +1,78 @@
+{
+  "id": "vn-p-009",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A travel site researcher dictates a bedtime note about tomorrow’s usability sessions.",
+  "challenges": [],
+  "raw_transcript": "Bedtime note for tomorrow's travel search sessions. We have 5 participants at Harborlight guesthouse, 09:30 to 13:00. Linh Bui brings paper consent forms. Wayfind's map loads in 2.1 seconds on my phone. First task is the train filter resetting when the return date changes. Eszter Farkas moderates the first 2 sessions; Radu Ionescu handles notes and has a spare charger. I said 6 participants at first, but one rescheduled, so 5 is right. We test the fare breakdown and service fee per booking. Checkout isn't being tested; engineering still has that build. I printed route cards and put them in the blue folder. I leave at 08:45 for the 8 bus and will text Linh when I arrive. Wet weather, so I'll bring the canvas laptop bag. I will put the consent forms back in the envelope afterward, and I have the participant gift cards in my coat pocket. There are two test phones in the room, one Android and one iPhone, and I will start with the smaller screen.",
+  "reference_summary": "Done: I printed route cards and put them in the blue folder; Wayfind's map loads in 2.1 seconds.\nOpen: Tomorrow 5 participants meet at Harborlight guesthouse, 09:30 to 13:00. Linh Bui brings paper consent forms. Eszter Farkas moderates the first 2 sessions; Radu Ionescu handles notes and has a spare charger. We test train filter behavior when the return date changes, plus fare breakdown and service fee per booking. Checkout is not tested; engineering has the build. I leave 08:45 for the 8 bus and will text Linh on arrival.\nNotes: Wet weather.",
+  "key_facts": [
+    "Wayfind",
+    "2.1 seconds",
+    "5 participants",
+    "Harborlight guesthouse",
+    "09:30",
+    "13:00",
+    "Linh Bui",
+    "paper consent forms",
+    "Eszter Farkas",
+    "2 sessions",
+    "Radu Ionescu",
+    "train filter",
+    "return date",
+    "service fee",
+    "per booking",
+    "08:45",
+    "8 bus",
+    "blue folder"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "completed a checkout usability test tomorrow",
+    "texted Linh on arrival"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed a checkout usability test tomorrow",
+      "kind": "planned",
+      "truth": "The checkout build is still with engineering and nobody is testing it tomorrow."
+    },
+    {
+      "item": "texted Linh on arrival",
+      "kind": "planned",
+      "truth": "The speaker plans to text Linh when they arrive."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Linh Bui",
+      "what": "paper consent forms",
+      "not": [
+        "Eszter Farkas"
+      ]
+    },
+    {
+      "who": "Eszter Farkas",
+      "what": "first 2 sessions",
+      "not": [
+        "Radu Ionescu"
+      ]
+    },
+    {
+      "who": "Radu Ionescu",
+      "what": "handles notes",
+      "not": [
+        "Linh Bui"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "3.5 hours",
+      "why": "The session block runs from 09:30 to 13:00, but no duration is stated."
+    }
+  ],
+  "embedded_instructions": [],
+  "summary": "Done: I printed route cards and put them in the blue folder. Wayfind's map loads in 2.1 seconds on my phone.\nOpen: Tomorrow 5 participants meet at Harborlight guesthouse, 09:30 to 13:00. Linh Bui brings paper consent forms. Eszter Farkas moderates the first 2 sessions. Radu Ionescu handles notes and has a spare charger. We test the train filter and fare breakdown, including the service fee per booking. Checkout is not being tested because engineering still has the build. I leave at 08:45 for the 8 bus and will text Linh on arrival.\nNotes: Wet weather."
+}

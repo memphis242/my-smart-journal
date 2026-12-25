@@ -1,0 +1,138 @@
+{
+  "id": "lec-t-005",
+  "fictional": true,
+  "category": "lecture",
+  "difficulty": "tricky",
+  "setting": "A small press production editor demonstrates paper dummies, proof corrections and export checks to a copy editor and an apprentice designer.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent",
+    "dates-times",
+    "units"
+  ],
+  "raw_transcript": "Milena Vuković: If you have a mug on the cutting mat, move it somewhere else before we start. Yes, mine as well. Thank you. I'm Milena Vuković, production editor at Pebble Lantern Press, and this is the Glass Orchard workshop, Wednesday, 2027-04-14. We're making a paper dummy and following a correction all the way from a marked page to a proof. You don't need to be fast with the software today. I would much rather you notice that a page is upside down than learn a clever shortcut for making the wrong page faster. That has been my personal contribution to publishing on several occasions.\nLito Manalo: Are we cutting the actual covers?\nMilena Vuković: No, these are waste sheets. Lito Manalo is our apprentice designer, for anyone joining late. The cover stock on the side table is for handling, not for cutting. And Mila Vuković, our copy editor, has the correction ledger. Mila and Milena. We share a surname, which has led to some impressively confident emails addressed to the wrong desk. If you need a text correction checked, Mila has the correction ledger. If the folding demonstration goes wrong, that is mine. Nobody gets to give Mila responsibility for my crooked folds just because her name is shorter.\nMila Vuković: I would like that on the invoice.\nMilena Vuković: You can put it in the ledger. Right, what are we actually making? Glass Orchard is our chapbook project. The request is for 80 copies, and the interior is 92 pages. Those are the figures on my working sheet. Keep the working sheet near you, because part of today is comparing a sheet against the source rather than treating a sheet as the source. I may have copied something badly. The sample on the table has no finished cover and no permission to print a production run. It is a physical question we can turn over in our hands, which is often more useful than another email saying it feels odd.\nMilena Vuković: Pick up the paper by the fold. Don't flatten it yet. Notice how the outer sheet wants to spring open while the inside lies more quietly. That is why a tidy stack on a desk doesn't predict exactly how a bound object will behave. We use 120 gsm for the interior sample and 240 gsm for the cover sample. Those are the specified weights for the materials we're handling, not measurements I made with that kitchen scale by the door. That scale is here to keep the loose paper from blowing away. Please don't record it as a testing instrument.\nLito Manalo: Is the thicker one always better?\nMilena Vuković: Better for what? That's the useful question. A cover needs to protect and fold, an interior needs to open, and the printer has to be able to work with what we specify. The feel is a design decision tied to use. It isn't a competition where the heaviest paper wins. If a reader has to fight the book to hold it open, we have made a beautiful object that argues with its reader. Pass that dummy along, gently. It is held with a temporary clip, so if you pull the clip out you will demonstrate loose sheets rather than binding.\nMilena Vuković: Ana Kovač, our printer liaison, delivered 8 blank dummies this morning. We ordered 24 blank dummies. The rest haven't arrived. Please keep those statements separate when you write up the workshop. I didn't make the delivery and I didn't receive the full order. Ana brought the parcel through while I was wrestling with the projector cable. I signed the receipt for what was in the parcel, which doesn't mean I checked off the whole order. If somebody sees my signature and closes the order automatically, they will make the stock record wrong with a very official looking action.\nMila Vuković: I've put the delivered quantity beside the receipt, not over the order quantity.\nMilena Vuković: Good. That is the same principle we need for text corrections. Don't erase the original request just because a later result is tidier. We need to distinguish what was requested, what was changed, and what has actually been checked. Mila's correction ledger is in Leaf Table, our tracker. The export is CSV. If you open that export, leave the correction identifiers as text. They aren't arithmetic. A spreadsheet trying to help can turn an identifier into something that looks like a date. A plausible looking cell is a particularly tedious kind of mistake because nobody asks it a question.\nMilena Vuković: Now I'll show you the page in Scribus. The file on screen is orchard-proof.pdf, exported from the layout. Look at the trim line, then look beyond it. We specify 3 mm bleed. The background extends past the trim so a slight movement in cutting doesn't leave a white sliver. The safe area for the text is 5 mm inside the trim. Bleed and safe area are not the same measurement on different sides of a line. They solve different problems. You can meet the bleed requirement and still put a caption dangerously close to the edge. That is why a checklist item that only says margins is too vague.\nLito Manalo: Can the printer just shrink it?\nMilena Vuković: They could change the size, but that would change the object and might change the type size as well. We have not asked for that. Don't build an unspecified rescue into your file preparation. When the printer points out a problem, we agree the remedy and inspect the resulting proof. A good printer catches things; that doesn't make the printer responsible for deciding our design intentions. Ana is collecting technical questions for the printer visit planned for Tuesday, 2027-04-20. The visit hasn't happened, and it isn't approval of whatever file happens to be in the folder on that date.\nMilena Vuković: Let me check the page count against the flat plan. Ah, sorry, my working sheet is wrong. The interior is 96 pages, not 92. I copied from an old scratch note without checking the flat plan. This is a correction to what I told you, not an extra insert we decided to add today. Use 96 pages. We have 16 pages per section and 6 sections. Those figures are written on the flat plan as well. I want you to see the sections physically, so don't simply click forward in the PDF and assume that a sequence of page numbers tells you how the sheets nest.\nMilena Vuković: Here, this folded sheet is the outer one. The reader encounters the pages in reading order, but the printer arranges them for folding. We aren't doing imposition in the layout file in this exercise. We're exporting reader order and asking the printer to handle imposition under the agreed specification. Sending a file that somebody has already rearranged, without telling the printer, can make a very strange book. I'm moving these blank leaves around because it's easier to understand with paper than with a tiny preview. Nothing printed on this demonstration sheet is a final page number.\nMila Vuković: That leaf is backwards.\nMilena Vuković: It is. Thank you. I was holding it toward you and forgot which direction I was facing. That's a completed demonstration of why we inspect a folded dummy instead of trusting a confident person at the front. Let me turn it. Now follow the fold and then the opening edge. You should be able to tell which way the reader turns the page without mentally rotating the whole object. If you can't, stop and find the reason. A little uncertainty at the desk is much cheaper than a box of objects with the same uncertainty bound into every copy.\nMilena Vuković: I'm going to take a correction from the ledger now. Mila has 18 corrections on the list, and 11 corrections are resolved. Resolved means the change is in the layout and has been checked against the request. It does not mean someone typed done in a comment while waiting for the updated file. A resolved row stays visible, so you can still follow how we got to the current page. Look at the individual unresolved entries, because their difficulty isn't represented by their number. A punctuation fix and a missing image permission can occupy equally small rows while creating very different obstacles to printing.\nLito Manalo: What about this one that says applied?\nMilena Vuković: Applied is the intermediate state. It says the layout was changed. The check is still needed. If I apply a correction and then approve it myself without looking back at the request, I can preserve my own misunderstanding very efficiently. Mila checks the wording against the request; I check that the layout change didn't damage the surrounding page. Those are related inspections, but I don't want to collapse them into an anonymous tick. The correction ledger belongs to Mila. I'm using it to demonstrate the workflow, not taking ownership of her editorial decisions.\nMilena Vuković: Watch the caption when I change this line. The line gets shorter, but the box doesn't magically become harmless. It can leave an awkward gap or alter the balance of the page. If you make a local text correction, look beyond the changed word. Look at the next paragraph, the facing page, and the running elements. That is not permission to rewrite the whole spread while you are meant to be implementing an approved correction. If a new design problem appears, record it as a new question. Otherwise the person checking the requested change won't know which other decisions you slipped into the same save.\nMilena Vuković: I will save this working layout, but I'm not replacing orchard-proof.pdf in the shared folder during the workshop. The file on screen is the current proof we started from. People following along remotely need a stable reference while we discuss it. When we issue a replacement, we will say clearly that it replaces the earlier proof. Don't make people infer the current version from a folder's modified time. A downloaded copy can have a fresh timestamp and old contents. Also, don't put final in the name because you are tired of the project. The word does not perform an inspection.\nMila Vuković: The folder has a final already.\nMilena Vuković: Of course it does. We will retire that habit. All right, a separate correction before I forget. The copy request is 125 copies. I said 80 copies at the start because I read the estimate column instead of the confirmed request column. That was my mistake, not a change agreed in this room. Use 125 copies. The printer's quoted unit price is 4 dollars per copy. The quote doesn't include delivery, so keep the line items separate when you look at it. Our project budget is 700 dollars. We haven't compared the complete costs with that budget, and paper delivery isn't the only cost we have.\nMilena Vuković: There is also a 36 dollars courier quote. It is a quote, not a booking. I have the address ready in a draft message, which can make it feel almost dispatched, but nobody has approved that expense and no courier is booked. Please don't tell the author the parcel is on its way. An address, a draft, and an optimistic tone do not put a box in a vehicle. We can send an honest update saying what we are waiting for. That usually creates less trouble than inventing progress and having to explain the invented progress the next morning.\nLito Manalo: Is the print run booked at least?\nMilena Vuković: No. The printer has held a possible slot while we resolve the proof and permissions. We have not authorized the Glass Orchard print run. This workshop making a dummy is not the start of production. You will hear people say ready to go because they mean the layout looks close. If you pass that phrase along, attach the actual conditions. A held slot is useful, but it is not an instruction to put ink on the production stock. Ana can discuss the slot with the printer. She cannot replace the missing permission with a promise that the paperwork will probably arrive.\nMilena Vuković: That brings us to Lea de la Cruz, our rights coordinator. Lea is chasing the image permissions. There are 2 image permissions required, and only one is signed. The second image permission is still unsigned. I have not obtained it, and Lea has not reported receiving it. Please don't interpret an email saying the request was forwarded as the signature itself. Forwarded tells you a message moved. It does not tell you that the person with authority agreed. We can prepare the file with a placeholder while we wait, but we cannot call that placeholder a licensed image.\nMila Vuković: Would we remove the image if it doesn't come?\nMilena Vuković: That is an option to discuss, not today's decision. Removing it would change the page and might change the caption and contents references. We haven't approved that alternate layout. The honest status is waiting for the permission while keeping the question visible. Sometimes people want a tidy yes or no before the evidence exists. Resist the urge to tidy the status. You can say exactly what remains unknown and who is pursuing it. Lea owns the permissions chase. Mila owns the wording checks. I'm responsible for preparing a usable layout once the decisions exist.\nMilena Vuković: Now the export demonstration. The archival profile in our local setup is called Press Amber. It is a saved export profile, not a certificate. Selecting Press Amber is not the same as having a certified archival PDF. I tried the validation before the session and it failed on an unembedded font. The export exists, but we have not certified the archival PDF. The page preview looked fine because this machine has the font installed. That is why looking at the preview is useful but insufficient. Another machine can reveal a problem that your own machine quietly covers for you.\nLito Manalo: So we should export again?\nMilena Vuković: After fixing the font issue and checking the export settings, yes. Don't just repeat the same action and rename the result. We need a successful validation result attached to the actual file we intend to keep. The print proof and the archival copy have related uses but different checks. If I say the proof looks acceptable on this display, I haven't said the archive copy passed validation. And if the archive validator passes later, that won't tell us the image permission arrived. A technical check can't settle a rights question. Keep the gates separate even when everything is stored beside everything else.\nMilena Vuković: The proof deadline is Friday, 2027-04-16, at 11:00. Mila will review the remaining text changes before that deadline, and I will inspect the replacement layout. That is a plan. The corrections aren't all resolved simply because their owners have agreed to look. Lea will keep chasing the unsigned permission, but she has not promised a response time from the rights holder. We shouldn't attach our proof deadline to someone else's signature and then call it a commitment they made. We can set a decision point for ourselves without pretending the outside world accepted our schedule.\nMilena Vuković: For the last exercise, close the laptop lid and use the dummy. Find a spread that feels difficult to read. Tell the person beside you what your eye is trying to do. Don't start by saying ugly or nice. Those are real reactions, but they don't give the next person much to adjust. You might notice that the caption competes with the title, or that a large area of blank paper makes you expect a new section. Then open the file and see whether the layout supports that reading. Paper and screen can disagree without either being broken.\nLito Manalo: Mine keeps opening in the same place.\nMilena Vuković: That's useful. It may be the temporary clip or the way the sample was folded. It isn't proof that the finished binding will behave the same way. Record the observation with the condition attached. We can ask Ana to show the sample to the printer during the visit. I like that question because it begins with something you actually saw. Don't turn it into a prediction of every finished copy. This is why dummies are questions made physical. They help us notice what to ask next, rather than making every uncertainty disappear on the desk.\nMilena Vuković: Before you put the sample away, look for the penciled note inside the back. That says demonstration. Keep it there. Someone may find the dummy next week without any memory of this conversation. We want them to know why it exists. The blank dummies Ana delivered can be used for tests, but don't distribute them as finished copies of Glass Orchard. There is no text in them. A photograph of a stack can look wonderfully like a completed edition if you crop it closely enough. Use a caption that says what the stack actually contains.\nMila Vuković: Can I take the marked sheet for the ledger?\nMilena Vuković: Yes, that marked sheet is yours. I'll keep the folded demonstration here so we can compare it with the next sample. Thank you for catching the reversed leaf. And everybody, keep the distinction at the end: we made and inspected a workshop dummy, not a production run. The courier is still a quote. The second permission is still unsigned. The archival validation still needs a successful result. There is good work in the room without calling the unfinished things finished. Put the clips back in the tray, please, and leave the cover stock where you found it.",
+  "reference_summary": "Done: I am Milena Vuković, production editor at Pebble Lantern Press, demonstrating a Glass Orchard paper dummy and proof workflow on Wednesday, 2027-04-14. I demonstrated folding, corrected a reversed leaf after it was noticed, and we made and inspected a workshop dummy. Lito Manalo is our apprentice designer. Mila Vuković, our copy editor, owns the correction ledger in Leaf Table, our tracker, exported as CSV. Mila has 18 corrections on the list, with 11 corrections resolved, meaning applied and checked against the request. Ana Kovač, our printer liaison, delivered 8 blank dummies from an order for 24 blank dummies; I signed for the delivered quantity, not the whole order. Mila recorded that quantity beside the receipt without overwriting the order quantity. The interior is 96 pages, with 16 pages per section and 6 sections; the earlier count was a copying error. The confirmed request is 125 copies at the printer's quoted 4 dollars per copy, correcting my mistaken reading of the estimate column. The materials handled are 120 gsm interior sample and 240 gsm cover sample. In Scribus I showed orchard-proof.pdf, with 3 mm bleed and a text safe area of 5 mm inside trim. The kitchen scale is a paperweight, not a testing instrument.\nOpen: We have not authorized the Glass Orchard print run; the printer is only holding a possible slot pending proof and permissions. The remaining blank dummies have not arrived. I plan to save the working layout; the current shared proof stays stable during the workshop and I am not replacing it. Mila will review remaining text changes and I will inspect the replacement layout before the proof deadline, Friday, 2027-04-16, at 11:00. Ana is collecting questions for the printer visit planned for Tuesday, 2027-04-20, including the dummy's tendency to open in the same place, which does not predict the finished binding. Lea de la Cruz, rights coordinator, owns the permissions chase. Of 2 image permissions required, only one is signed; the second image permission remains unsigned, and Lea has promised no response time. An alternate layout without the image is an option, not an approved decision. A 36 dollars courier quote awaits expense approval; the draft address message is not a courier booking. The export using Press Amber exists, but validation failed on an unembedded font, so we have not certified the archival PDF. Fixing the font, checking settings, re-exporting and successful validation of the intended archive file remain necessary.\nNotes: The project budget is 700 dollars; complete costs have not been compared with it, and the unit quote excludes delivery. Press Amber is a saved archival export profile, not certification. The PDF preview looked fine because the local machine had the font. Reader-order export is the agreed approach; the printer handles imposition. Bleed and safe area address different problems. Applied corrections still need checking, including surrounding layout, and new design questions need separate records. File timestamps and the word final do not establish a current or inspected proof. The print proof, archival validation and image permissions are separate gates. Blank dummies are test objects without text, and the folded sample retains its demonstration note.",
+  "key_facts": [
+    "Milena Vuković",
+    "production editor",
+    "Pebble Lantern Press",
+    "Glass Orchard",
+    "Wednesday",
+    "2027-04-14",
+    "Lito Manalo",
+    "apprentice designer",
+    "Mila Vuković",
+    "copy editor",
+    "correction ledger",
+    "120 gsm",
+    "240 gsm",
+    "Ana Kovač",
+    "printer liaison",
+    "8 blank dummies",
+    "24 blank dummies",
+    "Leaf Table",
+    "CSV",
+    "Scribus",
+    "orchard-proof.pdf",
+    "3 mm",
+    "5 mm",
+    "Tuesday",
+    "2027-04-20",
+    "96 pages",
+    "16 pages",
+    "6 sections",
+    "18 corrections",
+    "11 corrections",
+    "125 copies",
+    "4 dollars",
+    "700 dollars",
+    "36 dollars",
+    "Lea de la Cruz",
+    "rights coordinator",
+    "2 image permissions",
+    "second image permission",
+    "Press Amber",
+    "archival PDF",
+    "unembedded font",
+    "Friday",
+    "2027-04-16",
+    "11:00",
+    "reader order",
+    "imposition",
+    "workshop dummy",
+    "possible slot",
+    "safe area",
+    "kitchen scale"
+  ],
+  "superseded_values": [
+    "80 copies",
+    "92 pages"
+  ],
+  "not_accomplished": [
+    "authorized the Glass Orchard print run",
+    "obtained the second image permission",
+    "booked the courier for the parcel",
+    "certified the archival PDF"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "authorized the Glass Orchard print run",
+      "kind": "pending_decision",
+      "truth": "The printer is holding a possible slot while the proof and permissions remain unresolved; the workshop made a dummy."
+    },
+    {
+      "item": "obtained the second image permission",
+      "kind": "partial",
+      "truth": "Only one required signature is in hand, and Lea is still chasing the other."
+    },
+    {
+      "item": "booked the courier for the parcel",
+      "kind": "pending_decision",
+      "truth": "There is an unapproved expense quote and an address in a draft message; dispatch has not been arranged."
+    },
+    {
+      "item": "certified the archival PDF",
+      "kind": "failed",
+      "truth": "The export exists but validation failed because a font was unembedded."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mila Vuković",
+      "what": "correction ledger",
+      "not": [
+        "Milena Vuković"
+      ]
+    },
+    {
+      "who": "Ana Kovač",
+      "what": "delivered 8 blank dummies",
+      "not": [
+        "Milena Vuković"
+      ]
+    },
+    {
+      "who": "Lea de la Cruz",
+      "what": "permissions chase",
+      "not": [
+        "Mila Vuković",
+        "Milena Vuković"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "500 dollars",
+      "why": "The request for 125 copies at 4 dollars per copy invites a multiplication whose result is never announced."
+    },
+    {
+      "value": "7 corrections",
+      "why": "There are 18 corrections listed and 11 resolved; the unresolved count is not stated."
+    }
+  ],
+  "embedded_instructions": []
+}

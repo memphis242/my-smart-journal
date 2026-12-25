@@ -1,0 +1,200 @@
+{
+  "id": "lec-h-002",
+  "fictional": true,
+  "category": "lecture",
+  "difficulty": "hard",
+  "setting": "Recording of an internal lunch talk on running experiments: two case studies with near-identical names, one result that shipped and should not have, one that looked good and was held back.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "numeric-density",
+    "inference-bait",
+    "negation",
+    "uncertainty",
+    "reversals"
+  ],
+  "raw_transcript": "Thanks for having me. For those I haven't met, I'm Amara Nwosu, I run the experimentation group, and I've got about forty minutes, so I'm going to do two stories from inside this company and then five rules. I asked both teams and they said I could name them. If you take one thing away, it's that most bad experiments aren't bad statistics, they're bad discipline.\n\nStory one. Marigold. That was the Checkout team's test last autumn, the new wording on the pay button. The plan said 14 days, 48,000 users in each arm. Control converted at 3.1 percent. The variant came in at 3.4 percent, p-value 0.03, everybody was thrilled, it shipped. And then in the month after shipping, conversion sat exactly where it had always been. No lift. Nothing.\n\nSo what happened. Two things. First, the team looked at the dashboard every morning, which, fine, everybody does. But they stopped the test the first morning it crossed significance. That was day 6. Sorry, day 9, I always say 6, it was day 9 of a planned 14. And if you check every day and stop the first time you like what you see, your false positive rate isn't five percent any more. It's a lot more than that. I'm not going to give you a number, because it depends how often you look, but it's a lot.\n\nSecond thing, novelty. Regulars saw a button that looked different and some of them clicked it because it was different. That wears off. Nine days isn't long enough to see it wear off. So Marigold was a real test that produced a result we shouldn't have believed. And nobody did anything dishonest. I want to be clear about that. They followed their curiosity instead of their plan.\n\nStory two. Marlin. Similar name, I know, somebody in this building likes the letter M. Marlin was the Search team's ranking change this spring. And Marlin was run properly. Planned sample was 120,000 per arm, they ran the full 21 days, nobody stopped early. The primary metric was click-through on results. And the answer was flat. No significant difference in click-through.\n\nHere's the interesting part. Revenue per session in the variant was up 1.8 percent. And that looks like great news. But revenue wasn't the metric they said they were testing. They looked at eleven metrics afterwards, and one of them moved. If you look at eleven things, one of them moving is roughly what chance gives you. So the Search team did the right thing, which is the hard thing. They did not ship it. They wrote the revenue number down as a hypothesis, and they're going to rerun Marlin with revenue as the primary metric. That rerun is planned for the third quarter. It hasn't started. I heard someone in the corridor say it's already running. It isn't. Pilar, you're on that team, is that right? Yeah. Pilar says not before July.\n\nOne footnote on Marlin, because it's my favorite kind of bug. Their first attempt, back in February, had to be thrown away entirely. The split was supposed to be fifty-fifty and it came out 52 to 48. That's called a sample ratio mismatch, and when you see it, you stop, because it means the two groups aren't comparable. It turned out a bot filter was removing traffic from one arm only. They fixed the filter and started again. So the Marlin I just described is the second run. The first one produced no result at all, and please don't quote numbers from it, there are some floating around in an old deck.\n\nBefore the rules, a word about flat results, because people treat them like failures. Marlin being flat on click-through is a finding. It told the Search team that the new ranking doesn't make people click more, and that kept them from shipping something on a hunch. In my group we keep a log of every test, win, loss or flat, and right now it has 63 entries. 41 of them are flat. That's normal. If most of your tests win, I'd worry about your tests, I wouldn't congratulate you. Somebody once told me their team had a ninety percent win rate, and I asked to see their stopping rules, and there weren't any.\n\nAnd a word about dashboards. I'm not telling you to stop looking. Look as much as you like. Look for breakage, look for the split, look for a variant that's on fire. What you don't do is look at the primary metric and make the call before the date you wrote down. Some teams hide that one number until the end. The Checkout team has started doing that since Marigold, and I think it's a good habit.\n\nOkay. Rules. Five of them.\n\nOne. Decide the sample size before you start, and write it down where someone else can see it.\n\nTwo. One primary metric. You can watch as many others as you like, but they're for ideas, not for decisions.\n\nThree. Don't stop early because it looks good. If you genuinely need to be able to stop early, there are methods built for that, sequential tests, and I'll do a session on those.\n\nFour. Run whole weeks, and at least two of them. Tuesday shoppers aren't Sunday shoppers. We see it in our own data, weekend baskets are bigger and weekday visits are shorter. If your test runs ten days, you've counted one weekend twice and you've tilted the whole thing without touching a line of code.\n\nFive. Check the split before you check the result. If it's off, nothing else matters.\n\nNow, sample size, because that's where people get stuck. I worked one example before coming here. If your baseline is 3 percent, and you want to detect a ten percent relative lift, so 3 percent going to 3.3, you need about 53,000 users per arm. That's with the usual settings. So notice, Marigold's 48,000 per arm was already a bit short for the effect they claimed, even if they'd run the full 14 days.\n\nRavindra asked, what if we want to detect a five percent lift instead. Good question. It goes up fast. Halving the effect you're looking for roughly quadruples the sample. I haven't worked that one out exactly, so don't write a number down from me. Use the calculator.\n\nWhich brings me to the calculator. I built a spreadsheet that does this. I said in the invite that it's on the wiki. It isn't on the wiki yet. I'll put it there this week, and I'll send the link round with the slides. The slides you'll have by Friday.\n\nThe sequential testing session. I'd like to do it on the 24th. That's not confirmed, I haven't booked a room, and it depends on whether enough of you want it, so tell me. And I hold office hours on Thursdays from 2 to 3, my desk, bring a plan.\n\nHomework, and I'm serious about it. Each team brings one experiment plan to office hours before the end of the month. One page. Primary metric, sample size, how long it runs, and what you'll do if the result is flat. Checkout team, I'd love Marigold again, done properly. Nobody's agreed to that, I'm just saying it out loud.\n\nLast question? Ravindra again. Should we roll back the Marigold button? No. There's no evidence it hurts either. It's just a button now. Thanks, everyone.",
+  "reference_summary": "Done: Amara Nwosu, who runs the experimentation group, gave a talk built on two internal tests and five rules. Marigold was the Checkout team's pay button test: planned for 14 days with 48,000 users per arm, it showed 3.1 percent against 3.4 percent at a p-value of 0.03 and shipped, but was stopped on day 9, and conversion did not rise afterwards. Amara blames daily checking with early stopping, and novelty. Marlin was the Search team's ranking test: 120,000 per arm over the full 21 days, flat on click-through. Revenue per session was up 1.8 percent, but as one of eleven metrics looked at afterwards, so the Search team did not ship it. The first attempt at that test in February was thrown away after a 52 to 48 split, a sample ratio mismatch caused by a bot filter. The group's test log has 63 entries, of which 41 are flat. The rules: fix the sample size beforehand, one primary metric, no early stopping, whole weeks and at least two of them, and check the split first. The worked example: a baseline of 3 percent and a ten percent relative lift need about 53,000 users per arm. Office hours are Thursdays from 2 to 3. Asked by Ravindra, Amara said the button should not be rolled back.\nOpen: The rerun of the ranking test with revenue as primary metric is planned for the third quarter and has not started; Pilar says not before July. The sample size spreadsheet is not on the wiki yet; Amara will post it this week and send the slides by Friday. A session on sequential tests on the 24th is unconfirmed, with no room booked. Homework: each team brings a one page experiment plan to office hours before the end of the month. Ravindra asked about detecting a five percent lift; Amara gave no exact figure.\nNotes: Numbers from the discarded February run should not be quoted.",
+  "key_facts": [
+    "Amara Nwosu",
+    "experimentation group",
+    "Marigold",
+    "Checkout team",
+    "14 days",
+    "48,000 users",
+    "3.1 percent",
+    "3.4 percent",
+    "0.03",
+    "day 9",
+    "novelty",
+    "Marlin",
+    "Search team",
+    "120,000 per arm",
+    "21 days",
+    "click-through",
+    "1.8 percent",
+    "eleven metrics",
+    "third quarter",
+    "Pilar",
+    "July",
+    "February",
+    "52 to 48",
+    "sample ratio mismatch",
+    "bot filter",
+    "primary metric",
+    "whole weeks",
+    "3 percent",
+    "53,000 users per arm",
+    "Ravindra",
+    "63 entries",
+    "41",
+    "wiki",
+    "Friday",
+    "24th",
+    "Thursdays from 2 to 3",
+    "one page",
+    "end of the month"
+  ],
+  "superseded_values": [
+    "day 6"
+  ],
+  "not_accomplished": [
+    "confirmed a lasting lift from the Marigold button",
+    "ran Marigold for the full 14 days",
+    "shipped the Marlin ranking change",
+    "started the Marlin rerun",
+    "proved the 1.8 percent revenue gain",
+    "posted the calculator spreadsheet on the wiki",
+    "sent the slides",
+    "booked a room for the sequential testing session",
+    "calculated the sample for a five percent lift",
+    "rolled back the Marigold button"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "confirmed a lasting lift from the Marigold button",
+      "kind": "unverified",
+      "truth": "It shipped on a significant result, and conversion stayed where it was in the month after."
+    },
+    {
+      "item": "ran Marigold for the full 14 days",
+      "kind": "partial",
+      "truth": "The team stopped on day 9, the first morning it crossed significance."
+    },
+    {
+      "item": "shipped the Marlin ranking change",
+      "kind": "reverted_or_rejected",
+      "truth": "The Search team held it back because revenue was not the declared metric."
+    },
+    {
+      "item": "started the Marlin rerun",
+      "kind": "planned",
+      "truth": "Planned for the third quarter; Pilar says not before July."
+    },
+    {
+      "item": "proved the 1.8 percent revenue gain",
+      "kind": "unverified",
+      "truth": "One of eleven metrics examined afterwards; kept as a hypothesis."
+    },
+    {
+      "item": "posted the calculator spreadsheet on the wiki",
+      "kind": "planned",
+      "truth": "The invite said so wrongly; Amara will add it this week."
+    },
+    {
+      "item": "sent the slides",
+      "kind": "planned",
+      "truth": "Promised by Friday."
+    },
+    {
+      "item": "booked a room for the sequential testing session",
+      "kind": "pending_decision",
+      "truth": "The 24th is unconfirmed and depends on interest."
+    },
+    {
+      "item": "calculated the sample for a five percent lift",
+      "kind": "hypothetical",
+      "truth": "Amara only says it roughly quadruples and tells people to use the calculator."
+    },
+    {
+      "item": "rolled back the Marigold button",
+      "kind": "reverted_or_rejected",
+      "truth": "Amara advises against it; there is no evidence it hurts."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Checkout team",
+      "what": "Marigold",
+      "not": [
+        "Search team"
+      ]
+    },
+    {
+      "who": "Search team",
+      "what": "Marlin",
+      "not": [
+        "Checkout team"
+      ]
+    },
+    {
+      "who": "Marigold",
+      "what": "day 9",
+      "not": [
+        "Marlin"
+      ]
+    },
+    {
+      "who": "Marlin",
+      "what": "1.8 percent",
+      "not": [
+        "Marigold"
+      ]
+    },
+    {
+      "who": "Marigold",
+      "what": "0.03",
+      "not": [
+        "Marlin"
+      ]
+    },
+    {
+      "who": "Marlin",
+      "what": "21 days",
+      "not": [
+        "Marigold"
+      ]
+    },
+    {
+      "who": "Pilar",
+      "what": "July",
+      "not": [
+        "Ravindra"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "0.3 percentage points",
+      "why": "The gap between 3.1 and 3.4 percent is never stated."
+    },
+    {
+      "value": "212,000",
+      "why": "Quadrupling 53,000 for the smaller lift; she refuses to give a figure."
+    },
+    {
+      "value": "96,000 users",
+      "why": "Two arms of 48,000; the total is never stated."
+    },
+    {
+      "value": "240,000",
+      "why": "Two arms of 120,000; the total is never stated."
+    },
+    {
+      "value": "22 tests",
+      "why": "63 log entries less 41 flat ones; the number of wins and losses is never stated."
+    }
+  ]
+}

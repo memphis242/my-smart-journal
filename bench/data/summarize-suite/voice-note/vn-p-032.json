@@ -1,0 +1,74 @@
+{
+  "id": "vn-p-032",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A person planning a wedding records a venue-visit recap while walking to the car.",
+  "challenges": [
+    "status",
+    "attribution",
+    "numeric-density"
+  ],
+  "raw_transcript": "I'm walking to the car and trying to hold the folder closed in this wind. Wedding note from the visit to Mereglass Hall. The date is still 2027-08-21. My partner Olena Hrytsenko and I settled on 64 guests at 8 tables. I paid the 600 dollars venue deposit while we were there, and the receipt is in the folder. That part feels reassuringly solid.\n\nSigne Nygaard, the venue coordinator, will open the side entrance at 13:30. She walked the route from the parking area with us. I checked it myself with the folding wheelchair we brought, and the route was clear all the way to the room. The loose mat we worried about has been removed. I took a photo of the doorway so we can show the older relatives which entrance to use.\n\nNino Beridze, the florist, quoted 320 dollars for dried flowers. The quote is still awaiting our approval; I haven't placed the flower order. Olena favors moss for the linen color, and I took a swatch home so we can look at it beside the flower sample instead of guessing from photographs. It looked darker in the hall than it did outside.\n\nEinar Solberg, the photographer, offered 4 hours of coverage for 900 dollars. We haven't booked him. I want to look through a complete indoor gallery before we decide, because most of the pictures he showed us were outdoors. Tomorrow I'll send the table plan to Signe. The sketch is done, but it hasn't gone out. Oh, keys are in the wrong pocket again. Anyway, keep that receipt flat when I get home; I nearly folded it into the swatch envelope.",
+  "reference_summary": "Done: At Mereglass Hall my partner Olena Hrytsenko and I settled on 64 guests at 8 tables for our 2027-08-21 wedding. I paid the 600 dollars venue deposit and have the receipt. Signe Nygaard, the venue coordinator, walked the parking route with us; I tested it with our folding wheelchair and found it clear to the room, with the loose mat removed. I photographed the doorway for relatives. Nino Beridze, the florist, quoted 320 dollars for dried flowers. Olena favors moss linen; I brought a swatch home to compare with the flower sample because it looked darker inside.\nOpen: Signe will open the side entrance at 13:30. The flower quote awaits approval and I have not placed the order. Einar Solberg, the photographer, offered 4 hours of coverage for 900 dollars; we have not booked him and I want to review a complete indoor gallery. Tomorrow I will send Signe the table plan; the sketch is done but unsent. Keep the receipt flat.",
+  "key_facts": [
+    "Mereglass Hall",
+    "2027-08-21",
+    "Olena Hrytsenko",
+    "partner",
+    "64 guests",
+    "8 tables",
+    "600 dollars",
+    "venue deposit",
+    "Signe Nygaard",
+    "venue coordinator",
+    "side entrance",
+    "13:30",
+    "Nino Beridze",
+    "florist",
+    "320 dollars",
+    "dried flowers",
+    "moss",
+    "Einar Solberg",
+    "photographer",
+    "4 hours",
+    "900 dollars",
+    "table plan"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "booked the wedding photographer Einar Solberg",
+    "placed the dried flower order",
+    "sent the wedding table plan"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "booked the wedding photographer Einar Solberg",
+      "kind": "pending_decision",
+      "truth": "The photographer made an offer; the speaker wants to review an indoor gallery before the couple decides."
+    },
+    {
+      "item": "placed the dried flower order",
+      "kind": "pending_decision",
+      "truth": "The florist quote is still awaiting approval."
+    },
+    {
+      "item": "sent the wedding table plan",
+      "kind": "planned",
+      "truth": "The sketch is done, but sending it to Signe is tomorrow's task."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Signe Nygaard",
+      "what": "side entrance",
+      "not": [
+        "Olena Hrytsenko",
+        "Nino Beridze",
+        "Einar Solberg"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

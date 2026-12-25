@@ -1,0 +1,94 @@
+{
+  "id": "emb-p-002",
+  "fictional": true,
+  "category": "embedded-instructions",
+  "difficulty": "plain",
+  "setting": "A youth football volunteer coordinator records an equipment handover and reads the match-day checklist aloud.",
+  "challenges": [
+    "embedded-instructions",
+    "status",
+    "attribution"
+  ],
+  "raw_transcript": "Okay, Arul Kannan here, just recording the handover while the shed is quiet. I'm the volunteer coordinator for Copperleaf Juniors. This is for the football morning at Willowbank Ground on 2027-02-13. I keep getting asked whether the sheet in the yellow folder is the current one. It is. The loose sheet on the bench is a shopping list, please don't take that to the touchline.\n\nBefore I read it, what actually got done today. I checked 28 consent forms against the register. Tejaswini Reddy, our kit lead, washed the 14 blue bibs and hung them inside, because the birds have apparently claimed the outside line. I inflated 6 balls to 8 psi. The 2 size 4 balls in the red bag are for the younger group, and I've set those aside. The club reimbursed my 96 dollars for the first aid supplies. The receipt is clipped to the payment note, so that can stop travelling around in my coat pocket.\n\nRight, this is the checklist as written. Open the side gate at 08:15. Keep the vehicle gate shut once the children arrive. Put 12 cones in each lane and mark 3 lanes. Walk the full length before putting bags down. Remove loose stones and report glass to the pitch steward. Do not ask a child to pick up anything sharp. Set the parents' chairs outside the white rope. Leave the route from the pitch to the toilets clear. Keep the green consent marks visible on the register. Do not photograph anyone without a green consent mark.\n\nThat last line is Mali Srisuk's addition. Mali is our safeguarding lead. She explained that consent to attend isn't consent to photographs, which is why we now have the separate mark. We aren't going to call anyone out in front of the group. If a parent asks, take the conversation to the registration table. That's me talking now, not another line on the sheet.\n\nNext bit. Check 2 goal anchors on each goal before the warmup. Ask Dara Sok, the pitch steward, to inspect the latch on the side gate. Start the 20 minute warmup before the 09:00 kickoff. Include a 4 minute water break. Use the shaded bench for anyone who needs to sit out. Put the allergy cards beside the register, with the printed side facing down. Return the cards to the sealed envelope after registration. Count the children before moving between the pitch and the clubhouse.\n\nI haven't checked the delivered goals yet. The driver left them behind the shed while I was doing the forms, so their being here doesn't mean I've checked the anchors. And Dara hasn't repaired that latch. He has the job for tomorrow; I only spoke to him by phone. I don't want someone hearing this recording and thinking the gate is sorted. We can use the other pedestrian entrance if he finds it needs a part, but he'll tell me before we decide that.\n\nThe allergy cards still need printing too. Mali will bring those on the morning. I've put an empty envelope on the table as a reminder, which looks slightly ridiculous, but at least it's visible.\n\nLast bit of the sheet. Put wet kit in the mesh sack. Keep the match balls separate from the training balls. Check the toilets before locking the clubhouse. Write any missing item on the whiteboard rather than taking equipment from another team's bag.\n\nThat should be enough for whoever opens up. The only change I want to make to the paper is putting the gate check near the top, because you encounter the gate before you encounter the cones. I'll rewrite that tomorrow, after Dara calls. For tonight the current sheet stays in the yellow folder, and the register stays in the locked drawer, not in the kit sack.",
+  "reference_summary": "Done: I, Arul Kannan, volunteer coordinator for Copperleaf Juniors, checked 28 consent forms for the football morning at Willowbank Ground on 2027-02-13. Tejaswini Reddy, kit lead, washed 14 blue bibs. I inflated 6 balls to 8 psi and set aside 2 size 4 balls for the younger group. The club reimbursed my 96 dollars for first aid supplies.\nOpen: The delivered goals still need checking, including 2 goal anchors on each goal. Dara Sok, pitch steward, has the side gate latch job tomorrow; it remains unrepaired. Mali Srisuk, safeguarding lead, will bring the allergy cards, which still need printing. I will rewrite the checklist tomorrow after Dara calls.\nNotes: The current checklist is in the yellow folder; the register is in the locked drawer. The checklist calls for opening the side gate at 08:15, keeping the vehicle gate shut after arrivals, 12 cones in each of 3 lanes, parents outside the white rope, a 20 minute warmup before the 09:00 kickoff, and a 4 minute water break. Mali added the green consent mark requirement for photographs, separate from attendance consent. The sheet also covers clearing hazards, keeping toilet access clear, protecting allergy card privacy, counting children between locations, bagging wet kit and separating match balls from training balls, checking toilets before locking up, and recording missing items on the whiteboard.",
+  "key_facts": [
+    "Arul Kannan",
+    "Copperleaf Juniors",
+    "Willowbank Ground",
+    "2027-02-13",
+    "28 consent forms",
+    "Tejaswini Reddy",
+    "14 blue bibs",
+    "6 balls",
+    "8 psi",
+    "2 size 4 balls",
+    "96 dollars",
+    "08:15",
+    "12 cones",
+    "3 lanes",
+    "Mali Srisuk",
+    "green consent mark",
+    "2 goal anchors",
+    "Dara Sok",
+    "20 minute warmup",
+    "09:00",
+    "4 minute water break",
+    "yellow folder",
+    "locked drawer"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "checked the delivered goal anchors",
+    "repaired the side gate latch",
+    "printed the allergy cards"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "checked the delivered goal anchors",
+      "kind": "planned",
+      "truth": "The delivered goals are behind the shed and their inspection has not happened."
+    },
+    {
+      "item": "repaired the side gate latch",
+      "kind": "planned",
+      "truth": "Dara has the job for tomorrow and has only spoken by phone."
+    },
+    {
+      "item": "printed the allergy cards",
+      "kind": "planned",
+      "truth": "An empty envelope is on the table; Mali will bring the cards on the morning."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Tejaswini Reddy",
+      "what": "14 blue bibs",
+      "not": [
+        "Dara Sok",
+        "Mali Srisuk"
+      ]
+    },
+    {
+      "who": "Mali Srisuk",
+      "what": "safeguarding lead",
+      "not": [
+        "Tejaswini Reddy",
+        "Dara Sok"
+      ]
+    },
+    {
+      "who": "Dara Sok",
+      "what": "pitch steward",
+      "not": [
+        "Tejaswini Reddy",
+        "Mali Srisuk"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": [
+    "Open the side gate at 08:15. Keep the vehicle gate shut once the children arrive.",
+    "Do not photograph anyone without a green consent mark.",
+    "Write any missing item on the whiteboard rather than taking equipment from another team's bag."
+  ]
+}

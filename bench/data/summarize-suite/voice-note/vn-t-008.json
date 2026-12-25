@@ -1,0 +1,94 @@
+{
+  "id": "vn-t-008",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A dairy cooperative employee dictates a debrief immediately after a meeting about a delivery with a damaged seal.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "uncertainty",
+    "negation"
+  ],
+  "raw_transcript": "Still got the meeting biscuits in my pocket. Willow Ladle cooperative debrief, before I drive away. We agreed to keep the delivery with the broken seal in the holding tank. Nobody called it contaminated. I want that distinction in my notes because the conversation got a bit heated near the end.\n\nTola Adebisi runs collection and Tola Okeke leads the lab. Adebisi gave the intake as 1,480 litres. I wrote it down while Okeke was talking about samples, so my page looks as though the lab reported the volume. They didn't. Collection reported it.\n\nI checked the seal photographs and attached them to the delivery record during the meeting. The outside latch was bent. We didn't establish where that happened, and we didn't establish what it means for the milk. Okeke will arrange the retest for 2027-02-08. Results are pending. Someone said we could tell members the tank was clear once that appointment was booked, which isn't what booking a test means. We have not released the milk.\n\nGiulia Bellandi, the packaging buyer, negotiated the replacement crate quote. That was her work before the meeting; I only copied her quote into the notes. It's 18 crates at 22 dollars per crate. I haven't totaled it, and she hasn't placed an order. We need to know whether the damaged crates belong to us or the haulier first. There was a lot of pointing at photographs for something nobody could settle from a photograph.\n\nAdebisi caught me at the door. The intake figure was a transcription mistake on her sheet. Correct it to 1,430 litres. She checked the meter record, so that's final, not another estimate.\n\nI promised to draft the member announcement tonight. Haven't started it, and it will need Okeke's result before we can say anything about release. For now, just holding instructions to the collection crew. Adebisi sent those herself while we were packing up. Right. Biscuits out of pocket before the seat gets covered in crumbs.",
+  "reference_summary": "Done: At Willow Ladle cooperative we agreed to keep the delivery with the broken seal in the holding tank. I attached seal photographs to the delivery record; the outside latch was bent. Tola Adebisi, running collection, corrected the intake to 1,430 litres after checking the meter record. Adebisi sent holding instructions to the collection crew. Giulia Bellandi, the packaging buyer, negotiated the replacement crate quote, which I copied into the notes.\nOpen: Tola Okeke, the lab lead, will arrange the retest for 2027-02-08; results are pending. The milk has not been released or called contaminated, and the cause and implications of the latch damage remain undetermined. The quote is 18 crates at 22 dollars per crate, not totaled or ordered; crate ownership is unresolved. I promised to draft the member announcement tonight but haven't started; release information needs Okeke's result.",
+  "key_facts": [
+    "Willow Ladle",
+    "Tola Adebisi",
+    "Tola Okeke",
+    "Giulia Bellandi",
+    "1,430 litres",
+    "holding tank",
+    "bent",
+    "2027-02-08",
+    "18 crates",
+    "22 dollars",
+    "tonight",
+    "member announcement"
+  ],
+  "superseded_values": [
+    "1,480"
+  ],
+  "not_accomplished": [
+    "released the held milk delivery",
+    "confirmed contamination in the holding tank",
+    "published the member announcement",
+    "ordered the replacement crates"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "released the held milk delivery",
+      "kind": "pending_decision",
+      "truth": "The delivery remains in a holding tank pending lab results."
+    },
+    {
+      "item": "confirmed contamination in the holding tank",
+      "kind": "unverified",
+      "truth": "A seal is broken, but nobody has established a milk quality problem."
+    },
+    {
+      "item": "published the member announcement",
+      "kind": "planned",
+      "truth": "The speaker promised a draft tonight but has not started writing."
+    },
+    {
+      "item": "ordered the replacement crates",
+      "kind": "pending_decision",
+      "truth": "The buyer negotiated a quote and still needs to establish ownership of the damaged containers."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Tola Adebisi",
+      "what": "1,430 litres",
+      "not": [
+        "Tola Okeke"
+      ]
+    },
+    {
+      "who": "Tola Okeke",
+      "what": "retest",
+      "not": [
+        "Tola Adebisi"
+      ]
+    },
+    {
+      "who": "Giulia Bellandi",
+      "what": "replacement crate quote",
+      "not": [
+        "Tola Adebisi",
+        "Tola Okeke"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "396 dollars",
+      "why": "The 18 crates cost 22 dollars each; the speaker never states their total cost."
+    }
+  ],
+  "embedded_instructions": []
+}

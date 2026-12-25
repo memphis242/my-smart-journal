@@ -1,0 +1,201 @@
+{
+  "id": "mtg-h-001",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "hard",
+  "setting": "Release go or no-go meeting for a warehouse scanner firmware update at a logistics software company; five people, two with near-identical first names.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "long-range",
+    "reversals",
+    "inference-bait",
+    "identifiers"
+  ],
+  "raw_transcript": "Katarzyna Wolny: Okay, I think that's everyone. This is the go or no-go for scanner firmware 4.8, the Tallis handhelds. I've got Kasimir, Kirsten, Obinna and Jun on. I'm going to go through the checklist and then we decide. Kirsten, test results first.\nKirsten Aalto: Sure. So the regression suite. We ran 412 cases on the bench units. 409 pass. Three failures, and all three are in the cold storage profile, the one where the unit goes down to minus 20 degrees.\nKatarzyna Wolny: Same three as last week?\nKirsten Aalto: Two are the same. The battery gauge one and the screen wake one. The third is new, it's the Bluetooth re-pair after a cold boot. That one showed up Tuesday.\nKasimir Brandt: That's mine. Well, it's in my area. I have a fix, it's on a branch, I have not merged it. I wanted Kirsten's team to run it cold first.\nKirsten Aalto: Which we haven't, because the chamber was booked until this morning. I can run it this afternoon.\nKatarzyna Wolny: Okay. So that's one thing. Obinna, field pilot.\nObinna Eze: Yeah. So the pilot is at the Garrow Road depot, it's been running since the 3rd. We put 4.8 release candidate 2 on 60 handhelds. Uh, sorry, 40. 40 handhelds, I don't know why I said 60, we only had 40 spare cradles. Over the pilot we logged 11 crashes, and on 4.7 the same units over the same number of days had 31. So that's the headline, crashes are way down.\nJun Takeda: Is that all 40 units, or is that the ones that stayed on?\nObinna Eze: Good question. Four units got pulled back to 4.7 in the first week because the shift lead there didn't like the new menu. So it's 36 that ran the whole time. The 11 is across the 36.\nKatarzyna Wolny: And the 31 on 4.7, is that the same 36?\nObinna Eze: Same 36, yes. I redid it this morning so it's apples to apples.\nJun Takeda: Okay, good.\nObinna Eze: The other pilot number is scan rate. Operators were averaging 212 scans an hour before and 230 on the release candidate. But I would not put that on a slide, because the second week had the pre-holiday volume, so people were just busier. I can't separate it.\nKatarzyna Wolny: Noted. We don't claim scan rate.\nKasimir Brandt: Can I say one thing on crashes. Of the 11, seven are one bug, the label printer handoff. That is fixed in release candidate 3. So if you ask me the real number on RC3 is going to be more like four.\nKatarzyna Wolny: Is RC3 in the pilot?\nKasimir Brandt: No. RC3 was built Monday. It's only been on the bench.\nKatarzyna Wolny: Then we don't know that. We know 11 on RC2.\nKasimir Brandt: Fair.\nKatarzyna Wolny: Jun, security and signing.\nJun Takeda: Two items. The signing key rotation is done, I did that Thursday, RC3 is signed with the new key, and I verified the old key is rejected on a bench unit. Second, the dependency scan. There's one finding, medium, in the TLS library, it's CVE-2027-1184. The vendor patch came out Friday. Kasimir pulled it in.\nKasimir Brandt: I pulled it into main. It is not in RC3, RC3 was cut before I merged it.\nJun Takeda: Oh. I thought it was in.\nKasimir Brandt: No. It would be in an RC4 if we cut one.\nJun Takeda: Okay, so then that's open. I had it as closed in my notes, I'll fix that.\nKatarzyna Wolny: So let me say back what I have. RC3 has the printer handoff fix. It does not have the TLS patch and it does not have the Bluetooth cold boot fix. Is that right?\nKasimir Brandt: Right.\nKatarzyna Wolny: And the two older cold failures, battery gauge and screen wake, where are those?\nKirsten Aalto: Those are known. Kazimierz looked at those last sprint.\nKatarzyna Wolny: Kasimir?\nKirsten Aalto: No, Kazimierz. Kazimierz Nowak on the hardware side, sorry, it's confusing. He says both come from the battery pack itself reporting wrong below minus 15, and the supplier has acknowledged it. There's no firmware fix. We documented a workaround, keep the unit in the holster heater.\nKatarzyna Wolny: Okay, so those two we accept with the workaround. Does anyone object to that?\nObinna Eze: No. Only two of our depots even have cold rooms. Garrow Road isn't one of them, by the way, so the pilot told us nothing about cold.\nKatarzyna Wolny: That's worth writing down. So cold behavior is bench only.\nKirsten Aalto: Bench only.\nKatarzyna Wolny: Alright. Rollout plan. Obinna, you had it as three waves.\nObinna Eze: Three waves. Wave one is Garrow Road, all 220 units there, then wave two is the four northern depots, and wave three is everything else. I wanted a week between waves.\nKatarzyna Wolny: And the date for wave one was the 17th.\nObinna Eze: Monday the 17th, yes.\nKatarzyna Wolny: Here's my problem. If we cut an RC4 with the TLS patch and the Bluetooth fix, Kirsten, how long is a full regression?\nKirsten Aalto: Full suite is two days. Cold profile adds a day because of the chamber. So three days if nothing fails.\nKatarzyna Wolny: Kasimir, when can you cut RC4?\nKasimir Brandt: If Kirsten's cold run on my branch passes this afternoon, I merge tonight and cut tomorrow morning. So Wednesday.\nKatarzyna Wolny: Wednesday plus three days is Saturday. Nobody's testing Saturday.\nKirsten Aalto: We'd finish Monday. Monday the 17th, end of day.\nKatarzyna Wolny: So wave one can't be the 17th.\nObinna Eze: I can move it. The depot doesn't care if it's Monday or Wednesday. What they care about is not during the Friday inventory count.\nKatarzyna Wolny: So Wednesday the 19th?\nObinna Eze: Wednesday the 19th works. I'll confirm with the depot manager, that's Halima Sesay, but I don't expect a problem.\nJun Takeda: Can I push back on something. Do we need the TLS patch in this release at all? It's a medium. The handhelds only talk to our own gateway on the depot network.\nKatarzyna Wolny: What's the exposure?\nJun Takeda: Honestly, low. You'd need to be on the depot network already. I'd be comfortable shipping RC3 and putting the patch in 4.8.1.\nKasimir Brandt: I'd rather not ship knowing there's a CVE with a patch sitting in main. It's one merge.\nJun Takeda: It's one merge plus three days of regression.\nKasimir Brandt: Which we need anyway for the Bluetooth fix.\nJun Takeda: Only if the Bluetooth fix is in. That only matters in cold rooms. Two depots.\nKatarzyna Wolny: Okay, so there's a real option here, which is ship RC3 as is on the 17th, wave one only, Garrow Road, which has no cold room, and put both fixes in 4.8.1 before wave two.\nObinna Eze: I like that less than it sounds. If I roll 220 units to RC3 and then two weeks later roll them again, that's two disruptions for the same depot. Halima will not thank me.\nKirsten Aalto: And from a test point of view, I'd be signing off on a build that I know fails one of its own cases.\nKatarzyna Wolny: In a profile that depot doesn't use.\nKirsten Aalto: Sure. I'm just saying what I'd be signing.\nKatarzyna Wolny: Let me ask it differently. Is anyone here pushing for RC3 on the 17th? Jun?\nJun Takeda: No. I raised it as an option. I'm fine with RC4. I just want it said out loud that the TLS finding by itself wouldn't have blocked.\nKatarzyna Wolny: Said and noted. Then the decision is no-go on RC3. We cut RC4 with the TLS patch and the Bluetooth cold boot fix, assuming the cold run passes this afternoon. Full regression on RC4. Wave one moves to Wednesday the 19th. And we come back for a go or no-go on RC4, when?\nKirsten Aalto: Tuesday the 18th. I'll have results Monday night.\nKatarzyna Wolny: Tuesday the 18th, same time, 10:30. If the cold run on Kasimir's branch fails this afternoon, what then?\nKasimir Brandt: Then I'd say cut RC4 with just the TLS patch and leave Bluetooth for 4.8.1. I don't want to hold the release for a cold-only bug.\nKatarzyna Wolny: Everyone okay with that as the fallback?\nObinna Eze: Yes.\nKirsten Aalto: Yes.\nJun Takeda: Yes.\nKatarzyna Wolny: Good. Other items. Release notes.\nObinna Eze: Drafted. I sent them to you Friday. They still say RC2 numbers, and they say 40 units. I need to change that to 36.\nKatarzyna Wolny: And take scan rate out if it's in there.\nObinna Eze: It's in there. I'll take it out.\nKatarzyna Wolny: Training. The new menu. The thing that got four units pulled.\nObinna Eze: Right, so, the shift lead who complained, I sat with her. It was the move of the reprint button. I asked Kasimir if we could put it back.\nKasimir Brandt: And I said not in 4.8. It's a layout change, it touches every screen. I've opened a ticket, it's TAL-2291, for 4.9.\nObinna Eze: So what I'm doing instead is a one-page card for the cradles. I have a draft. It's not printed.\nKatarzyna Wolny: How many do you need?\nObinna Eze: One per cradle bank at Garrow Road, so 22. I'll print them before the 19th.\nKatarzyna Wolny: Okay. Rollback. If wave one goes badly.\nKasimir Brandt: Rollback to 4.7 is supported, it's the same mechanism as the update. On the bench it takes about six minutes a unit.\nJun Takeda: With the new signing key, does a 4.7 image still install? 4.7 was signed with the old key.\nKasimir Brandt: Hm. That's a good question.\nJun Takeda: Because I verified the old key is rejected.\nKasimir Brandt: Then no, it wouldn't. We'd need to re-sign 4.7 with the new key.\nJun Takeda: I can do that. I'd rather do it now than at two in the morning during a bad rollout.\nKatarzyna Wolny: Please. Jun re-signs 4.7 with the new key, and Kirsten, can you add a rollback test to the RC4 run? Install RC4, roll back to the re-signed 4.7, confirm it boots.\nKirsten Aalto: Yes. That's maybe an hour. It doesn't change the Monday date.\nKatarzyna Wolny: Good catch, Jun. That would have been ugly.\nJun Takeda: I'll have the re-signed image by Thursday.\nKatarzyna Wolny: Anything else? Kirsten, you had something about the bench units.\nKirsten Aalto: Just that we're down to nine working bench units out of 12. Three have cracked screens. I've asked for replacements, I put in the request last week, I haven't heard back. It's not blocking, it just makes the suite slower. That's part of why it's two days.\nKatarzyna Wolny: Who has the request?\nKirsten Aalto: Procurement. Lorenzo, I think. I'll chase.\nKatarzyna Wolny: Okay. Let me do actions. Kirsten, cold run on Kasimir's Bluetooth branch this afternoon. Kasimir, merge if it passes, cut RC4 Wednesday morning with the TLS patch either way. Kirsten, full regression plus cold profile plus rollback test on RC4, results Monday night. Jun, re-sign 4.7 by Thursday, and fix your notes on the CVE. Obinna, move wave one to Wednesday the 19th and confirm with Halima Sesay, fix the release notes, print 22 cards. And I'll send the no-go note to the depot leads today and book Tuesday the 18th at 10:30.\nObinna Eze: One correction. I said 22 cards. It's 24, there are two cradle banks in the returns bay I forgot. 24.\nKatarzyna Wolny: 24 cards. Thanks everyone.\nKasimir Brandt: Thanks.\nKirsten Aalto: Bye.",
+  "reference_summary": "Done: Go or no-go meeting for Tallis handheld scanner firmware 4.8, chaired by Katarzyna Wolny: the decision is no-go on RC3. Kirsten Aalto reported 409 of 412 regression cases passing on the bench units; all three failures are in the cold storage profile (minus 20 degrees). Obinna Eze reported the Garrow Road depot pilot, running since the 3rd on RC2: 40 handhelds started, four were pulled back to 4.7 over the new menu, and the 36 that ran throughout logged 11 crashes against 31 on 4.7 for the same units. Jun Takeda completed the signing key rotation on Thursday and verified a bench unit rejects the old key. Kasimir Brandt merged the vendor patch for CVE-2027-1184 (a medium finding in the TLS library) into main and opened ticket TAL-2291 to move the reprint button back in 4.9. The battery gauge and screen wake cold failures are accepted with the holster heater workaround.\nOpen: Kasimir's Bluetooth cold boot fix sits unmerged on a branch; Kirsten runs it in the cold chamber this afternoon. If it passes, Kasimir merges it and cuts RC4 on Wednesday morning with the TLS patch; if it fails, RC4 carries only the TLS patch and Bluetooth waits for 4.8.1. Kirsten then runs the full regression (two days, plus a day for the cold profile) and a rollback test on RC4, with results Monday night. Next go or no-go: Tuesday the 18th at 10:30. Jun will re-sign 4.7 with the new key by Thursday, because the old-key 4.7 image can no longer be installed for a rollback, and will correct his notes, which had the CVE as closed. Obinna moves wave one (all 220 Garrow Road units) to Wednesday the 19th, avoiding the Friday inventory count, and will confirm with depot manager Halima Sesay. Obinna also fixes the release notes (36 units, no scan rate) and prints 24 cradle cards for the new menu. Kirsten is chasing procurement about replacing three bench units with cracked screens; nine of 12 work. Katarzyna sends the no-go note to the depot leads today.\nNotes: RC3 has the label printer handoff fix, which accounts for seven of the 11 pilot crashes, but RC3 has only run on the bench. Scan rate went from 212 to 230 scans an hour, which Obinna will not claim because of pre-holiday volume. Kazimierz Nowak on the hardware side traced the two older cold failures to the battery pack misreporting below minus 15; the supplier has acknowledged it and there is no firmware fix. Garrow Road has no cold room, so cold behavior is bench only. Rollout is three waves a week apart: Garrow Road, the four northern depots, then everything else. Jun said the TLS finding alone would not have blocked the release.",
+  "key_facts": [
+    "Katarzyna Wolny",
+    "Kirsten Aalto",
+    "Kasimir Brandt",
+    "Obinna Eze",
+    "Jun Takeda",
+    "Kazimierz Nowak",
+    "Halima Sesay",
+    "Tallis",
+    "4.8",
+    "no-go on RC3",
+    "412",
+    "409",
+    "minus 20 degrees",
+    "Garrow Road",
+    "40 handhelds",
+    "36",
+    "11 crashes",
+    "31",
+    "212",
+    "230",
+    "CVE-2027-1184",
+    "TLS",
+    "RC4",
+    "Bluetooth",
+    "4.8.1",
+    "battery gauge",
+    "screen wake",
+    "minus 15",
+    "holster heater",
+    "220 units",
+    "Wednesday the 19th",
+    "Tuesday the 18th",
+    "10:30",
+    "TAL-2291",
+    "4.9",
+    "24 cards",
+    "re-sign 4.7",
+    "Thursday",
+    "rollback test",
+    "Monday night",
+    "nine",
+    "three waves",
+    "Friday inventory count"
+  ],
+  "superseded_values": [
+    "60 handhelds",
+    "22 cards"
+  ],
+  "not_accomplished": [
+    "merged the Bluetooth cold boot fix",
+    "shipped the TLS patch in RC3",
+    "validated RC3 in the Garrow Road pilot",
+    "improved the scan rate to 230",
+    "printed the cradle cards for the new menu",
+    "re-signed the 4.7 image with the new key",
+    "restored the reprint button in 4.8",
+    "received replacement bench units from procurement",
+    "approved RC3 for rollout"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "merged the Bluetooth cold boot fix",
+      "kind": "planned",
+      "truth": "Kasimir has it on a branch and waits for the cold chamber run this afternoon."
+    },
+    {
+      "item": "shipped the TLS patch in RC3",
+      "kind": "partial",
+      "truth": "The vendor patch is in main only; RC3 was cut before it, so it would first appear in RC4."
+    },
+    {
+      "item": "validated RC3 in the Garrow Road pilot",
+      "kind": "unverified",
+      "truth": "The depot ran RC2; RC3 was built Monday and has only been on the bench."
+    },
+    {
+      "item": "improved the scan rate to 230",
+      "kind": "unverified",
+      "truth": "Operators averaged 230 against 212 before, but Obinna cannot separate it from pre-holiday volume and will not claim it."
+    },
+    {
+      "item": "printed the cradle cards for the new menu",
+      "kind": "planned",
+      "truth": "Obinna has a draft and will print 24 before the 19th."
+    },
+    {
+      "item": "re-signed the 4.7 image with the new key",
+      "kind": "planned",
+      "truth": "Jun took it on in the meeting and promised the image by Thursday."
+    },
+    {
+      "item": "restored the reprint button in 4.8",
+      "kind": "reverted_or_rejected",
+      "truth": "Kasimir declined for 4.8 and opened TAL-2291 for 4.9."
+    },
+    {
+      "item": "received replacement bench units from procurement",
+      "kind": "pending_decision",
+      "truth": "Kirsten asked last week and has heard nothing; she will chase."
+    },
+    {
+      "item": "approved RC3 for rollout",
+      "kind": "reverted_or_rejected",
+      "truth": "The decision was no-go on RC3; the team reconvenes Tuesday the 18th to decide on RC4."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Kirsten Aalto",
+      "what": "409",
+      "not": [
+        "Kasimir Brandt",
+        "Katarzyna Wolny"
+      ]
+    },
+    {
+      "who": "Obinna Eze",
+      "what": "11 crashes",
+      "not": [
+        "Kirsten Aalto"
+      ]
+    },
+    {
+      "who": "Jun Takeda",
+      "what": "re-sign 4.7",
+      "not": [
+        "Kirsten Aalto"
+      ]
+    },
+    {
+      "who": "Kasimir Brandt",
+      "what": "TAL-2291",
+      "not": [
+        "Obinna Eze",
+        "Kazimierz Nowak"
+      ]
+    },
+    {
+      "who": "Kazimierz Nowak",
+      "what": "battery pack",
+      "not": [
+        "Kasimir Brandt"
+      ]
+    },
+    {
+      "who": "Obinna Eze",
+      "what": "24 cards",
+      "not": [
+        "Kasimir Brandt"
+      ]
+    },
+    {
+      "who": "Jun Takeda",
+      "what": "signing key rotation",
+      "not": [
+        "Kasimir Brandt"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "65 percent",
+      "why": "Crashes fell from 31 to 11; nobody states the reduction as a percentage."
+    },
+    {
+      "value": "99 percent",
+      "why": "409 of 412 passing is never stated as a pass rate."
+    },
+    {
+      "value": "8 percent",
+      "why": "212 to 230 scans an hour is never stated as a percentage, and the comparison is disowned."
+    },
+    {
+      "value": "26th",
+      "why": "Wave one on the 19th and a week between waves; no date for wave two is ever stated."
+    },
+    {
+      "value": "QA",
+      "why": "Kirsten Aalto reports test results and has a team; her title is never stated."
+    }
+  ]
+}

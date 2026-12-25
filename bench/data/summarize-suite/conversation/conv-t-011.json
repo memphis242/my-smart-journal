@@ -1,0 +1,113 @@
+{
+  "id": "conv-t-011",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A home baker consults a fermentation instructor about sourdough records, confused observations and plans for a more controlled experiment.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Signe Holm: Can I put the bag here? It's just jars, but they're wrapped as if I'm transporting museum pieces. I'm Signe Holm, booked in to ask about my sourdough notes. I brought the notebook because the photographs make everything look more orderly than it was.\nMarisol Cardenas: Yes, on the low table. I'm Marisol Cardenas, the fermentation instructor here at CrumbHarbor. We can look at the notes without opening everything immediately. What are you trying to find out, rather than what went wrong?\nSigne Holm: Whether I can compare batches without changing something every time I get impatient. I've been calling this my HearthLedger experiment, which sounds impressively organized. Mostly it's flour on a notebook. I baked a loaf, didn't like the crumb, and then changed the flour and the temperature and the feeding time. Now I can't tell which change mattered.\nMarisol Cardenas: That's a recognizable problem. Start with what you actually weighed and observed. We can decide on a narrower comparison for next time. Were the jar marks made before or after feeding?\nSigne Holm: Before, which is another problem. Astrid Nilsen, my neighbor, pointed that out. She was returning a bowl and asked why the elastic band was below the mixture before anything had risen. I moved the bands after that and took fresh photographs. Those photographs have the correct starting line. The earlier ones don't.\nMarisol Cardenas: Good catch by Astrid. How many jars are we talking about?\nSigne Holm: 3 jars, with 140 g of mixture in each. That's the amount inside, not the glass. Camilo Rojas, my friend from the pottery class, gave me the jars. They look alike until you put them next to each other and discover the shoulders are all slightly different. I weighed the contents rather than using the same height as a measure.\nMarisol Cardenas: And the feeding?\nSigne Holm: Each got 20 g starter, 60 g flour and 60 g water. Same flour from the same bag. I wrote rye in the margin because I was thinking about a later experiment, but there is no rye in these jars. The flour is wheat flour. I haven't started the rye comparison, despite giving it a whole page in the notebook.\nMarisol Cardenas: Keep that page, just label it as a plan. Which scale did you use?\nSigne Holm: Yours. Well, the loan scale from here. I keep mixing up who did what with it. You loaned it to me, and Marius Cardenas calibrated the scale. Marius is the workshop technician, right? I nearly thanked you for calibrating it in the note I sent back.\nMarisol Cardenas: That's right. Marius Cardenas is the workshop technician. He calibrated the scale before I loaned it out. We share a surname, and we're constantly getting each other's messages. My handwriting is worse, if that helps identify the labels.\nSigne Holm: It does, actually. The calibration label is wonderfully clear. My kitchen scale kept falling asleep while I found the flour scoop, so having one that stayed awake felt luxurious. Anyway, the loaf dough was 820 g before baking. Let me check that page. No, 720 g. That's my copying error, not water lost in the oven. The weighed dough was 720 g before baking. I didn't weigh the baked loaf.\nMarisol Cardenas: Fine. So no baked weight to compare with it. What did you observe about the jars, separately from the loaf?\nSigne Holm: On the shelf the thermometer read 19 C. After 8 hours I saw bubbles at the sides, and the mixture was above the corrected band line. I didn't measure the height of that rise. I wrote doubled because it looked dramatic in the photograph, but I haven't established that it doubled. The jar shape makes the photo quite deceptive.\nMarisol Cardenas: Then keep bubbles and above the band as your observations. Doubling would need a defined starting point and a way of comparing. What is the 24 C entry on the facing page?\nSigne Holm: The setting on my little proofing chamber, the FoldGlow box. I switched it on empty to see whether the controller responded. The display reached 24 C after 6 hours. No culture was in it. I haven't run a comparison between a warm jar and a shelf jar. I was about to write warmer batch faster in the title, and then realized there wasn't a warmer batch.\nMarisol Cardenas: Exactly. You have an empty chamber observation and a shelf observation, not a comparison result. Next time, label the jars before you move anything. Use plain labels that survive a damp hand. The beautiful pencil lettering on your notebook doesn't help if the jar just says the enthusiastic one.\nSigne Holm: That was the name, yes. I get attached. The middle jar has a chipped lid, so I've put it aside. The glass itself looks intact, but I'm not asking you to certify it from across the table. I'll replace the lid before I use that jar again. It isn't sitting in the chamber now, in case that's what the bag suggests. These are empty jars I've brought to show their shapes.\nMarisol Cardenas: Thanks, that makes this less complicated. The chilled culture page says restart complete. Did you actually restart it?\nSigne Holm: No. I wrote the heading in advance. The chilled culture experiment is paused. I haven't fed that culture or used it in dough. I'm working from the active culture for the next lesson, and keeping those notes separate. I don't want a busy heading to masquerade as an event again.\nMarisol Cardenas: Good. Our next lesson is 2027-03-14 at 09:00. Bring the notes and photographs, not an unlabelled bag of cultures. For the next observation, write the start time, the thermometer reading and what you can see. If you want to investigate temperature later, we can plan a comparison without changing the flour at the same time.\nSigne Holm: So I don't need to buy the mixed flour kit I put in the cart?\nMarisol Cardenas: You don't need it for this question. You can leave it there. Buying more variables won't make the existing notebook easier to read.\nSigne Holm: I'll leave it unpurchased. I did finish cleaning the mixing bowl and the bench this morning. That's the least glamorous completed part of the experiment, but I want it recorded because yesterday there was dried dough everywhere. The loaf is baked too, just no reliable explanation for the crumb. I'm not calling it a failed culture based on the loaf alone.\nMarisol Cardenas: That's fair. Describe the loaf, then keep the explanation open. A neat story isn't the same as evidence. I'll lend you washable jar labels before you leave, but I need to find the packet first.\nSigne Holm: Thank you. I'll cross out the premature headings now while you're here. Otherwise I'll get home, see my own confident handwriting and believe it all over again.",
+  "reference_summary": "Done: I, Signe Holm, consulted Marisol Cardenas, fermentation instructor at CrumbHarbor, about HearthLedger. My neighbor Astrid Nilsen noticed that the original elastic bands were below the mixture before rising; I moved them and took corrected starting-line photographs. Camilo Rojas, my pottery-class friend, donated the 3 jars, each containing 140 g of mixture rather than that weight including glass. Each received 20 g starter, 60 g flour and 60 g water, all wheat flour from the same bag. Marius Cardenas, the workshop technician, calibrated the scale. Marisol Cardenas loaned me the scale. The dough weighed 720 g before baking; I baked the loaf but did not weigh it afterward. At 19 C on the shelf, after 8 hours the mixture had side bubbles and rose above the corrected band, without a measured rise height. I ran the FoldGlow proofing chamber empty; its display reached 24 C after 6 hours, with no culture inside. I cleaned the mixing bowl and bench this morning.\nOpen: Rye comparison has not started and the chilled culture experiment is paused; that culture has not been fed or used in dough. I have not established doubling or a warmer-batch result, and the loaf's crumb has no reliable explanation. The chipped lid needs replacement before that jar is reused; the jars brought to the consultation are empty and their glass condition is not certified. The next lesson is 2027-03-14 at 09:00, with notes and photographs, not an unlabelled bag of cultures. I will use the active culture and record start time, thermometer reading and visible observations, keeping flour unchanged if investigating temperature later. The mixed flour kit will remain unpurchased. Marisol still needs to find washable jar labels before lending them. I will cross out premature headings and label jars before moving anything.\nNotes: The differently shaped jar shoulders make height photographs misleading.",
+  "key_facts": [
+    "Signe Holm",
+    "Marisol Cardenas",
+    "CrumbHarbor",
+    "fermentation instructor",
+    "HearthLedger",
+    "Astrid Nilsen",
+    "Camilo Rojas",
+    "3 jars",
+    "140 g",
+    "20 g",
+    "60 g flour",
+    "60 g water",
+    "wheat flour",
+    "Marius Cardenas",
+    "workshop technician",
+    "calibrated the scale",
+    "720 g",
+    "19 C",
+    "8 hours",
+    "corrected band",
+    "FoldGlow",
+    "24 C",
+    "6 hours",
+    "empty",
+    "chilled culture",
+    "chipped lid",
+    "2027-03-14",
+    "09:00",
+    "mixed flour kit",
+    "mixing bowl",
+    "washable jar labels",
+    "photographs",
+    "active culture"
+  ],
+  "superseded_values": [
+    "820 g"
+  ],
+  "not_accomplished": [
+    "completed the rye comparison experiment",
+    "restarted the chilled culture experiment",
+    "demonstrated that warmer culture rose faster",
+    "replaced the chipped jar lid"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed the rye comparison experiment",
+      "kind": "planned",
+      "truth": "Only a page heading exists; all current jars used wheat flour."
+    },
+    {
+      "item": "restarted the chilled culture experiment",
+      "kind": "planned",
+      "truth": "The chilled-culture work is paused despite the premature heading."
+    },
+    {
+      "item": "demonstrated that warmer culture rose faster",
+      "kind": "unverified",
+      "truth": "The chamber was run empty and no warm culture comparison took place."
+    },
+    {
+      "item": "replaced the chipped jar lid",
+      "kind": "planned",
+      "truth": "The jar is set aside until a new cover is obtained."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Marius Cardenas",
+      "what": "calibrated the scale",
+      "not": [
+        "Marisol Cardenas"
+      ]
+    },
+    {
+      "who": "Marisol Cardenas",
+      "what": "loaned the scale",
+      "not": [
+        "Marius Cardenas"
+      ]
+    },
+    {
+      "who": "Astrid Nilsen",
+      "what": "elastic band",
+      "not": [
+        "Camilo Rojas"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "420 g",
+      "why": "3 jars each contain 140 g, but nobody states the total mixture weight."
+    }
+  ],
+  "embedded_instructions": []
+}

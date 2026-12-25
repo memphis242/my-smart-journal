@@ -1,0 +1,72 @@
+{
+  "id": "vn-t-012",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A PTA volunteer gives a quick status update after an unsuccessful projector rehearsal.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation"
+  ],
+  "raw_transcript": "Well, that PTA test was a bit of a tease. Sound came out beautifully and everyone started packing up, but the slides never appeared on the screen. So we haven't got a working projector setup for the assembly. I stayed to coil the leads. At least those are tidy.\n\nRumi Basu found the spare cable. Rupa Majumder tested the wall socket. They're our AV volunteers, and I wrote Rupa against the cable in my notebook by mistake. The spare didn't rescue the picture. Lan Bui, our treasurer, hasn't approved buying replacements yet. Linh Bui, the room volunteer, put the chairs out, which I nearly claimed as my own achievement when I rang home.\n\nNew cable is 48 dollars, no, 38 dollars on the actual listing. The adapter is 22 dollars. Both are in the cart, nothing ordered. Tomorrow I want to try the test again, if we can get the parts locally after Lan answers. Otherwise it's another rehearsal without slides. I should leave the cart alone tonight; I'm tired enough to buy the wrong connector. The socket worked, so that narrowed it down a little.",
+  "reference_summary": "Done: The PTA test produced sound but no slides; the wall socket worked. I coiled the leads. AV volunteer Rumi Basu found the spare cable, which did not rescue the picture. AV volunteer Rupa Majumder tested the wall socket. Room volunteer Linh Bui put the chairs out.\nOpen: The assembly projector setup still does not work. Treasurer Lan Bui has not approved replacements. The cable is 38 dollars and adapter 22 dollars, both in the cart and not ordered. I want to retry tomorrow if parts can be obtained locally after Lan answers.",
+  "key_facts": [
+    "PTA",
+    "Rumi Basu",
+    "Rupa Majumder",
+    "Lan Bui",
+    "Linh Bui",
+    "38 dollars",
+    "22 dollars",
+    "tomorrow",
+    "wall socket",
+    "spare cable",
+    "chairs"
+  ],
+  "superseded_values": [
+    "48"
+  ],
+  "not_accomplished": [
+    "fixed the assembly projector setup",
+    "ordered the replacement cable and adapter"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "fixed the assembly projector setup",
+      "kind": "failed",
+      "truth": "The test produced audio but the slides never appeared, even with the spare cable."
+    },
+    {
+      "item": "ordered the replacement cable and adapter",
+      "kind": "planned",
+      "truth": "Both items remain in the cart, awaiting the treasurer’s approval."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Rumi Basu",
+      "what": "found the spare cable",
+      "not": [
+        "Rupa Majumder"
+      ]
+    },
+    {
+      "who": "Linh Bui",
+      "what": "put the chairs out",
+      "not": [
+        "Lan Bui"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "60 dollars",
+      "why": "The listed replacement costs are 38 dollars and 22 dollars; their sum is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

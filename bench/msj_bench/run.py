@@ -1,6 +1,7 @@
 """CLI orchestration; importing this module never loads credentials or starts jobs."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
 from datetime import datetime, timezone
 import hashlib
@@ -10,19 +11,24 @@ import os
 from pathlib import Path
 import re
 import sys
-from typing import Any, Final
+import tempfile
+import threading
+from typing import Any, Final, TextIO
 
 from dotenv import load_dotenv
 import httpx
 
+from .anthropic_backend import CLAUDE_EFFORTS, AnthropicBackend, AnthropicBatchBackend, anthropic_http_client
 from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence,
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
-from .datasets import BENCH_ROOT, REVIEW_TRAP_BASES, JournalItem, load_dataset, load_compile_dataset
+from .datasets import BENCH_ROOT, REVIEW_TRAP_BASES, SUITE, SUITE_TASKS, JournalItem, load_dataset, load_compile_dataset
+from .json_mode import JSON_MODES, generate_json
 from .leak_judge import DEFAULT_CACHE_DIR, DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_EFFORTS, JUDGE_MODEL, JUDGE_MODELS, LEAK_JUDGE_MODES, JudgeCache, LeakJudge
 from .metrics import METRICS_VERSION, performance_metrics, score_output, stt_metrics
 from .report import compare_runs, comparison_table, summarize, write_json, write_rating_sheets
 from .runpod_client import BenchmarkError, RunPodClient
+from .suite_report import collect_scores, score_summary
 from .tasks import TASK_NAMES, compile_schema_for, messages_for, resource_path, task_schema
 
 
@@ -33,18 +39,31 @@ def parser() -> argparse.ArgumentParser:
         sub = commands.add_parser(command, help=f"Benchmark {command} on a dataset")
         sub.add_argument("--set", dest="dataset", required=True,
                          help="A built-in set (synthetic, synthetic-long, compile, review-traps, their -hard variants, "
-                              "user) or a dataset JSON/directory")
+                              "summarize-suite, user) or a dataset JSON/directory")
         sub.add_argument("--label", required=True, help="User-supplied model/run label")
         sub.add_argument("--config", type=Path, default=BENCH_ROOT / "config.toml")
         sub.add_argument("--out-dir", type=Path, help="Results root outside the source tree")
         sub.add_argument("--limit", type=int, help="Run only the first N items (smoke/acceptance runs)")
         sub.add_argument("--model", help="Request model ID; server-reported model is recorded separately")
         if command == "llm":
-            sub.add_argument("--tasks", default="cleanup,summarize,extract,review", help="Comma-separated cleanup,summarize,extract,review,compile")
-            sub.add_argument("--backend", choices=("runpod", "openai"), default="runpod")
+            sub.add_argument("--resume", type=Path, help="Complete an existing run in place, keeping successful requests and retrying errors")
+            sub.add_argument("--tasks", help="Comma-separated cleanup,summarize,extract,review,compile (default: summarize,extract for summarize-suite; cleanup,summarize,extract,review otherwise)")
+            sub.add_argument("--backend", choices=("runpod", "openai", "anthropic"), default="runpod",
+                             help="anthropic sends paid requests to the Claude API with the key in ANTHROPIC_API_KEY; it needs "
+                                  "--model and --reasoning-effort, and takes no sampling settings")
             sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
             sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
             sub.add_argument("--max-tokens", type=int, help="Positive output token cap for each request")
+            sub.add_argument("--concurrency", type=int, default=1,
+                             help="Items in flight at once (openai and anthropic backends; default 1). A self-hosted server needs as many slots, and "
+                                  "per-request timings are then not comparable with one-at-a-time runs")
+            sub.add_argument("--json-mode", choices=JSON_MODES, default="enforced",
+                             help="How structured tasks get their schema: enforced sends it as the response format; prompt writes it "
+                                  "into the prompt, validates each answer and sends invalid ones back (--json-retries)")
+            sub.add_argument("--json-retries", type=int, default=2, help="Correction requests per invalid answer with --json-mode prompt (default 2)")
+            sub.add_argument("--batch", action="store_true",
+                             help="anthropic backend: use the half-price Message Batches API, which can take up to 24 hours. "
+                                  "Tasks that read another task's output cannot be batched, and no timings are recorded")
             sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
                                               "puts runs of one series on one row (default: the label)")
             sub.add_argument("--stream", action="store_true",
@@ -163,7 +182,104 @@ def _fingerprint(items: tuple[JournalItem, ...]) -> str:
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+RESUME_FIELDS: Final = (
+    "label", "series", "metrics_version", "backend", "dataset", "dataset_sha256", "item_ids", "requested_tasks",
+    "requested_model", "endpoint_id", "max_tokens", "stream", "thinking_allowed", "reasoning_effort", "sampling",
+    "config_sha256", "prompt_sha256", "schema_sha256", "json_mode", "json_retries",
+)
+# What a run whose metadata lacks the field did.
+RESUME_DEFAULTS: Final[dict[str, Any]] = {"json_mode": "enforced", "json_retries": 0}
+
+
+def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Read external run files without including their contents in diagnostics."""
+    if not directory.is_dir() or not all((directory / name).is_file() for name in ("run.json", "results.jsonl")):
+        raise BenchmarkError(f"Cannot resume {directory}: expected an existing run directory with run.json and results.jsonl")
+    try:
+        metadata = json.loads((directory / "run.json").read_text(encoding="utf-8"))
+        lines = (directory / "results.jsonl").read_bytes().splitlines(keepends=True)
+    except (OSError, UnicodeError, ValueError):
+        raise BenchmarkError(f"Cannot resume {directory}: check readable files and valid UTF-8 JSON in run.json") from None
+    if not isinstance(metadata, dict):
+        raise BenchmarkError(f"Cannot resume {directory}: run.json must contain an object")
+    for field in ("item_ids", "requested_tasks"):
+        if not isinstance(metadata.get(field), list) or not all(isinstance(value, str) for value in metadata[field]):
+            raise BenchmarkError(f"Cannot resume {directory}: invalid {field} in run.json")
+    pairs = {(item_id, task) for item_id in metadata["item_ids"] for task in metadata["requested_tasks"]}
+    if not isinstance(metadata.get("resumed_at", []), list) or not all(isinstance(t, str) for t in metadata.get("resumed_at", [])):
+        raise BenchmarkError(f"Cannot resume {directory}: resumed_at must be a list of timestamps")
+    kept: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for number, line in enumerate(lines, 1):
+        try:
+            record = json.loads(line)
+        except (ValueError, UnicodeError):
+            if number == len(lines) and not line.endswith(b"\n"):
+                print(f"Resume: dropping incomplete final line {number} in {directory / 'results.jsonl'}", file=sys.stderr, flush=True)
+                continue
+            raise BenchmarkError(f"Cannot resume {directory}: invalid JSON in results.jsonl at line {number}") from None
+        if not isinstance(record, dict) or not all(isinstance(record.get(k), str) for k in ("item_id", "task", "source", "status")):
+            raise BenchmarkError(f"Cannot resume {directory}: invalid result structure at line {number}")
+        pair = (record["item_id"], record["task"])
+        if pair not in pairs:
+            raise BenchmarkError(f"Cannot resume {directory}: unknown item_id or task at line {number}")
+        if pair in seen:
+            raise BenchmarkError(f"Cannot resume {directory}: duplicate item/task pair at line {number}")
+        seen.add(pair)
+        match record["status"]:
+            case "ok":
+                if not isinstance(record.get("output"), str) or not all(isinstance(record.get(k), dict) for k in ("metrics", "performance")):
+                    raise BenchmarkError(f"Cannot resume {directory}: invalid output, metrics or performance at line {number}")
+                kept.append(record)
+            case "error":
+                pass
+            case _:
+                raise BenchmarkError(f"Cannot resume {directory}: invalid status at line {number}")
+    return metadata, kept
+
+
+def _check_resume_metadata(stored: dict[str, Any], expected: dict[str, Any]) -> None:
+    stored = {**RESUME_DEFAULTS, **stored}
+    differences = [field for field in RESUME_FIELDS if field not in stored or stored[field] != expected[field]]
+    model_ids: list[set[str] | None] = []
+    for metadata in (stored, expected):
+        models = metadata.get("served_models")
+        if models is None:
+            model_ids.append(None)
+        elif isinstance(models, list) and all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in models):
+            model_ids.append({row["id"] for row in models})
+        else:
+            raise BenchmarkError("Cannot resume: invalid served_models in run.json")
+    if "served_models" not in stored or model_ids[0] != model_ids[1]:
+        differences.append("served_models")
+    if differences:
+        raise BenchmarkError(f"Cannot resume: run settings differ in {', '.join(differences)}; use the original settings or start a fresh run")
+
+
+def _rewrite_results(path: Path, records: list[dict[str, Any]]) -> None:
+    """Replace the result log atomically using a private file on the same filesystem."""
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".results-", delete=False) as handle:
+            temporary = Path(handle.name)
+            for record in records:
+                _written = handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
+            handle.flush()
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def benchmark(args: argparse.Namespace) -> int:
+    resume: Path | None = getattr(args, "resume", None)
+    if resume is not None and args.command != "llm":
+        raise BenchmarkError("--resume applies only to the llm command")
+    if args.command == "llm":
+        if args.tasks is None:
+            args.tasks = ",".join(SUITE_TASKS) if str(args.dataset) == SUITE else "cleanup,summarize,extract,review"
+        if str(args.dataset) == SUITE and any(task.strip() not in SUITE_TASKS for task in args.tasks.split(",")):
+            raise BenchmarkError(f"--set {SUITE} supports only --tasks {','.join(SUITE_TASKS)}; choose either or both")
     config = load_config(args.config)
     items = load_compile_dataset(args.dataset) if args.command == "llm" and "compile" in args.tasks.split(",") else load_dataset(args.dataset, mode=args.command)
     if args.limit is not None:
@@ -192,10 +308,38 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError(f"--set {args.dataset} holds prepared review candidates; run it with --tasks review only")
         if args.stream and args.backend == "runpod":
             raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
+        if args.concurrency < 1:
+            raise BenchmarkError("--concurrency must be at least 1")
+        if args.concurrency > 1 and args.backend == "runpod":
+            raise BenchmarkError("--concurrency applies to --backend openai and anthropic")
+        if args.json_retries < 0:
+            raise BenchmarkError("--json-retries must be 0 or more")
+        if args.batch and args.json_mode != "enforced":
+            raise BenchmarkError("--batch cannot send answers back; use it with --json-mode enforced")
+        if args.batch and (args.backend != "anthropic" or "review" in tasks or "compile" in tasks):
+            raise BenchmarkError("--batch applies to --backend anthropic with --tasks cleanup, summarize or extract")
+        if args.backend == "anthropic":
+            if not args.model or reasoning_effort not in CLAUDE_EFFORTS:
+                raise BenchmarkError(f"--backend anthropic needs --model and --reasoning-effort {'|'.join(CLAUDE_EFFORTS)}")
+            if sampling != {"temperature": 0.0}:
+                raise BenchmarkError("--backend anthropic takes no sampling settings; Claude rejects them")
+            if args.stream or args.base_url:
+                raise BenchmarkError("--stream and --base-url apply to --backend openai")
+            sampling = {}
+    stored_metadata: dict[str, Any] | None = None
+    records: list[dict[str, Any]] = []
+    ordered_pairs = [(item.id, task) for item in items for task in tasks]
+    pairs = {pair: index for index, pair in enumerate(ordered_pairs)}
+    if resume is not None:
+        resume = output_root(resume)
+        stored_metadata, records = _load_resume(resume)
     # A missing .env is valid when credentials are supplied through the environment.
     _loaded = load_dotenv(BENCH_ROOT.parent / ".env", override=False)
     backend_name = "runpod" if args.command == "stt" else args.backend
-    with httpx.Client(follow_redirects=False) as http:
+    concurrency: Final[int] = args.concurrency if args.command == "llm" else 1
+    json_mode: Final[str] = args.json_mode if args.command == "llm" else "enforced"
+    cancelled: Final = threading.Event()
+    with httpx.Client(follow_redirects=False, limits=httpx.Limits(max_connections=concurrency + 1)) as http:
         llm: LLMBackend | None = None
         whisper: WhisperBackend | None = None
         served_models: list[dict[str, Any]] | None = None
@@ -204,14 +348,18 @@ def benchmark(args: argparse.Namespace) -> int:
             whisper = WhisperBackend(_runpod(http, config, config.stt_endpoint), args.model or config.stt_model)
         elif backend_name == "runpod":
             llm = RunPodLLM(_runpod(http, config, config.llm_endpoint), args.model or config.llm_model, reasoning_effort, sampling)
+        elif backend_name == "anthropic":
+            assert args.model and reasoning_effort is not None, "validated with the arguments"
+            llm = AnthropicBackend(anthropic_http_client(), model=args.model, effort=reasoning_effort, cancelled=cancelled)
         else:
             openai = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
                                    model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
-                                   timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling)
+                                   timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling,
+                                   cancelled=cancelled)
             llm = openai
-            served_models, server_props = _preflight(openai, args.expect_model, max_tokens)
+            served_models, server_props = _preflight(openai, args.expect_model if resume is None else None, max_tokens)
         requested_model = args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model)
-        directory = _new_directory(args.out_dir or config.out_dir, args.label)
+        directory = resume if resume is not None else _new_directory(args.out_dir or config.out_dir, args.label)
         metadata: dict[str, Any] = {
             "format_version": 1, "run_id": directory.name, "label": args.label,
             "series": getattr(args, "series", None) or args.label, "metrics_version": METRICS_VERSION,
@@ -223,73 +371,128 @@ def benchmark(args: argparse.Namespace) -> int:
             "item_ids": [item.id for item in items], "requested_tasks": list(tasks),
             "requested_model": requested_model,
             "endpoint_id": (config.stt_endpoint if args.command == "stt" else config.llm_endpoint) if backend_name == "runpod" else None,
-            "max_tokens": max_tokens if args.command == "llm" else None,
+            "max_tokens": max_tokens if args.command == "llm" else None, "concurrency": concurrency,
+            "json_mode": json_mode, "json_retries": args.json_retries if json_mode == "prompt" else 0,
             "gpu_hourly_usd": config.hourly_usd if backend_name == "runpod" else None,
             "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
             "prompt_sha256": {task: hashlib.sha256(resource_path("prompts", f"{task}.txt").read_bytes()).hexdigest() for task in tasks if task != "stt"},
             "schema_sha256": {task: hashlib.sha256(json.dumps(schema, sort_keys=True).encode()).hexdigest()
                               for task in tasks if (schema := task_schema(task)) is not None},
         }
+        results_path = directory / "results.jsonl"
+        if stored_metadata is not None:
+            _check_resume_metadata(stored_metadata, metadata)
+            if backend_name == "openai" and args.expect_model:
+                verified = served_models is not None and any(args.expect_model.casefold() in row["id"].casefold() for row in served_models)
+                if not verified:
+                    raise BenchmarkError("Cannot resume: served_models does not verify --expect-model; check the server's loaded model and the expectation")
+            metadata = {**stored_metadata, "resumed_at": [*stored_metadata.get("resumed_at", []), datetime.now(timezone.utc).isoformat()]}
+            _rewrite_results(results_path, records)
+            print(f"Resume: keeping {len(records)} successful records; {len(pairs) - len(records)} requests remain", flush=True)
         write_json(directory / "run.json", metadata)
         print(f"Results: {directory}", flush=True)
-        records: list[dict[str, Any]] = []
-        results_path = directory / "results.jsonl"
+        kept = {(record["item_id"], record["task"]): record for record in records}
         interrupted = False
+        write_lock: Final = threading.Lock()
+        if args.command == "llm" and args.batch:
+            assert reasoning_effort is not None, "validated with the arguments"
+            batch = AnthropicBatchBackend(anthropic_http_client(), model=requested_model, effort=reasoning_effort, state=directory / "batch.json")
+            batch.submit([(messages_for(task, item.raw_transcript), task_schema(task))
+                          for item in items for task in tasks if (item.id, task) not in kept], max_tokens=max_tokens)
+            llm = batch
+
+        def run_item(item: Any, handle: TextIO) -> None:
+            """Run one item's missing tasks in order; a review reads the cleanup made just before it."""
+            cleanup_output: str | None = None
+            for task in tasks:
+                if cancelled.is_set():
+                    return
+                if (item.id, task) in kept:
+                    if task == "cleanup":
+                        cleanup_output = kept[(item.id, task)]["output"]
+                    continue
+                source_text = item.source if task == "compile" else item.raw_transcript
+                record: dict[str, Any] = {"item_id": item.id, "task": task, "source": source_text,
+                                          "reference_cleaned": getattr(item, "reference_cleaned", None), "status": "ok"}
+                attempts = 1
+                try:
+                    if task == "stt":
+                        assert whisper is not None and item.audio is not None
+                        generation = whisper.transcribe(item.audio)
+                        answer = generation.text
+                        metrics = stt_metrics(item.raw_transcript, answer)
+                    else:
+                        assert llm is not None
+                        candidate = cleanup_output if "cleanup" in tasks else getattr(item, "reference_cleaned", None)
+                        if task == "review":
+                            if candidate is None:
+                                raise BenchmarkError("Review skipped: cleanup failed to produce a candidate")
+                            record["review_candidate"] = candidate
+                            record["review_candidate_origin"] = "cleanup" if "cleanup" in tasks else "reference_cleaned"
+                        prompt_source = json.dumps({"period": item.period, "purpose": item.purpose, "entries": list(item.entries)}, ensure_ascii=False) if task == "compile" else item.raw_transcript
+                        messages = messages_for(task, prompt_source, candidate=candidate)
+                        schema = compile_schema_for([e["date"] for e in item.entries]) if task == "compile" else task_schema(task)
+                        if schema is not None and json_mode == "prompt":
+                            generation, attempts = generate_json(llm, messages, max_tokens=max_tokens, schema=schema, retries=args.json_retries)
+                        else:
+                            generation = llm.generate(messages, max_tokens=max_tokens, schema=schema)
+                        # Some servers echo the request's model name; then only the preflight listing identifies the model.
+                        echoed = served_models is not None and generation.model == requested_model
+                        if args.expect_model and not echoed and args.expect_model.casefold() not in (generation.model or "").casefold():
+                            raise BenchmarkError(f"Server model {generation.model!r} does not match "
+                                                 f"--expect-model {args.expect_model!r} (stale worker?)")
+                        evidence = thinking_evidence(generation)
+                        if evidence and not allow_thinking:
+                            raise BenchmarkError(
+                                f"Reasoning output detected although enable_thinking=false was requested: {evidence}. "
+                                "The chat template ignored the switch; start the server with --jinja and "
+                                "--reasoning-budget 0 (or fix the template), or pass --allow-thinking to record it")
+                        # Only the visible answer is scored and chained; reasoning_content never reaches the text.
+                        answer = visible_answer(generation.text) if allow_thinking else generation.text
+                        if task == "cleanup":
+                            cleanup_output = answer
+                        metrics = score_output(task, item, answer)
+                        metrics["thinking_detected"] = evidence is not None
+                    record.update(output=answer, server_model=generation.model, metrics=metrics,
+                                  performance={**performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None),
+                                               "attempts": attempts})
+                except BenchmarkError as exc:
+                    record.update(status="error", error=str(exc))
+                    print(f"{item.id}/{task}: {exc}", file=sys.stderr, flush=True)
+                with write_lock:
+                    # A request cut short by the interrupt is missing, not failed.
+                    if cancelled.is_set():
+                        return
+                    records.append(record)
+                    _written = handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
+                    handle.flush()
+
         try:
-            with results_path.open("x", encoding="utf-8") as handle:
+            with results_path.open("a" if resume is not None else "x", encoding="utf-8") as handle:
                 results_path.chmod(0o600)
-                for item in items:
-                    cleanup_output: str | None = None
-                    for task in tasks:
-                        source_text = item.source if task == "compile" else item.raw_transcript
-                        record: dict[str, Any] = {"item_id": item.id, "task": task, "source": source_text,
-                                                  "reference_cleaned": getattr(item, "reference_cleaned", None), "status": "ok"}
+                if concurrency == 1:
+                    for item in items:
+                        run_item(item, handle)
+                else:
+                    with ThreadPoolExecutor(max_workers=concurrency) as pool:
                         try:
-                            if task == "stt":
-                                assert whisper is not None and item.audio is not None
-                                generation = whisper.transcribe(item.audio)
-                                answer = generation.text
-                                metrics = stt_metrics(item.raw_transcript, answer)
-                            else:
-                                assert llm is not None
-                                candidate = cleanup_output if "cleanup" in tasks else getattr(item, "reference_cleaned", None)
-                                if task == "review":
-                                    if candidate is None:
-                                        raise BenchmarkError("Review skipped: cleanup failed to produce a candidate")
-                                    record["review_candidate"] = candidate
-                                    record["review_candidate_origin"] = "cleanup" if "cleanup" in tasks else "reference_cleaned"
-                                prompt_source = json.dumps({"period": item.period, "purpose": item.purpose, "entries": list(item.entries)}, ensure_ascii=False) if task == "compile" else item.raw_transcript
-                                generation = llm.generate(messages_for(task, prompt_source, candidate=candidate),
-                                                          max_tokens=max_tokens, schema=compile_schema_for([e["date"] for e in item.entries]) if task == "compile" else task_schema(task))
-                                # Some servers echo the request's model name; then only the preflight listing identifies the model.
-                                echoed = served_models is not None and generation.model == requested_model
-                                if args.expect_model and not echoed and args.expect_model.casefold() not in (generation.model or "").casefold():
-                                    raise BenchmarkError(f"Server model {generation.model!r} does not match "
-                                                         f"--expect-model {args.expect_model!r} (stale worker?)")
-                                evidence = thinking_evidence(generation)
-                                if evidence and not allow_thinking:
-                                    raise BenchmarkError(
-                                        f"Reasoning output detected although enable_thinking=false was requested: {evidence}. "
-                                        "The chat template ignored the switch; start the server with --jinja and "
-                                        "--reasoning-budget 0 (or fix the template), or pass --allow-thinking to record it")
-                                # Only the visible answer is scored and chained; reasoning_content never reaches the text.
-                                answer = visible_answer(generation.text) if allow_thinking else generation.text
-                                if task == "cleanup":
-                                    cleanup_output = answer
-                                metrics = score_output(task, item, answer)
-                                metrics["thinking_detected"] = evidence is not None
-                            record.update(output=answer, server_model=generation.model, metrics=metrics,
-                                          performance=performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None))
-                        except BenchmarkError as exc:
-                            record.update(status="error", error=str(exc))
-                            print(f"{item.id}/{task}: {exc}", file=sys.stderr, flush=True)
-                        records.append(record)
-                        _written = handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
-                        handle.flush()
+                            for future in as_completed([pool.submit(run_item, item, handle) for item in items]):
+                                future.result()
+                        except BaseException:
+                            cancelled.set()
+                            pool.shutdown(wait=False, cancel_futures=True)
+                            raise
         except KeyboardInterrupt:
             interrupted = True
         finally:
+            if resume is not None or concurrency > 1:
+                records.sort(key=lambda record: pairs[(record["item_id"], record["task"])])
+                _rewrite_results(results_path, records)
             summary = summarize(records, {**metadata, "interrupted": interrupted})
+            if str(args.dataset) == SUITE:
+                summary["suite_score"] = score_summary(collect_scores(records, {item.id: item for item in items}))
+                score = summary["suite_score"]["overall"]["score"]
+                print(f"Suite score: {100 * score:.1f}" if score is not None else "Suite score: -")
             write_json(directory / "summary.json", summary)
             _written = (directory / "summary.md").write_text(comparison_table([summary]), encoding="utf-8")
             write_rating_sheets([(summary, records)], directory)

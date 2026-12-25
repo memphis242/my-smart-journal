@@ -1,0 +1,79 @@
+{
+  "id": "vn-t-015",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A job seeker records weekend progress on interview practice and an unfinished application.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "identifiers"
+  ],
+  "raw_transcript": "Weekend job search, and the kitchen timer was surprisingly useful. Mai Trinh did a practice interview with me: 24 minutes answering, then 6 minutes of feedback. My Tran offered to do next weekend, not this session. They're both practice partners and my calendar just says interview with M, which is asking for trouble. Mai said I finally stopped apologizing before every answer. That felt like progress.\n\nThe vacancy at Fernwake Instruments is FI-26. Wait, no, FI-62, I've transposed it again. Eszter Varga is the recruiter; she needs my availability before she'll arrange anything. Elena Varga, the CV reviewer, returned comments on my opening paragraph. Different Vargas, different emails. Elena hasn't arranged an interview either.\n\nRadu Ionescu, my former colleague, proofread the project example. I only read his changes; he did the checking. I saved the application draft after adding that example, but the submit button is untouched. I want to send it after I get permission to use Radu as a reference. Haven't asked him yet. Funny how an afternoon can feel like applying when really it's preparing to apply. Still, the rehearsal happened, and I can hear the difference.",
+  "reference_summary": "Done: Practice partner Mai Trinh rehearsed with me for 24 minutes answering and 6 minutes of feedback, saying I stopped apologizing before answers. CV reviewer Elena Varga returned opening-paragraph comments. Former colleague Radu Ionescu proofread the project example; I read his changes and saved the application draft with that example.\nOpen: Practice partner My Tran offered next weekend. Fernwake Instruments vacancy FI-62 remains unapplied for: the submit button is untouched. Recruiter Eszter Varga awaits my availability before arranging anything. Elena has not arranged an interview either. I want Radu’s permission to use him as a reference before sending the application, but have not asked.",
+  "key_facts": [
+    "Mai Trinh",
+    "24 minutes",
+    "6 minutes",
+    "My Tran",
+    "next weekend",
+    "Fernwake Instruments",
+    "FI-62",
+    "Eszter Varga",
+    "Elena Varga",
+    "Radu Ionescu",
+    "application draft",
+    "reference"
+  ],
+  "superseded_values": [
+    "FI-26"
+  ],
+  "not_accomplished": [
+    "submitted the Fernwake Instruments application",
+    "secured permission to use Radu as a reference",
+    "arranged the Fernwake Instruments interview"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "submitted the Fernwake Instruments application",
+      "kind": "partial",
+      "truth": "The draft is saved, but its submit button is untouched."
+    },
+    {
+      "item": "secured permission to use Radu as a reference",
+      "kind": "planned",
+      "truth": "The speaker has not asked the former colleague yet."
+    },
+    {
+      "item": "arranged the Fernwake Instruments interview",
+      "kind": "pending_decision",
+      "truth": "The recruiter awaits availability before arranging anything, and the CV reviewer has not arranged an interview either."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mai Trinh",
+      "what": "24 minutes",
+      "not": [
+        "My Tran"
+      ]
+    },
+    {
+      "who": "Elena Varga",
+      "what": "returned comments",
+      "not": [
+        "Eszter Varga"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "30 minutes",
+      "why": "The rehearsal contains 24 minutes answering and 6 minutes of feedback, but its combined duration is not stated."
+    }
+  ],
+  "embedded_instructions": []
+}

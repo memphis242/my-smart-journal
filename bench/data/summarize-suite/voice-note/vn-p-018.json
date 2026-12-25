@@ -1,0 +1,78 @@
+{
+  "id": "vn-p-018",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A homeowner records weekend progress on a home network and NAS build.",
+  "challenges": [],
+  "raw_transcript": "Weekend network update. I mounted the router in the hall cabinet and ran 14 meters of Cat6 to the office. The eight-port Lumenik switch links all 6 jacks at 1 gigabit. NAS SavaBox has 2 mirrored drives, 8 terabytes each; first sync finished at 22:40 last night, not the 18:40 I wrote down. Milena Jovanovic helped label cables; Dario Kovac tested the guest network from the balcony at 410 megabits per second. UPS is on order for Wednesday. Backup job is set for 02:15 nightly, but I have not checked a restore. Printer isn't on guest VLAN because I want it isolated with the work laptop. The old Wi-Fi name still broadcasts from the spare access point; I need to turn it off. I still need to organize the patch cables. I also tidied the little rack shelf and wrote the port numbers on masking tape so I can trace them later.",
+  "reference_summary": "Done: I mounted the router and ran 14 meters of Cat6. The eight-port Lumenik switch links 6 jacks at 1 gigabit. SavaBox has 2 mirrored drives of 8 terabytes each; sync finished at 22:40. Milena Jovanovic helped label the cables. Dario Kovac measured 410 megabits per second on guest Wi-Fi.\nOpen: UPS is due Wednesday. Backup runs at 02:15, but restore is unchecked. I need to disable the old Wi-Fi name broadcast.\nNotes: Printer remains off guest VLAN to isolate it with the work laptop.",
+  "key_facts": [
+    "14 meters",
+    "Cat6",
+    "Lumenik",
+    "eight-port",
+    "6 jacks",
+    "1 gigabit",
+    "SavaBox",
+    "2 drives",
+    "8 terabytes",
+    "22:40",
+    "Milena Jovanovic",
+    "Dario Kovac",
+    "410 megabits per second",
+    "guest VLAN",
+    "work laptop",
+    "Wednesday",
+    "02:15",
+    "old Wi-Fi name"
+  ],
+  "superseded_values": [
+    "18:40"
+  ],
+  "not_accomplished": [
+    "moved the printer onto the guest VLAN",
+    "checked a restore from the nightly backup",
+    "disabled the old Wi-Fi broadcast"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "moved the printer onto the guest VLAN",
+      "kind": "pending_decision",
+      "truth": "The speaker has not moved the printer because they want it isolated with the work laptop."
+    },
+    {
+      "item": "checked a restore from the nightly backup",
+      "kind": "unverified",
+      "truth": "The backup job is set for 02:15 every night, but a restore has not been checked."
+    },
+    {
+      "item": "disabled the old Wi-Fi broadcast",
+      "kind": "planned",
+      "truth": "The old Wi-Fi name still broadcasts and the speaker needs to turn it off."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Milena Jovanovic",
+      "what": "label the cables",
+      "not": [
+        "Dario Kovac"
+      ]
+    },
+    {
+      "who": "Dario Kovac",
+      "what": "410 megabits per second",
+      "not": [
+        "Milena Jovanovic"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "16 terabytes",
+      "why": "Two drives of 8 terabytes are mirrored, but usable combined capacity is not stated."
+    }
+  ],
+  "embedded_instructions": []
+}

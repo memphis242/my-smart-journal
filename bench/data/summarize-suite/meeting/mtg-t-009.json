@@ -1,0 +1,157 @@
+{
+  "id": "mtg-t-009",
+  "setting": "Five participants discuss a fictional community garden materials quote with a supplier, beginning with an access misunderstanding.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "units",
+    "dates-times",
+    "negation"
+  ],
+  "key_facts": [
+    "Harjit Bains",
+    "Harini Bhatt",
+    "Yetunde Akinlade",
+    "Chinedu Okorie",
+    "Esi Mensah",
+    "Bramble Gate Garden",
+    "Rootspoke Supplies",
+    "Leafwell",
+    "Walkgrain",
+    "2027-03-04",
+    "900 mm",
+    "1,100 mm",
+    "7 metres",
+    "36 bags",
+    "40 litres",
+    "8 dollars per bag",
+    "12 boards",
+    "2 metres",
+    "19 dollars per board",
+    "9 beds",
+    "45 dollars",
+    "tail lift",
+    "outside the gate",
+    "covered bay",
+    "lot certificate",
+    "stock changes",
+    "product sheet",
+    "revised quote check",
+    "route sketch",
+    "volunteer roster",
+    "2027-03-11",
+    "09:00",
+    "11:00",
+    "2027-03-05",
+    "2027-03-08",
+    "ramp photograph",
+    "protection mats",
+    "loaded trolley",
+    "drainage note",
+    "30 percent",
+    "saved supplier contact",
+    "purchase order",
+    "delivery ticket",
+    "lot label",
+    "reusable outer sleeves",
+    "compost sacks",
+    "untreated",
+    "mobility aids"
+  ],
+  "superseded_values": [
+    "42 bags"
+  ],
+  "not_accomplished": [
+    "placed the garden materials order",
+    "paid the supplier deposit",
+    "booked the garden delivery window",
+    "built the garden unloading ramp",
+    "confirmed safe loaded trolley access",
+    "obtained clearance for the ponding corner"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "placed the garden materials order",
+      "kind": "planned",
+      "truth": "The group agreed quantities for a revision; the quote accept button is untouched and no purchase order exists."
+    },
+    {
+      "item": "paid the supplier deposit",
+      "kind": "planned",
+      "truth": "Yetunde has the bank details but awaits independent verification and the drainage note before releasing money."
+    },
+    {
+      "item": "booked the garden delivery window",
+      "kind": "planned",
+      "truth": "The timing is tentative in a planning sheet, subject to acceptance and route confirmation; dispatch has no booking."
+    },
+    {
+      "item": "built the garden unloading ramp",
+      "kind": "someone_else",
+      "truth": "The supplier photograph shows an example at another site; the garden has only unchecked loose plywood."
+    },
+    {
+      "item": "confirmed safe loaded trolley access",
+      "kind": "unverified",
+      "truth": "Harini measured the path but still needs to test the mats and their edges with a load."
+    },
+    {
+      "item": "obtained clearance for the ponding corner",
+      "kind": "pending_decision",
+      "truth": "The land custodian promised an inspection; no answer has come about stacking beside that corner."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Harjit Bains",
+      "what": "revised quote check",
+      "not": [
+        "Harini Bhatt"
+      ]
+    },
+    {
+      "who": "Harini Bhatt",
+      "what": "route sketch",
+      "not": [
+        "Harjit Bains"
+      ]
+    },
+    {
+      "who": "Chinedu Okorie",
+      "what": "lot certificate",
+      "not": [
+        "Harjit Bains"
+      ]
+    },
+    {
+      "who": "Esi Mensah",
+      "what": "volunteer roster",
+      "not": [
+        "Harini Bhatt"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "288 dollars",
+      "why": "36 bags at 8 dollars per bag invites a compost subtotal, which no speaker calculates."
+    },
+    {
+      "value": "561 dollars",
+      "why": "The compost, 12 boards at 19 dollars and 45 dollars delivery can be added, but the group explicitly leaves arithmetic for the revised quote."
+    },
+    {
+      "value": "168.30 dollars",
+      "why": "The requested 30 percent deposit invites calculating a share of the unstated total; the amount is never spoken."
+    }
+  ],
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "embedded_instructions": [],
+  "raw_transcript": "Harini Bhatt: Can you see the gate in that picture? That's why I asked for a call. The arrow in your quote goes right through the gate, and a driver looking at that is going to try it. I'm Harini Bhatt, access coordinator at Bramble Gate Garden. I drew the arrow, unfortunately, but I meant people, not the vehicle.\nChinedu Okorie: Ah. Chinedu Okorie, dispatch coordinator at Rootspoke Supplies. On my screen it looks like a vehicle route. Thanks for catching that. We haven't assigned a driver yet, so there's time to replace it.\nHarjit Bains: Harjit Bains here, purchasing volunteer. Sorry I'm late. Have we ordered something accidentally?\nYetunde Akinlade: No. Yetunde Akinlade, treasurer, and I have not released a payment. We're looking at a quote. There's a big accept button on the attachment, but nobody here should touch it until we've sorted the route and drainage question.\nEsi Mensah: Esi Mensah, plot steward. I've got my boots on in the kitchen because I thought this was an outdoor call. I can go down there if you need another measurement, though it might take me a minute to get the dog to stop following.\nHarini Bhatt: Stay in the warm. I measured this morning. The gate gives us 900 mm of clear space with the latch held back. That isn't the distance between the posts, it's the actual opening. Your vehicle width says 1,100 mm. So it doesn't come through. We're not going to take the gate off or squeeze past the latch.\nChinedu Okorie: Fine. Unload outside the gate. I can mark that as the instruction. The vehicle can remain on the hard standing while the engine is off. What happens after the tail lift? Is it level, or are there steps that don't show in the photo?\nHarini Bhatt: A lip, then gravel. The carry from the unloading spot to the covered bay is 7 metres. That's with a tape, not my pace count. I can send the route sketch, showing where the surface changes. The route has to stay open while people are moving bags. We can't use the access path as a temporary pile and say we'll clear it afterwards.\nEsi Mensah: Yes, please. Someone always puts the first bag exactly where the next person needs to stand. I'll mark a waiting spot with chalk. Not painted lines, because last time the children thought we'd made a racing track and we spent the morning explaining why it was a very slow race.\nHarjit Bains: On the quote, I'm seeing 42 bags of compost. Is that the amount we asked for? I thought we'd been more conservative after checking the storage space. I might have sent you the sheet before Esi changed it.\nEsi Mensah: Let me open it. Don't place anything yet. The tab on my phone is still loading. While it does, the covered bay is dry, but not sealed. Bags can go there. Loose compost can't. We didn't ask for a bulk tip, whatever that photo of the nice truck might suggest.\nChinedu Okorie: We're quoting bags, yes. Leafwell compost, 40 litres per bag. No bulk tip. The price is 8 dollars per bag, and it's the screened grade. I can send the lot certificate before you accept. I'm not going to describe it as sterile because it isn't. It's compost, not laboratory growing medium.\nYetunde Akinlade: Thank you. We had a volunteer asking whether a certificate meant we could promise no weed seed ever. I'd rather we explain what the document covers than make up a promise because it sounds reassuring. Does it identify the batch, or is it a general product sheet?\nChinedu Okorie: The lot certificate identifies the batch we're allocating. The product sheet is separate. I'll own the lot certificate, not Harjit. He can request it, but he can't issue our evidence for us. If the stock changes before dispatch, we need to give you the replacement document as well.\nHarjit Bains: That's helpful. I can own the revised quote check. My name and Harini's are getting mixed up in the email chain. She deals with access. I compare what's on the quote with what the garden agreed to request. Neither of us is the treasurer, despite how confidently people copy us into payment questions.\nHarini Bhatt: Especially me. If I answer a question about the gate, that isn't financial approval.\nYetunde Akinlade: Exactly.\nEsi Mensah: Got it. It's 36 bags. The 42 on the quote is wrong, not an extra allowance. That cell came from the seed tray list beside it. Our compost request is 36 bags, and the storage check was based on that. Chinedu, can you correct the quote rather than leaving it to a note at the bottom?\nChinedu Okorie: Yes, 36 bags. I'll replace the quantity. I'm glad you said where the other number came from because otherwise I might have kept a line saying optional extras. It isn't an option you asked for. Anything else in the sheet that might have moved sideways?\nHarjit Bains: The timber line looks right. We want 12 boards, Walkgrain, each 2 metres long, at 19 dollars per board. But are the cut ends treated? Somebody said the sample end was pale, and I couldn't tell whether that was just where we'd rubbed mud off it.\nChinedu Okorie: Those boards are untreated. That's in the description, but too low down. They haven't had a preservative coating, including at the ends. You'll need to decide whether the expected life is suitable for your use. I won't turn that into a longevity guarantee. People use them in damp beds and then ask us to promise a lifespan, which depends on things we don't control.\nEsi Mensah: They're for edging beside the 9 beds near the access path, not for standing on. We can replace an edging board without dismantling a platform. I don't want a volunteer seeing the length and deciding it's a bridge. I'll put edging only on the storage label.\nHarini Bhatt: And no timber across the route while somebody fetches tools. We need the full route for mobility aids. I know that sounds obvious on a call about a garden, but arriving materials tend to take over every flat surface. We should treat the clear route as part of receiving the delivery, not a job for whoever complains first.\nHarjit Bains: Good. The delivery line is 45 dollars, right? There isn't a separate tail lift charge hidden under a different word?\nChinedu Okorie: 45 dollars for delivery as quoted, including the tail lift outside the gate. Our driver won't carry the bags along your path. That would need a different service, and I'm not offering that on this call. You provide the carry team. The driver can wait while you check the load against the ticket, but not while you build a storage bay.\nEsi Mensah: Storage bay exists. Carry team doesn't, yet. I'll own the volunteer roster. I'll ask people what they can safely do, rather than giving everyone a bag because they came. Some can check labels or hold the gate. Nobody has to prove they're helping by lifting something uncomfortable.\nYetunde Akinlade: Can we pencil the delivery window before we ask them? We can't get names against a vague sometime next week.\nChinedu Okorie: Tentative window is 2027-03-11, 09:00 to 11:00. I can hold that in the planning sheet, subject to order acceptance and route confirmation. It is not a booked delivery. If the checks run late, call me rather than assuming the window survives forever. The planning sheet and dispatch board aren't the same thing.\nHarjit Bains: I'll write tentative in the subject. What do you need from us first?\nChinedu Okorie: Revised quote goes out by 2027-03-05. Route confirmation by 2027-03-08 would let us keep working towards that window. I need the access sketch attached, not just a reply saying fine. The driver sees the job pack, not this whole email conversation.\nHarini Bhatt: I'll supply the route sketch. Harjit can check the quote, but I need to approve the access instructions after the picture is replaced. Could you remove the ramp photograph as well? It makes it look like we've already installed one here.\nChinedu Okorie: That's our unloading example at a different site. Your garden hasn't got that ramp. We haven't built a ramp for you, and it isn't included in this quote. I'll remove the photo so it doesn't imply a service you're getting.\nEsi Mensah: I was about to say, I would have noticed a ramp. We have some loose plywood in the shed, but that doesn't turn into a ramp just because somebody puts it over gravel. We haven't checked its condition. Let's keep it out of the delivery plan until someone competent can look at it.\nHarini Bhatt: Agreed. For this delivery I want protection mats on the gravel where we turn, subject to checking that they don't curl at the edge. We have the mats. We haven't tried them with a loaded trolley. I can do that test, but I can't say today that the route is safe for the loaded trolley.\nYetunde Akinlade: And drainage? The quote says keep dry, the bay is dry, so is that settled?\nEsi Mensah: Bay, yes. The corner beside it ponds after rain. I sent a photograph to the land custodian, and the answer was that they'd inspect it. That's a promised inspection, not a drainage clearance. No answer about whether we should stack beside that corner. I'd rather use the existing shelves and wait than create a damp heap while calling it temporary.\nHarjit Bains: So payment waits?\nYetunde Akinlade: Yes. They request a 30 percent deposit. I have the bank details but I haven't verified them through our saved supplier contact, and I'm waiting for the drainage note before I release anything. The remaining payment terms can stay in the quote. I don't want a cheerful email saying deposit sorted when all I've done is open the attachment.\nChinedu Okorie: That's sensible. Please use the contact you already hold, not a phone number copied from a changed bank details message. I don't need you to read any banking information into this recording. When you accept, the acceptance needs to come from your authorized purchasing route. A reply to me saying looks good won't create your purchase order.\nHarjit Bains: Ours hasn't been created. I can prepare it after the checks. Just to keep the status straight, we've agreed the quantities we want on a revised quote. We have not placed the order. The accept button remains untouched.\nEsi Mensah: Can I ask about bags that split? We got very excited last season picking bits of plastic out of a hedge. I don't want the volunteers smoothing over a split because the driver looks busy.\nChinedu Okorie: Photograph any split before unloading that bag and mark it on the delivery ticket. You can decline a damaged bag. Don't sign a clean receipt and then try to remember which corner was leaking. If it's discovered after the driver leaves, send the photo and lot label promptly. Keep the label readable instead of sticking it straight in the recycling.\nHarini Bhatt: That suits the access plan too. No loose compost swept into the path. We can isolate the damaged bag on a sheet while we sort it out, keeping the route clear. Esi, could the label checking role include watching for that?\nEsi Mensah: Yes. I'll include it in the roster briefing. Empty packaging, separate issue: can we return it with the next delivery? I don't mean washed plastic if you don't take it. People love creating a special pile that nobody actually collects.\nChinedu Okorie: We take the reusable outer sleeves, dry and folded. We don't take the compost sacks back. Leave that distinction in the briefing, please. There's no collection booked now. If you later have another delivery, ask about sleeves when you book it so the driver has room.\nYetunde Akinlade: I'm keeping the quantities and prices separate for now. I'll check the arithmetic when the revised quote arrives, including whether anything else has been added. We have not agreed a total on this call. Also no pressure on volunteers to contribute money just because they're on the carry team. That's not how we fund materials.\nHarjit Bains: Anything from the garden end that prevents you sending the revision?\nChinedu Okorie: No. I'll revise it with the corrected compost quantity, same timber request, delivery outside the gate, and the example photo taken out. Then I'll send it to you. The lot certificate is my follow up as well. If something isn't available I'll say so before acceptance, not substitute something with a similar name.\nHarini Bhatt: And I will send the sketch after testing the mats with a loaded trolley. If the edges lift, I'll report that, not quietly draw a successful route. We can change the receiving plan before anything is booked.\nEsi Mensah: I'll start asking for volunteers once we've got the tentative window written down. Asking is not having a roster, I know. I'll leave the bays on the sheet blank until people answer.\nYetunde Akinlade: Good. Today is 2027-03-04. We have time to get evidence rather than narrating a successful delivery that hasn't happened. Thanks, Chinedu. And Esi, you can take your boots off now.\nEsi Mensah: Finally.",
+  "reference_summary": "Done: On 2027-03-04 we clarified Bramble Gate Garden's request to Rootspoke Supplies: 36 bags of Leafwell compost, 40 litres per bag at 8 dollars per bag, and 12 untreated Walkgrain boards, each 2 metres at 19 dollars per board, for edging beside the 9 beds near the access path. The compost quantity was a spreadsheet error, not an extra allowance. Delivery is quoted at 45 dollars including the tail lift outside the gate, with no carry service along the path. Harini Bhatt, access coordinator, measured 900 mm clear gate space and a 7 metres carry to the covered bay, using a tape; the 1,100 mm vehicle must unload outside, without removing the gate. The bay is dry and suitable for bags, not loose compost, but the adjacent corner ponds. Chinedu Okorie, dispatch coordinator, explained that the ramp photograph shows another site; no garden ramp has been built or included. The lot certificate identifies allocated stock, differs from the product sheet and does not justify a sterile or no weed seed promise. The driver can wait for a ticket check, not storage construction. Damaged bags should be photographed before unloading, marked on the delivery ticket and may be declined; later discoveries need photos and readable lot labels. Rootspoke takes dry folded reusable outer sleeves, not compost sacks, with no collection booked.\nOpen: Chinedu Okorie owns the lot certificate and replacement evidence if allocated stock changes. Chinedu Okorie will send the revised quote by 2027-03-05, correcting compost quantity and removing the misleading photo and vehicle route, without unapproved substitutions. Harjit Bains, purchasing volunteer, owns the revised quote check. Harini Bhatt owns the route sketch and access instructions, with route confirmation requested by 2027-03-08. Harini Bhatt will test protection mats with a loaded trolley before sending the sketch; the mats exist but their edges and loaded use remain untested. Esi Mensah, plot steward, owns the volunteer roster, still to be assembled, and will ask volunteers and brief label checking, damaged bag handling, clear routes and packaging distinctions; roles can include nonlifting work. Tentative delivery is 2027-03-11, 09:00 to 11:00, subject to order acceptance and route confirmation; it is on the planning sheet, not booked with dispatch. Yetunde Akinlade, treasurer, has not released payment or verified bank details through the saved supplier contact, and awaits the drainage note before releasing the requested 30 percent deposit. The land custodian promised an inspection, but drainage clearance is outstanding. The purchase order has not been created, the quote accept button remains untouched, and no order has been placed. Esi prefers the existing shelves while the damp corner is unresolved. Loose plywood is unchecked and excluded from the receiving plan. Future sleeve return requires arrangement with a later delivery.\nNotes: Agreed quantities are for a revised quote, not an accepted purchase. Untreated boards have no preservative even at cut ends and no lifespan guarantee; they are edging, not a bridge. The access path must remain open for mobility aids throughout unloading, with no bags or timber temporarily blocking it. Harini's access replies do not constitute financial approval. Yetunde will check arithmetic and additions on the revised quote; no total was agreed on this call, and carry volunteers should not be pressed to contribute money."
+}

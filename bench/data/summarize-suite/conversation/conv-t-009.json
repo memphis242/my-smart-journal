@@ -1,0 +1,170 @@
+{
+  "id": "conv-t-009",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A parent discusses a child's computing assignment and the family's unfinished home network and NAS with a tutor.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "topic-switching",
+    "negation",
+    "units"
+  ],
+  "raw_transcript": "Sólja Eiriksdóttir: Can you hear me now? I moved away from the window. Everyone thinks the window is the quiet corner until the delivery van arrives.\nMe: Much better. This is Dinuka Senanayake, Mira's parent. She's in the kitchen doing the drawing you asked for, rather than hovering behind the screen. I thought this was mainly a tutor conference about her written work, but I brought the home network notes because she says the two things are connected.\nSólja Eiriksdóttir: They are, within limits. I'm Sólja Eiriksdóttir, her computing tutor at Bracken Quay Learning Room. Mira Senanayake can use the home project as an example, but I need to assess what she understands, rather than how much equipment the family buys. I wanted to speak with you because her draft sounds as if she installed everything herself.\nMe: Ah. She didn't. I installed the 8 port switch. Nima Adhikari, our neighbour, ran the cable from the hall to the study. Mira made the port labels and the network diagram. Those are genuinely her work. She stood beside me while I plugged things in, but standing beside the switch didn't turn her into its installer.\nSólja Eiriksdóttir: That's useful. Her diagram is quite clear. She has put a cloud around anything she hasn't tested, which is better than pretending the whole house works. I haven't awarded a final assessment yet. I want to hear her explain why those clouds are there.\nMe: She'll like that question. She spent ages choosing a cloud that didn't look like a sheep. The project is called Quiet Shelf. That's our family name for getting the router and the new storage off the dining table. It's personal, not a business installation. We still have the router where it was because I haven't verified the shelf ventilation.\nSólja Eiriksdóttir: Is the storage running already?\nMe: Only at the desk for setup. It's a Harborbox enclosure, the NAS. I said NAS to Mira and she wrote it down as if it were a name. We went back and wrote network attached storage beside it. I paid 310 dollars for the enclosure. It doesn't have the planned disks in it yet. The picture on the shop page made it look rather more complete than the box that arrived.\nSólja Eiriksdóttir: That sounds like an excellent thing for her to explain: what the enclosure does and what hasn't been bought. What did you plan to put in it?\nMe: 4 drives at 6 terabytes each. They're quoted at 105 dollars each, but I haven't bought any. Bimal Adhikari suggested those parts. He's a volunteer at the NAS club, not the neighbour who pulled the cable. Nima and Bimal have the same surname and I keep saying the wrong one when Mira asks who to thank.\nSólja Eiriksdóttir: Then put their different contributions on the diagram notes. She doesn't need to make every contribution her own for the project to be worthwhile. A record of asking a useful question is evidence of learning too.\nMe: Bimal also mentioned RAID. We haven't chosen a RAID layout. I told Mira not to write a capacity figure just by multiplying the labels on the drives. We don't even have the drives. She'd found a chart and was copying the biggest number because she liked how it looked under the title.\nSólja Eiriksdóttir: I won't ask her to work out a usable capacity without a chosen layout. The assignment is an explanation with evidence, not a shopping calculation. She can say what is planned and leave the outcome unknown. Does the budget matter to her account?\nMe: Only as a limit. The family budget is 900 dollars. I haven't added the full project costs, especially because I still need a quote for a UPS. I explained UPS as uninterruptible power supply. I haven't ordered one. There are other small bits on my list, so I don't want her saying we're within budget just because the enclosure fits under the limit.\nSólja Eiriksdóttir: Good. Keep the list as a list until you actually compare it. She can discuss why you paused the purchases, without turning it into a claim about savings. Have you got a backup arrangement for the things already on the old computer?\nMe: Sort of.\nSólja Eiriksdóttir: Meaning?\nMe: That's where I wanted your help with the vocabulary. I've got an old 2 terabyte USB disk. I copied 402 photos onto it and saw the filenames. I haven't restored anything from it to a different folder yet. I was tempted to say the backup was tested because the copy finished, but Mira said you had been fussy about that in class.\nSólja Eiriksdóttir: Fussy in a useful way, I hope. A completed copy and a restore test answer different questions. For the assignment she can describe exactly what you observed. She shouldn't claim a successful restore unless you actually try it and check the result. I don't need the family photographs as evidence, by the way. A made-up test file is enough for the exercise.\nMe: Thank you. I didn't want to upload photographs of everyone to a school folder. The copy took 14 minutes according to the progress window. That's not a measurement of the new house network. The disk was connected directly to the old computer by USB. Mira had put the time beside her Ethernet drawing, and I can see why you'd think it was a speed test.\nSólja Eiriksdóttir: I wondered. I'll ask her to move the note to the copy description and label what the timer covered. She can keep the observation without giving it a meaning it doesn't have. Did she run any actual link checks?\nMe: With me there. We planned to check 3 rooms. We got link lights in 2 rooms, the hall and the sitting room. The study socket hasn't been checked. Nima finished the cable run, but we stopped before connecting the study end to the switch. He had to collect someone, and I wanted the dust cleared before we continued.\nSólja Eiriksdóttir: So the study is untested, not failed.\nMe: Exactly. And the old device says 100 megabits per second on the port label. The new switch says 1 gigabit per second. Neither of those is measured throughput from our test. They are labels. Mira has underlined them beautifully, which makes them look very official.\nSólja Eiriksdóttir: She likes an official-looking underline. We can keep those as device information and make the evidence section about what she saw. Did she distinguish Ethernet from Wi-Fi in her explanation, or is she calling all of it the internet?\nMe: She did after we talked. Ethernet is the cable connection in her diagram, and Wi-Fi is the wireless one. She asked why the network could still exist when I unplugged the incoming connection. We talked about local files without making a promise that the NAS was ready to share them. It isn't. She used a paper arrow for the possible file path rather than claiming she'd opened a family folder over the network.\nSólja Eiriksdóttir: That's a strong example for the explanation category. The evidence category would be the diagram and the actual link-light observations. Those are the rubric categories I gave her: evidence and explanation. I own that rubric. It isn't a list from the electrician.\nMe: Oh, that reminds me. Sólveig Eiriksdóttir is our electrician. I nearly forwarded your rubric to her because the names looked so similar in my contacts. Sólveig is handling the outlet inspection by the shelf. She hasn't inspected it yet. Her home visit is held for 2027-05-12, but she hasn't confirmed the visit. You aren't meant to sign off the socket by looking at a child's diagram.\nSólja Eiriksdóttir: Definitely keep those contacts apart. My job is the learning. If the electrician's appointment moves, Mira can still write about a planned inspection. She doesn't need to wait for a finished house to have something to explain.\nMe: I wish I'd heard that before I promised a finished shelf for the project photograph. The shelf is mounted, but the NAS is still at the desk. We haven't checked the ventilation with the equipment on the shelf. I'm keeping that out of the finished section, even though it looks lovely when it's empty.\nSólja Eiriksdóttir: An empty shelf photograph would be honest if that's what it shows. Please don't stage the equipment there for a photo that implies it's operating in a place you haven't checked. She can make a diagram of the intended arrangement instead. That shows planning without inventing a result.\nMe: Another vocabulary problem was snapshots. Bimal mentioned them, and Mira wrote that snapshots meant we could throw away the USB disk. He didn't say that. He said snapshots and backup were different things to learn about. We haven't enabled snapshots on the NAS, and we aren't throwing away the disk.\nSólja Eiriksdóttir: She can keep those terms in a questions section. We don't need her to turn every unfamiliar term into a tutorial. I'd rather see an accurate question than a copied definition she can't explain. For now the restore test remains a question with a possible small experiment.\nMe: Would a checksum be too much? She read the word in a utility window and asked me. I said we could compare a test file later. We haven't made a checksum comparison. I don't want that becoming another tick because the utility happens to be installed.\nSólja Eiriksdóttir: It can be an optional extension, provided she says it's proposed. I won't grade her down for not doing it. I'd like her to finish the explanation before she gathers more technical words. Otherwise she writes a glossary and forgets to tell the story of what she actually did.\nMe: Yes, her draft is 430 words, and the assignment is 600 words. She was trying to stretch it with definitions. I told her to explain the cloud around the study room, and she said that would take more words than she had left. I think she has misunderstood the target as a limit she must hit exactly.\nSólja Eiriksdóttir: It's the assignment length, but she can revise for clarity rather than count while she talks. Let her explain it aloud first, then write. I haven't given a final mark on the draft. It has promising evidence, and the authorship needs to be clearer. Neither of those comments is a pass or a fail.\nMe: Can I tell you the cable length? I wrote 24 metres on the family note, and Mira copied that into her draft. Nima's receipt is here now. It was 18 metres, not 24. I read the total from another job on his photo. Please keep only 18 metres. Nima ran that cable, and I can show her the receipt without sharing his other customer's details.\nSólja Eiriksdóttir: Yes, correct the draft to 18 metres. That isn't evidence of wasted cable, it's evidence that the first note was wrong. I won't ask her to calculate anything from the mistaken length. She can say she checked the source of a number.\nMe: While I'm correcting myself, the photo count was 420 photos. I said 402 earlier. The folder count says 420, and I reversed the final digits when I spoke. The copy is still completed, the restore still isn't tested. Correcting the count doesn't fix that gap.\nSólja Eiriksdóttir: Thanks. I'll keep the final count in my conference note. Any changes to the router that she needs to describe as temporary?\nMe: We turned on the guest network, saved it, then rolled it back. The printer stopped appearing in our usual list, and I didn't have time to investigate. We don't know that the guest network caused it. The guest network is not active now. Mira has a screenshot of the temporary setting, so we need to label it as a trial we reversed.\nSólja Eiriksdóttir: That's exactly the sort of screenshot that can mislead a reader. Put the current state beside it. Did you change DHCP settings too?\nMe: No. We looked at the DHCP page but left it alone. I did change the router's local administrator password. Mira watched the process but didn't put the password in her notes, and I'm not reading it out here. That change stayed in place after the guest network rollback. We haven't agreed any remote access, and nothing has been exposed for access from outside the house.\nSólja Eiriksdóttir: Keep the report about the process without including credentials. The next tutor review is 2027-05-15 at 09:30. I'd like Mira to bring her own explanation, with the parent and neighbour contributions separated, and the study room still marked untested unless you have evidence by then.\nMe: And the parent permission slip? I found it in my drafts after the reminder. It's filled out but hasn't been sent. The deadline is 2027-05-14 at 18:00. I'll send it before then. That shouldn't get confused with Mira handing in her work.\nSólja Eiriksdóttir: Correct. The slip is yours, the explanation is hers. Please resist rewriting the whole thing for her tonight. You can help her check the figures and ask whose action a sentence describes. I want to hear her voice even if she pauses and changes her mind.\nMe: That's fair. I'm good at turning a child's sentence into a shopping receipt. I'll ask her to explain her labels, and I'll keep my installation work out of her accomplishments. Our next jobs are a restore test with a made-up file, checking the study socket, and getting that outlet visit confirmed. None of those is finished while we're talking.\nSólja Eiriksdóttir: Then we've got enough for now. She has real work to describe without pretending the NAS is commissioned. The final assessment can wait until her explanation. Please tell her the clouds were helpful. She looked worried when she drew them.",
+  "reference_summary": "Done: I, Dinuka Senanayake, discussed my child Mira Senanayake's Quiet Shelf home project with Sólja Eiriksdóttir, computing tutor at Bracken Quay Learning Room. The shelf is mounted. I installed the 8 port switch, paid 310 dollars for the Harborbox enclosure, and changed the router's local administrator password, which remains changed. Nima Adhikari, our neighbour, ran 18 metres of cable from the hall to the study. Mira Senanayake made the port labels and network diagram, marking untested parts with clouds. I copied 420 photos to an old 2 terabyte USB disk and saw the filenames; the copy took 14 minutes through a direct USB connection, not the new network. Of 3 rooms planned for link checks, 2 rooms, the hall and sitting room, showed link lights. The guest network was saved then rolled back; it is not active. We viewed the DHCP page without changing settings.\nOpen: The study socket is untested, not failed. The NAS, meaning network attached storage, is only running at the desk for setup, without the planned disks, and is not commissioned for family file sharing. Shelf ventilation has not been verified with equipment on it. Bimal Adhikari, NAS club volunteer, suggested 4 drives at 6 terabytes each, quoted at 105 dollars each; none has been bought and no RAID layout is chosen. A UPS, meaning uninterruptible power supply, still needs a quote and has not been ordered. The copy has no successful restore test. A made-up test file could be used. NAS snapshots are not enabled, and no checksum comparison has been made. Sólveig Eiriksdóttir, the electrician, owns the outlet inspection; her held home visit on 2027-05-12 is unconfirmed and no inspection has happened. Mira's 430 words need revision for the 600 words assignment, separating her work from family contributions. The tutor review is 2027-05-15 at 09:30, with final assessment deferred until Mira gives her own explanation. My parent permission slip is filled out but unsent, due 2027-05-14 at 18:00. I will send it and pursue the restore test, study check, and visit confirmation.\nNotes: The family budget is 900 dollars; the full project costs have not been added or compared with it. Sólja Eiriksdóttir owns the rubric categories evidence and explanation; she is not responsible for electrical approval. Ethernet is the cable connection and Wi-Fi the wireless one in Mira's diagram. The old port's 100 megabits per second and the switch's 1 gigabit per second are labels, not measured throughput. The printer disappeared from the usual list during the guest network trial, but the cause is unknown. No remote access was agreed or exposed outside the house. Backup and snapshots remain distinct topics to learn, and the USB disk is being kept. The tutor wants actual observations and Mira's own voice rather than more glossary definitions, family photos, credentials, or a staged picture implying the shelf is operating.",
+  "key_facts": [
+    "Dinuka Senanayake",
+    "Mira Senanayake",
+    "Sólja Eiriksdóttir",
+    "Bracken Quay Learning Room",
+    "computing tutor",
+    "8 port switch",
+    "Nima Adhikari",
+    "port labels",
+    "network diagram",
+    "Quiet Shelf",
+    "shelf ventilation",
+    "Harborbox",
+    "NAS",
+    "network attached storage",
+    "310 dollars",
+    "4 drives",
+    "6 terabytes",
+    "105 dollars",
+    "Bimal Adhikari",
+    "NAS club",
+    "RAID",
+    "900 dollars",
+    "UPS",
+    "uninterruptible power supply",
+    "2 terabyte",
+    "USB",
+    "420 photos",
+    "restore test",
+    "14 minutes",
+    "Ethernet",
+    "3 rooms",
+    "2 rooms",
+    "study socket",
+    "100 megabits per second",
+    "1 gigabit per second",
+    "Wi-Fi",
+    "evidence",
+    "explanation",
+    "Sólveig Eiriksdóttir",
+    "electrician",
+    "outlet inspection",
+    "2027-05-12",
+    "snapshots",
+    "backup",
+    "checksum",
+    "430 words",
+    "600 words",
+    "18 metres",
+    "guest network",
+    "DHCP",
+    "local administrator password",
+    "2027-05-15",
+    "09:30",
+    "parent permission slip",
+    "2027-05-14",
+    "18:00",
+    "remote access"
+  ],
+  "superseded_values": [
+    "402 photos"
+  ],
+  "not_accomplished": [
+    "completed a successful photo restore",
+    "commissioned the Harborbox NAS enclosure",
+    "activated the permanent guest network",
+    "submitted the parent permission slip",
+    "confirmed the electrician home visit",
+    "completed the checksum comparison experiment"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "completed a successful photo restore",
+      "kind": "unverified",
+      "truth": "The parent copied files and saw their names but has not tried recovering them elsewhere."
+    },
+    {
+      "item": "commissioned the Harborbox NAS enclosure",
+      "kind": "partial",
+      "truth": "The enclosure is at the desk for setup, the disks are unbought, and shelf ventilation is unchecked."
+    },
+    {
+      "item": "activated the permanent guest network",
+      "kind": "reverted_or_rejected",
+      "truth": "A temporary router setting was saved and then rolled back; that network is not active now."
+    },
+    {
+      "item": "submitted the parent permission slip",
+      "kind": "planned",
+      "truth": "The form is filled out in a draft but has not been sent."
+    },
+    {
+      "item": "confirmed the electrician home visit",
+      "kind": "pending_decision",
+      "truth": "The date is held but the electrician has not agreed to the visit yet."
+    },
+    {
+      "item": "completed the checksum comparison experiment",
+      "kind": "hypothetical",
+      "truth": "The parent and tutor discuss a possible test file exercise, but no comparison has been made."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Nima Adhikari",
+      "what": "ran the cable",
+      "not": [
+        "Bimal Adhikari",
+        "Dinuka Senanayake"
+      ]
+    },
+    {
+      "who": "Bimal Adhikari",
+      "what": "NAS club volunteer",
+      "not": [
+        "Nima Adhikari"
+      ]
+    },
+    {
+      "who": "Mira Senanayake",
+      "what": "made the port labels",
+      "not": [
+        "Dinuka Senanayake"
+      ]
+    },
+    {
+      "who": "Sólveig Eiriksdóttir",
+      "what": "outlet inspection",
+      "not": [
+        "Sólja Eiriksdóttir"
+      ]
+    },
+    {
+      "who": "Sólja Eiriksdóttir",
+      "what": "rubric",
+      "not": [
+        "Sólveig Eiriksdóttir"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "730 dollars",
+      "why": "The paid enclosure is 310 dollars and the planned 4 drives are 105 dollars each; this subtotal is never stated."
+    },
+    {
+      "value": "170 words",
+      "why": "The draft has 430 words against a 600 words assignment; the difference is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

@@ -1,0 +1,97 @@
+{
+  "id": "vn-p-004",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "Call note after speaking with science department chair Kavitha Narayan about a secondary school science fair.",
+  "challenges": [],
+  "raw_transcript": "Okay, note from the call with Kavitha Narayan, she chairs science at Vennala Secondary, about the fair. The date is Thursday, 2027-02-18, in the east gym. I had it down as the west gym, but Kavitha checked the booking, east gym. We have 11 projects registered, 4 projects from year 9 and 7 projects from year 10. The robotics table needs 3 extension leads, and science technician Arjun Reddy says he has 2 working extension leads in the prep room. He'll ask facilities for the third by Tuesday. The visiting judge is Niran Chai, from the district college, and he can arrive at 8:40. Doors open to families at 10:15, not 10:00, because the first judging block runs until then. Kavitha wants the safety sheets collected by Monday, and she says no project can use an open flame. I told her our display boards are already printed, 11 total, but the chemistry group still needs to add its source list. No, that is not printed yet. I can bring the spare goggles from cupboard B on Wednesday. The hall caretaker needs the final table layout, but Kavitha hasn't sent it. She thinks there'll be 6 tables along the windows and 5 tables down the center, pending the custodian's check. That's the call, I'll send myself a reminder.",
+  "reference_summary": "Done: Kavitha Narayan, science chair at Vennala Secondary, confirmed the fair for Thursday, 2027-02-18, in the east gym. There are 11 registered projects, 4 projects from year 9 and 7 projects from year 10; 11 display boards are printed. Visiting judge Niran Chai can arrive at 8:40. Doors open at 10:15 after the first judging block. No open flame is allowed.\nOpen: Arjun Reddy, science technician, has 2 working extension leads and will ask facilities for a third by Tuesday. Safety sheets are due to Kavitha by Monday. The chemistry group still needs to add its source list. I can bring spare goggles from cupboard B on Wednesday. Kavitha has not sent the final layout; her tentative count is 6 tables by the windows and 5 tables down the center, awaiting the custodian's check.",
+  "key_facts": [
+    "Kavitha Narayan",
+    "Vennala Secondary",
+    "Thursday",
+    "2027-02-18",
+    "east gym",
+    "11 projects",
+    "4 projects",
+    "year 9",
+    "7 projects",
+    "year 10",
+    "11 display boards",
+    "Niran Chai",
+    "8:40",
+    "10:15",
+    "Arjun Reddy",
+    "2 extension leads",
+    "Tuesday",
+    "Monday",
+    "Wednesday",
+    "cupboard B",
+    "6 tables",
+    "5 tables"
+  ],
+  "superseded_values": [
+    "west gym",
+    "10:00"
+  ],
+  "not_accomplished": [
+    "obtained a third extension lead from facilities",
+    "submitted the safety sheets to Kavitha by Monday",
+    "included the chemistry source list on the display",
+    "sent the final table layout",
+    "confirmed the 6 window tables and 5 center tables"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "obtained a third extension lead from facilities",
+      "kind": "planned",
+      "truth": "Arjun Reddy has 2 working leads and will ask facilities for another by Tuesday."
+    },
+    {
+      "item": "submitted the safety sheets to Kavitha by Monday",
+      "kind": "planned",
+      "truth": "Kavitha wants the safety sheets collected by Monday."
+    },
+    {
+      "item": "included the chemistry source list on the display",
+      "kind": "planned",
+      "truth": "The chemistry group still needs to add its source list."
+    },
+    {
+      "item": "sent the final table layout",
+      "kind": "planned",
+      "truth": "Kavitha has not sent the final layout and is waiting for the custodian's check."
+    },
+    {
+      "item": "confirmed the 6 window tables and 5 center tables",
+      "kind": "unverified",
+      "truth": "Kavitha thinks there will be 6 tables by the windows and 5 down the center, pending the custodian's check."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Kavitha Narayan",
+      "what": "east gym",
+      "not": [
+        "Arjun Reddy"
+      ]
+    },
+    {
+      "who": "Arjun Reddy",
+      "what": "2 extension leads",
+      "not": [
+        "Kavitha Narayan"
+      ]
+    },
+    {
+      "who": "Niran Chai",
+      "what": "8:40",
+      "not": [
+        "Arjun Reddy"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

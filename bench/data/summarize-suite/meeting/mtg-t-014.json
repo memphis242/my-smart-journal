@@ -1,0 +1,141 @@
+{
+  "id": "mtg-t-014",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Five people exchange the outgoing and incoming shifts at a fictional marine biology field station after overnight sampling.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "many-speakers",
+    "dates-times",
+    "negation"
+  ],
+  "key_facts": [
+    "Mara Dalisay",
+    "Mira Dalisay",
+    "Kasun Wijesena",
+    "Anjali Koirala",
+    "Devika Perera",
+    "Taluma Field Station",
+    "Ternleaf",
+    "Reefbox",
+    "Tideglass",
+    "2027-04-06",
+    "06:30",
+    "outgoing shift lead",
+    "incoming shift lead",
+    "water sampler",
+    "data technician",
+    "boat technician",
+    "08:00",
+    "09:15",
+    "4 degrees",
+    "minus 20 degrees",
+    "B-17",
+    "62 percent",
+    "6 minutes",
+    "4 transects",
+    "250 meters",
+    "24.6 degrees",
+    "33.8 PSU",
+    "35 PSU",
+    "3 loggers",
+    "2 loggers",
+    "14 photographs",
+    "16 samples",
+    "9 north bottles",
+    "7 south bottles",
+    "12 gel packs",
+    "2 spare packs",
+    "2027-04-07",
+    "11:00",
+    "engine trial",
+    "shift handover sheet",
+    "radio check-in",
+    "original timestamps",
+    "dry display",
+    "working map"
+  ],
+  "superseded_values": [
+    "19 samples",
+    "72 percent"
+  ],
+  "not_accomplished": [
+    "passed the engine trial under load",
+    "confirmed contamination in bottle B-17",
+    "uploaded 14 photographs to survey record",
+    "closed the Tideglass survey"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "passed the engine trial under load",
+      "kind": "planned",
+      "truth": "Devika has completed a dry connector wrap, but no new engine run has occurred."
+    },
+    {
+      "item": "confirmed contamination in bottle B-17",
+      "kind": "unverified",
+      "truth": "Kasun isolated a gritty-cap bottle pending inspection and comparison with blanks."
+    },
+    {
+      "item": "uploaded 14 photographs to survey record",
+      "kind": "failed",
+      "truth": "Anjali copied images locally; a dropped connection prevented the transfer and verification."
+    },
+    {
+      "item": "closed the Tideglass survey",
+      "kind": "partial",
+      "truth": "Mara signed a shift handover, while survey closure and equipment recovery remain open."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Mara Dalisay",
+      "what": "shift handover sheet",
+      "not": [
+        "Mira Dalisay"
+      ]
+    },
+    {
+      "who": "Mira Dalisay",
+      "what": "radio check-in",
+      "not": [
+        "Mara Dalisay"
+      ]
+    },
+    {
+      "who": "Kasun Wijesena",
+      "what": "16 samples",
+      "not": [
+        "Mara Dalisay"
+      ]
+    },
+    {
+      "who": "Anjali Koirala",
+      "what": "6 minutes",
+      "not": [
+        "Mira Dalisay"
+      ]
+    },
+    {
+      "who": "Devika Perera",
+      "what": "engine trial",
+      "not": [
+        "Mira Dalisay"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "1,000 meters",
+      "why": "Four transects at 250 meters each invite an unstated combined distance."
+    }
+  ],
+  "raw_transcript": "Mara Dalisay: Is that recording? Good. Taluma Field Station handover, 2027-04-06, 06:30. I'm Mara Dalisay, outgoing shift lead. My voice is the one that sounds like the kettle. Mira Dalisay is the incoming shift lead, and before anyone asks, the initials on the board are no help at all. We should change that. Everybody's here, and I'd like each person to say their own bit rather than me inventing what they did.\nMira Dalisay: Fine by me. I want the boat status first. People are already putting boots by the door.\nDevika Perera: Devika Perera, boat technician. Ternleaf is tied up, key in the locked box. I dried the connector and put a fresh wrap on it. That's completed. The engine trial isn't. Nobody has run it under load since the fault. The wrap looks tidy and that seems to make people think the whole boat is ready. It isn't cleared for departure.\nMira Dalisay: Was there another fault during the night?\nDevika Perera: No new run, so no new result. I can't say it failed again and I can't say it passed. I want the bench check at 08:00 before we even talk about loading. If the bench check is clean, we do the engine trial. Please don't make that into a departure booking.\nMara Dalisay: The board says 09:15 departure, conditional. I'll circle conditional. It was a planning slot so the sampling team could work backwards from it. I haven't authorized a boat movement. And the Reefbox unit is on the dry bench, not aboard. Someone put a towel over it because of the spray from the sink.\nAnjali Koirala: That was me. Anjali Koirala, data technician. I didn't want the unit damp while I was pulling the clock record. The towel isn't a sign that it's failed either. Can we have a shelf that doesn't share airspace with the washing tap? Every dry thing ends up right beside a wet thing in this room.\nKasun Wijesena: Kasun Wijesena, water sampler. I'll move my rinsing tub after this. Sorry, it spread out in the dark. Sample count on the board is 19 samples. I wrote it from the cooler list when I came in, but I need to reconcile the blanks and the water bottles before we make that the final collection count.\nMira Dalisay: Are the bottles cold?\nKasun Wijesena: The cooler is at 4 degrees. The freezer is at minus 20 degrees. Different storage, different material. The water bottles stay in the cooler, and the retained filters go into the freezer. I put the filters on the tray with the label facing the door. Nothing loose in the freezer basket this time.\nMara Dalisay: Good. Last week the labels faced the wall and nobody wanted to move anything in case they broke a seal. What's separated out now?\nKasun Wijesena: Bottle B-17. It's in its own sleeve. The cap felt gritty when I checked it, so I isolated it. That is not confirmed contamination. I want a bench inspection and the blank comparison before we call it contaminated. It might just be grit outside the sealing face. I haven't opened it to find out.\nAnjali Koirala: I've flagged B-17 in the file as isolated, not rejected. The export still includes its identifier so we can track it. If we delete it now, the sequence looks like a lost sample and someone will go hunting in the boat for a bottle we already have.\nMira Dalisay: Keep it visible. Who takes that inspection?\nKasun Wijesena: I do. After Devika has the bench space she needs. I can do paperwork at the other end while she checks the connector. I don't want a water bottle beside exposed electrical contacts, even with a sleeve on it.\nDevika Perera: Thank you. I need the clear bench, a dry cloth, and people not reaching over my shoulder to find a mug. That's the practical requirement. The spare battery says 72 percent on my note. Wait, I've copied that wrong from the live display. It says 62 percent. The first digit on my note is wrong. I'll replace the note. It's the live display we use for the handover.\nMara Dalisay: Does that change the plan?\nDevika Perera: It means charge it before the trial. It doesn't establish how long it'll run on the water. We haven't measured endurance after the connector problem. I'm not going to turn a battery percentage into a mission duration because it would look helpful on the board.\nAnjali Koirala: On clocks, I corrected the logger clock by 6 minutes in the metadata. That's my correction, not Mira's. The original timestamps are preserved in the raw file. The corrected field is labeled, and there's a note explaining why. Don't rename the raw file to the corrected time. That makes it look as though the instrument produced something it didn't.\nMira Dalisay: And the map? I saw a south label over the north marker.\nAnjali Koirala: Fixed in the working map. I checked it against Kasun's bottle sheet. The attachment people have on their phones may still show the old label, so use the working map on the station computer. I have not pushed a new attachment out while we're still checking counts. I don't want versions multiplying in the message thread.\nKasun Wijesena: My route sheet is simple enough. We completed 4 transects at 250 meters each. Water temperature was 24.6 degrees at the reference stop, salinity 33.8 PSU. The calibration standard was 35 PSU. Those are readings and a standard, not a statement that the water instrument was out by the difference. Please don't subtract them and call that an error.\nMara Dalisay: And the loggers left out?\nKasun Wijesena: We recovered 3 loggers. There are 2 loggers still underwater, attached where the route sheet shows. We didn't try to get them in the last swell. That was a choice to leave equipment, not a recovery attempt that failed. The tags are visible from the surface when the water settles, but that doesn't mean someone can lean over and grab them safely.\nMira Dalisay: We'll leave recovery open until the boat is cleared and the conditions are suitable. I don't want the morning team feeling they have inherited a debt they must pay immediately. The incoming shift can accept the information without finishing the whole survey before breakfast.\nMara Dalisay: Exactly. I signed the shift handover sheet, not the Tideglass survey closure. That survey remains open. The signature box is badly placed, so write that distinction beside my signature. The next person should not have to guess from the shape of a tick.\nAnjali Koirala: I can add a status field to the working copy, but I'll leave the signed page as it is with your note. Also, there are 14 photographs on the camera card. They're copied to the local folder. They are not uploaded to the survey record. The connection dropped during the attempt and I stopped rather than keep starting transfers I couldn't verify.\nMira Dalisay: You own the photograph upload when the connection comes back. Can you check the images open first? A thumbnail isn't enough. We once had a folder that looked wonderfully complete until you tried opening anything.\nAnjali Koirala: Yes. I'll open them locally, then transfer and verify. The card stays here until that's done. Nobody should format it for the visitor camera. There is space elsewhere for visitors to take pictures of the station sign.\nKasun Wijesena: Count correction, I've got the bottle sheet beside the cooler list now. Final collection is 16 samples, 9 north bottles and 7 south bottles. The opening count included blanks as collection samples. The blanks are still retained; they just aren't field collection bottles. I've changed the board to 16 samples and initialed it.\nMara Dalisay: Thank you. Keep the blanks described in the shipping paperwork. We don't solve a count error by making the controls disappear. What packing material have we actually got?\nKasun Wijesena: 12 gel packs in the cooler rack, plus 2 spare packs in the freezer door. The courier collection is booked for 2027-04-07. The shipping forms aren't finished because the B-17 status might need a note. I can prepare everything else without sealing the cooler. Please don't latch it and put it by the door to look efficient.\nDevika Perera: The door area is also the route for the battery trolley. I'll mark a clear strip there. We can put the shipping cooler under the dry shelf once someone removes the empty cartons. I can move cartons, but I don't want to move a sealed sample box without Kasun knowing where it went.\nMira Dalisay: Put a location note on the board when it moves. For radio, the agreed check-in remains 11:00. If we don't depart, we still call and say we stayed ashore. Silence isn't a useful status update. I'll own that radio check-in, and I need someone here listening if the boat does go.\nMara Dalisay: I'll be off shift, so don't quietly assign shore listening to me. I can show you the spare headset before I go. After that I need to stop being the person everyone looks at when they have a question.\nMira Dalisay: Fair. I'll arrange shore listening with the incoming team before any departure. It stays open until there's a name on the board. Accepting this handover doesn't make you on call.\nDevika Perera: One more practical thing. The visitors were promised a boat look, not a boat trip. I cancelled the engine demonstration for the visitors this morning because we need the trial space clear. They can see the dry display. Please don't tell them it was cancelled because the sea is unsafe. We haven't made a general judgment about the sea.\nAnjali Koirala: I'll put that exact reason in the visitor note. They can look at the map display once I hide the sample locations. The display is for explaining the work, not publishing the coordinates.\nMara Dalisay: Readback, then. Devika owns the bench check and engine trial. Kasun owns the bottle inspection and shipping forms. Anjali owns the photographs and corrected metadata. Mira owns the radio check-in and the conditional departure decision. I reported the night work, I didn't collect those bottles myself.\nMira Dalisay: Accepted. Boots can stay by the door, but the key stays in the box. Let's get the kettle away from the dry bench too. We can manage that without another status column.",
+  "reference_summary": "Done: Taluma Field Station handed over on 2027-04-06 at 06:30. Mara Dalisay, outgoing shift lead, signed the shift handover sheet. Kasun Wijesena, water sampler, corrected the collection to 16 samples, comprising 9 north bottles and 7 south bottles; blanks are retained separately. Kasun reported 4 transects at 250 meters each, recorded 24.6 degrees and 33.8 PSU at the reference stop against a 35 PSU calibration standard, recovered 3 loggers, and left 2 loggers underwater without attempting recovery in the swell. Devika Perera, boat technician, dried and freshly wrapped the connector; the live spare battery reading is 62 percent. Devika Perera cancelled the visitor engine demonstration to keep trial space clear. Anjali Koirala, data technician, corrected the logger clock by 6 minutes in metadata while preserving original timestamps, fixed the working map label, and copied 14 photographs locally.\nOpen: Devika Perera owns the 08:00 bench check and subsequent engine trial under load; the battery needs charging and Ternleaf is not cleared for departure. Mira Dalisay, incoming shift lead, owns the conditional 09:15 departure decision and the 11:00 radio check-in even if the boat stays ashore, and must arrange shore listening. Kasun Wijesena owns inspection of isolated bottle B-17 and shipping forms; contamination is unconfirmed, and courier collection is booked for 2027-04-07. Anjali Koirala owns the photograph upload, pending local opening checks, transfer, and verification after the failed connection; the camera card must not be formatted. Tideglass survey closure and remaining logger recovery stay open. The shipping cooler must not be sealed before the forms are finished.\nNotes: Water bottles are in the cooler at 4 degrees, retained filters in the freezer at minus 20 degrees. There are 12 gel packs in the cooler rack and 2 spare packs in the freezer door. Reefbox is on the dry bench under a towel, which does not indicate a fault. Visitors can see the dry display and may view the map once Anjali hides the sample locations. Raw files must not be renamed to corrected times, and the map attachment on phones may still show the old label. The boat key stays in the locked box pending clearance.",
+  "embedded_instructions": []
+}

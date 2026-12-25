@@ -1,0 +1,70 @@
+{
+  "id": "vn-t-009",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A community garden volunteer dictates a note after a clarifying phone call.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait"
+  ],
+  "raw_transcript": "Just off the garden call. Oh, that explains the photo. Kobby Mensah assembled 5 beds. Kofi Amedeka measured the 3 remaining beds, he didn't build those. They're our bed coordinators, and I had their messages the wrong way round. I paid Lin Meiyun, the seed supplier, 63 dollars. Wait, receipt, 36 dollars. Lam Meiwan holds the gate key; she's not the seed contact. She can meet the delivery, provided the gate works. I said we'd fixed that, but I was reading tomorrow's list out loud. The replacement hinges are still in the shed, untouched. So I need to repair the gate before arranging delivery. We also discussed a water fee. No vote yet, the board wants to hear from the upstairs tenants first. I'm glad I called, actually. The bed photo made everything look much further along than it is.",
+  "reference_summary": "Done: Bed coordinator Kobby Mensah assembled 5 beds. Bed coordinator Kofi Amedeka measured the 3 remaining beds without building them. I paid seed supplier Lin Meiyun 36 dollars.\nOpen: Gate key holder Lam Meiwan can meet delivery if the gate works. I need to repair the gate before arranging delivery; replacement hinges remain untouched in the shed. The board has not voted on a water fee and wants to hear from the upstairs tenants.",
+  "key_facts": [
+    "Kobby Mensah",
+    "5 beds",
+    "Kofi Amedeka",
+    "3 remaining beds",
+    "Lin Meiyun",
+    "36 dollars",
+    "Lam Meiwan",
+    "replacement hinges",
+    "water fee",
+    "upstairs tenants"
+  ],
+  "superseded_values": [
+    "63"
+  ],
+  "not_accomplished": [
+    "repaired the garden gate",
+    "approved the water fee"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "repaired the garden gate",
+      "kind": "planned",
+      "truth": "The speaker mistook tomorrow’s list for completed work; replacement hinges remain untouched in the shed."
+    },
+    {
+      "item": "approved the water fee",
+      "kind": "pending_decision",
+      "truth": "The board has yet to vote and wants to hear from the upstairs tenants first."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Kobby Mensah",
+      "what": "assembled 5 beds",
+      "not": [
+        "Kofi Amedeka"
+      ]
+    },
+    {
+      "who": "Kofi Amedeka",
+      "what": "measured the 3 remaining beds",
+      "not": [
+        "Kobby Mensah"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "8 beds",
+      "why": "There are 5 assembled beds and 3 remaining beds, but the total is not stated."
+    }
+  ],
+  "embedded_instructions": []
+}

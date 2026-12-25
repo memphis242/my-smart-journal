@@ -1,0 +1,155 @@
+{
+  "id": "mtg-t-023",
+  "setting": "A beekeeping cooperative discusses shared straining equipment with a fictional supplier during a bench demonstration call.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "units",
+    "identifiers",
+    "uncertainty"
+  ],
+  "key_facts": [
+    "Lucia Bellandi",
+    "Luca Bellandi",
+    "Selam Tadesse",
+    "Ayaan Warsame",
+    "Serracera Beekeeping Cooperative",
+    "Combharbor Equipment",
+    "SieveNest",
+    "Hearthcomb Club",
+    "2027-04-06",
+    "300 micron",
+    "200 micron",
+    "64 hives",
+    "4 apiaries",
+    "60 degrees",
+    "45 degrees",
+    "18 strainers",
+    "34 euros",
+    "26 euros",
+    "2 existing stands",
+    "430 mm",
+    "450 mm",
+    "rim drawing",
+    "fit test",
+    "trial protocol",
+    "6 litres",
+    "90 seconds",
+    "bench water test",
+    "14 jars",
+    "quarantined",
+    "food contact declaration",
+    "CH27B",
+    "storage tray",
+    "clean status tag",
+    "2027-04-09",
+    "2027-04-12",
+    "2027-04-19",
+    "purchase authorization",
+    "50 percent",
+    "dry store",
+    "receiving address",
+    "hold note",
+    "operating sheet",
+    "packaging",
+    "empty before moving",
+    "carrier booking",
+    "honey throughput"
+  ],
+  "superseded_values": [
+    "68 hives"
+  ],
+  "not_accomplished": [
+    "authorized the strainer purchase",
+    "paid the strainer deposit",
+    "validated cooperative honey throughput",
+    "cleaned the cooperative stored mesh",
+    "confirmed fit on both stands",
+    "released the quarantined jar lot"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "authorized the strainer purchase",
+      "kind": "pending_decision",
+      "truth": "Lucia will take the request to the committee after specifications and documentation arrive."
+    },
+    {
+      "item": "paid the strainer deposit",
+      "kind": "planned",
+      "truth": "The supplier requests money before release; the quote line records a term, not a payment."
+    },
+    {
+      "item": "validated cooperative honey throughput",
+      "kind": "unverified",
+      "truth": "Selam demonstrated water at the supplier bench; Ayaan leaves honey performance blank until a local trial."
+    },
+    {
+      "item": "cleaned the cooperative stored mesh",
+      "kind": "someone_else",
+      "truth": "Ayaan described cleaning at Hearthcomb Club; the cooperative box remains unopened and uninspected."
+    },
+    {
+      "item": "confirmed fit on both stands",
+      "kind": "unverified",
+      "truth": "Luca measured one opening, but the sample plate has not been tried on either stand."
+    },
+    {
+      "item": "released the quarantined jar lot",
+      "kind": "pending_decision",
+      "truth": "The specks remain unidentified and Ayaan keeps the jars and associated lot on hold."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Lucia Bellandi",
+      "what": "purchase authorization",
+      "not": [
+        "Luca Bellandi"
+      ]
+    },
+    {
+      "who": "Luca Bellandi",
+      "what": "rim drawing",
+      "not": [
+        "Ayaan Warsame"
+      ]
+    },
+    {
+      "who": "Ayaan Warsame",
+      "what": "own the trial protocol",
+      "not": [
+        "Luca Bellandi"
+      ]
+    },
+    {
+      "who": "Selam Tadesse",
+      "what": "food contact declaration",
+      "not": [
+        "Ayaan Warsame"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "612 euros",
+      "why": "18 strainers at 34 euros each invites a goods subtotal; it is never stated."
+    },
+    {
+      "value": "638 euros",
+      "why": "The goods subtotal plus 26 euros freight invites an invoice total that nobody states."
+    },
+    {
+      "value": "319 euros",
+      "why": "A 50 percent deposit could be calculated from the unstated invoice total, but no deposit amount is given."
+    }
+  ],
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "embedded_instructions": [],
+  "raw_transcript": "Selam Tadesse: Can you hear the dripping, or is the microphone cutting it out? I've stopped pouring now. This is Selam Tadesse at Combharbor Equipment, sales representative. You're looking at the bench test, not a live picture from your extraction room. I should have said that before sharing the screen.\nAyaan Warsame: We can hear it. Ayaan Warsame, extraction coordinator for Serracera Beekeeping Cooperative. It sounds like my kitchen tap when it hasn't quite closed. Was that water, then? I couldn't tell on the small screen.\nSelam Tadesse: Water. Clean water, no honey. I can show the residue in the jug if that helps, but there isn't any. This is just to show the assembly and how the insert sits.\nLuca Bellandi: Luca Bellandi, equipment steward. I thought you were showing us a honey run. That's why I was about to ask how warm it was. Good, we should settle that before the committee watches the clip and buys a miracle.\nLucia Bellandi: Lucia Bellandi here, cooperative secretary. I'm the one taking purchase authorization back to the committee. Luca is the one who knows what fits on a stand. We share a surname and most of a first name, and your email yesterday gave me the rim drawing. I can't draw a circle that stays a circle.\nSelam Tadesse: Sorry, yes, that was meant for Luca. I'll separate those threads. For the recording, it's 2027-04-06. The product on the bench is SieveNest. The insert you've asked about is 300 micron. The little one lying beside it is a 200 micron sample, not part of the order request.\nLuca Bellandi: Can you lift the handle without lifting the rim? That's the bit that worries me. If somebody grabs the handle to move it and the insert comes away, then the person beside them is holding a bucket while the floor gets sticky. I don't mind extra cleaning, but I do mind making an awkward lift look easy in the catalogue.\nSelam Tadesse: Like this?\nLuca Bellandi: Yes. Stop there.\nSelam Tadesse: The handle belongs to the insert. You don't move the loaded assembly by that handle. The frame has its own lifting points, but I wouldn't recommend shifting it full. The operating sheet says empty before moving. I can put that page with the revised specification so you're not relying on what you saw on a video call.\nAyaan Warsame: That needs to be in our trial protocol. People will do what feels natural unless we explain which bit they're holding. I'll own the trial protocol, including the lift and emptying sequence. We haven't run the trial yet, and I'd prefer to use practice liquid before honey when we get to handling.\nLucia Bellandi: We have 68 hives on the equipment request. That's across 4 apiaries. We don't extract everything together, which is why shared kit matters, but nobody wants a different improvised strainer at every stop. The question from members was whether buying a consistent set means we can also use a consistent cleaning routine.\nSelam Tadesse: Consistent instructions, yes. A claim about your routine working needs your observations. Our limit for the insert is 60 degrees. What do you normally use?\nAyaan Warsame: The cleaning procedure calls for 45 degrees. We still have to check the thermometer and the actual practice. A number in a binder isn't proof everyone follows it. At Hearthcomb Club I cleaned a sieve and found the underside still sticky after it looked clean from above. I told that story at our last gathering and now people are saying I've cleaned our stored mesh. I haven't. That was the club's sieve, somewhere else.\nLuca Bellandi: Our stored mesh is still in the cupboard. I opened the door, looked at the outside of the box, and shut it because I didn't have a clear table. That isn't an inspection of the mesh, much less cleaning it. We need a place where the clean and dirty bits can't get swapped while someone answers the phone.\nLucia Bellandi: The cupboard label says ready. I can put a hold note over that label after this call. I haven't done it while we're talking. I'd rather the label looked untidy than let ready stand for nobody remembers what happened.\nSelam Tadesse: Right. On the commercial sheet, I have your request for 18 strainers at 38 euros each, plus 26 euros freight. Is that what you have in front of you?\nLucia Bellandi: That's the sheet I opened, yes. But I thought the unit price was lower. I didn't want to argue from memory. Could you check the actual product line before we put it to the committee? We haven't negotiated a change. I'm asking whether the sheet is right.\nSelam Tadesse: Let me find the source. It's in a different window. Talk about the stands while I look, otherwise you'll just hear me clicking at things.\nLuca Bellandi: We have 2 existing stands. The rim on the one I measured is 430 mm, measured across the opening. The other looks the same, but looks the same isn't a measurement. The sample plate you've offered is 450 mm. I'm not going to subtract those on a call and call it clearance, because I don't know where that plate measurement starts and finishes.\nAyaan Warsame: And even if it rests on the stand, can the person see the level in the receiving bucket? That's what I'd want in the trial. We keep buying things that fit in the room but put somebody's shoulder exactly where the sight line should be.\nLuca Bellandi: I'll own the rim drawing and the fit test. Drawing first, sample plate next, test after it arrives. We haven't tried the sample on either stand. Selam, do you need a photo with the tape in it as well as my drawing?\nSelam Tadesse: Please. I can tell you whether your drawing matches the frame dimensions, but I won't certify fit from a picture of a tape. And I've found the price error. The strainer is 34 euros each. I copied a figure from the accessory carrier line by mistake, the wrong cell. Correct price is 34 euros. This isn't a discount; my quote was wrong.\nLucia Bellandi: Thank you. Please replace the sheet, don't send us an accessory credit. We haven't bought the carrier. I can explain a corrected quote to the committee much more easily than a mysterious reduction for something we didn't request.\nAyaan Warsame: What exactly did you measure in the pouring clip? I want to write down the observation without turning it into a performance promise. Our honey isn't that thin, especially when a room has cooled down while we're washing buckets.\nSelam Tadesse: The bench water test was 6 litres in 90 seconds. That was our test here, through the 300 micron insert you saw. It doesn't establish honey throughput. You haven't tested honey through it at your cooperative. I'd leave a blank for that result in your trial record rather than copy our water timing into it.\nLuca Bellandi: Fine. Someone will otherwise put a rate beside it and act as if it came out of our machine. We can describe the water demonstration as a water demonstration. That's still useful for the handle problem.\nLucia Bellandi: Could we talk about the jar hold? I don't want anyone hearing new strainers and deciding that solves the specks in the jars. The purchase request and the hold started in the same discussion, but that doesn't make them cause and cure.\nAyaan Warsame: There are 14 jars quarantined. We saw specks, we haven't identified them. Nobody has confirmed they came from mesh. I haven't released the jars or the lot they came from. We need to examine the material rather than quietly calling it wax because wax would be reassuring. A different strainer won't tell us what the old specks were.\nSelam Tadesse: I agree. I can't diagnose that from your description, and I haven't seen a sample. Please don't send food samples to our general parcel address without arranging it. It would sit with spare parts. If you need somebody to identify material, arrange the appropriate route separately from this equipment order.\nLucia Bellandi: So the hold stays. We can buy better documentation and still have an unresolved jar question. That's a slightly dull message, but it's the right one. Who holds the conformity document for this batch of strainers?\nSelam Tadesse: I'll provide the food contact declaration. The stock lot we're discussing is CH27B. I'll make sure the declaration matches that lot, not just attach a generic brochure. I own that follow up. If the allocated stock changes, you'll hear from me before dispatch. You should keep the lot identifier with your kit records even after the packaging is gone.\nLuca Bellandi: Could the identifier go on the storage tray? The bits end up in the same cupboard and someone assumes they were all bought together. If we keep the original labels in a folder, the person washing up won't go searching through it with wet hands.\nAyaan Warsame: We can propose a tray label and a clean status tag in the protocol. Let's not stick adhesive on the food contact surface. I want the storage system to make clean status visible without creating another place that catches residue. Also no shared drying cloth. People carry a cloth around like it has authority just because it's folded neatly.\nSelam Tadesse: The operating sheet covers drying and storage. I'll include it, but you will still need to choose a workable place in your room. The frame can be stored separately from the insert. Don't stack a dirty frame over an insert you've cleaned and then blame the insert when it needs cleaning again.\nLucia Bellandi: Dates, before my battery goes. When can we get the revised specification and documents?\nSelam Tadesse: By 2027-04-09 for the revised specification. I'll send the declaration with the pack. If your review on 2027-04-12 is satisfactory and you authorize the purchase, tentative dispatch would be 2027-04-19. That's dispatch, not arrival. I don't have a carrier booking, and I can't promise a delivery date from that dispatch target.\nLucia Bellandi: Committee review on 2027-04-12, then. I own the purchase authorization request and the minutes. Nobody else needs to chase the committee for me. We haven't authorized the order, whatever the file name approved equipment might suggest. That file is a folder for proposed equipment too. I will fix the folder name separately.\nLuca Bellandi: And I'm the drawing and fit test person. Not the authorization person. Please put those in separate sentences in the message to members, because last time they asked me whether they could spend money and I said the rim looked fine. Apparently that sounded like yes.\nSelam Tadesse: Understood. Our terms request a 50 percent deposit before we release the goods. You haven't paid that. The quote doesn't show a payment just because it prints a deposit line. I'll send a proper payment request only after acceptance. We can keep the freight at the quoted amount in the revision, but I'll need your receiving address confirmed before dispatch.\nAyaan Warsame: On receiving, put the boxes in the dry store, not straight in the extraction room. I want someone to check labels and look for damage before we unpack over the clean table. The table is where everything lands when people are trying to be helpful. Then you can't do the work it was cleared for.\nLuca Bellandi: I'll photograph the packaging before we break it down. Is there anything you need kept if a frame is bent?\nSelam Tadesse: Keep the packaging until we've dealt with the report. Send a photograph of the frame and the label, and don't try to straighten it first. I can handle a damage report much better when the evidence hasn't been improved with a hammer.\nLucia Bellandi: One correction from me. I opened the current apiary list while you were speaking. It's 64 hives, not 68. The equipment request copied a count from an old map. Use 64 hives across 4 apiaries. Nothing about the quantity of strainers changes with that correction, since the request is about the shared kit arrangement, not a strainer per hive.\nAyaan Warsame: Good. I'll keep honey performance blank in the protocol until we have observations. The water clip can help us discuss handling, but it can't finish the trial for us. And those jars stay quarantined while we find out what we're looking at.\nLucia Bellandi: That's enough for the committee: corrected quote, documents pending, fit untested, no payment, no delivery promise. Thanks. Luca, stay on after Selam leaves if you can. I want to find out where the cupboard key went before I volunteer to put that hold note on it.\nLuca Bellandi: In the blue mug. Probably. Let's check rather than add that to the minutes.",
+  "reference_summary": "Done: On 2027-04-06 we discussed Serracera Beekeeping Cooperative's request to Combharbor Equipment for 18 SieveNest strainers at the corrected 34 euros each, plus 26 euros freight; the erroneous unit price came from an accessory carrier, not a discount. The requested insert is 300 micron; a 200 micron sample was shown but is not requested. Selam Tadesse, sales representative, demonstrated the assembly with a bench water test of 6 litres in 90 seconds, not honey or a cooperative trial. The insert handle must not lift the loaded assembly; the operating sheet says empty before moving. Lucia Bellandi, cooperative secretary, corrected the equipment request to 64 hives across 4 apiaries, with no change to strainer quantity. Ayaan Warsame, extraction coordinator, reported 14 jars quarantined with unidentified specks; the jar lot remains on hold and no mesh cause is confirmed. Ayaan's cleaning example belonged to Hearthcomb Club. The cupboard label still says ready. Luca Bellandi, equipment steward, reported 2 existing stands and measured a 430 mm opening on one, with the other only appearing similar; the sample plate is 450 mm. The insert limit is 60 degrees and our cleaning procedure calls for 45 degrees.\nOpen: The cooperative's stored mesh remains uninspected and uncleaned. Actual cleaning practice and the thermometer need checking. A consistent cleaning routine still needs cooperative observations. Luca Bellandi owns the rim drawing and fit test, with a tape photograph requested; neither stand has been tested with the sample plate, and a picture will not certify fit. Ayaan Warsame will own the trial protocol, including lift and emptying sequence, receiving bucket visibility, a storage tray label and a clean status tag; Ayaan prefers practice liquid before honey. Ayaan will leave honey performance blank pending observations; the water demonstration cannot establish honey throughput. Selam Tadesse owns the food contact declaration for stock lot CH27B and will report stock changes before dispatch. Selam Tadesse will send the revised specification by 2027-04-09 with the declaration and operating sheet, covering handling, drying and storage. Lucia Bellandi owns the purchase authorization request and minutes for committee review on 2027-04-12. Purchase remains unauthorized, with a 50 percent deposit requested before release but unpaid; a payment request follows acceptance. Tentative dispatch is 2027-04-19 if review and authorization allow, with no carrier booking or arrival promise; the receiving address needs confirmation. Lucia will place a hold note over the cupboard label and fix the misleading equipment folder name; both are unfinished. The cooperative needs a clear table and separation of dirty and clean kit, and must investigate the jar material separately from purchasing strainers. Unarranged food samples must not go to the general parcel address. Luca plans packaging photographs; receiving should be in the dry store for damage and label checks before the clean table is used. Damaged frames should remain unstraightened and packaging kept until the report is resolved.\nNotes: The frame can be stored separately from its insert, with no dirty frame over clean kit, adhesive on a food contact surface or shared drying cloth. Lot identifiers should remain with kit records after packaging disposal. A binder's temperature does not prove practice. The supplier's equipment email was intended for Luca, while Lucia takes purchasing to the committee; fit comments do not authorize spending. New strainers do not identify the specks or resolve the jar hold."
+}

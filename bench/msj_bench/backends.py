@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import threading
 import time
 from typing import Any, Final, Protocol, TypedDict
 
@@ -249,8 +250,10 @@ def _model_id(model: str) -> str:
 class OpenAIBackend:
     def __init__(self, http: httpx.Client, *, base_url: str, model: str = "local",
                  api_key: str | None = None, timeout_s: float = 300, stream: bool = False,
-                 reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None) -> None:
+                 reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None,
+                 cancelled: threading.Event | None = None) -> None:
         self._http = http
+        self._cancelled = cancelled
         self._base = base_url.rstrip("/")
         self._url = f"{self._base}/chat/completions"
         self._model = model
@@ -288,6 +291,8 @@ class OpenAIBackend:
                     _body = response.read()
                     raise BenchmarkError(http_error_message("POST", response.status_code, "", parse_provider_error(response)))
                 for line in response.iter_lines():
+                    if self._cancelled is not None and self._cancelled.is_set():
+                        raise BenchmarkError("Request abandoned: the run was interrupted")
                     if not line.startswith("data:") or line[5:].strip() == "[DONE]":
                         continue
                     try:
@@ -309,7 +314,8 @@ class OpenAIBackend:
                             merged[key] = chunk[key]
                     for choice in choices:
                         delta = choice.get("delta") or {}
-                        for parts, key in ((content, "content"), (reasoning, "reasoning_content")):
+                        # llama.cpp streams reasoning_content; vLLM streams reasoning.
+                        for parts, key in ((content, "content"), (reasoning, "reasoning_content" if "reasoning_content" in delta else "reasoning")):
                             if isinstance(delta.get(key), str) and delta[key]:
                                 parts.append(delta[key])
                                 first_token_s = first_token_s if first_token_s is not None else time.monotonic() - started

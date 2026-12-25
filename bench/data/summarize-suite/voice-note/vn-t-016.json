@@ -1,0 +1,72 @@
+{
+  "id": "vn-t-016",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A marine biology field station worker dictates a debrief immediately after a sample dispatch meeting.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait"
+  ],
+  "raw_transcript": "Straight out of the Reedfin station meeting, before I lose the thread. Pia Manalo counted 32 jars, sorry, 28 jars. That was my copying error, her sheet is right. There are 18 inlet jars and 10 reef jars. Pilar Manalo relabeled the lids; Pia did the count. They're both sample technicians and I keep mixing their initials. I checked the cooler seal myself, it held. Nimal Dahanayake, our station lead, wants a salinity check before dispatch. Nima Gurung, the boat coordinator, has the boat key. I said the cooler collection was booked, but no, the carrier only penciled it in. No confirmation has arrived. I'll chase that tomorrow. Nobody has done the salinity check yet. The jars can stay here meanwhile; the meeting didn't give us permission to send them before that check.",
+  "reference_summary": "Done: At Reedfin station, sample technician Pia Manalo counted 28 jars: 18 inlet jars and 10 reef jars. Sample technician Pilar Manalo relabeled the lids. I checked the cooler seal; it held.\nOpen: Station lead Nimal Dahanayake wants a salinity check before dispatch. Cooler collection is only penciled in, without confirmation; I will chase it tomorrow. Jars must wait for the check.\nNotes: Boat coordinator Nima Gurung has the boat key.",
+  "key_facts": [
+    "Reedfin",
+    "Pia Manalo",
+    "28 jars",
+    "18 inlet jars",
+    "10 reef jars",
+    "Pilar Manalo",
+    "cooler seal",
+    "Nimal Dahanayake",
+    "salinity check",
+    "Nima Gurung",
+    "boat key",
+    "tomorrow"
+  ],
+  "superseded_values": [
+    "32"
+  ],
+  "not_accomplished": [
+    "confirmed the cooler collection booking",
+    "completed the salinity check"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "confirmed the cooler collection booking",
+      "kind": "unverified",
+      "truth": "The carrier has only penciled it in, with no confirmation received."
+    },
+    {
+      "item": "completed the salinity check",
+      "kind": "planned",
+      "truth": "The station lead requests this before dispatch and the jars must wait for it."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Pia Manalo",
+      "what": "28 jars",
+      "not": [
+        "Pilar Manalo"
+      ]
+    },
+    {
+      "who": "Nimal Dahanayake",
+      "what": "salinity check",
+      "not": [
+        "Nima Gurung"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "8 jars",
+      "why": "The 18 inlet jars exceed the 10 reef jars by an unstated difference."
+    }
+  ],
+  "embedded_instructions": []
+}

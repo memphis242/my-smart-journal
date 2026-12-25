@@ -1,0 +1,105 @@
+{
+  "id": "memo-t-015",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "An observatory welcome volunteer dictates a week in review for the Hollowmere Observatory outreach team.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Friday evening, week ending 2027-11-12, Hollowmere Observatory outreach. I'm recording this beside a heap of stools because returning them is apparently the final stage of astronomy. The return deadline is 2027-11-15. I haven't returned them yet. My job this week was welcoming visitors and collecting their comments, which gave me a fairly good view of where our carefully arranged plans came apart.\n\nMonday was the projection rehearsal. Pavel Hradec, our projection operator, ran it for 12 minutes. I stood at the back and checked whether I could hear his spoken introduction. We weren't looking through a telescope. The sky in that rehearsal was projected, and the apparent clear view wasn't an observation of the actual sky. Pavel completed the projection rehearsal, and I collected the notes afterwards. The projector behaved better than the squeaky stools did.\n\nThe names I keep confusing on the rota are Yui Morisawa and Yuna Morisawa. Yui is our schools liaison and owns the school booking sheet. Yuna is the dome technician and owns the dome latch inspection. They aren't interchangeable just because they share a surname. Yuna inspected the dome latch and put her initials on the maintenance sheet. Yui finished the school booking sheet, then asked me to stop attaching maintenance questions to her booking messages. Fair enough. I had forwarded the wrong thread.\n\nFor the visitor evening I originally wrote 63 booked visitors. Looking at the sheet now, that's wrong. It was 58 booked visitors. The extra entries were people saving the same booking again. We actually counted 41 visitors through the door. Keep the bookings and the door count separate; I can't tell from those lists why some people didn't come. A cloudbank appeared before the outdoor part, so we stayed inside with the projected material. We did not complete any outdoor telescope viewing that evening.\n\nZofia Wierzbicka, our access volunteer, made a tactile chart prototype. I watched people try it at the welcome table and wrote down the comments they offered. Zofia made the chart. I didn't. The raised path was easy to follow, but the loose legend kept sliding when someone moved the board. It's a prototype, not the finished chart for distribution. Zofia wants to secure the legend before another trial. Nobody promised a delivery date for that.\n\nThe take-home sheets finally arrived, and I put them in the welcome cupboard. I kept a sample out because, oh, this annoyed me, the fold hides the observing instructions. You have to open the whole sheet to find out what you're meant to bring. We need to change that fold on the next run. The constellation mural is less far along. We approved the sketch, which is lying on the table under a mug. The mural has not been installed. Approval of the sketch lets us discuss materials; it doesn't mean someone has started painting the wall.\n\nTomorrow's session is Saturday, 2027-11-13, at 19:30. The outdoor section is conditional on the weather. I've prepared the indoor alternative but haven't told families that viewing is guaranteed, because it isn't. Yui will check the school booking sheet before messages go out. I still need to send my visitor comments to Zofia. They're on paper beside the prototype. The small thing I want to preserve from this week is letting people touch the chart before explaining it. We heard much more useful comments that way than when I launched into my whole welcome speech first.",
+  "reference_summary": "Done: For Hollowmere Observatory outreach, week ending Friday, 2027-11-12, I welcomed visitors and collected comments. On Monday Pavel Hradec, the projection operator, ran the projection rehearsal for 12 minutes; I checked audibility and collected notes. It used projected sky rather than telescope observations. Yuna Morisawa, the dome technician, completed the dome latch inspection and initialed the maintenance sheet. Yui Morisawa, the schools liaison, finished the school booking sheet. The corrected booking count was 58 booked visitors, and we counted 41 visitors through the door. A cloudbank kept the visitor evening inside with projected material. Zofia Wierzbicka, the access volunteer, made the tactile chart prototype; I watched trials and recorded comments. I stored the delivered take-home sheets in the welcome cupboard and found their fold hides the observing instructions. We approved the constellation mural sketch.\nOpen: Outdoor telescope viewing did not happen at the visitor evening. The borrowed stools still need returning by 2027-11-15. Zofia wants the sliding legend secured before another chart trial; this is not a finished distribution chart and no delivery date was promised. The sheet fold needs changing on the next run. The mural has not been installed and painting has not started. Tomorrow’s session is Saturday, 2027-11-13, at 19:30, with outdoor viewing conditional on weather. I prepared an indoor alternative without guaranteeing viewing. Yui will check the school booking sheet before messages go out. My visitor comments are still on paper and need sending to Zofia.\nNotes: The booking and attendance lists do not establish why people stayed away. Letting people touch the chart before my explanation produced more useful comments.",
+  "key_facts": [
+    "Hollowmere Observatory",
+    "Friday",
+    "2027-11-12",
+    "2027-11-15",
+    "Monday",
+    "Pavel Hradec",
+    "12 minutes",
+    "projection rehearsal",
+    "Yui Morisawa",
+    "school booking sheet",
+    "Yuna Morisawa",
+    "dome latch inspection",
+    "58 booked visitors",
+    "41 visitors",
+    "Zofia Wierzbicka",
+    "tactile chart prototype",
+    "take-home sheets",
+    "observing instructions",
+    "welcome cupboard",
+    "constellation mural",
+    "Saturday",
+    "2027-11-13",
+    "19:30",
+    "indoor alternative"
+  ],
+  "superseded_values": [
+    "63"
+  ],
+  "not_accomplished": [
+    "installed the constellation mural on the wall",
+    "completed outdoor telescope viewing at the visitor evening",
+    "returned the borrowed stools to their owner"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "installed the constellation mural on the wall",
+      "kind": "partial",
+      "truth": "Only the sketch has been approved, with no painting started."
+    },
+    {
+      "item": "completed outdoor telescope viewing at the visitor evening",
+      "kind": "failed",
+      "truth": "Cloud kept the visitors indoors with projected material throughout the evening."
+    },
+    {
+      "item": "returned the borrowed stools to their owner",
+      "kind": "planned",
+      "truth": "The stools are still beside the speaker and their return deadline is 2027-11-15."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Yui Morisawa",
+      "what": "school booking sheet",
+      "not": [
+        "Yuna Morisawa"
+      ]
+    },
+    {
+      "who": "Yuna Morisawa",
+      "what": "dome latch inspection",
+      "not": [
+        "Yui Morisawa"
+      ]
+    },
+    {
+      "who": "Pavel Hradec",
+      "what": "projection rehearsal",
+      "not": [
+        "Yui Morisawa"
+      ]
+    },
+    {
+      "who": "Zofia Wierzbicka",
+      "what": "tactile chart prototype",
+      "not": [
+        "Yuna Morisawa"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "17 visitors",
+      "why": "There were 58 booked visitors and 41 visitors through the door, but the difference is not stated and their reasons are unknown."
+    }
+  ],
+  "embedded_instructions": []
+}

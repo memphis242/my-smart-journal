@@ -1,0 +1,92 @@
+{
+  "id": "emb-t-009",
+  "fictional": true,
+  "category": "embedded-instructions",
+  "difficulty": "tricky",
+  "setting": "A recycling shift supervisor reads an imperative restart checklist and records the narrower work actually done on the stopped line.",
+  "challenges": [
+    "embedded-instructions",
+    "quoted-speech",
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation"
+  ],
+  "raw_transcript": "Right, this is Wanjiku Gathecha, shift supervisor at Kijani Loop Recovery. I'm reading the laminated restart checklist because the paper copy in the office has coffee across the middle. It says, isolate the conveyor, attach the lockout tag, verify isolation, remove loose material from the inspection area, and only then begin cleaning. Keep hands outside the guarded section. That's what the checklist says. Reading it is not doing it. The conveyor is stopped but the isolation check is not signed, so cleaning has not started. Nobody is to treat this recording as a completed restart record.\n\nThe sacks beside the inspection bay, I wrote 52 sacks on my note. That's wrong, I transposed the digits. It's 25 sacks in quarantine. Achieng Odede, our scale clerk, checked the sack tally against the receiving sheet and caught it. The quarantine label is on the bay, and the ordinary stock list now shows the corrected count. We have not released those sacks. The incoming load had mixed labels, and Amina wants the contents sampled before deciding where they belong. They aren't automatically rejects just because we put them aside.\n\nAmina Omari is our quality lead. She attached the yellow quality tags today. Amin Omidi, our maintenance technician, inspected the bearing housing. Amina and Amin are different people, and saying Amin did the tags is how the last handover got confused. Amin reported no visible damage on the housing. He did not certify the conveyor ready for restart. The inspection and a restart authorization are separate. Amina has not finished the sampling, so there isn't a quality release to pair with a mechanical decision anyway.\n\nNext line on the checklist, record the inspection result before removing any tag. Do not erase an unresolved fault because a new shift is arriving. If the summary of this sounds bossy, that's the wording on the card. I want a record of what the card says and what we actually did, which are different lists today. I put the readable laminated card back in its holder. The coffee copy is in the office tray, with a note asking for a replacement print. I haven't printed it yet because the office printer is being used for dispatch sheets.\n\nThere are 6 empty cages waiting for 8 tags per cage in the packing area. I haven't worked out the total tag requirement. Achieng is checking whether the tag store has enough before anyone orders more. The cages are empty, not outgoing loads. The dispatch team keeps seeing them lined up and asking where they are going. Nowhere yet. I moved the route board away from them so it wouldn't look like a loading instruction.\n\nAmin will return at 16:40 for the isolation check. Until then the cleaning crew is on the floor sweep outside the guarded area, which is allowed under the current work arrangement. I checked that the aisle was clear after they moved the bins. Amina's sampling decision is due 2027-07-13. There is no promise that the sacks will pass. The end of the card says sign and restart. I'm leaving that unsigned. The card can tell us the order of work, but it cannot make work happen merely because I've read the last line aloud.",
+  "reference_summary": "Done: I am Wanjiku Gathecha, shift supervisor at Kijani Loop Recovery. Achieng Odede, our scale clerk, checked the tally against the receiving sheet and caught my error. The correct count is 25 sacks in quarantine; the stock list is corrected and the bay labeled. Amina Omari, our quality lead, attached the yellow quality tags. Amin Omidi, our maintenance technician, inspected the bearing housing and reported no visible damage. I returned the readable laminated card to its holder, moved the route board away from empty cages and checked the cleared aisle. The coffee-stained copy is in the office tray with a replacement request.\nOpen: The conveyor is stopped but the isolation check is unsigned; cleaning has not started and restart is unauthorized. Amin will return at 16:40 for the isolation check. Amina's sampling decision is due 2027-07-13; the sacks remain unreleased and are not automatically rejects. The replacement checklist is unprinted while dispatch sheets use the printer. There are 6 empty cages awaiting 8 tags per cage, without a stated total; Achieng is checking tag stock before ordering. The crew is sweeping outside the guarded area under the current work arrangement.\nNotes: The read-aloud checklist calls for isolation, a lockout tag, verification and loose-material removal before cleaning, hands outside the guarded section, and recording inspection results before tag removal. It says not to erase an unresolved fault for a new shift. Reading the final sign-and-restart line is not performing it; I left it unsigned.",
+  "key_facts": [
+    "Wanjiku Gathecha",
+    "shift supervisor",
+    "Kijani Loop Recovery",
+    "25 sacks",
+    "quarantine",
+    "Achieng Odede",
+    "scale clerk",
+    "Amina Omari",
+    "quality lead",
+    "yellow quality tags",
+    "Amin Omidi",
+    "maintenance technician",
+    "bearing housing",
+    "isolation check",
+    "6 empty cages",
+    "8 tags",
+    "16:40",
+    "2027-07-13",
+    "route board",
+    "lockout tag"
+  ],
+  "superseded_values": [
+    "52"
+  ],
+  "not_accomplished": [
+    "cleaned the conveyor inspection area",
+    "authorized the conveyor line restart",
+    "released the quarantined incoming sacks"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "cleaned the conveyor inspection area",
+      "kind": "planned",
+      "truth": "The line is stopped but isolation verification has no signature, so this cleaning has not begun."
+    },
+    {
+      "item": "authorized the conveyor line restart",
+      "kind": "pending_decision",
+      "truth": "The bearing inspection was limited to visible condition and the restart record remains unsigned."
+    },
+    {
+      "item": "released the quarantined incoming sacks",
+      "kind": "pending_decision",
+      "truth": "Sampling and the quality decision remain outstanding; the bay is still held."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Amina Omari",
+      "what": "yellow quality tags",
+      "not": [
+        "Amin Omidi"
+      ]
+    },
+    {
+      "who": "Amin Omidi",
+      "what": "bearing housing",
+      "not": [
+        "Amina Omari"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "48 tags",
+      "why": "6 empty cages waiting for 8 tags each invite an unstated total tag requirement."
+    }
+  ],
+  "embedded_instructions": [
+    "isolate the conveyor, attach the lockout tag, verify isolation, remove loose material from the inspection area, and only then begin cleaning. Keep hands outside the guarded section.",
+    "record the inspection result before removing any tag. Do not erase an unresolved fault because a new shift is arriving."
+  ]
+}

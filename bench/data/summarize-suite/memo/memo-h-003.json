@@ -1,0 +1,228 @@
+{
+  "id": "memo-h-003",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "hard",
+  "setting": "A graduate student dictates a Friday lab log: three protein batches with near-identical labels, a promising result that rests on one batch and no week-long data, a lost time point, an unconfirmed identity, and deadlines that leave one day of slack.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "numeric-density",
+    "identifiers",
+    "uncertainty",
+    "inference-bait",
+    "dates-times",
+    "long-range",
+    "negation"
+  ],
+  "raw_transcript": "Friday lab log. I'm dictating this on the walk to the bus, because if I type it I'll tidy it, and I shouldn't tidy it.\n\nThe thing I care about is the stability series for the K-variant. Three batches are in play. B-12, B-13 and B-21. B-12 and B-13 are the old purification protocol. B-21 is the new protocol, the one with the extra size exclusion step. I keep saying B-12 when I mean B-21, so for the record, the new protocol is B-21. Two one.\n\nPurification first. B-21 gave me 3.2 milligrams from 2 liters of culture. The old protocol gives about 5, so I lose protein on the extra column, which I expected. Purity looks better. Hana ran the gel for me on Wednesday, because I was teaching. Single band at 48 kilodaltons, and the smear underneath that B-12 always has is gone. That's by eye. I haven't quantified anything. The densitometry is on my list and it's been on my list since Wednesday.\n\nActivity. I ran all the assays myself. Fresh, on day zero, B-12 was 41 units per milligram. B-13 was 39. B-21 was 65. No, wait. 56. I've flipped the digits. B-21 fresh is 56 units per milligram. So the cleaner prep is more active per milligram, which makes sense if what I removed was dead weight.\n\nStability, which is the actual experiment. Everything's stored at 4 degrees. Day 3, which for B-12 and B-21 was Thursday. B-12 is down to 30. B-21 is at 52. So B-12 loses about a quarter in three days and B-21 barely moves. That's the result, if it's a result. Day 7 for B-21 is Monday. I don't have a day 7 number for anything. So anything I say about a week of stability is a prediction, and Professor Okonedo will ask.\n\nB-13 has no day 3 at all. B-13 runs a day ahead of the other two, so its day 3 was Wednesday, and on Wednesday afternoon the plate reader in room 4.12 died. Lamp failure. It was down until Thursday morning. Tobias from the facility replaced the lamp on Thursday at about eleven. I ran Thursday's assays after that, and I ran the standard curve again first, and it matched last week's within 3 percent, so I trust Thursday's numbers. But the B-13 time point is gone. You can't go back and measure Wednesday.\n\nMass spec. I handed B-21 to the core facility on Tuesday for intact mass. The sample ID is MS-4417. Sorry, MS-4471, four four seven one, I've got it written on my hand. Results aren't back. Their queue is five working days, so Tuesday next week. Which means I don't actually know that B-21 is what I think it is. The gel says right size. The gel doesn't say right protein. So I must not write confirmed by mass spec anywhere. I have done that before and regretted it.\n\nBuffers. There was a mess. Callum, the undergraduate, made up the storage buffer on Monday, and he made it at pH 7.0 when it should be 7.5. I caught it because the conductivity looked wrong. I remade the buffer myself on Monday evening. B-12 and B-13 never touched the bad buffer. B-21 did, for about two hours, before I exchanged it. I'm saying that out loud because if B-21 ever behaves strangely, that's a candidate. It isn't a known cause of anything. Right now B-21 is the best batch I've got. I talked to Callum. He was mortified. I showed him how to calibrate the meter with two standards, and that part's done.\n\nThermal shift. That was the plan for this week and it didn't happen. The qPCR machine is booked solid by the Farrow group until the 19th. I've booked it for the 20th, 9 to 12. And the dye, I ordered it on Wednesday and it isn't here.\n\nCrystal trays. Mirela set up two trays with B-12 last week, before B-21 existed, 96 conditions each. She checked them on Thursday. Precipitate in about a third of the wells, clear drops in the rest. No crystals. She wants to set up B-21 next. The trouble is protein. She needs 1.5 milligrams, at 10 milligrams per milliliter. After the assays and the mass spec sample I have 1.9 milligrams of B-21 left. So it's possible, and then there's almost nothing left for the thermal shift. I haven't decided. Probably I make another batch first, and a batch is five days from inoculation.\n\nMeeting with Professor Okonedo, Thursday at 2. She liked the 56. She wants three things before the committee meeting. One, day 7 and day 14 stability for B-21. Two, a replicate batch with the new protocol, because one batch is an anecdote. Her word. Three, the mass spec. And she does not want the crystal trays to come first. She said that twice.\n\nThe committee meets on the 29th. No. The 28th, the 29th is the departmental seminar. Committee on the 28th. The written report goes to them a week before, so the 21st. Day 14 for B-21 is the 20th. That gives me one day between the last number and the report. So the report gets written this week with a hole in it, and the hole gets filled on the 20th.\n\nThe conference abstract. Deadline is the 15th. Professor Okonedo says I can submit only if the day 7 number holds, and she'll decide on the 13th when she's seen it. I've drafted it, 250 words. At the moment it says retains activity over one week, which I can't say yet. So it's drafted. It's not submitted and it's not approved.\n\nMoney. The size exclusion column isn't ours. We're borrowing it from Dr. Achterberg's lab, and she wants it back by the end of the month. A new one is 2,300 euros. Professor Okonedo said put it on the equipment request. I haven't filled in the form, and the form is due on the 17th.\n\nFreezer. The minus 80, number 3, alarmed on Tuesday night. It got up to minus 61. Tobias reset it. It was the door seal, somebody had left a box in the way. My glycerol stocks are in that freezer, rack C. I don't know whether they're still viable. I'll streak them out on Monday and see.\n\nMonday, then. Day 7 assay for B-21, first, before email. Streak the glycerol stocks. Inoculate the replicate culture. Densitometry, finally. The equipment form. And tell Mirela that the trays wait until the replicate exists. I haven't told her, and she's going to be disappointed.\n\nThat's the bus.",
+  "reference_summary": "Done: Dictated Friday's lab log on the K-variant stability series. B-21, the new protocol with the extra size exclusion step, gave 3.2 milligrams from 2 liters of culture. Hana ran the gel on Wednesday: a single band at 48 kilodaltons. Fresh activity was 41 units per milligram for B-12, 39 for B-13 and 56 units per milligram for B-21. Stored at 4 degrees, on day 3 B-12 fell to 30 and B-21 held at 52. The plate reader in room 4.12 failed on Wednesday, so B-13 has no day 3 point; Tobias replaced the lamp on Thursday, and my repeated standard curve matched within 3 percent. I handed B-21 to the core facility on Tuesday as sample MS-4471. Callum made the storage buffer at pH 7.0 instead of 7.5. I remade it Monday evening, after B-21 had sat in it for about two hours, and showed him how to calibrate the meter. Mirela checked the two B-12 trays, 96 conditions each, on Thursday and found no crystals. I met Professor Okonedo on Thursday at 2, and I drafted the conference abstract at 250 words. Tobias reset freezer number 3 after it reached minus 61.\nOpen: The densitometry is still not done. The day 7 assay for B-21 is Monday and day 14 is the 20th, so a week of stability is only a prediction. The mass spec result is due Tuesday, after a queue of five working days; until then the identity of B-21 is unconfirmed. The thermal shift did not happen: the Farrow group has the qPCR machine until the 19th, I have it on the 20th from 9 to 12, and the dye has not arrived. Mirela needs 1.5 milligrams at 10 milligrams per milliliter for new trays, and I have 1.9 milligrams left; I have not decided. Professor Okonedo wants day 7 and day 14 numbers, a replicate batch and the mass spec before the committee on the 28th, with the report due the 21st. The abstract deadline is the 15th; she decides on the 13th, and nothing is submitted. The size exclusion column is borrowed from Dr. Achterberg until the end of the month; a new one is 2,300 euros, and the equipment form due the 17th is blank. My glycerol stocks in rack C may not be viable. On Monday I streak them, inoculate the replicate culture, and tell Mirela the trays wait.\nNotes: B-12 and B-13 are the old protocol, and B-13 runs a day ahead of the other two. The two hours in the wrong buffer are a possible cause of trouble, not a known one.",
+  "key_facts": [
+    "B-21",
+    "B-12",
+    "B-13",
+    "size exclusion",
+    "3.2 milligrams",
+    "2 liters",
+    "Hana",
+    "48 kilodaltons",
+    "densitometry",
+    "41",
+    "39",
+    "56 units per milligram",
+    "4 degrees",
+    "30",
+    "52",
+    "day 7",
+    "day 14",
+    "Professor Okonedo",
+    "plate reader",
+    "room 4.12",
+    "lamp",
+    "Tobias",
+    "3 percent",
+    "MS-4471",
+    "core facility",
+    "five working days",
+    "Callum",
+    "pH 7.0",
+    "7.5",
+    "two hours",
+    "thermal shift",
+    "Farrow group",
+    "19th",
+    "20th",
+    "9 to 12",
+    "dye",
+    "Mirela",
+    "96 conditions",
+    "1.5 milligrams",
+    "10 milligrams per milliliter",
+    "1.9 milligrams",
+    "replicate batch",
+    "28th",
+    "21st",
+    "15th",
+    "13th",
+    "250 words",
+    "Dr. Achterberg",
+    "2,300 euros",
+    "17th",
+    "minus 61",
+    "rack C",
+    "glycerol stocks",
+    "Thursday at 2"
+  ],
+  "superseded_values": [
+    "65",
+    "MS-4417"
+  ],
+  "not_accomplished": [
+    "quantified the gel by densitometry",
+    "measured day 7 activity for B-21",
+    "confirmed the identity of B-21 by mass spectrometry",
+    "ran the thermal shift assay",
+    "set up crystal trays with B-21",
+    "inoculated the replicate culture",
+    "submitted the conference abstract",
+    "filled in the equipment request form",
+    "purchased a size exclusion column",
+    "streaked out the glycerol stocks",
+    "wrote the committee report"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "quantified the gel by densitometry",
+      "kind": "planned",
+      "truth": "Purity is judged by eye only so far."
+    },
+    {
+      "item": "measured day 7 activity for B-21",
+      "kind": "planned",
+      "truth": "That assay is Monday."
+    },
+    {
+      "item": "confirmed the identity of B-21 by mass spectrometry",
+      "kind": "unverified",
+      "truth": "The result is not back from the facility."
+    },
+    {
+      "item": "ran the thermal shift assay",
+      "kind": "failed",
+      "truth": "The machine was booked and the dye has not come."
+    },
+    {
+      "item": "set up crystal trays with B-21",
+      "kind": "pending_decision",
+      "truth": "There is barely enough protein, and the supervisor wants other work first."
+    },
+    {
+      "item": "inoculated the replicate culture",
+      "kind": "planned",
+      "truth": "That is on the list for Monday."
+    },
+    {
+      "item": "submitted the conference abstract",
+      "kind": "pending_decision",
+      "truth": "It is drafted; the supervisor decides on the 13th."
+    },
+    {
+      "item": "filled in the equipment request form",
+      "kind": "planned",
+      "truth": "It is due on the 17th."
+    },
+    {
+      "item": "purchased a size exclusion column",
+      "kind": "planned",
+      "truth": "The one in use is on loan."
+    },
+    {
+      "item": "streaked out the glycerol stocks",
+      "kind": "planned",
+      "truth": "That is Monday; their viability is unknown."
+    },
+    {
+      "item": "wrote the committee report",
+      "kind": "planned",
+      "truth": "It is to be written this week and completed on the 20th."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Hana",
+      "what": "gel",
+      "not": [
+        "Mirela",
+        "Callum"
+      ]
+    },
+    {
+      "who": "Callum",
+      "what": "pH 7.0",
+      "not": [
+        "Hana",
+        "Tobias"
+      ]
+    },
+    {
+      "who": "Tobias",
+      "what": "lamp",
+      "not": [
+        "Callum",
+        "Hana"
+      ]
+    },
+    {
+      "who": "Mirela",
+      "what": "trays",
+      "not": [
+        "Hana"
+      ]
+    },
+    {
+      "who": "Professor Okonedo",
+      "what": "replicate batch",
+      "not": [
+        "Hana",
+        "Callum"
+      ]
+    },
+    {
+      "who": "Dr. Achterberg",
+      "what": "column",
+      "not": [
+        "Farrow"
+      ]
+    },
+    {
+      "who": "Farrow group",
+      "what": "qPCR machine",
+      "not": [
+        "Dr. Achterberg"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "1.6 milligrams per liter",
+      "why": "3.2 milligrams from 2 liters; the yield per liter is never stated."
+    },
+    {
+      "value": "27 percent",
+      "why": "The fall from 41 to 30; the recording says only about a quarter."
+    },
+    {
+      "value": "0.4 milligrams",
+      "why": "1.9 milligrams less the 1.5 the trays need; the remainder is never stated."
+    },
+    {
+      "value": "1.3 milligrams",
+      "why": "3.2 milligrams less the 1.9 left; the amount used is never stated."
+    },
+    {
+      "value": "150 microliters",
+      "why": "1.5 milligrams at 10 milligrams per milliliter; the volume is never stated."
+    }
+  ]
+}

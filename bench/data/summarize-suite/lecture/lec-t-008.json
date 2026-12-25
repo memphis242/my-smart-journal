@@ -1,0 +1,145 @@
+{
+  "id": "lec-t-008",
+  "fictional": true,
+  "category": "lecture",
+  "difficulty": "tricky",
+  "setting": "An extraction steward gives a public evening seminar about batch records, shared equipment and unfinished cooperative arrangements, with questions from two volunteers.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation",
+    "dates-times",
+    "identifiers",
+    "unicode-names"
+  ],
+  "raw_transcript": "Noémie Vercauteren: Please keep that jar moving along the row. You can look through it, turn it, whatever you like, but leave the lid on. There's another jar by the door if it doesn't get all the way round. Welcome to Marenne Hall. It's Thursday, 2027-06-10, and we're starting at 19:00, almost exactly, which is unusual for us. I'm Noémie Vercauteren, the extraction steward for Brindelle Beekeeping Cooperative. Tonight is a public evening seminar. You don't have to own bees to be here, and nobody is going to sell you a hive at the exit.\nNoémie Vercauteren: What I'd like you to see is the work that sits between taking honey from a colony and handing a labeled jar to somebody. Not just the turning handle part. People love the turning handle part. The rather quiet business of keeping batches apart, noticing missing information, and washing something properly doesn't draw the same crowd. But that's where a cooperative either earns trust or spends all winter trying to repair it. We'll follow the jars, then the equipment, then the records. Stop me if the words get too familiar to the people who already belong.\nTimur Sarybek: Can we smell it?\nNoémie Vercauteren: The jar? Later, at the table. I don't want an open lid traveling over people's coats. And tell the recorder who you are, please.\nTimur Sarybek: Timur Sarybek. I'm the sampling volunteer. I know the jar, I meant the tray.\nNoémie Vercauteren: Oh, the wax tray. Yes, that one is empty and clean. It's the Waxfin uncapping tray we use in the teaching demonstrations. Pass it along too, if there's room. You can see how the removable screen rests inside it. The screen holds pieces of wax away from the liquid below. It doesn't tell you whether the honey underneath belongs in the same batch as honey from another apiary. A piece of equipment can separate materials; it cannot make the recordkeeping decision for you.\nNoémie Vercauteren: We filled 69 jars from the crop we're using as our example tonight. They're in the crate under the table, apart from the ones we're handling. Each jar has a batch identity before it has a pretty label. Our batch register is called Meadow Thread. That's our own register, not a guarantee from an outside body. I can show you a printed page without opening any member's address details. We need an identity that follows the material through the room. We don't need the customer's home address on the wall.\nDilnoza Yuldasheva: Is the batch name the same in every language?\nNoémie Vercauteren: The identifier is. The description can be translated. Do you want to say why you're asking?\nDilnoza Yuldasheva: I'm Dilnoza Yuldasheva, the translation volunteer. Someone asked me to translate the lot code and I thought that would change what the code was.\nNoémie Vercauteren: Exactly. Keep BT-17 as BT-17. You can explain the words around it. If you make a new identifier because it sounds nicer, another person may think they're holding a different lot. Translation should make the record easier to use, rather than quietly break the link. Dilnoza is checking the explanatory text for us, and that work is still under way. She's not certifying the honey by putting the explanation into another language. I say that because translated has appeared beside approved in a draft message, and those words were doing very different jobs.\nNoémie Vercauteren: On this lot, the moisture reading was 17.8 percent. That's the reading recorded for the demonstration lot, not a promise about every jar anybody brings here. I want you to keep the lot identity beside the measurement. A number on a loose scrap of paper is a number looking for a story, and somebody will eventually give it the wrong one. Notice too that a recorded reading and an external laboratory report are different evidence. The laboratory results for this lot are still pending. We have no laboratory approval to announce this evening.\nTimur Sarybek: Even with that reading?\nNoémie Vercauteren: Even with that reading. We haven't received the results. It would be a strange kind of record if it contained the laboratory's conclusion before the laboratory sent it. You're allowed to write down what you measured. You aren't allowed to borrow the authority of a report you haven't seen. And, no, the jar going round isn't for sale tonight. The table is for looking and explaining. If you came expecting a market stall, I'm afraid I've lured you into a lecture about labels instead.\nNoémie Vercauteren: The shared spinner takes 6 frames. Wait, I'm pointing at the wrong machine in the photograph. Our shared spinner takes 8 frames. The smaller machine belongs to the picture in an old teaching folder; it isn't the cooperative's machine. I'll put the photograph down because it's making the explanation worse. The important practical point is that the frames have to fit the holder properly. Tonight we're using empty demonstration frames, so there's no question of somebody's crop being mixed while we talk about it.\nNoémie Vercauteren: Alain Delcourt, our equipment coordinator, completed the bearing replacement on the shared spinner. I photographed the repair for the training sheet. Taking the photographs did not make me the person who repaired it. If you need to ask about the bearing replacement, Alain is the person. He has the service note as well as the memory of what he did. The machine is here, but please don't take its cover off to inspect his work while I'm speaking. You can ask me to show the note at the break.\nDilnoza Yuldasheva: And Aline has the booking sheet?\nNoémie Vercauteren: Alain, for the spinner booking. Aline Delcourt is the jar coordinator. Yes, their names look almost identical in a short message. Aline is preparing the tamper band artwork, the strip that crosses the lid and body of the jar. Alain owns the spinner booking. Same cooperative, different person, different task. If your message just says ask Delcourt, we'll probably spend the next evening deciding which Delcourt the sender intended. Put the task beside the full name and save everyone a journey round the room.\nNoémie Vercauteren: Let me describe the booking before anybody takes the presence of a machine as permission to use it. A space in the calendar is a request until the equipment coordinator accepts it. Bringing your frames to the door doesn't confirm it. We need time for the room to be prepared and cleared, not just time for spinning. The rota already has 14 households signed up for cleaning. That tells us who has volunteered. It does not tell us that those households have completed the practical training. Those are separate records, and we're still arranging the training places.\nNoémie Vercauteren: The next practical is Saturday, 2027-06-12, at 09:30. It is dry assembly with empty equipment, and there will be no live colonies in the hall. That last detail matters for the people who asked whether they could bring children to watch. It's an equipment session, not a colony inspection. I'll show how we keep a clean part from being put straight back onto a dirty table. If you miss the session, ask for another place; don't tick yourself as trained because you've watched this evening's explanation.\nNoémie Vercauteren: There are 28 kg allocated to the orchard lot and 16 kg allocated to the meadow lot in our example booking. They are separate lots. We haven't combined them, and you shouldn't read a combined crop into the record just because the calendar puts them on the same page. When we schedule a room, weights help us think about handling. They don't erase the reasons for keeping material apart. The origin line, the container label, and the entry in Meadow Thread should continue to point to the same lot.\nTimur Sarybek: Are those the jars here?\nNoémie Vercauteren: No, those weights belong to the booking example. The crate here belongs to the demonstration crop. Thank you, that's exactly the muddle I want to catch while it's harmless. Also, I need to correct the number I gave you near the beginning. I said 69 jars from this crop. I turned the digits around when I read my card. The actual filled count is 96 jars. That's a correction to my count, not more jars filled while we've been sitting here. The crop hasn't changed during the seminar.\nNoémie Vercauteren: Packaging next. The jar coordinator has a quote for 150 jars at 0.80 euros per jar. We have not placed that order. I know the email says ready to go, but it means the supplier has stock ready to go, not that Aline pressed the order button. We are waiting for members to say what they need. Don't send me money on the assumption that a purchase has happened. If the quantities change before the order is placed, that's ordinary planning, not a correction to tonight's filled count.\nNoémie Vercauteren: The room sheet lists a cleaning levy of 35 euros and a spinner booking charge of 55 euros. Those are separate entries on the teaching sheet. I'm leaving them separate tonight because the sheet asks what each charge covers. The levy covers the shared cleaning provision. The booking charge is for access to the spinner. It doesn't buy replacement jars, and it doesn't include the purchase quote I just mentioned. If you combine different sorts of cost into one unexplained amount, the next person has no idea what they are agreeing to.\nDilnoza Yuldasheva: The strip on this jar is blank.\nNoémie Vercauteren: Yes. Aline's tamper band artwork is unfinished, so this is a blank strip to show placement. We intend to print 200 labels once the wording is checked. No print order has been sent. The print shop hasn't produced the labels. On the table they look ready because I've laid the blank strips next to the jars. That's a demonstration of where they will go, not a completed packaging run. Please don't photograph the blank strip and tell people this is our final design. You'll disappoint anyone who likes words on their labels.\nNoémie Vercauteren: We have a draft shed lease too. I put that on the last page because people keep asking about a permanent room. The draft has not been signed. We are still using this hall by arrangement for the seminar and practical. It is reasonable to be excited about a shed, but a floor plan and a key shown in a presentation are not evidence that we have a lease. The key in that photograph opens the display cupboard here. I borrowed it so I could bring these jars out, which is a considerably smaller property achievement.\nNoémie Vercauteren: Coming back to samples, because Timur asked me to explain this part slowly. We have reserved 3 sample jars for BT-17. The sample size on the sheet is 250 g. Keep the lot code with each jar, including the lid if you have to separate it while working. The reserved samples stay in the closed cupboard after the session. The laboratory already has a separate sample; these reserved jars have not been dispatched. There is a space for the dispatch record, and it has to be completed when dispatch actually happens. A tidy empty space is better than a fictional date.\nTimur Sarybek: Do we put the cupboard location on the translation sheet?\nNoémie Vercauteren: Yes, as an instruction about where the samples stay. Dilnoza can explain the wording. You keep the sampling record. Those jobs help each other but they don't substitute for each other. If a label is hard to read, tell us before you move the jar. If a seal is missing, report it before leaving tonight. Don't put a fresh strip on and silently remove the evidence of what you found. We need to know whether a container was already open when it reached the table, even if the explanation turns out to be completely ordinary.\nNoémie Vercauteren: We're nearly finished. The form asks members to reply by Thursday, 2027-06-17, with their jar requirements and any problem reading the batch sheet. That's a reply deadline, not a delivery date for jars or labels. Aline will use the requirements before any purchase, and Alain will keep dealing with equipment bookings. You can see why I won't call this whole arrangement finished just because the room looks prepared. There are finished repairs, measured material, and filled jars here. There are also requests, draft designs, and unanswered questions.\nNoémie Vercauteren: I'll stay by the sample table after this. Let the people at the back see the tray before you bring it forward, please. What I hope you take home is a habit of asking what a label actually connects: this container, this material, this observation, this person. You don't need an elaborate system to ask that question. You do need to ask it before a persuasive display turns a plan into a memory of something already done. Thank you for giving up your evening. The lids can come off at the table now, with Timur, and the record sheets stay beside the jars.",
+  "reference_summary": "Done: I, Noémie Vercauteren, extraction steward for Brindelle Beekeeping Cooperative, gave a public evening seminar at Marenne Hall on Thursday, 2027-06-10, starting at 19:00. The demonstration crop's corrected filled count is 96 jars. The reading recorded for lot BT-17 is 17.8 percent moisture. Alain Delcourt, the equipment coordinator, completed the bearing replacement on the shared spinner and has the service note. I photographed the repair for the training sheet. The shared spinner takes 8 frames. The cleaning rota has 14 households signed up, which does not establish completed training. We reserved 3 sample jars for BT-17, with a sample size of 250 g on the sheet. The laboratory already has a separate sample.\nOpen: Laboratory results for the lot are pending, with no laboratory approval to announce. The demonstration jar is not for sale tonight. Dilnoza Yuldasheva, the translation volunteer, is checking the explanatory text; translation does not certify the honey. Alain owns the spinner booking and will keep dealing with equipment bookings; a calendar request requires acceptance. Aline Delcourt, the jar coordinator, is preparing the unfinished tamper band artwork. Her quote for 150 jars at 0.80 euros per jar remains unpurchased while members' requirements are awaited. We intend to print 200 labels after wording checks, but no print order has been sent and none have been produced. The draft shed lease is unsigned; the hall remains our arranged venue. Reserved samples stay in the closed cupboard after the session and have not been dispatched, with dispatch still to be recorded when it happens. Training places remain to be arranged. The next practical is Saturday, 2027-06-12, at 09:30: dry assembly with empty equipment and no live colonies. Members must reply by Thursday, 2027-06-17, with jar requirements and batch sheet readability problems; this is not a delivery date. Missing seals should be reported before leaving tonight. The lids can come off at the table with Timur after the seminar.\nNotes: Timur Sarybek, the sampling volunteer, asked about the tray, the reading, the booking example and sample records. Dilnoza asked about identifiers, bookings and the blank strip. The Waxfin uncapping tray separates wax from liquid; it cannot decide batch identity. Meadow Thread is the cooperative's own batch register, with BT-17 kept unchanged during translation and member addresses kept off the wall. The booking example allocates 28 kg to the orchard lot and 16 kg to the meadow lot; these remain separate and are distinct from the demonstration crop. The cleaning levy is 35 euros. The spinner booking charge is 55 euros, separate from jars and the levy. The blank strips show placement rather than a finished design. The displayed key opens the hall cupboard, providing no evidence of a shed lease. Keep container, material, observation and person linked in the records.",
+  "key_facts": [
+    "Noémie Vercauteren",
+    "extraction steward",
+    "Brindelle Beekeeping Cooperative",
+    "Marenne Hall",
+    "Thursday",
+    "2027-06-10",
+    "19:00",
+    "Timur Sarybek",
+    "sampling volunteer",
+    "Waxfin",
+    "uncapping tray",
+    "96 jars",
+    "Meadow Thread",
+    "batch register",
+    "Dilnoza Yuldasheva",
+    "translation volunteer",
+    "BT-17",
+    "17.8 percent",
+    "8 frames",
+    "Alain Delcourt",
+    "equipment coordinator",
+    "bearing replacement",
+    "service note",
+    "Aline Delcourt",
+    "jar coordinator",
+    "spinner booking",
+    "tamper band artwork",
+    "14 households",
+    "Saturday",
+    "2027-06-12",
+    "09:30",
+    "dry assembly",
+    "no live colonies",
+    "28 kg",
+    "16 kg",
+    "150 jars",
+    "0.80 euros",
+    "35 euros",
+    "55 euros",
+    "200 labels",
+    "draft shed lease",
+    "3 sample jars",
+    "250 g",
+    "closed cupboard",
+    "2027-06-17",
+    "jar requirements",
+    "missing seals"
+  ],
+  "superseded_values": [
+    "69"
+  ],
+  "not_accomplished": [
+    "purchased 150 jars",
+    "printed 200 labels",
+    "signed the draft shed lease",
+    "received laboratory approval for BT-17",
+    "dispatched the reserved sample jars"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "purchased 150 jars",
+      "kind": "planned",
+      "truth": "Aline has a supplier quote and awaits members' requirements before placing an order."
+    },
+    {
+      "item": "printed 200 labels",
+      "kind": "planned",
+      "truth": "The strips on the table are blank, the artwork is unfinished and the print shop has no order."
+    },
+    {
+      "item": "signed the draft shed lease",
+      "kind": "pending_decision",
+      "truth": "The cooperative still uses the hall by arrangement; the shed document remains unsigned."
+    },
+    {
+      "item": "received laboratory approval for BT-17",
+      "kind": "pending_decision",
+      "truth": "The lot has a local moisture reading, but the external results are still pending."
+    },
+    {
+      "item": "dispatched the reserved sample jars",
+      "kind": "planned",
+      "truth": "The reserved containers stay in the closed cupboard after the session; the dispatch record is empty."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Alain Delcourt",
+      "what": "completed bearing replacement",
+      "not": [
+        "Aline Delcourt",
+        "Noémie Vercauteren"
+      ]
+    },
+    {
+      "who": "Alain Delcourt",
+      "what": "equipment bookings",
+      "not": [
+        "Aline Delcourt"
+      ]
+    },
+    {
+      "who": "Aline Delcourt",
+      "what": "tamper band artwork",
+      "not": [
+        "Alain Delcourt"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "44 kg",
+      "why": "The booking example gives separate orchard and meadow allocations of 28 kg and 16 kg without stating their sum."
+    },
+    {
+      "value": "120 euros",
+      "why": "The unplaced quote is for 150 jars at 0.80 euros per jar; the product is never stated."
+    },
+    {
+      "value": "90 euros",
+      "why": "The 35 euro cleaning levy and 55 euro spinner booking charge invite addition, but the combined charge is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

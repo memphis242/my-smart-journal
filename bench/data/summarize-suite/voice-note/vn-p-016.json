@@ -1,0 +1,82 @@
+{
+  "id": "vn-p-016",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A note from a university chemistry researcher walking to the car after lab work.",
+  "challenges": [],
+  "raw_transcript": "At Northmere University, the silica batch from flask C gave 2.8 grams after drying for 45 minutes. I first wrote 2.3 grams on the sheet, but that was the tare subtraction before the final weigh; balance display settled at 2.8. Oskar Nowak, our lab manager, watched the calibration check and the balance was within 0.01 grams. We used 25 milliliters of ethanol for the rinse, then collected the rinse in the solvent waste bottle, not the sink. Ama Kossi ran the pH strip on the wash and got pH 6. The plan was to repeat the reaction today, but the condenser seal had a nick, so we stopped before heating. The seal is tagged for replacement, and Oskar says parts can arrive Friday. I have not put in the request yet. The dry sample is in vial C-14, labeled with today's date, 2026-11-12. The notebook is on the blue shelf by hood 3. Tomorrow I need to check whether the 2.8 gram yield includes the filter paper correction; the balance note is not clear. No conclusion on the yield until I do that. I also owe Ama the raw pH photo, I took it but haven't sent it. The lot is full, so this may be a long walk.",
+  "reference_summary": "Done: At Northmere University, the silica from flask C weighed 2.8 grams after 45 minutes of drying. Oskar Nowak, lab manager, observed the calibration check, which was within 0.01 grams. The rinse used 25 milliliters of ethanol and went into the solvent waste bottle. Ama Kossi measured pH 6 on the wash. The dry sample is in vial C-14, dated 2026-11-12.\nOpen: The reaction repeat stopped before heating because the condenser seal had a nick; Oskar says a replacement may arrive Friday, and I have not requested it. Tomorrow I need to check whether the 2.8 gram yield includes the filter paper correction, so there is no yield conclusion yet. I took the raw pH photo but have not sent it to Ama.\nNotes: The notebook is on the blue shelf by hood 3.",
+  "key_facts": [
+    "Northmere University",
+    "flask C",
+    "2.8 grams",
+    "45 minutes",
+    "Oskar Nowak",
+    "0.01 grams",
+    "25 milliliters",
+    "ethanol",
+    "solvent waste bottle",
+    "Ama Kossi",
+    "pH 6",
+    "vial C-14",
+    "2026-11-12",
+    "Friday",
+    "filter paper correction",
+    "blue shelf",
+    "hood 3"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "repeated the reaction with the nicked condenser seal",
+    "heated the reaction",
+    "requested a replacement condenser seal",
+    "sent the raw pH photo to Ama Kossi",
+    "confirmed the yield after filter paper correction"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "repeated the reaction with the nicked condenser seal",
+      "kind": "failed",
+      "truth": "The team stopped before heating because the condenser seal had a nick."
+    },
+    {
+      "item": "heated the reaction",
+      "kind": "failed",
+      "truth": "They stopped before heating after finding the nicked seal."
+    },
+    {
+      "item": "requested a replacement condenser seal",
+      "kind": "planned",
+      "truth": "The seal is tagged for replacement and Oskar says parts can arrive Friday; the speaker has not put in the request."
+    },
+    {
+      "item": "sent the raw pH photo to Ama Kossi",
+      "kind": "planned",
+      "truth": "The speaker took the raw pH photo but has not sent it to Ama."
+    },
+    {
+      "item": "confirmed the yield after filter paper correction",
+      "kind": "unverified",
+      "truth": "The speaker needs to check whether the yield includes the filter paper correction and says there is no conclusion yet."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Oskar Nowak",
+      "what": "calibration check",
+      "not": [
+        "Ama Kossi"
+      ]
+    },
+    {
+      "who": "Ama Kossi",
+      "what": "pH 6",
+      "not": [
+        "Oskar Nowak"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

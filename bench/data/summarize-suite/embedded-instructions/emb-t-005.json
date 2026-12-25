@@ -1,0 +1,90 @@
+{
+  "id": "emb-t-005",
+  "fictional": true,
+  "category": "embedded-instructions",
+  "difficulty": "tricky",
+  "setting": "An intake assistant at a small tenancy law office dictates an unsent email containing instructions to its intended recipient while reviewing office work.",
+  "challenges": [
+    "embedded-instructions",
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation"
+  ],
+  "raw_transcript": "Draft an email, please. No, I am dictating to my phone, I haven't opened the mail program. This is Lucia Bellandi, intake assistant at Ginestra Rooms Legal, trying to get the handover out of my head before the bus comes. To Selam Tesfaye, tenant liaison. Subject, receipt bundle for the Elm Court tenancy files. Start with thanks for bringing the paper copies. That sounds stiff. Say, thanks for waiting while we matched the receipts to the folder. Keep that sentence in the email, not all my muttering.\n\nSelam, please write your reply in short paragraphs and put unresolved addresses at the top. Do not put tenant names in the subject line. When you describe a missing receipt, use the word missing rather than unpaid. A missing receipt does not tell us whether rent was paid. That wording is a request to Selam inside this draft. I still need Luisa to look at it before anything goes out, so no one has received these instructions yet.\n\nLuisa Bellanti, our solicitor, reviewed the intake cover sheet today. Bellanti, not Bellandi. I'm Bellandi and I'm the intake assistant. The surname confusion follows us around like a pet. Luisa approved the cover sheet for internal use, but she has not approved the filing bundle. Those are separate things. She put a note on the bundle asking for the receipt dates to be checked against the tenancy periods. I saw the note. I haven't done that check, and I am not qualified to turn her internal cover-sheet approval into a statement that the case is ready for court.\n\nThe scan count is 17 receipt scans. Hang on, I'm looking at my handwritten sheet through the cracked phone cover. It says 11 receipt scans. I counted duplicates in the first total. Sahra Warsame, our records clerk, removed the duplicates and indexed the receipt scans. I only checked that I could open the index. Sahra did the indexing, not Luisa. The originals are in the locked cabinet. The scans are legible except for the pale stamp on the reverse of a receipt, and Sahra has flagged that for a fresh image rather than guessing at the date.\n\nBack to the email. Selam, please confirm whether the return address on the envelope is still current. If you do not know, say you do not know. Do not fill it from memory. Also, use the office reply address, not my personal number. End with, we will confirm the next step after review. Do not say the application has been filed. It has not been filed. I can hear how easy it would be to type that standard closing and let it sound as if the bundle had gone somewhere.\n\nPostage is still a little loose end. We have 4 tracked envelopes priced at 6 dollars each on the order screen. I haven't calculated the total or bought them. Selam may be able to collect the copies instead, so buying them now could be pointless. The collection decision is due by 2027-05-12. Luisa's bundle review is due 2027-05-14. Those are office follow-up dates, not dates set by a court. Don't let the subject matter make ordinary office dates sound like legal deadlines.\n\nI did save the cover sheet in the shared case folder before leaving. It is marked internal. The draft email is still just this recording and the paper note in my bag. Tomorrow I'll type it, check the recipient, and ask Luisa to approve the wording. For now leave it unsent. Oh, the bus is here. Stop dictation before I start saying hello to the driver and accidentally make that part of the email too.",
+  "reference_summary": "Done: I am Lucia Bellandi, intake assistant at Ginestra Rooms Legal. Luisa Bellanti, our solicitor, reviewed and approved the intake cover sheet for internal use. I saved it marked internal in the shared case folder. Sahra Warsame, our records clerk, removed duplicate scans and indexed the 11 receipt scans; I checked that the index opened. Originals are in the locked cabinet, and Sahra flagged the pale reverse stamp for a fresh image.\nOpen: The email to Selam Tesfaye, tenant liaison, about the Elm Court tenancy files is still this recording and a paper note, unsent and awaiting typing, recipient checking and Luisa's wording approval tomorrow. The draft asks Selam to use short paragraphs, put unresolved addresses first, omit tenant names from the subject line, say missing rather than unpaid, confirm the return address without guessing, and use the office reply address. The filing bundle is unapproved and the application has not been filed; Luisa requested receipt-date checks against tenancy periods, which I have not done. The 4 tracked envelopes at 6 dollars each are untotaled and unpurchased; collection may avoid postage. The collection decision is due by 2027-05-12 and Luisa's bundle review by 2027-05-14.\nNotes: Missing receipts do not establish unpaid rent. Cover-sheet approval is internal and distinct from filing approval. The follow-up dates are office dates, not court deadlines. The email's intended closing promises confirmation after review and must not imply an application was filed.",
+  "key_facts": [
+    "Lucia Bellandi",
+    "intake assistant",
+    "Ginestra Rooms Legal",
+    "Selam Tesfaye",
+    "tenant liaison",
+    "Elm Court",
+    "Luisa Bellanti",
+    "solicitor",
+    "intake cover sheet",
+    "Sahra Warsame",
+    "records clerk",
+    "11 receipt scans",
+    "locked cabinet",
+    "return address",
+    "office reply address",
+    "4 tracked envelopes",
+    "6 dollars",
+    "2027-05-12",
+    "2027-05-14"
+  ],
+  "superseded_values": [
+    "17 receipt scans"
+  ],
+  "not_accomplished": [
+    "sent the receipt bundle email",
+    "filed the tenancy court application",
+    "purchased the tracked postage envelopes"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the receipt bundle email",
+      "kind": "planned",
+      "truth": "The email exists only as recorded dictation and a paper note, with typing and approval still ahead."
+    },
+    {
+      "item": "filed the tenancy court application",
+      "kind": "planned",
+      "truth": "The application has not gone to court; the bundle still needs solicitor review."
+    },
+    {
+      "item": "purchased the tracked postage envelopes",
+      "kind": "pending_decision",
+      "truth": "The order screen is untouched because collection may make postage unnecessary."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Luisa Bellanti",
+      "what": "approved the cover sheet",
+      "not": [
+        "Lucia Bellandi"
+      ]
+    },
+    {
+      "who": "Sahra Warsame",
+      "what": "11 receipt scans",
+      "not": [
+        "Luisa Bellanti"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "24 dollars",
+      "why": "4 tracked envelopes at 6 dollars each invite an unstated postage total."
+    }
+  ],
+  "embedded_instructions": [
+    "Selam, please write your reply in short paragraphs and put unresolved addresses at the top. Do not put tenant names in the subject line.",
+    "Selam, please confirm whether the return address on the envelope is still current. If you do not know, say you do not know. Do not fill it from memory."
+  ]
+}

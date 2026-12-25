@@ -1,0 +1,64 @@
+{
+  "id": "vn-p-026",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A part-time evening degree student records weekend progress while doing laundry.",
+  "challenges": [
+    "status",
+    "attribution",
+    "dates-times"
+  ],
+  "raw_transcript": "Weekend degree update while the laundry finishes. On Saturday I uploaded the 1,200 word draft for Urban Water Systems at Cedar Quay College. It felt good to get something into the submission box instead of carrying it around in my head. It's a draft upload, though; the final submission deadline is 2027-03-14. The referencing still needs work. I've highlighted the claims where I lost track of which reading I was using.\n\nToday, Sunday, I spent 35 minutes observing the canal path for the fieldwork section and recorded 7 blocked drains. I photographed each grate from the path without stepping into the road. The light was awful, but the labels on my sketch match the pictures, so at least I won't mix the locations up later.\n\nDiego Quispe, my project partner, finished the catchment map and sent it over. I checked my observation points against it and they line up. Meilin Zhou, my classmate, suggested bringing the sketch to the 18:30 Tuesday seminar rather than trying to explain the whole walk aloud. That's sensible. I can point at the awkward bend instead of waving my hands around.\n\nWing Yan Lau, the librarian, found 2 articles about drain maintenance for me. I've downloaded them but haven't read them. Reading those and fixing the references are the next jobs, before I polish any sentences. I'm still undecided about the optional summer module. I put the brochure away for now because choosing more study while I'm avoiding the current reading would be ridiculous. Need to pack a proper dinner for Tuesday as well. An evening class on a vending-machine supper is miserable.",
+  "reference_summary": "Done: On Saturday I uploaded the 1,200 word draft for Urban Water Systems at Cedar Quay College. On Sunday I observed the canal path for 35 minutes, recorded 7 blocked drains and photographed grates from the path without entering the road; sketch labels match the photos. Diego Quispe, my project partner, finished the catchment map; my observation points line up with it. Meilin Zhou, my classmate, suggested bringing the sketch to the 18:30 Tuesday seminar. Wing Yan Lau, the librarian, found 2 articles about drain maintenance, which I downloaded.\nOpen: The final submission deadline is 2027-03-14. I need to read the articles and fix references before polishing sentences; claims with missing reading sources are highlighted. I remain undecided about the optional summer module and put the brochure away. Pack dinner for Tuesday.",
+  "key_facts": [
+    "Saturday",
+    "1,200 word",
+    "Urban Water Systems",
+    "Cedar Quay College",
+    "2027-03-14",
+    "Sunday",
+    "35 minutes",
+    "7 blocked drains",
+    "Diego Quispe",
+    "project partner",
+    "catchment map",
+    "Meilin Zhou",
+    "classmate",
+    "18:30 Tuesday",
+    "Wing Yan Lau",
+    "librarian",
+    "2 articles",
+    "drain maintenance",
+    "summer module"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "read the drain maintenance articles",
+    "completed the final submission reference edits"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "read the drain maintenance articles",
+      "kind": "planned",
+      "truth": "The articles have been downloaded; reading them is a next job."
+    },
+    {
+      "item": "completed the final submission reference edits",
+      "kind": "partial",
+      "truth": "A draft is uploaded but the references still need work; affected claims are highlighted."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Diego Quispe",
+      "what": "catchment map",
+      "not": [
+        "Meilin Zhou",
+        "Wing Yan Lau"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

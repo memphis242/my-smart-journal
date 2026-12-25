@@ -1,0 +1,121 @@
+{
+  "id": "memo-p-017",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "setting": "An apiary coordinator dictates an investigation of a held honey lot at a fictional beekeeping cooperative.",
+  "challenges": [
+    "status",
+    "attribution",
+    "numeric-density",
+    "identifiers"
+  ],
+  "raw_transcript": "The smell was the first clue. Not rotten exactly, more like fruit starting to ferment, and then I saw the raised lids. I'm making this note on 2026-07-14 for Sungrove Bee Cooperative. I'm the apiary coordinator, and this is about the honey extracted on 2026-07-11. We have a handling failure to explain, not a reason to blame whichever member isn't in the room. I've put the affected jars on the hold shelf. Nobody should mistake the fact that they're still here for a decision to sell them later. We haven't made a disposal decision yet either. The first job was to stop movement and work out which honey we were looking at.\n\nThe affected lot is SG-0711. It contains 24 jars at 500 grams each, which is 12 kilograms of honey. I found 8 jars with raised lids and a yeasty smell when opened. All 24 jars are on hold, including the ones that look normal. None from this lot has been sold or delivered. There are 4 households waiting for their orders. Hafiz Iskandar, our storekeeper, checked the order book and the shelf labels with me. He confirmed the jars had stayed in the store after packing. So we aren't trying to recover jars from kitchens, and we don't need to guess how many people might have eaten this honey. We know where the lot is.\n\nKavitha Selvarajan, our quality volunteer, tested the retained sample. The moisture reading was 21 percent. The cooperative's release limit is 18 percent. She checked the refractometer with the supplied check block and reference oil, following its instructions, before repeating the sample reading. The check was satisfactory and the sample reading stayed the same. That doesn't tell us the moisture of every individual jar, but it gives us a clear reason not to release the lot. We kept the original sample label with the test sheet. I photographed the instrument reading as well, because writing a number on a scrap of paper and leaving the scrap beside the jars would be exactly the kind of weak record we're trying to get away from.\n\nRatih Wibowo was the extraction lead that day. She walked me through the sequence without trying to make it sound tidier. Some uncapped comb had been put on a separate rack marked hold. The paper labels came off while the racks were moved away from a splash of wash water. Later, comb from that rack went onto the cleared trolley and into the extractor. Ratih remembered the move and confirmed that the hold comb was included. The worker moving it had understood the trolley to mean everything on it was cleared. There wasn't a second check at the extractor. We can establish that handling error. We cannot establish which colony supplied every piece of that comb because the detached labels didn't preserve the connection.\n\nSandeep Narra, our equipment steward, checked the extractor and the storage room. The extractor was clean when he inspected it, and he found no loose cleaning container beside it. That isn't proof of every moment during extraction. He also checked the roof above the packed jars because somebody had suggested rainwater might have got in. The outer cartons were dry, the shelf was dry, and the store log didn't record a roof leak during storage. We found no evidence supporting that explanation. I don't want the roof story to become the accepted cause simply because there was heavy rain outside. The observed wet-comb mix is enough to explain why the hold procedure needs changing, without inventing another failure.\n\nWe traced the other lot in the room separately. SG-0710 has 20 jars. Its sample passed the moisture check, its lids were flat, and its records kept the comb linked to the cleared rack. Kavitha cleared that lot for release. We haven't mixed the lots to improve the average or relabeled jars from the affected batch. Hafiz put a different colored shelf card beside each lot so a person filling an order can tell them apart without reading a tiny code in poor light. The hold card also says that only the coordinator can authorize movement. We checked the jar count against the packing sheet before the store was closed. It matched, which was a relief after a morning when almost every simple question seemed to need another search.\n\nThere is a temptation to throw everything away immediately and call that decisive. We agreed to keep the held lot secure while we decide the disposal method. The opened jars are sealed inside a separate covered tub on the same hold shelf. The unopened jars remain together in their carton. We aren't feeding this honey back to the bees. The cooperative needs a recorded decision rather than somebody quietly finding a use for it. Ratih has kept the extraction sheet and added a note identifying the point where the rack connection was lost. She hasn't filled in colony names from memory. That would make the record look complete while making it less trustworthy.\n\nThe customer message is drafted. It says the batch did not meet our release check and the orders will be delayed or refunded. It doesn't say the households have received contaminated honey, because they haven't received this lot at all. I have reserved 60 dollars for refunds, but I have not sent that money. Hafiz will contact the waiting households after I approve the wording this afternoon. We won't promise replacement jars from the next extraction before that honey has passed its own checks. I think the members will accept a straight answer more easily than a confident delivery date that changes later. We can apologize for a delay we actually caused without telling a bigger and less accurate story.\n\nFor the equipment changes, Sandeep owns the sealing rack repair and is due to finish it by 2026-07-18. The rack has a loose side catch, so the covers don't stay seated when it is moved. The repair hasn't been done yet. Ratih will replace the loose paper tags with laminated labels attached to the rack, also by 2026-07-18. We tried a sample label on the handle and it stayed readable when wet, but the full label set isn't made. The trolley will no longer act as an implied approval. Before comb enters the extractor, the extraction lead will check its attached release label against the sheet. That procedure has been agreed. It hasn't yet been tested during an extraction session.\n\nWe are also moving the wash area away from the cleared racks. I moved the empty buckets today so the marked space is visible, but we still need to check the arrangement when the room is busy. The next session will start with a dry walk-through before honey comes in. We need enough daylight to read labels properly, so the setup check will happen before the evening work starts. I haven't assigned a date for that session because the weather may change the collection plan. That uncertainty is fine to leave in the record. What isn't fine is leaving a hold label unattached and hoping everyone remembers what the rack used to mean. Right, the store is locked, the counts are recorded, and the next thing is approving that customer message.",
+  "reference_summary": "Done: On 2026-07-14 I investigated Sungrove Bee Cooperative's honey extracted on 2026-07-11. Lot SG-0711 contains 24 jars at 500 grams each, totaling 12 kilograms. I found 8 jars with raised lids and a yeasty smell; all jars are on hold. Hafiz Iskandar, our storekeeper, checked the order book and shelf labels, confirming none was sold or delivered. Kavitha Selvarajan, our quality volunteer, measured the retained sample at 21 percent moisture against the 18 percent release limit. The refractometer check with the supplied check block and reference oil was satisfactory, and the repeated sample reading agreed. We preserved the sample label, test sheet, and reading photograph. Ratih Wibowo, extraction lead, confirmed hold comb entered the cleared trolley after paper labels detached during a move away from wash water; no second check caught it before extraction. Colony attribution cannot be reconstructed. Sandeep Narra, equipment steward, inspected a clean extractor and found no loose cleaning container beside it. Dry cartons, shelf, and store log provided no evidence of the suggested roof leak. Kavitha cleared SG-0710 separately: 20 jars, satisfactory moisture check, flat lids, and intact cleared-rack records. We did not mix lots or relabel affected jars. Hafiz added distinct shelf cards; only the coordinator can authorize hold movement. Packing-sheet counts matched. Opened jars are sealed inside a covered tub, unopened jars remain together, the store is locked, and the extraction sheet records the lost rack connection without invented colony names. I moved the empty buckets so the marked space is visible.\nOpen: 4 households await orders. Disposal is undecided; the held honey will not be fed to bees. The customer message is drafted but awaits my approval this afternoon before Hafiz contacts households. I reserved 60 dollars for refunds but haven't sent them. Replacement delivery dates await future release checks. Sandeep Narra owns the sealing rack repair, due 2026-07-18; its loose side catch still needs repair. Ratih will attach laminated labels by 2026-07-18; only a sample has been tested wet, and the full set isn't made. The agreed release-label check against the sheet before extraction hasn't been tested in a session. The wash area is still being moved and needs an arrangement check when the room is busy. The next session will begin with a dry walk-through before honey arrives; the setup check will happen before evening work, with weather leaving the session date unset.\nNotes: The sample result does not establish every jar's moisture. The established handling error supports changing hold procedures; it does not prove a colony source or every condition during extraction. Setup needs daylight to read labels.",
+  "key_facts": [
+    "2026-07-14",
+    "Sungrove Bee Cooperative",
+    "2026-07-11",
+    "SG-0711",
+    "24 jars",
+    "500 grams",
+    "12 kilograms",
+    "8 jars",
+    "raised lids",
+    "yeasty smell",
+    "Hafiz Iskandar",
+    "storekeeper",
+    "order book",
+    "4 households",
+    "Kavitha Selvarajan",
+    "quality volunteer",
+    "21 percent",
+    "18 percent",
+    "refractometer",
+    "check block",
+    "reference oil",
+    "Ratih Wibowo",
+    "extraction lead",
+    "hold comb",
+    "cleared trolley",
+    "paper labels",
+    "Sandeep Narra",
+    "equipment steward",
+    "store log",
+    "SG-0710",
+    "20 jars",
+    "shelf cards",
+    "covered tub",
+    "extraction sheet",
+    "wash area",
+    "60 dollars",
+    "sealing rack repair",
+    "2026-07-18",
+    "laminated labels",
+    "dry walk-through",
+    "daylight"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "sent 60 dollars in refunds",
+    "completed the sealing rack repair",
+    "replaced the paper tags with laminated labels"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent 60 dollars in refunds",
+      "kind": "planned",
+      "truth": "Money is reserved but no refunds have been sent; the customer message awaits approval."
+    },
+    {
+      "item": "completed the sealing rack repair",
+      "kind": "planned",
+      "truth": "Sandeep owns the repair, due 2026-07-18; the loose side catch remains unrepaired."
+    },
+    {
+      "item": "replaced the paper tags with laminated labels",
+      "kind": "partial",
+      "truth": "A sample attachment was tried wet; the full label set has not been made."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Hafiz Iskandar",
+      "what": "order book",
+      "not": [
+        "Ratih Wibowo",
+        "Kavitha Selvarajan",
+        "Sandeep Narra"
+      ]
+    },
+    {
+      "who": "Kavitha Selvarajan",
+      "what": "21 percent",
+      "not": [
+        "Ratih Wibowo",
+        "Hafiz Iskandar",
+        "Sandeep Narra"
+      ]
+    },
+    {
+      "who": "Ratih Wibowo",
+      "what": "hold comb",
+      "not": [
+        "Kavitha Selvarajan",
+        "Hafiz Iskandar",
+        "Sandeep Narra"
+      ]
+    },
+    {
+      "who": "Sandeep Narra",
+      "what": "sealing rack repair",
+      "not": [
+        "Ratih Wibowo",
+        "Kavitha Selvarajan",
+        "Hafiz Iskandar"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

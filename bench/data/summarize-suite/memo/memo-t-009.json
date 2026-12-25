@@ -1,0 +1,119 @@
+{
+  "id": "memo-t-009",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "An exhibit coordinator dictates a long handover for a colleague before leave at Hearthbank History Museum.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Edda Lind, this is the handover I said I'd leave in your tray, except I'm speaking it because the tray has disappeared under samples. It's 2027-08-12. I'm off after today, and I don't want you opening a cupboard and wondering whether something is waiting for you or whether I just abandoned it. This is all for Borrowed Streets at Hearthbank History Museum. You're covering my exhibit coordination work while I'm away. The preview is still 2027-08-20. The public opening hasn't been given a date, so please don't use the preview invitation as an opening announcement.\n\nStart with the entrance, because that's where the visitors will start. I walked the route with a chair borrowed from reception and found that the turn beside the map was awkward. We moved the loose bench away from the turn. That part is done. I didn't carry out an accessibility assessment; I just tried that turn and described the problem. There's a penciled route on the floor plan where the bench used to sit. The pencil is mine. It isn't an approved new layout. The access adviser still needs to see it, and I haven't booked that visit.\n\nThe bench is now behind the curtain near the plinth. Mateo Escalante, our fabricator, completed the plinth yesterday. He let me hold the loose top in place while he checked the fit, which is probably why someone thanked me for building it. Mateo built it. I held something and then swept up. It has a removable back so the light cable can be reached without moving the object. The finish is dry, but the plinth has no object on it yet. The temporary paper label leaning against it is just for our own reference.\n\nThe loan is the bit I most want you to keep straight. Astrid Nyholm is the registrar and owns the loan receipt. Astrid Nygaard is the conservator and owns the humidity log. Same first name, adjacent desks, different responsibilities. Nyholm said the lender's return deadline is 2027-08-16 for the signed paperwork, not for sending the object back. I have drafted our covering message but haven't sent it because the signature space is empty. The lender hasn't approved the loan paperwork yet. Nygaard has checked the empty case and started the humidity log. She has not signed the loan receipt and doesn't need to be chased for it.\n\nI wrote 84 cm as the inside case width in the mount request. I'm looking at the measurement photograph now and that's my transcription mistake. The inside case width is 78 cm. I have crossed out the wrong width on the request and told Mateo the correction. The object is still on its padded support in the store. We tried the mount in the empty case, then took it out again. The cases have not been sealed. That will wait until the correct mount and the object are both in place and the conservator is happy. An empty-case trial isn't an installation.\n\nFor the wall text, I approved the wording proof, including the explanation of why street names changed. It does not say that every resident welcomed the changes. We have accounts that disagree and the text keeps that disagreement. The printed sample was readable under the gallery lights, although the sample was only a loose sheet. There are 7 panels at 45 dollars each in the print quote. I accepted the quote, but nobody has placed the print order. I haven't calculated the combined panel cost in this message. The printer is waiting for our final image permissions before making anything.\n\nCatalina Borrero, our oral history producer, recorded 3 interviews. Each interview is 22 minutes. Catalina did the interviewing and recording, and I only checked that the files opened afterwards. The edited extracts are sitting in the review folder. A relative appears in one photograph that an interviewee brought along, and we don't have permission for that photograph. I took it out of the image selection. That doesn't settle permission for the audio extracts. Those permissions are still awaiting replies, so the interview audio has not been released to the listening station. The station currently plays our test description of the controls, which isn't an exhibit interview.\n\nThere's also a courier reservation on the board. Sorry, the words courier reservation are written on the board, but there is no reservation number and no booking. I asked for availability and got a reply saying they could probably help. That is all. The padded crate dimensions are in the store folder if you need to ask again. I don't want a van arriving just because somebody assumes I finished the conversation.\n\nAt the end of the day I put the store key in the locked reception cabinet and returned the borrowed chair. The key is in the envelope marked Borrowed Streets. I left the map proof on your desk with the spelling corrections circled, not tucked into the object folder. If the gallery feels unusually quiet when you arrive, the loudspeaker is unplugged because the cable crosses the temporary work route. It isn't broken. I've put a tag on the plug so nobody opens a repair ticket for it. The unsettled things are mostly permissions and signatures now, which can look invisible from the gallery floor. That's why this is so long. I hope the missing tray turns up before I do.",
+  "reference_summary": "Done: This 2027-08-12 handover is for Edda Lind, who is covering my exhibit coordination work on Borrowed Streets at Hearthbank History Museum. I tried the entrance turn with a borrowed chair and moved the loose bench, without doing an accessibility assessment. Mateo Escalante, the fabricator, completed the plinth yesterday with a removable back; I held the top and swept up. I corrected the inside case width to 78 cm on the mount request and told Mateo. We tried the mount in the empty case and removed it. I approved the wall wording proof, which preserves disagreement about street names, and accepted the quote for 7 panels at 45 dollars each. Catalina Borrero, the oral history producer, recorded 3 interviews of 22 minutes each; I only checked the files opened. I removed an unpermitted photograph from the selection. I put the store key in the locked reception cabinet, in the Borrowed Streets envelope, returned the chair, and left the circled map proof on Edda’s desk.\nOpen: The preview remains 2027-08-20; no public opening date is set. The penciled route is not approved and the access adviser visit is not booked. Astrid Nyholm, the registrar, owns the loan receipt; the lender needs signed paperwork by 2027-08-16, but the signature space is empty and our covering message is unsent. The lender has not approved the paperwork. The object remains in the store and the cases are not sealed. The print order awaits final image permissions; I have not calculated the panel total. Audio permissions remain outstanding and no interview audio has reached the listening station, which plays only a test description. The courier reservation is not booked; the reply only mentioned probable availability.\nNotes: Astrid Nygaard, the conservator, owns the humidity log and checked the empty case. The loudspeaker is unplugged because its cable crosses the temporary work route, and is not broken.",
+  "key_facts": [
+    "Edda Lind",
+    "2027-08-12",
+    "Borrowed Streets",
+    "Hearthbank History Museum",
+    "2027-08-20",
+    "loose bench",
+    "Mateo Escalante",
+    "removable back",
+    "Astrid Nyholm",
+    "loan receipt",
+    "Astrid Nygaard",
+    "humidity log",
+    "2027-08-16",
+    "78 cm",
+    "empty case",
+    "wording proof",
+    "7 panels",
+    "45 dollars",
+    "Catalina Borrero",
+    "3 interviews",
+    "22 minutes",
+    "image permissions",
+    "listening station",
+    "courier reservation",
+    "store key",
+    "locked reception cabinet",
+    "map proof",
+    "loudspeaker"
+  ],
+  "superseded_values": [
+    "84"
+  ],
+  "not_accomplished": [
+    "sealed the exhibit cases around the objects",
+    "booked the courier reservation for transport",
+    "released the interview audio to the listening station",
+    "placed the print order for wall panels"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sealed the exhibit cases around the objects",
+      "kind": "planned",
+      "truth": "The mount was only tried in an empty case and removed; the object remains in the store."
+    },
+    {
+      "item": "booked the courier reservation for transport",
+      "kind": "partial",
+      "truth": "There is only an availability reply, without a reservation number or a booking."
+    },
+    {
+      "item": "released the interview audio to the listening station",
+      "kind": "pending_decision",
+      "truth": "Audio permissions are still awaiting replies; the station currently plays a controls test description."
+    },
+    {
+      "item": "placed the print order for wall panels",
+      "kind": "pending_decision",
+      "truth": "The quote was accepted but the printer is waiting for final image permissions before an order."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Astrid Nyholm",
+      "what": "loan receipt",
+      "not": [
+        "Astrid Nygaard"
+      ]
+    },
+    {
+      "who": "Astrid Nygaard",
+      "what": "humidity log",
+      "not": [
+        "Astrid Nyholm"
+      ]
+    },
+    {
+      "who": "Mateo Escalante",
+      "what": "completed the plinth",
+      "not": [
+        "Catalina Borrero"
+      ]
+    },
+    {
+      "who": "Catalina Borrero",
+      "what": "3 interviews",
+      "not": [
+        "Mateo Escalante"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "315 dollars",
+      "why": "The quote has 7 panels at 45 dollars each but no total is stated."
+    },
+    {
+      "value": "66 minutes",
+      "why": "The 3 interviews each last 22 minutes; the combined duration is never given."
+    }
+  ],
+  "embedded_instructions": []
+}

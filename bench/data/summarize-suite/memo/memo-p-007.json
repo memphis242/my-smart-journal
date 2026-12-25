@@ -1,0 +1,55 @@
+{
+  "id": "memo-p-007",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "plain",
+  "setting": "A gardener dictates a decision they are weighing about next season’s vegetable beds.",
+  "challenges": [],
+  "raw_transcript": "I'm trying to decide what to do with the vegetable beds next season, and I'm recording it because I keep changing my mind when I look at the seed catalog. This year's garden was the first one after we rebuilt the south bed. The bed is 12 feet long and 4 feet wide, and the two smaller boxes are each 3 by 5 feet. I thought the big bed was 14 feet long, but I found the measuring tape note from April and it is 12. We have six hours of direct sun there in June, maybe four by late September because the maple throws shade.\n\nThe tomatoes did well. I planted four San Marzano starts and three cherry plants in the south bed. The cherry plants gave us about 9 pounds, and the paste tomatoes were closer to 14 pounds. I wrote 19 at first because I had combined the two paper bags, then I weighed the paste tomatoes separately. It was 14. The basil beside them got crowded and went to seed early. I don't think that means tomatoes are a bad use of the space. It means I planted the basil too close, and I didn't pinch it back often enough.\n\nThe beans were a different story. I put 18 Blue Lake seeds along the north box and only 11 came up. I replanted 7 on June 12. Three of the new ones sprouted, and the rest disappeared. I never found a clear reason. Slugs were around the lettuce, but I didn't see them on the bean row. We harvested 6 pounds of beans over the summer. That is not nothing, but it took more watering than I expected. The soaker hose leaked at the connector twice. I replaced the washer on July 8 and it held after that.\n\nThe zucchini got away from me. I had two plants in the small box, and one took over the path. We got 23 pounds from that box, including two fruit I missed until they were too large. I don't want two plants again. One should be plenty, or maybe none if I give that box to peppers. The pepper plants were slow, but they finally gave 11 peppers, mostly in August. I used 8, and gave 3 to Ana Petrović next door. Ana said she would trade me a jar of her pickled peppers, but she hasn't brought it over, and I don't want to count that as a trade yet.\n\nI want to keep the herbs. The rosemary survived winter in a pot by the back step. The thyme did fine in the corner, and the parsley bolted. I think the parsley needs afternoon shade. The mint is still in its container because I learned the hard way not to put it in the bed. I bought a second rosemary pot for 16 dollars at the garden sale on May 3. I set it on the east side, where it gets morning sun. That's the one that survived, not the older pot by the fence.\n\nWater is the big question. We used the rain barrel for most of June and July. It holds 55 gallons. The barrel was empty by August 4, after the dry stretch, and I used the hose for 9 days. The water bill went up by 18 dollars compared with last summer. I can't say the garden caused all of that because we had visitors and did more laundry. Still, I don't like relying on the hose. Mateo Vuković offered to help me add a second barrel if I buy the fittings. He said he could come Saturday, March 20, but we haven't decided where the second barrel would sit. The downspout on the garage is an option, though the ground there slopes toward the gate.\n\nFor next year I'm considering reducing the garden to the two boxes and leaving the long bed in cover crop. That would mean fewer tomatoes, and I would miss making sauce. The seed catalog makes it sound easy to do tomatoes in containers, but the large pots cost 32 dollars each and I'd need at least four. I don't know whether the deck gets enough sun. I haven't measured it. The other option is to keep the long bed but plant only tomatoes and basil with more space between them. I could put the beans in the north box and one zucchini in the other. That is the plan I keep returning to, but I haven't ordered seeds or made a final map.\n\nThe compost is ready for the beds. I have about 3 wheelbarrows, not a precise volume, and the last turn was October 18. I need to spread it before the ground freezes. I also need to clean the pruners and label the saved tomato seeds. I saved seeds from the best cherry plant, but I don't know if they will come true because I didn't check whether it was a hybrid. That is a question for the seed packet drawer. My actual decision can wait until January. For now I should just keep the hose fitting and the seed packets together so I don't buy another set.\n",
+  "reference_summary": "Done: The south bed is 12 feet by 4 feet; the two boxes are 3 by 5 feet. Four San Marzano and three cherry tomatoes yielded about 14 pounds and 9 pounds. 18 Blue Lake seeds were planted, 11 came up, then 7 were replanted on June 12 and three sprouted; the harvest was 6 pounds. Replacing the soaker hose washer on July 8 stopped the leak. Two zucchini plants yielded 23 pounds; pepper plants yielded 11 peppers; I gave 3 to Ana Petrović. The surviving rosemary pot cost 16 dollars at the May 3 sale. The 55 gallon rain barrel was empty by August 4, and hose use lasted 9 days. Compost is about 3 wheelbarrows, last turned October 18.\nOpen: Mateo Vuković offered to help add a second barrel Saturday, March 20, if fittings are bought; location is undecided. The long bed may be left in cover crop or planted with tomatoes and basil; no final map or seed order exists. Large containers cost 32 dollars each, and the deck sun has not been measured. Spread compost before the ground freezes, clean pruners, and label the saved cherry tomato seeds. Decide in January. Keep the hose fitting and seed packets together.",
+  "key_facts": [
+    "12 feet",
+    "4 feet",
+    "3 by 5 feet",
+    "San Marzano",
+    "14 pounds",
+    "9 pounds",
+    "Blue Lake",
+    "18 seeds",
+    "11 came up",
+    "June 12",
+    "6 pounds",
+    "July 8",
+    "23 pounds",
+    "11 peppers",
+    "Ana Petrović",
+    "16 dollars",
+    "May 3",
+    "55 gallons",
+    "August 4",
+    "9 days",
+    "Mateo Vuković",
+    "Saturday, March 20",
+    "32 dollars",
+    "January",
+    "3 wheelbarrows",
+    "October 18",
+    "gave 3"
+  ],
+  "superseded_values": [
+    "14 feet"
+  ],
+  "not_accomplished": [
+    "added a second rain barrel"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "added a second rain barrel",
+      "kind": "pending_decision",
+      "truth": "Mateo Vuković offered help, but the site for a second barrel is undecided."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

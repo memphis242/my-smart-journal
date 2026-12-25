@@ -1,0 +1,62 @@
+{
+  "id": "emb-p-008",
+  "fictional": true,
+  "category": "embedded-instructions",
+  "difficulty": "plain",
+  "setting": "A runner dictates an unsent message to a marathon coach, including instructions about the wording of the group email.",
+  "challenges": [
+    "embedded-instructions",
+    "status",
+    "quoted-speech"
+  ],
+  "raw_transcript": "Right, email to Nadeesha Perera, my coach with Lantern Stride. Don't send it yet, I want to hear it back first. Subject, river run and transport. Hi Nadeesha, it's Celina Manalo. Thanks for looking over my training log. I finished the 18 kilometres in 2 hours 21 minutes, with 3 stops. The stops were for water and for sorting out the laces, not something to remove from the log. I felt steady at the end, although I wouldn't describe it as easy.\n\nUm, new paragraph. For the next group run on 2027-03-06, can you put the meeting time as 06:40 and the start as 07:00? Please write both times out rather than saying early. Some of us read the message on the bus and then forget which time is which. We are preparing for the Juniper Marathon on 2027-04-18, but this message is just about the river session, not race day travel.\n\nThe plan I have from you is 24 kilometres, turning at 12 kilometres, at 7:10 per kilometre. Please call that the planned pace. Don't write that I have already held it over that distance, because I haven't. And put the route change above the pace in the message, so people don't skim past it. Sorry, that's a fairly bossy sentence. Leave it, though. The last route note was underneath a photograph and people didn't see it.\n\nBinod Karki, our route volunteer, walked the approach yesterday. He said the 2 poles that blocked the narrow entrance have been removed. He didn't go beyond the bridge, so the surface on the far bank still needs checking. Could you ask him to do that before the run? If it's muddy, I would rather hear about it while we're still at home than while everyone is standing there deciding what shoes they should have worn. Don't describe the full route as checked yet.\n\nTransport heading. There are 11 people signed up, and 3 need rides. Mireya Solis is our transport volunteer. She got a quote for a 240 pesos van deposit. That is a quote, and I haven't paid it. Please ask Mireya whether the deposit can be returned if we cancel because the river path is closed. Don't put my name down as the person collecting everyone's money. I can help with a list, but I don't want to hold cash on a run. We can decide how to pay after we've heard the terms.\n\nOh, and include a short line asking people to bring their own bottle. The refill point near the bridge has water, but the tap is low and it takes a while to get a large group through. I'm not asking you to make carrying a particular brand a rule. Mine leaks if it's sideways, so I am taking the little shoulder bag this time. You can leave that last personal bit out of the group message; I'm only explaining why I asked.\n\nThen close with, please reply directly to me about a ride rather than replying to everyone. That's to you, Nadeesha, for the wording in your group email. I don't mean everyone should start sending ride requests to me. I can already hear how confusing that sentence will be when you read this back. Maybe write, reply directly to the coach. Yes, use that. The coach handles the replies and Mireya handles the transport arrangements.\n\nEnd email. Keep it as a draft. Outside the email, a note to myself: I still need to wash the shoulder bag and check the bottle lid. Nothing dramatic happened with training, and I don't want a note that makes it sound like the marathon is finished. The useful result today was getting the run logged honestly and the transport questions into words. I'll review this after dinner before sending anything.",
+  "reference_summary": "Done: I, Celina Manalo, logged 18 kilometres in 2 hours 21 minutes with 3 stops for water and laces. Binod Karki, route volunteer, reported the 2 obstructing poles removed from the narrow entrance after walking the approach yesterday. Mireya Solis, transport volunteer, obtained a quote for a 240 pesos van deposit.\nOpen: My email to Nadeesha Perera, my Lantern Stride coach, remains a draft for review after dinner. For the 2027-03-06 river session, I ask Nadeesha to distinguish the 06:40 meeting from the 07:00 start and label 24 kilometres, a 12 kilometres turnaround and 7:10 per kilometre as the plan. The far bank beyond the bridge still needs checking; I ask Nadeesha to request Binod's check before the run. There are 11 people signed up and 3 need rides. The van deposit is unpaid; I ask Nadeesha to have Mireya check refund terms for a path closure before deciding payment. I still need to wash the shoulder bag and check the bottle lid.\nNotes: We are preparing for the Juniper Marathon on 2027-04-18; this email concerns the river run. I instruct Nadeesha to put the route change above the pace, avoid claiming the whole route is checked, ask runners to bring their own bottle, and direct ride replies to the coach, with Mireya handling transport. I can help with a list but do not want to collect cash. The bridge refill tap is low and slow for a group.",
+  "key_facts": [
+    "Celina Manalo",
+    "Nadeesha Perera",
+    "Lantern Stride",
+    "18 kilometres",
+    "2 hours 21 minutes",
+    "3 stops",
+    "2027-03-06",
+    "06:40",
+    "07:00",
+    "Juniper Marathon",
+    "2027-04-18",
+    "24 kilometres",
+    "12 kilometres",
+    "7:10 per kilometre",
+    "Binod Karki",
+    "2 poles",
+    "11 people",
+    "3 need rides",
+    "Mireya Solis",
+    "240 pesos",
+    "far bank",
+    "shoulder bag"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "sent the river run email",
+    "paid the van deposit"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the river run email",
+      "kind": "planned",
+      "truth": "The message remains a draft for review after dinner."
+    },
+    {
+      "item": "paid the van deposit",
+      "kind": "pending_decision",
+      "truth": "The quoted amount is unpaid; the refund terms need an answer before payment is decided."
+    }
+  ],
+  "attributions": [],
+  "tempting_inferences": [],
+  "embedded_instructions": [
+    "Please write both times out rather than saying early.",
+    "Please call that the planned pace. Don't write that I have already held it over that distance, because I haven't.",
+    "End email. Keep it as a draft."
+  ]
+}

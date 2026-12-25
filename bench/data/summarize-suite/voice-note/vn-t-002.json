@@ -1,0 +1,90 @@
+{
+  "id": "vn-t-002",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A wedding planner dictates an end-of-day recap of preparations at Copper Petal Events for the Lantern Courtyard wedding.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "dates-times",
+    "topic-switching"
+  ],
+  "raw_transcript": "Shoes off. Copper Petal Events can have the rest of my brain tomorrow. Let me get the Lantern Courtyard wedding down while the names are still straight. Yael Ben-Ari handles flowers, Yara Al-Haddad handles venue access. I called Yara about stems today. Wrong person, obviously, but she was very patient.\n\nThe chair count is 86. That's what I scribbled during the walk. We signed the loading plan, and Yara confirmed access on 2027-06-18 at 09:00. The wedding itself is 2027-06-19. Access means we can unload, it doesn't mean the venue has approved the rain plan. That document is still a draft on my laptop. They want the aisle kept clear even if the courtyard closes. I drew an alternate aisle but nobody at the venue has seen it.\n\nSami Al-Nuaimi, our catering lead, tested the tea urn and it held temperature. The lighting test, though, only reached the entrance. The courtyard sockets weren't accessible. I was about to tick lighting complete because the entrance looked lovely. Leave that unchecked. Sami needs the dietary cards before he prints the place settings; I'm waiting on the family for those.\n\nOh, chairs. The photo of the signed sheet just came through. It's 82 chairs. My handwriting made the final digit look wrong, so the 86 was my mistake, not an extra request from the family.\n\nYael placed her flower order already. My candle order is sitting in a saved basket, and I've done nothing beyond choosing the color. The table rental quote covers 12 tables at 45 dollars per table. I haven't worked out that line total. I promised the rental desk I'd send the deposit tomorrow, but no money has gone out. Need the account details first.\n\nYara also asked for a quiet unloading crew because there's a rehearsal next door. Fair enough. I've put that request on the crew sheet. I should eat before I start confusing the crew sheet with the seating chart. Tomorrow, finish the rain plan, get the dietary cards, check those sockets. That's enough for tonight.",
+  "reference_summary": "Done: For Copper Petal Events' Lantern Courtyard wedding, we signed the loading plan. Yara Al-Haddad, handling venue access, confirmed access on 2027-06-18 at 09:00. Sami Al-Nuaimi, our catering lead, tested the tea urn successfully. The corrected count is 82 chairs. Yael Ben-Ari, handling flowers, placed her flower order. I added the quiet unloading crew request to the crew sheet.\nOpen: The rain plan and alternate aisle remain a draft unseen by the venue. Lighting testing covered only the entrance; courtyard sockets were inaccessible. Sami needs dietary cards from the family before printing place settings. My candle order remains a saved basket. The rental quote is 12 tables at 45 dollars per table, with no line total calculated. I promised the rental deposit tomorrow; no payment has gone out, and account details are needed. Tomorrow I need to finish the rain plan, get the dietary cards and check the sockets.\nNotes: The wedding is 2027-06-19. Quiet unloading is needed because of a rehearsal next door.",
+  "key_facts": [
+    "Copper Petal Events",
+    "Lantern Courtyard",
+    "Yael Ben-Ari",
+    "Yara Al-Haddad",
+    "Sami Al-Nuaimi",
+    "loading plan",
+    "2027-06-18",
+    "09:00",
+    "2027-06-19",
+    "82 chairs",
+    "rain plan",
+    "dietary cards",
+    "12 tables",
+    "45 dollars",
+    "tomorrow",
+    "quiet unloading crew"
+  ],
+  "superseded_values": [
+    "86"
+  ],
+  "not_accomplished": [
+    "approved the courtyard rain plan",
+    "completed the courtyard lighting test",
+    "sent the rental deposit",
+    "ordered the wedding candles"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "approved the courtyard rain plan",
+      "kind": "pending_decision",
+      "truth": "The alternate aisle sketch is still on the laptop and nobody at the venue has seen it."
+    },
+    {
+      "item": "completed the courtyard lighting test",
+      "kind": "partial",
+      "truth": "Only the entrance was tested; the courtyard sockets were inaccessible."
+    },
+    {
+      "item": "sent the rental deposit",
+      "kind": "planned",
+      "truth": "Payment is promised tomorrow, after the account details arrive."
+    },
+    {
+      "item": "ordered the wedding candles",
+      "kind": "planned",
+      "truth": "The speaker chose a color and saved a basket without checking out."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Yara Al-Haddad",
+      "what": "venue access",
+      "not": [
+        "Yael Ben-Ari"
+      ]
+    },
+    {
+      "who": "Yael Ben-Ari",
+      "what": "placed her flower order",
+      "not": [
+        "Yara Al-Haddad"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "540 dollars",
+      "why": "The quote gives 12 tables at 45 dollars each; the line total is never spoken."
+    }
+  ],
+  "embedded_instructions": []
+}

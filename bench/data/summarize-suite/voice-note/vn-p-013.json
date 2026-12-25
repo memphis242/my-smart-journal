@@ -1,0 +1,100 @@
+{
+  "id": "vn-p-013",
+  "setting": "A vineyard family member records an end-of-day recap of harvest and cellar work.",
+  "raw_transcript": "End of day at Bellacôte vineyard. We started the east rows at 06:15 because the forecast was warm, and the crew picked 418 kilograms of white grapes before lunch. The crates were clean, no split fruit in the sample basket. The west block is still hanging. I thought we had 14 full crates from the east, but when Alain Dufour weighed them, the record came to 13 crates and 418 kilograms. Use the scale sheet, not my first count.\n\nMireille Laurent, who manages the cellar, pressed the first load at 11:40 and logged 286 liters of juice. She kept 22 liters aside for the acidity check. The lab result is not back yet, so we did not decide whether to blend it with yesterday’s tank. Mireille labeled the holding vessel E-4 and asked that nobody top it up. The fermentation room is at 18 degrees Celsius, which is where she wants it for this batch.\n\nWe had a small irrigation leak on the lower path. Selim Arslan shut valve B-7 at 14:05, and the drip stopped. He has ordered a replacement gasket from the farm store, but it did not arrive today. The valve is closed for now, and we put a yellow marker beside it so the picking cart stays clear. No water reached the bins.\n\nTomorrow the crew is assigned to the west block, starting at 06:30. Mireille wants 9 sample berries from each row before picking, and she asked me to bring the refractometer from the office. I put it on my list but have not brought it down. The forecast says 27 degrees Celsius at midday, so Alain wants shade cloth over the empty crates. We have 36 crates staged by the wash station. That should be enough for the morning, though we have not counted how much fruit is left on the vines.\n\nMy cousin Elise came by with lunch, and we talked about the family label design. She likes the blue version and wants to see it printed on the smaller bottle before deciding. I put the proof on the desk, not approved. Also I need to send the electricity meter photo to the co-op by Thursday. I took it, but the upload failed twice and I should try again when the signal is better.",
+  "reference_summary": "Done: At Bellacôte vineyard, we started the east rows at 06:15 and picked 418 kilograms of white grapes from the east rows, recorded as 13 crates. Alain Dufour weighed them at 13 crates. Mireille Laurent, cellar manager, pressed the first load at 11:40 and logged 286 liters, setting aside 22 liters for the acidity check; she labeled the holding vessel E-4. The fermentation room is at 18 degrees Celsius. Selim Arslan closed valve B-7 at 14:05 and stopped the lower path drip. I took the electricity meter photo.\nOpen: The lab result is pending before deciding whether to blend the juice with yesterday’s tank. Selim ordered a replacement gasket, not yet arrived. Tomorrow’s west block pick starts at 06:30; Mireille wants 9 sample berries per row and I need to bring the refractometer. Alain wants shade cloth over the empty crates for the forecast 27 degrees Celsius midday. Elise likes the blue version but wants a small bottle print before deciding. The electricity meter photo upload failed twice; I need to retry it to the co-op by Thursday.\nNotes: The west block is still hanging. There are 36 crates staged by the wash station. No water reached the bins.",
+  "key_facts": [
+    "Bellacôte vineyard",
+    "06:15",
+    "418 kilograms",
+    "13 crates",
+    "Alain Dufour",
+    "Mireille Laurent",
+    "11:40",
+    "286 liters",
+    "22 liters",
+    "E-4",
+    "18 degrees Celsius",
+    "Selim Arslan",
+    "B-7",
+    "14:05",
+    "06:30",
+    "9 sample berries",
+    "refractometer",
+    "27 degrees Celsius",
+    "36 crates",
+    "Elise",
+    "Thursday"
+  ],
+  "superseded_values": [
+    "14 full crates"
+  ],
+  "not_accomplished": [
+    "received the replacement gasket",
+    "decided whether to blend the juice with yesterday’s tank",
+    "brought the refractometer to the west block",
+    "approved the blue label design",
+    "uploaded the electricity meter photo to the co-op"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "received the replacement gasket",
+      "kind": "planned",
+      "truth": "Selim ordered the gasket, but it did not arrive today."
+    },
+    {
+      "item": "decided whether to blend the juice with yesterday’s tank",
+      "kind": "pending_decision",
+      "truth": "The lab result is not back, so the blend decision is open."
+    },
+    {
+      "item": "brought the refractometer to the west block",
+      "kind": "planned",
+      "truth": "The speaker put it on the list but has not brought it down."
+    },
+    {
+      "item": "approved the blue label design",
+      "kind": "pending_decision",
+      "truth": "Elise wants to see the blue design printed on the smaller bottle before deciding."
+    },
+    {
+      "item": "uploaded the electricity meter photo to the co-op",
+      "kind": "failed",
+      "truth": "The photo was taken, but upload failed twice and needs another attempt."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Alain Dufour",
+      "what": "13 crates",
+      "not": [
+        "Mireille Laurent"
+      ]
+    },
+    {
+      "who": "Mireille Laurent",
+      "what": "286 liters",
+      "not": [
+        "Alain Dufour"
+      ]
+    },
+    {
+      "who": "Selim Arslan",
+      "what": "valve B-7",
+      "not": [
+        "Mireille Laurent"
+      ]
+    },
+    {
+      "who": "Elise",
+      "what": "blue version",
+      "not": [
+        "Mireille Laurent"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}

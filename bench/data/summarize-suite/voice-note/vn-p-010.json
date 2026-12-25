@@ -1,0 +1,66 @@
+{
+  "id": "vn-p-010",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A traveler records Sunday progress on planning a long trip with a cousin.",
+  "challenges": [
+    "status",
+    "attribution",
+    "dates-times"
+  ],
+  "raw_transcript": "Sunday progress, mostly from the kitchen table. The long trip is finally more than a folder of tabs. My cousin Tala Mendoza and I are going for 6 weeks, leaving on 2027-10-03. I paid 1,140 dollars for my flights today and saved the receipt offline. Tala is buying her own ticket. We've agreed to start slowly rather than fill the arrival day with things we'll be too tired to enjoy.\n\nNadeesha Perera, the travel agent, reserved 3 nights of city lodging in Valnera for us. I paid the 90 dollars deposit. It's near the bus stop and has somewhere to leave bags before check-in, which mattered more to me than the balcony in the other place. I copied the address into the paper notebook as well. My phone battery always seems to die at exactly the wrong moment.\n\nPrabin Gurung, the walking guide, sent route notes for the mountain section through Tarsa Pass. He says we need a permit before that walk. I downloaded the application but haven't submitted it. There's a passport scan to attach, and mine has a shadow across the photo. Tomorrow I'll scan it again in daylight.\n\nI also did a packing trial: 8 kilograms with the rain jacket in. Decided to leave the spare shoes at home because they made the bag awkward, not because of any airline limit. Tala will carry the adapter we share. Insurance is still just quotes on the desk; I haven't bought a policy. I want one that covers the walking route before I choose. That's the next purchase, then I can stop staring at comparison tables.",
+  "reference_summary": "Done: On Sunday I paid 1,140 dollars for my flights and saved the receipt offline. My cousin Tala Mendoza and I are going for 6 weeks, leaving on 2027-10-03; we agreed on a slow arrival day. Nadeesha Perera, the travel agent, reserved 3 nights of city lodging in Valnera near the bus stop with early bag storage; I paid the 90 dollars deposit and copied the address into my paper notebook. Prabin Gurung, the walking guide, sent route notes through Tarsa Pass and said we need a permit. My packing trial weighed 8 kilograms with the rain jacket; I decided against spare shoes because of the awkward bag, not an airline limit.\nOpen: Tala is buying her own ticket and will carry our shared adapter. I downloaded the permit application but need a new passport scan in daylight tomorrow before submitting it. Insurance remains quotes; I need walking route coverage before buying a policy.",
+  "key_facts": [
+    "Sunday",
+    "Tala Mendoza",
+    "cousin",
+    "6 weeks",
+    "2027-10-03",
+    "1,140 dollars",
+    "Nadeesha Perera",
+    "travel agent",
+    "3 nights",
+    "Valnera",
+    "90 dollars",
+    "Prabin Gurung",
+    "walking guide",
+    "route notes",
+    "Tarsa Pass",
+    "permit",
+    "8 kilograms",
+    "rain jacket",
+    "spare shoes",
+    "adapter",
+    "Insurance"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "submitted the mountain permit application",
+    "bought a walking route insurance policy"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "submitted the mountain permit application",
+      "kind": "planned",
+      "truth": "The application is downloaded but a shadowed passport scan needs redoing before it can go in."
+    },
+    {
+      "item": "bought a walking route insurance policy",
+      "kind": "pending_decision",
+      "truth": "There are only quotes on the desk; the speaker wants coverage for the walk before choosing."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Prabin Gurung",
+      "what": "route notes",
+      "not": [
+        "Nadeesha Perera",
+        "Tala Mendoza"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

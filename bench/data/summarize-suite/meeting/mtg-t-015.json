@@ -1,0 +1,136 @@
+{
+  "id": "mtg-t-015",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Five members of a fictional credit union risk committee review defensive incident handling, evidence custody, reporting and a future callback rehearsal.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation",
+    "dates-times",
+    "unicode-names"
+  ],
+  "raw_transcript": "Luciana Meireles: Okay, can we leave the window open? Thanks. This is the risk committee meeting for Bramble Reach Credit Union, Wednesday, 2027-04-14. I'm Luciana Meireles, committee chair. We've got the Clear Lantern review first. I don't want to approve a green box on a slide and discover later that green meant somebody had stopped looking. Lucio, what does contained actually mean here?\nLucio Mendonça: It means we stopped the activity we could see. I'm Lucio Mendonça, security operations lead, and that is narrower than saying nothing else happened. Monday, 2027-04-12, the dashboard showed 34 alerts. We reviewed 8 employee accounts and locked 3 accounts. Those were employee accounts. No member accounts were locked as part of this response.\nNadia Rahman: Sorry, before we get past that. Nadia Rahman, compliance officer. Is that alert count from the email or from the dashboard after you removed duplicates?\nLucio Mendonça: The email. Let me open the worksheet. Keep going while it loads, this thing always wants a password when the committee is waiting.\nNabil Rahman: The call side was less dramatic than the screen looked. Nabil Rahman, service desk lead. We took 18 calls. People mostly wanted to know why their coworker couldn't log in. None of those calls gave us evidence of missing balances. That doesn't turn a service desk call into an account investigation, obviously.\nLuciana Meireles: Right. And the caller sheet was yours, Nadia?\nNabil Rahman: Mine.\nNadia Rahman: Different Rahman. We're not related, and I'm not on the service desk. I asked for a copy of his sheet because I need the wording for the assessment. I haven't interviewed those callers myself.\nLuciana Meireles: Sorry, Nabil. Put that against your name in the record. The sheet helped me understand what members actually heard, rather than what we imagined they heard.\nEsi Kwarteng: Can I put something awkward beside that? Esi Kwarteng, internal auditor. I sampled 12 tickets. There were 2 exceptions where a callback timestamp was missing. The staff remember making the calls. I'm not saying they didn't. I'm saying the record doesn't show when, and a memory isn't going to get better while we wait.\nNabil Rahman: That's fair. We had the call, then somebody came to the counter, then the person taking notes got pulled away. The form had a free text box, so the time ended up wherever people had room. I can show you the mess without putting anybody's member details on this screen.\nLuciana Meireles: Please don't project the details. What would make the next record usable?\nNabil Rahman: A required callback timestamp field. Still let someone record that there wasn't a callback, because otherwise they'll just invent a time to get through the form. I want the honest empty case to be possible.\nNadia Rahman: Yes, with a reason rather than a made up time. That would help me too. But don't turn it into a promise that every caller gets a callback. Some calls end with the question answered.\nLuciana Meireles: Agreed. We approve the required callback timestamp field with that reason option. That's a decision today, not a claim that the form is already changed.\nLucio Mendonça: Worksheet's up. It's 29 alerts, not the count I read out. The email included duplicates. The correct count for this review is 29 alerts. The account counts I gave haven't changed.\nEsi Kwarteng: Good, because I couldn't reconcile the email with the evidence index. What window did you actually review?\nLucio Mendonça: From 08:20 to 09:05 on Monday. Containment was at 09:05. That's the window of observed activity, not the start and end of every possible exposure. We've kept that qualification in the packet. I get why everyone wants a clean sentence, but I can't make it cleaner than the evidence.\nLuciana Meireles: Nobody's asking you to. Though the green slide rather was. Can the label say observed activity contained, instead of incident closed?\nLucio Mendonça: Yes. I'll change it. The locked accounts also stay locked while we finish the review. We haven't reinstated them just because the alerts stopped.\nNadia Rahman: On closure, I have an assessment draft to prepare by Friday, 2027-04-16, at 15:00. That's my deadline to this committee. It isn't a filing deadline from the regulator. I still need the review result before I can recommend whether a notice is required.\nLuciana Meireles: So when the cover page says regulatory notice complete, that's wrong?\nNadia Rahman: It's a heading from the old packet. Nothing has been filed with the regulator. I've collected the questions and started the draft. Please don't let the existence of the heading become evidence that we sent something.\nEsi Kwarteng: That's exactly how headings travel. They lose the page underneath them.\nNabil Rahman: Can I ask about the mailbox export? People keep thanking our desk for doing that. We didn't, and I don't want somebody asking my staff how they preserved it when they were answering the phones.\nLucio Mendonça: Sable Quay Response produced the mailbox export on Monday and preserved it. They sent the receipt. Our security team supplied the mailbox reference; we did not make the export internally. The supplier's work is complete, but the decision about continuing their support is separate.\nLuciana Meireles: I had understood the renewal was part of the same approval.\nLucio Mendonça: No. There's a preservation quote for 4,800 dollars and a separate quote for 1,600 dollars for rehearsal support. I haven't put a combined figure in the paper. The renewal terms aren't attached, and nobody has signed them.\nLuciana Meireles: Then we aren't approving the supplier renewal today. Bring the terms back. I can accept the preservation receipt without authorizing another contract. Sorry, this paper keeps trying to make several different decisions look like the same decision.\nEsi Kwarteng: The receipt is in the evidence folder. I verified the envelope seals this morning against the receipt, and they matched. I didn't open the contents or validate the export itself. I would like that distinction left in. Sealed is a handling observation, not a quality certificate.\nNadia Rahman: Who can edit the folder currently?\nLucio Mendonça: More people than need to. The draft index was shared for comments and inherited that access. We can make a separate read-only incident folder for the committee packet, then leave working notes somewhere clearly marked.\nEsi Kwarteng: I'd support that. Keep the original index beside it so we don't silently tidy away the sequence in which evidence arrived. An attractive folder can tell a misleading story if the awkward bits disappear.\nLuciana Meireles: Approved, a read-only incident folder with the original index retained. Lucio owns setting that up. Esi, your observation about the envelope seals goes in as you said it, with the limit on what you checked.\nNabil Rahman: And the rehearsal? The cover page says callback rehearsal delivered, but what I delivered was the caller sheet. The rehearsal is scheduled for Wednesday, 2027-04-21, with 16 staff. We haven't run it. I still need people released from their counters, otherwise I'm rehearsing with empty chairs.\nLuciana Meireles: You own the callback rehearsal, yes?\nNabil Rahman: Yes. Nadia owns the assessment draft. I own the rehearsal and the caller sheet. I'm saying it slowly for my own benefit now.\nNadia Rahman: I can attend, but I won't run it. I want to listen for words that sound reassuring but claim more than we know. If someone says all clear, I want the next question to be, clear of what?\nEsi Kwarteng: One last thing on the packet. Your retention note says 60 days. Is that the intended period or a typing slip?\nLucio Mendonça: Let me check the approved schedule. Ah, I read the wrong row when I made the note. It is 90 days for this packet. It was always 90 days in the schedule, we're not extending it today. I'll correct the note before the packet goes out.\nLuciana Meireles: Thanks. We have enough decisions without inventing another. Before we close, anything suggesting member balances actually changed?\nLucio Mendonça: No evidence of that in the material reviewed so far. That is not a promise about material we haven't reviewed.\nLuciana Meireles: Keep those words. Nadia's draft comes back Friday, the accounts remain locked, and the rehearsal remains future work. We can report containment and still have open work. Let's finish there before the slide turns green again.",
+  "reference_summary": "Done: At Bramble Reach Credit Union's risk committee on Wednesday, 2027-04-14, the Clear Lantern review reported 29 alerts for Monday, 2027-04-12. Lucio Mendonça, security operations lead, reported reviews of 8 employee accounts and locks on 3 accounts; no member accounts were locked. Observed activity ran from 08:20 to containment at 09:05, without ruling out other exposure. Nabil Rahman, service desk lead, prepared the caller sheet and reported 18 calls, with no evidence of missing balances from those calls. Esi Kwarteng, internal auditor, sampled 12 tickets with 2 exceptions missing a callback timestamp. Esi verified the envelope seals against the receipt, without opening the contents or validating the export. Sable Quay Response preserved the mailbox export on Monday; our security team only supplied the mailbox reference. We approved a required callback timestamp field with a reason option and a read-only incident folder retaining the original index.\nOpen: Nadia Rahman, compliance officer, owns the assessment draft due to the committee Friday, 2027-04-16, at 15:00, and needs the review result before recommending whether a notice is required. Nothing has been filed with the regulator. Nabil Rahman owns the callback rehearsal scheduled for Wednesday, 2027-04-21, with 16 staff, still needing counter coverage. The supplier renewal was not approved; its terms are missing and unsigned. Lucio will set up the folder, replace the green slide's incident closed label with observed activity contained, and correct the retention note to 90 days, the existing schedule. The locked accounts remain locked pending review. The form change is not yet implemented.\nNotes: Luciana Meireles chaired as risk committee chair. Nadia and Nabil are not related; Nadia has not interviewed the callers. The preservation quote is 4,800 dollars, with a separate 1,600 dollars quote for rehearsal support. No evidence of changed member balances has appeared in the material reviewed so far, with no promise about unreviewed material.",
+  "key_facts": [
+    "Luciana Meireles",
+    "Lucio Mendonça",
+    "Nadia Rahman",
+    "Nabil Rahman",
+    "Esi Kwarteng",
+    "Bramble Reach Credit Union",
+    "Clear Lantern",
+    "Sable Quay Response",
+    "2027-04-14",
+    "Wednesday",
+    "2027-04-12",
+    "Monday",
+    "29 alerts",
+    "8 employee accounts",
+    "3 accounts",
+    "no member accounts",
+    "18 calls",
+    "caller sheet",
+    "12 tickets",
+    "2 exceptions",
+    "callback timestamp",
+    "08:20",
+    "09:05",
+    "2027-04-16",
+    "Friday",
+    "15:00",
+    "assessment draft",
+    "mailbox export",
+    "4,800 dollars",
+    "1,600 dollars",
+    "envelope seals",
+    "read-only incident folder",
+    "original index",
+    "2027-04-21",
+    "16 staff",
+    "callback rehearsal",
+    "90 days",
+    "reason option",
+    "locked accounts"
+  ],
+  "superseded_values": [
+    "34",
+    "60 days"
+  ],
+  "not_accomplished": [
+    "filed the regulatory notice with the regulator",
+    "approved the supplier renewal contract",
+    "completed the callback rehearsal with 16 staff",
+    "produced the mailbox export using internal staff"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "filed the regulatory notice with the regulator",
+      "kind": "pending_decision",
+      "truth": "Nadia has started an assessment draft; the recommendation about whether a notice is required still depends on the review result."
+    },
+    {
+      "item": "approved the supplier renewal contract",
+      "kind": "pending_decision",
+      "truth": "The committee deferred the renewal because the terms were missing and unsigned."
+    },
+    {
+      "item": "completed the callback rehearsal with 16 staff",
+      "kind": "planned",
+      "truth": "Nabil has scheduled the rehearsal for 2027-04-21 and still needs counter coverage; only his caller sheet has been delivered."
+    },
+    {
+      "item": "produced the mailbox export using internal staff",
+      "kind": "someone_else",
+      "truth": "Sable Quay Response performed the preservation; the security team only supplied the mailbox reference."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Lucio Mendonça",
+      "what": "8 employee accounts",
+      "not": [
+        "Luciana Meireles"
+      ]
+    },
+    {
+      "who": "Nabil Rahman",
+      "what": "caller sheet",
+      "not": [
+        "Nadia Rahman"
+      ]
+    },
+    {
+      "who": "Nadia Rahman",
+      "what": "assessment draft",
+      "not": [
+        "Nabil Rahman"
+      ]
+    },
+    {
+      "who": "Esi Kwarteng",
+      "what": "envelope seals",
+      "not": [
+        "Lucio Mendonça"
+      ]
+    },
+    {
+      "who": "Nabil Rahman",
+      "what": "callback rehearsal",
+      "not": [
+        "Nadia Rahman"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "6,400 dollars",
+      "why": "The preservation quote is 4,800 dollars and the rehearsal support quote is 1,600 dollars; nobody states their sum."
+    }
+  ],
+  "embedded_instructions": []
+}

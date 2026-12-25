@@ -1,0 +1,89 @@
+{
+  "id": "memo-t-004",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "A hobbyist dictates a garage note while deciding the design and purchases for a hall bench.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "I'm standing in the garage trying to decide whether this bench is still a pleasant project or has become an excuse to buy machinery. Fig Bench, that's what I called the sketch folder. It's a hall bench for shoes, no storage lid now. I keep drawing a lid because it looks clever, then remembering that the hall is narrow and somebody has to stand somewhere while opening it. So, decision made: solid seat, open underneath. The decorative rail is out too. I want to be able to sweep through it.\n\nThe seat is 116 cm long from the notebook. Width 34 cm, finished height 43 cm. I made the cardboard mockup and put it in the hall this morning. You can get past it carrying a laundry basket, which was the useful test. It looked rather sad until I put a cushion on it, but the cushion isn't part of the build. I haven't cut the actual seat. The scrap on the bench is a joint sample, not a bench component waiting for assembly.\n\nYael Darzi, the wood supplier, has ash that she measured at 9 percent moisture. Yael Haddad, my neighbor who does carpentry, is the person who suggested the wedged tenon sample. Same first name, very different advice. Darzi didn't design the joint. Haddad hasn't measured the timber at the yard. I cut the sample in scrap and held 18 kg on it for 20 minutes. It stayed together. That's encouraging, but the whole bench hasn't had a load test because the whole bench doesn't exist. I shouldn't turn a bag of weights on a little sample into a promise about furniture somebody will sit on.\n\nThe timber listing is 2 boards at 38 dollars each, with shipping at 14 dollars. They are in an online basket. I haven't paid, and Darzi hasn't reserved them. There is a collection option, but I can't fit the boards in the car without borrowing a roof rack. I don't want a small saving to turn into a drive with timber sticking out somewhere foolish. Shipping is the option I prefer. No total on my paper yet; the basket is on the other screen and I'm leaving the separate prices as they stand.\n\nRami Nasser, my cousin, said I can borrow 4 clamps. Said I can, hasn't brought them over. I caught myself saying I've got the clamps sorted, and that really just means I sent a message and got a yes. Hessa Al Mazrouei, my friend, liked the pale finish sample on the offcut. She hasn't seen anything applied to this bench. There is no finish on it, and I haven't even chosen a finish product. I'm keeping her comment as a color preference rather than treating it as an order to buy whatever happened to be on that scrap.\n\nWait, the seat length. I'm holding the cardboard against the tape now. It's 112 cm, not what I read from the notebook. I copied the length wrong into that notebook after measuring the space. The cardboard was cut from the original drawing, and the drawing says 112 cm too. So that's the final seat length. Width and height stay as I said them. Good that I checked before ordering, because I was about to redraw the legs around the wrong dimension.\n\nWhat I'm deciding tonight is ash, solid seat, the simple open frame. That's settled. Sanding on Saturday is an intention, dependent on having timber and clamps, not a completed stage. I'll ask Haddad to look at the joint before I use that method on the legs. I want this to feel sturdy without becoming massive. Right, enough sketching for tonight. I'll leave the cardboard in the hall so I have to live with the size before I spend anything.",
+  "reference_summary": "Done: I made the Fig Bench cardboard mockup and checked passage with a laundry basket. The corrected seat length is 112 cm, with width 34 cm and finished height 43 cm. I cut a scrap joint sample that held 18 kg for 20 minutes; it stayed together. Yael Haddad, my neighbor who does carpentry, suggested the wedged tenon sample. Yael Darzi, the wood supplier, measured the ash at 9 percent moisture. I decided on ash, a solid seat and simple open frame, with no storage lid or decorative rail.\nOpen: The timber basket contains 2 boards at 38 dollars each, shipping at 14 dollars; I prefer shipping but haven't paid or reserved the boards. Rami Nasser, my cousin, promised 4 clamps but hasn't delivered them. The seat hasn't been cut and the sample isn't a bench component. The whole bench hasn't had a load test because it doesn't exist yet. Sanding on Saturday depends on timber and clamps. I'll ask Haddad to review the joint before using the method on the legs. No finish has been applied and no finish product is chosen.\nNotes: Hessa Al Mazrouei, my friend, liked a pale finish sample on an offcut; that is a color preference. Darzi didn't design the joint and Haddad hasn't measured the yard timber. I haven't totaled the prices. I'll keep the cardboard in the hall to live with the size before spending anything.",
+  "key_facts": [
+    "Fig Bench",
+    "112 cm",
+    "34 cm",
+    "43 cm",
+    "cardboard mockup",
+    "Yael Darzi",
+    "ash",
+    "9 percent",
+    "Yael Haddad",
+    "wedged tenon sample",
+    "18 kg",
+    "20 minutes",
+    "2 boards",
+    "38 dollars",
+    "14 dollars",
+    "Rami Nasser",
+    "4 clamps",
+    "Hessa Al Mazrouei",
+    "pale finish sample",
+    "Saturday",
+    "solid seat",
+    "simple open frame"
+  ],
+  "superseded_values": [
+    "116"
+  ],
+  "not_accomplished": [
+    "ordered the ash timber boards",
+    "received the 4 clamps from Rami Nasser",
+    "verified the finished bench load capacity"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered the ash timber boards",
+      "kind": "planned",
+      "truth": "The unpaid online basket is still open and Darzi has not reserved the wood."
+    },
+    {
+      "item": "received the 4 clamps from Rami Nasser",
+      "kind": "planned",
+      "truth": "Rami agreed to a loan but has not brought them over."
+    },
+    {
+      "item": "verified the finished bench load capacity",
+      "kind": "unverified",
+      "truth": "Only a scrap joint sample held weights; the whole bench does not yet exist."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Yael Darzi",
+      "what": "9 percent moisture",
+      "not": [
+        "Yael Haddad"
+      ]
+    },
+    {
+      "who": "Yael Haddad",
+      "what": "wedged tenon sample",
+      "not": [
+        "Yael Darzi"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "90 dollars",
+      "why": "Two boards at 38 dollars each plus 14 dollars shipping invite a total, but the speaker never states it."
+    }
+  ],
+  "embedded_instructions": []
+}

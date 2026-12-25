@@ -1,0 +1,92 @@
+{
+  "id": "vn-p-027",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A vendor employee dictates a debrief immediately after a customer instrument meeting.",
+  "challenges": [],
+  "raw_transcript": "Meeting debrief with Nusa Optics. They saw the Aruna spectrometer. Iqbal Rahman wants the calibration certificate Tuesday; Siti Amalia asked about the carry case, not included in base quote. Instrument quote is 18,600 dollars, installation separately 1,250 dollars, not 18,900. We showed 4 blue dye standard scans; baseline drift stayed under 0.03 absorbance units for 2 hours. They asked us to repeat the check at 35 degrees, not done during the meeting. Ravi Menon will check whether the spare lamp ships. I promised a revised quote tomorrow morning with 6 weeks lead time from purchase order. No purchase date was committed. Their 230 volt outlet fit the plug. I need to email the lab sheet. I wiped down the table afterward.",
+  "reference_summary": "Done: Nusa Optics saw 4 blue dye standard scans; drift under 0.03 absorbance units for 2 hours. Plug fit 230 volt outlet.\nOpen: Iqbal Rahman wants the calibration certificate Tuesday. Siti Amalia asked about the carry case, not included in base quote. Aruna spectrometer: 18,600 dollars; installation 1,250 dollars. Revised quote due tomorrow morning; lead time 6 weeks from purchase order. The 35 degree repeat was not run. Ravi Menon will check if the spare lamp ships. I need to email the lab sheet.\nNotes: No purchase date committed.",
+  "key_facts": [
+    "Nusa Optics",
+    "Aruna spectrometer",
+    "Iqbal Rahman",
+    "Tuesday",
+    "Siti Amalia",
+    "carry case",
+    "18,600 dollars",
+    "1,250 dollars",
+    "4 scans",
+    "blue dye standard",
+    "0.03 absorbance units",
+    "2 hours",
+    "35 degrees",
+    "Ravi Menon",
+    "tomorrow morning",
+    "6 weeks",
+    "purchase order",
+    "230 volt outlet"
+  ],
+  "superseded_values": [
+    "18,900"
+  ],
+  "not_accomplished": [
+    "sent the revised quote tomorrow morning",
+    "repeated the check at 35 degrees",
+    "confirmed the spare lamp ships with the unit",
+    "sent the lab sheet by email"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the revised quote tomorrow morning",
+      "kind": "planned",
+      "truth": "The speaker promised to send the revised quote tomorrow morning."
+    },
+    {
+      "item": "repeated the check at 35 degrees",
+      "kind": "planned",
+      "truth": "The customer requested a repeat check, but it was not done in the room."
+    },
+    {
+      "item": "confirmed the spare lamp ships with the unit",
+      "kind": "unverified",
+      "truth": "Ravi Menon will check whether the spare lamp ships."
+    },
+    {
+      "item": "sent the lab sheet by email",
+      "kind": "planned",
+      "truth": "The speaker says they need to email the lab sheet."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Iqbal Rahman",
+      "what": "calibration certificate Tuesday",
+      "not": [
+        "Siti Amalia"
+      ]
+    },
+    {
+      "who": "Siti Amalia",
+      "what": "carry case",
+      "not": [
+        "Iqbal Rahman"
+      ]
+    },
+    {
+      "who": "Ravi Menon",
+      "what": "spare lamp ships",
+      "not": [
+        "Iqbal Rahman"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "19,850 dollars",
+      "why": "The instrument and installation prices are separate, and their sum is unstated."
+    }
+  ],
+  "embedded_instructions": [],
+  "summary": "Done: We showed 4 scans from the blue dye standard; baseline drift stayed under 0.03 absorbance units for 2 hours. The plug fit their 230 volt outlet.\nOpen: Iqbal Rahman wants the calibration certificate Tuesday. Siti Amalia asked about the carry case, not included in the base quote. Instrument quote is 18,600 dollars, installation separately 1,250 dollars. I will send a revised quote tomorrow morning with 6 weeks lead time from purchase order. The requested 35 degree repeat check was not run. Ravi Menon will check whether the spare lamp ships. I need to email the lab sheet.\nNotes: No purchase date was committed."
+}

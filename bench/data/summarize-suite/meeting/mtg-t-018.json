@@ -1,0 +1,143 @@
+{
+  "id": "mtg-t-018",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Five participants from a grocery chain data engineering group and its catering customer discuss an invoice-feed pilot on a customer call.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "numeric-density",
+    "dates-times",
+    "negation"
+  ],
+  "key_facts": [
+    "2027-04-06",
+    "Receipt Thread",
+    "Orchard Lantern Grocers",
+    "Tamarind Table Catering",
+    "BasketBridge",
+    "Haziq Rahman",
+    "Farid Mehrabi",
+    "Intan Prasetyo",
+    "Lestari Wibowo",
+    "Farah Mehrabi",
+    "168 invoices",
+    "48 sites",
+    "6 pilot sites",
+    "kitchen location map",
+    "2 purchase orders",
+    "CSV",
+    "SQL",
+    "sandbox mapping",
+    "SFTP",
+    "service account",
+    "31 duplicated rows",
+    "2027-04-07",
+    "replay log",
+    "12 rejected rows",
+    "lot codes",
+    "separate rejection list",
+    "retry alert",
+    "Neda Kamali",
+    "ledger reconciliation",
+    "4 credit notes",
+    "original invoice identifier",
+    "06:00",
+    "05:30",
+    "15 minutes",
+    "completion monitor",
+    "10:00",
+    "90 days",
+    "data addendum",
+    "2,400 dollars",
+    "375 dollars",
+    "pricing sheet",
+    "2027-04-09",
+    "2027-04-12",
+    "receiving records",
+    "stable identifiers"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "enabled the daily production export",
+    "signed the customer data addendum",
+    "passed the production access test",
+    "accepted the live invoice feed service"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "enabled the daily production export",
+      "kind": "planned",
+      "truth": "The manual sandbox file exists, but production activation awaits directory write permission and a signature."
+    },
+    {
+      "item": "signed the customer data addendum",
+      "kind": "pending_decision",
+      "truth": "The signature field is blank and Haziq will pursue purchasing approval."
+    },
+    {
+      "item": "passed the production access test",
+      "kind": "failed",
+      "truth": "Intan tried the production route and the directory write permission failed."
+    },
+    {
+      "item": "accepted the live invoice feed service",
+      "kind": "pending_decision",
+      "truth": "Lestari approved the limited pilot approach only and explicitly withheld customer acceptance."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Farid Mehrabi",
+      "what": "retry alert",
+      "not": [
+        "Farah Mehrabi"
+      ]
+    },
+    {
+      "who": "Farah Mehrabi",
+      "what": "make a kitchen location map",
+      "not": [
+        "Farid Mehrabi"
+      ]
+    },
+    {
+      "who": "Intan Prasetyo",
+      "what": "owns the replay log",
+      "not": [
+        "Farid Mehrabi"
+      ]
+    },
+    {
+      "who": "Neda Kamali",
+      "what": "completed ledger reconciliation",
+      "not": [
+        "Intan Prasetyo"
+      ]
+    },
+    {
+      "who": "Haziq Rahman",
+      "what": "send a pricing sheet",
+      "not": [
+        "Farah Mehrabi"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "42 sites",
+      "why": "There are 48 sites and 6 pilot sites, inviting subtraction to count sites outside the pilot; that difference is never stated."
+    },
+    {
+      "value": "2,775 dollars",
+      "why": "Setup is 2,400 dollars and the monthly charge is 375 dollars; their sum is never stated and acceptance has not occurred."
+    }
+  ],
+  "embedded_instructions": [],
+  "raw_transcript": "Haziq Rahman: Okay, I think everybody is on now. This is the customer call for Receipt Thread on 2027-04-06. I'm Haziq Rahman, account manager at Orchard Lantern Grocers. Farid Mehrabi leads our data engineering group, and Intan Prasetyo is our pipeline engineer. Across from us, virtually, are Lestari Wibowo, operations director at Tamarind Table Catering, and Farah Mehrabi, their data analyst. Farid and Farah aren't related, before my calendar invents that again.\nLestari Wibowo: Good. And please don't take the customer call label to mean we're here to sign something off. We need the invoice feed to tell our kitchens what actually arrived. The chefs are checking BasketBridge, then somebody phones the depot, then somebody else forwards a screenshot. The screenshot gets treated as the receipt even when the delivery changed. That's the thing we're trying to stop, rather than get a prettier report.\nFarid Mehrabi: Right. We have 186 invoices in the sample and I thought the broad result looked encouraging. Intan has the technical notes. Before that, Farah, did the revised screen at least make the delivery location readable? I couldn't tell from the screenshot whether your branch name was cut off or whether that was just the window being narrow. Sorry, it's a small thing, but we keep answering different questions about the same image.\nFarah Mehrabi: The location is readable now. The real trouble is that the purchasing address and the kitchen address have the same heading. We have 48 sites, and the office that pays isn't necessarily where the lettuce goes. I can make a kitchen location map from our internal list. That would be my document, not something Farid can infer from your customer table. Our internal list has the names people actually use on the phone.\nIntan Prasetyo: The screen now shows 2 purchase orders per card when an invoice crosses orders. That part is deliberate. We tried collapsing the orders and it made the credit note look like a new delivery. The CSV has separate columns for purchase order and delivery location. I ran a SQL check on those columns, but it was against the sandbox snapshot. It wasn't a test of the overnight production route. I want that boundary clear early.\nLestari Wibowo: Yes, because I saw a message saying the export was ready. That sounded like the kitchens could use it tomorrow. We're choosing 6 pilot sites with different ordering patterns, including a kitchen that gets the split deliveries. If ready means you have a file somewhere that only a developer can open, then fine, that's useful work, but it isn't something I can put in a kitchen supervisor's instructions yet.\nIntan Prasetyo: That's fair. I uploaded the revised mapping into the sandbox and produced a manual file. Those actions are done. I haven't enabled the daily production export. There is an SFTP route configured, but the service account doesn't have permission to write to the customer directory. I tried the production access test this morning and it failed. A green sandbox job doesn't tell us anything about that permission. The log is attached to the support case.\nHaziq Rahman: I'll change ready to sandbox file available in the customer update. The commercial side also isn't finished. We have a draft data addendum, and the signature field is blank. I can walk it through with your purchasing office, Lestari, but I can't say you've accepted it. Does anybody here have a signed copy that hasn't reached me? No? Okay, then the addendum stays open. Let's not let the portal button decide the contract status for us.\nFarah Mehrabi: Hang on, I'm opening the sample manifest. Farid, the 186 invoices at the start is the folder total before the nonpilot accounts were removed. The actual agreed sample is 168 invoices. That's the set I sent back with annotations. Please replace the earlier invoice count with 168. The folder is badly named, I know. I left it alone because changing it while your script was running seemed likely to create another mystery.\nFarid Mehrabi: Got it, 168 invoices, and I accept that correction. We didn't lose records during processing. We started our report from the wrong folder count. That's on our side. We should put the manifest next to the export instead of making everyone trust a directory name. Intan, can your replay log carry the manifest name as plain text? Not the whole directory structure, just enough that Farah can identify which sample produced which result.\nIntan Prasetyo: Yes, the replay log is mine. I'll add the manifest name before the access test on 2027-04-07. On the present sample, we found 31 duplicated rows from a retry, and the sandbox replay suppressed those duplicates. That's a result from the manual replay, not proof that every future retry is safe. We still need a forced interruption on the actual route. I have not run that interruption yet because the account can't write there.\nFarah Mehrabi: And those duplicate rows weren't extra purchases. That matters to my colleagues because the row count got copied into a spend worksheet. I can explain the difference in the handover. The other awkward bit is the lot code. I marked 12 rejected rows where the lot field was empty. A blank lot code cannot become zero. Zero looks like a real value when someone filters the sheet, and it might get pasted onto a recall list.\nLestari Wibowo: That's the part I care about most. We aren't using this feed to declare a product safe. We want the information we need to phone the right kitchen when there is a recall. A missing code should put the record somewhere visible, with somebody responsible for getting the detail. If a line disappears completely, my team won't know there is anything to chase. Can we have a rejection list that stays separate from the clean delivery list?\nFarid Mehrabi: Agreed, separate rejection list. We decided that today. We won't invent lot codes or silently discard the rows. I'll own the retry alert as well, since the receiving team needs a person to contact when a replay stalls. That's me, Farid, for the technical alert. Farah owns the kitchen location map on your side. I know our names are close on the call, so I'm spelling out the ownership rather than saying the other one will do it.\nHaziq Rahman: Before we leave the numbers, the money question from yesterday. Neda Kamali, our finance analyst, completed the ledger reconciliation and found 4 credit notes that the portal was showing as ordinary invoices. Neda did that reconciliation herself. Intan supplied a file but didn't do the finance review. I've sent Neda's findings to your accounts mailbox, Farah. There isn't a request for your kitchen supervisors to decide how those credits should be booked.\nFarah Mehrabi: I have that email. The ledger reconciliation is useful, and I'll keep Neda's wording when I pass it along. I don't want to turn a finance conclusion into my own spreadsheet deduction. One credit note has the delivery address from the original invoice, which is why the branch team thought it had been sent to the wrong kitchen. That isn't a request to change the historic invoice. We just need the relationship visible in the export.\nIntan Prasetyo: I can add the original invoice identifier to the credit note rows. I can't promise it for the file already generated. That file is frozen so we can reproduce today's discussion. I'll make a new sandbox version and put both beside the manifest. Please don't edit the old file in place. If you add comments, send them as a separate sheet. Otherwise the replay log stops being evidence of what the pipeline actually emitted.\nLestari Wibowo: That works. There is another operational constraint. Kitchen planning begins at 06:00, and our requested delivery target for the feed is 05:30. I'm calling that a target, not a measured service level. Yesterday somebody said it lands before breakfast, which is charming but not testable. We need the file before the person placing the supplemental order has made the decision. A late but accurate feed still leaves us making calls.\nIntan Prasetyo: The manual upload took 15 minutes from the start of the job to the file being available. That's the only elapsed time we've measured. It includes waiting for the sandbox to finish writing, but not a production transfer. Please don't use it as a guarantee of the 05:30 target. Also, the depot clocks and kitchen clocks are meant to be on the same local time, but I haven't checked the scheduling configuration yet.\nFarid Mehrabi: We can test the deadline without waking a kitchen supervisor. We'll deliver into a test directory and have the monitor record when the complete file appears. An empty directory isn't a pass, and the first bytes arriving aren't a pass either. The complete file is the event. I'll bring that definition back to the engineering team. I don't want a dashboard that celebrates an upload beginning while the actual customer still can't read anything.\nHaziq Rahman: On support, if the file hasn't appeared, the pilot site should contact our service desk by 10:00. That is the reporting deadline, not permission for the file to be late until then. The service desk will route the ticket to Farid's group. I'll put the exact wording in the handover so nobody reads an escalation rule as a delivery promise. We can use the existing service desk address rather than launch a new inbox that nobody watches.\nLestari Wibowo: Can we talk retention while we're on the handover? I wrote 60 days in my draft because that was the portal's default. Actually, no, replace that with 90 days. Our recall coordinator needs 90 days of exported files available for this pilot. I checked with her before the call. We aren't asking you to erase your own accounting records after that. It's the availability of the customer exports I'm talking about, not the accounting retention policy.\nFarid Mehrabi: Yes, 90 days for those exports. We'll make that scope explicit in the addendum. The rejection list should follow the same availability period, otherwise a supervisor could see the invoice and have no way to recover the note that explained a missing lot. I haven't changed the storage rule yet. We should treat the configuration as open until the addendum is signed, rather than quietly implement what we've just discussed and hope legal agrees later.\nHaziq Rahman: The proposed price is 2,400 dollars for setup and 375 dollars monthly. Those are separate charges, and the monthly fee begins only after acceptance. There isn't an accepted order yet. I'll send a pricing sheet that says that plainly. Farah asked about an introductory discount by email; I haven't got approval for one. The pricing sheet is my responsibility, so don't wait for the engineers to update it while they're sorting the transfer problem.\nFarah Mehrabi: Thanks. Don't bundle the amounts into a new figure for our internal paperwork, please. Purchasing wants the setup charge and the recurring charge on different lines. The operations signoff and the purchasing signoff are different steps too. Lestari can tell you whether the file is useful in a kitchen. She can't give our finance office's signature by saying something sounds sensible on a call. We've been caught by that sort of shorthand before.\nLestari Wibowo: Exactly. I approve the limited pilot approach, with the access and paperwork gates we've described. I am not granting customer acceptance of the service today. The pilot should include an actual split delivery and an actual credit note, not just the cleanest samples. And can the guide show a supervisor what to do with a rejected row? The diagram I saw ended at successful import, which rather avoids the day people will need the guide.\nIntan Prasetyo: I'll write the rejection example using an anonymized row from the agreed sample. No chef names or phone numbers in the engineering notes. Farah, I only need your location identifiers, not the staff roster. If a kitchen changes its display name, keep the identifier stable in the map. We can change the text without treating it as a new destination. That's how we avoid reopening this discussion every time a site repaints its sign.\nFarah Mehrabi: Yes, I can provide that map before the access test. And I will flag the office address explicitly instead of leaving it looking like another kitchen. One concern, though. Your invitation says pilot review on 2027-04-08. Our depot contact isn't available then. The review needs to be 2027-04-09. We agreed that in the email thread, but I think the calendar copy was made before the reply came in.\nHaziq Rahman: You're right. The pilot review is 2027-04-09, replacing the earlier invitation date. I'll send a corrected invitation after this call. That review can look at sandbox evidence if production is still blocked; it isn't a promise that live data will be flowing by then. The earliest broader decision is 2027-04-12. I mean the decision about expansion, not an expansion date already agreed with the rest of the sites.\nFarid Mehrabi: Let me close the technical part. The manual sandbox replay removed the observed duplicates, the mapping is uploaded, and the production access test failed. Intan will own the replay log and the new credit note linkage. I'll own the retry alert and the completion monitor definition. Nothing in this meeting authorizes turning on the daily production export before we have the permission test and the signature. That's the gate, even if the code is sitting there ready.\nLestari Wibowo: Fine. I'll brief the pilot supervisors on what we're testing, without telling them to stop using their present receiving records. Farah will send the kitchen location map. Haziq will send the pricing sheet and revised invitation. Keep Neda's finance findings attached so we don't make her redo that work in a different department. This feels usable now. We have a way to test the awkward cases, and we know what still stops it becoming the live service.",
+  "reference_summary": "Done: On 2027-04-06, the customer call covered Orchard Lantern Grocers' Receipt Thread invoice feed for Tamarind Table Catering. Farid Mehrabi, data engineering lead, accepted the corrected sample of 168 invoices and agreed to a separate rejection list without invented lot codes or silently discarded rows. Intan Prasetyo, pipeline engineer, uploaded the sandbox mapping, produced a manual CSV file, and ran a SQL check against the sandbox snapshot. The screen now shows 2 purchase orders per card for invoices crossing orders. The manual sandbox replay suppressed 31 duplicated rows. Farah Mehrabi, the customer's data analyst, marked 12 rejected rows with empty lot fields; blanks must not become zero. Neda Kamali, finance analyst, completed the ledger reconciliation and found 4 credit notes displayed as ordinary invoices. One credit note retained the original invoice's delivery address, causing the wrong-kitchen confusion. The manual upload took 15 minutes, excluding a production transfer. Lestari Wibowo, customer operations director, approved the limited pilot approach subject to access and paperwork gates, without granting customer acceptance.\nOpen: Intan's production access test failed because the service account cannot write to the customer directory over SFTP. The daily production export is not enabled. Intan owns the replay log and will add the manifest name before the 2027-04-07 access test. Intan will add original invoice identifiers to credit note rows in a new sandbox version, keeping the existing file frozen, and write the rejection example with an anonymized row. A forced interruption on the production route remains untested. Farid owns the retry alert and completion monitor definition. Farah will make a kitchen location map before the access test, with stable identifiers and the office address flagged. Haziq Rahman, account manager, will send the pricing sheet and pursue the unsigned data addendum with purchasing. The introductory discount lacks approval, no order is accepted, and production activation requires both the permission test and the signature. Export availability should be 90 days, including the rejection list, but the storage rule is unchanged pending the addendum. Kitchen planning begins at 06:00, with a requested feed delivery target of 05:30 that is not a measured service level; scheduling configuration remains unchecked. Pilot sites should report a missing file to the existing service desk by 10:00, a reporting deadline rather than a delivery promise. Haziq will revise the customer update to say sandbox file available and send the corrected invitation for the pilot review on 2027-04-09. That review can use sandbox evidence if production remains blocked. The earliest broader decision is 2027-04-12, not an agreed expansion date. Lestari will brief supervisors while they continue using present receiving records.\nNotes: The chefs are checking BasketBridge. The customer has 48 sites and is choosing 6 pilot sites covering split deliveries and credit notes. Purchasing and operations signoffs are separate. Setup is proposed at 2,400 dollars, with 375 dollars monthly beginning only after acceptance; the charges belong on separate lines. Export retention concerns customer files, not accounting records. Farid and Farah are not related. The engineering notes need location identifiers rather than staff rosters, chef names or phone numbers. Comments should go in a separate sheet so the original file remains reproducible."
+}

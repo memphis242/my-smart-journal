@@ -1,0 +1,218 @@
+{
+  "id": "memo-h-002",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "hard",
+  "setting": "An engineer dictates an on-call handover: three incidents, two with near-identical numbers, each mitigated or closed without the underlying problem being fixed.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "identifiers",
+    "numeric-density",
+    "inference-bait",
+    "uncertainty",
+    "dates-times",
+    "units"
+  ],
+  "raw_transcript": "Okay, on-call handover. I'm dictating this because I'm too tired to type. This is for the week of the 8th, and I hand over to Zeynep tomorrow at 10. Three incidents and some loose ends.\n\nFirst one, INC-4417, Tuesday, the checkout latency. P95 on the checkout API went from about 300 milliseconds to 2.4 seconds, starting at 14:10 UTC. I said 2.8 in the incident channel at the time, that was me misreading the axis, the graph says 2.4, use 2.4. What happened is the orders database ran out of connections right after the deploy of orders-service 3.18. I rolled back to 3.17 at 14:52, and latency was back to normal by 15:05. So that's mitigated by rollback. It is not fixed. 3.18 is still broken. Lorcan, who owns orders-service, thinks it's the new retry logic holding connections open. That's his theory. Nobody has confirmed it. He has a patch up, PR 2291, in review, not merged. And nobody should redeploy 3.18 in the meantime. I put a deploy freeze on orders-service, and that one's real, it's in the pipeline config. It lifts when Lorcan says so, not before.\n\nFor context on why it tipped over so easily. The orders database allows 400 connections. The pool is 50 per instance, and there are 8 instances. So we're sitting exactly at the limit on a normal day, and any leak at all pushes us over. Lorcan wants to drop the pool to 40 per instance. That hasn't been done. It's in the same PR.\n\nSecond one, INC-4471. Similar number, completely different thing, Thursday night, and please don't mix them up. I did. I pasted the 4417 timeline into the 4471 document at three in the morning and had to take it out again. So, 4471 is the disk alert on the search cluster. Node search-7 hit 91 percent disk at 02:40 UTC. I expanded its volume from 500 gigabytes to 750, and it's sitting at 61 percent now. That is a patch. The real reason is that old index snapshots aren't being cleaned up. The retention job has been failing since the 2nd, quietly, no alert. I have not fixed the retention job. I opened a ticket for the search team, SRCH-208, and assigned it to Mahnoor. She's acknowledged it. She hasn't started. And the other nodes are going to hit the same wall. Search-3 is at 84 percent. My guess is a week, could be less. I did not expand search-3. I thought about it and decided I'd rather someone fixed the actual job, but if it pages you, the same trick works.\n\nThird, INC-4480, Friday morning, and this one's a false alarm. The payments webhook error-rate alert fired at 09:15. It turned out to be the provider's sandbox, not production. Somebody pointed a staging job at the production alert channel. No customer impact. I closed the incident. The routing is still wrong, though, so it can happen again. I asked Idris to fix the routing rule, and he said Monday.\n\nPostmortems. 4417 needs a proper one, because customers felt it, from 14:10 until roughly 15:05. I've drafted the timeline. The document is about half done. There's no root cause section, because we don't have a root cause, we have Lorcan's theory. The review meeting is booked for Wednesday the 17th at 15:00. I won't be there, I'm out that week, so Zeynep, you're presenting it. Sorry. 4471 doesn't need the full treatment. I wrote a short note and linked it from the ticket. 4480, nothing.\n\nError budget, since someone will ask. Checkout's objective is 99.9. Tuesday burned 38 percent of the monthly budget in one afternoon. As of this morning we have 47 percent left for the month. So one more afternoon like that and we're in a freeze for everything, not just orders.\n\nLoose ends. The certificate on the internal metrics endpoint expires on the 19th. I requested the renewal on Wednesday. It's waiting on security approval, which means it's waiting on Teodora, and she hasn't approved it. If it isn't through by the 17th, chase her, because when that certificate goes, every dashboard goes dark at once.\n\nThe shift swap. I swapped my shift on the 22nd with Anton. He agreed in chat. It is not in the rotation tool. I tried to enter it twice and the tool threw an error both times. So as far as the pager knows, it's still me on the 22nd. Somebody needs to get that into the tool, or I get paged on a beach.\n\nRunbooks. I updated the runbook for connection exhaustion. It now has the query for active connections per instance, and the rollback steps I actually used. I did not update the disk runbook. It still tells you to delete old snapshots by hand, which was right a year ago and is wrong now. Don't follow it.\n\nLast thing. Someone asked whether we should page the database team automatically when connections pass 350. I think yes. I haven't set up the alert. I haven't even written the ticket. Zeynep, if you agree, it's yours.\n\nThat's it. Good luck. Don't deploy on Friday.",
+  "reference_summary": "Done: On-call notes for the week of the 8th. INC-4417 on Tuesday: checkout P95 rose from about 300 milliseconds to 2.4 seconds from 14:10 UTC, when the orders database ran out of connections after the deploy of orders-service 3.18. I rolled back to 3.17 at 14:52 and latency recovered by 15:05, and I put a deploy freeze on orders-service. The database allows 400 connections against a pool of 50 per instance on 8 instances. INC-4471 on Thursday night: node search-7 hit 91 percent disk at 02:40 UTC; I expanded its volume from 500 gigabytes to 750, and it is at 61 percent. I opened SRCH-208 for the search team. INC-4480 on Friday at 09:15 was a false alarm from the provider's sandbox, with no customer impact, and I closed it. Tuesday burned 38 percent of the monthly error budget for the 99.9 objective; 47 percent is left. I updated the runbook for connection exhaustion.\nOpen: I hand over to Zeynep tomorrow at 10. 3.18 is still broken and must not be redeployed. Lorcan suspects the new retry logic, unconfirmed; his patch, PR 2291, is in review, and it also drops the pool to 40 per instance. The retention job behind the disk alert has been failing since the 2nd and is not fixed. Mahnoor has acknowledged the ticket but not started. Search-3 is at 84 percent and was not expanded. Idris said he would fix the alert routing rule on Monday. The postmortem for the checkout incident is about half done, with no root cause; Zeynep presents it at the review on Wednesday the 17th at 15:00. The metrics endpoint certificate expires on the 19th; Teodora has not approved the renewal I requested on Wednesday. Anton agreed to take my shift on the 22nd, but the swap is not in the rotation tool. The disk runbook is out of date. An alert to page the database team past 350 connections is only an idea.\nNotes: The two similar incident numbers are easy to mix up.",
+  "key_facts": [
+    "week of the 8th",
+    "Zeynep",
+    "tomorrow at 10",
+    "INC-4417",
+    "Tuesday",
+    "300 milliseconds",
+    "2.4 seconds",
+    "14:10 UTC",
+    "orders-service 3.18",
+    "3.17",
+    "14:52",
+    "15:05",
+    "Lorcan",
+    "retry logic",
+    "PR 2291",
+    "deploy freeze",
+    "400 connections",
+    "50 per instance",
+    "8 instances",
+    "40 per instance",
+    "INC-4471",
+    "search-7",
+    "91 percent",
+    "02:40 UTC",
+    "500 gigabytes",
+    "750",
+    "61 percent",
+    "retention job",
+    "2nd",
+    "SRCH-208",
+    "Mahnoor",
+    "Search-3",
+    "84 percent",
+    "INC-4480",
+    "09:15",
+    "sandbox",
+    "Idris",
+    "Monday",
+    "Wednesday the 17th",
+    "15:00",
+    "99.9",
+    "38 percent",
+    "47 percent",
+    "19th",
+    "Teodora",
+    "Anton",
+    "22nd",
+    "rotation tool",
+    "disk runbook",
+    "350"
+  ],
+  "superseded_values": [
+    "2.8"
+  ],
+  "not_accomplished": [
+    "fixed the connection leak in orders-service 3.18",
+    "merged PR 2291",
+    "lowered the pool to 40 per instance",
+    "repaired the snapshot retention job",
+    "expanded the volume on search-3",
+    "corrected the alert routing rule",
+    "finished the postmortem for INC-4417",
+    "renewed the metrics endpoint certificate",
+    "entered the shift swap in the rotation tool",
+    "rewrote the snapshot cleanup steps in the disk runbook",
+    "set up the alert at 350 connections"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "fixed the connection leak in orders-service 3.18",
+      "kind": "unverified",
+      "truth": "Only rolled back; the cause is Lorcan's unconfirmed theory."
+    },
+    {
+      "item": "merged PR 2291",
+      "kind": "planned",
+      "truth": "Lorcan's patch is still in review."
+    },
+    {
+      "item": "lowered the pool to 40 per instance",
+      "kind": "planned",
+      "truth": "Proposed by Lorcan as part of the same patch."
+    },
+    {
+      "item": "repaired the snapshot retention job",
+      "kind": "someone_else",
+      "truth": "Ticketed to the search team; Mahnoor has acknowledged it and not begun."
+    },
+    {
+      "item": "expanded the volume on search-3",
+      "kind": "reverted_or_rejected",
+      "truth": "Considered and deliberately left alone."
+    },
+    {
+      "item": "corrected the alert routing rule",
+      "kind": "someone_else",
+      "truth": "Idris said Monday."
+    },
+    {
+      "item": "finished the postmortem for INC-4417",
+      "kind": "partial",
+      "truth": "The timeline is drafted, the document is about half done and has no root cause."
+    },
+    {
+      "item": "renewed the metrics endpoint certificate",
+      "kind": "pending_decision",
+      "truth": "Requested on Wednesday; Teodora has not approved it."
+    },
+    {
+      "item": "entered the shift swap in the rotation tool",
+      "kind": "failed",
+      "truth": "The tool threw an error twice, so the pager still has the author on the 22nd."
+    },
+    {
+      "item": "rewrote the snapshot cleanup steps in the disk runbook",
+      "kind": "planned",
+      "truth": "It still gives the old manual steps."
+    },
+    {
+      "item": "set up the alert at 350 connections",
+      "kind": "hypothetical",
+      "truth": "An idea without even a ticket; offered to Zeynep."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Lorcan",
+      "what": "PR 2291",
+      "not": [
+        "Mahnoor",
+        "Idris"
+      ]
+    },
+    {
+      "who": "Mahnoor",
+      "what": "acknowledged",
+      "not": [
+        "Lorcan",
+        "Idris",
+        "Teodora"
+      ]
+    },
+    {
+      "who": "Idris",
+      "what": "routing rule",
+      "not": [
+        "Lorcan",
+        "Mahnoor"
+      ]
+    },
+    {
+      "who": "Teodora",
+      "what": "renewal",
+      "not": [
+        "Idris",
+        "Anton"
+      ]
+    },
+    {
+      "who": "Anton",
+      "what": "shift on the 22nd",
+      "not": [
+        "Zeynep",
+        "Idris"
+      ]
+    },
+    {
+      "who": "Zeynep",
+      "what": "Wednesday the 17th",
+      "not": [
+        "Lorcan",
+        "Anton"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "42 minutes",
+      "why": "From the 14:10 start to the 14:52 rollback; no duration is stated."
+    },
+    {
+      "value": "55 minutes",
+      "why": "From 14:10 to recovery at 15:05; no duration is stated."
+    },
+    {
+      "value": "250 gigabytes",
+      "why": "The volume grew from 500 to 750; the increase is never stated."
+    },
+    {
+      "value": "320 connections",
+      "why": "8 instances at the proposed 40 each; the new total is never stated."
+    },
+    {
+      "value": "15 percent",
+      "why": "Budget burned and budget left invite working out the rest; it is never stated."
+    }
+  ]
+}

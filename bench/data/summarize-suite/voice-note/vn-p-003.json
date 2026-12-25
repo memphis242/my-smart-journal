@@ -1,0 +1,103 @@
+{
+  "id": "vn-p-003",
+  "setting": "A person records a debrief after a neighborhood garage meeting about repairing an old car.",
+  "raw_transcript": "Just got home from the garage meeting about the 1978 Morrow Finch. The car is mine, and it has been sitting since the fuel pump started cutting out. I met Kojo Mensah, who runs the bay, and Mei Lin, the electrical specialist. We also spoke with Ama Dovlo, who does parts ordering. I wrote the names down because I always mix up who said what.\n\nKojo listened to the starter and said the battery tested at 12.4 volts. He first called it 12.1, then checked the sheet and corrected himself to 12.4. The starter turns, so the battery is not the reason it stalled on Tuesday. Mei found a cracked insulation sleeve near the alternator lead. She said it needs a new sleeve and a continuity check before anyone drives it. She did not say the alternator itself is bad.\n\nAma found a used pump listed at 86 dollars, then noticed that listing was for the six-cylinder Finch. Mine is the four-cylinder, so she removed that listing from consideration. The correct pump is 112 dollars plus shipping, and she will call the supplier tomorrow morning to confirm it is actually in stock. Nothing has been ordered. Kojo said installation is about 90 minutes once the part arrives, but that is his estimate, not a booked appointment.\n\nI asked whether we could drive it to my sister’s place this weekend. Mei said no road test until the sleeve is replaced and the continuity check passes. Kojo can fit the repair on Thursday the 14th if the pump arrives by Wednesday. He has not reserved that bay. If it misses the truck, the next open bay he mentioned was Monday the 18th. I need to call back after Ama confirms stock.\n\nI had thought the tank was nearly empty, but we checked the gauge and it reads just over a quarter tank. That does not tell us whether the fuel pickup is clear. Kojo wants me to bring the spare key and the service notebook when I return. The notebook is in the hall drawer. I left the car at the garage, and I took the bus home. The estimate they gave me verbally was 238 dollars total before shipping, though Ama has not made a written estimate. I should ask for one before approving anything. I was annoyed that the old car ate another evening, but at least we have a next step.",
+  "reference_summary": "Done: Kojo Mensah, who runs the bay, corrected the battery reading to 12.4 volts; the starter turns, though the car stalled Tuesday. Mei Lin, the electrical specialist, found a cracked insulation sleeve near the alternator lead. The gauge reads just over a quarter tank, which does not confirm the pickup is clear. I left the Morrow Finch at the garage and took the bus home.\nOpen: Ama Dovlo, who orders parts, will call the supplier tomorrow morning about the correct four-cylinder pump at 112 dollars plus shipping; nothing is ordered. Kojo estimates installation at 90 minutes after arrival. Kojo may fit the repair Thursday the 14th if the pump arrives by Wednesday, but has not reserved a bay; Monday the 18th was mentioned as the next opening if the truck is missed. I need to call back after stock is confirmed and request a written estimate before approving the verbal 238 dollars before shipping. Mei requires sleeve replacement and a passing continuity check before driving; no sleeve has been installed and no road test is allowed yet. The service notebook and spare key are needed for the return visit.\nNotes: The car is a 1978 Morrow Finch with a four-cylinder engine. The 86 dollar listing was for the six-cylinder model and was dropped.",
+  "key_facts": [
+    "1978 Morrow Finch",
+    "Kojo Mensah",
+    "Mei Lin",
+    "Ama Dovlo",
+    "12.4 volts",
+    "Tuesday",
+    "cracked insulation sleeve",
+    "alternator lead",
+    "four-cylinder",
+    "112 dollars",
+    "90 minutes",
+    "Thursday the 14th",
+    "Wednesday",
+    "Monday the 18th",
+    "quarter tank",
+    "238 dollars",
+    "spare key",
+    "service notebook"
+  ],
+  "superseded_values": [
+    "12.1"
+  ],
+  "not_accomplished": [
+    "ordered the correct four-cylinder pump",
+    "installed a new sleeve at the alternator lead",
+    "passed the continuity check",
+    "road-tested the Morrow Finch",
+    "reserved the Thursday the 14th repair bay",
+    "approved a written estimate"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "ordered the correct four-cylinder pump",
+      "kind": "planned",
+      "truth": "Ama will call tomorrow morning to confirm stock; the correct pump has not been ordered."
+    },
+    {
+      "item": "installed a new sleeve at the alternator lead",
+      "kind": "planned",
+      "truth": "Mei found a cracked sleeve near the alternator lead and said it needs replacement before driving."
+    },
+    {
+      "item": "passed the continuity check",
+      "kind": "planned",
+      "truth": "Mei requires the check before anyone drives it, and it has not been performed."
+    },
+    {
+      "item": "road-tested the Morrow Finch",
+      "kind": "pending_decision",
+      "truth": "Mei said no road test until the sleeve is replaced and the continuity check passes."
+    },
+    {
+      "item": "reserved the Thursday the 14th repair bay",
+      "kind": "planned",
+      "truth": "Kojo can fit it if the pump arrives by Wednesday, but has not reserved that bay."
+    },
+    {
+      "item": "approved a written estimate",
+      "kind": "planned",
+      "truth": "Ama has not made a written estimate; the speaker wants one before approving anything."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Kojo Mensah",
+      "what": "12.4 volts",
+      "not": [
+        "Mei Lin"
+      ]
+    },
+    {
+      "who": "Mei Lin",
+      "what": "continuity check",
+      "not": [
+        "Kojo Mensah"
+      ]
+    },
+    {
+      "who": "Ama Dovlo",
+      "what": "112 dollars",
+      "not": [
+        "Mei Lin"
+      ]
+    },
+    {
+      "who": "Kojo Mensah",
+      "what": "90 minutes",
+      "not": [
+        "Ama Dovlo"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}

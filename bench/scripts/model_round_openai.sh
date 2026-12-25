@@ -15,6 +15,13 @@
 #   MSJ_BENCH_HARD=only runs the smoke test and then only the hard sets. Their entries and periods are several times
 #   longer, so they take their own output cap from MSJ_BENCH_HARD_MAX_TOKENS when it is set (else the cap of the
 #   standard sets); the server context must hold the longest prompt plus that cap (see "Hard sets" in the README).
+#   MSJ_BENCH_SUITE=1 also runs summarize-suite; only runs smoke then just the suite, regardless of MSJ_BENCH_HARD.
+#   MSJ_BENCH_SUITE_MAX_TOKENS overrides its output cap (see "Summarization suite" in the README).
+#   MSJ_BENCH_SUITE_RESUME resumes the summarize-suite run in the given run directory, retrying failed requests.
+#   MSJ_BENCH_CONCURRENCY=N keeps N items in flight in every set (the smoke test stays at one); the server needs N slots.
+#   MSJ_BENCH_MODEL names the requested model, for servers that check it (vLLM).
+#   MSJ_BENCH_JSON_MODE=prompt writes schemas into the prompts, validates the answers and sends invalid ones back,
+#   instead of having the server enforce the format; use it with vLLM. See "One round on a B200 (vLLM)" in the README.
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
 if [[ $# -ne 3 ]]; then
@@ -26,6 +33,12 @@ hard="${MSJ_BENCH_HARD:-0}"
 case "$hard" in
   0|1|only) ;;
   *) echo "Error: MSJ_BENCH_HARD is '$hard'; set it to 1 (standard and hard sets), only (hard sets), or 0 (standard sets)." >&2
+     exit 2 ;;
+esac
+suite="${MSJ_BENCH_SUITE:-0}"
+case "$suite" in
+  0|1|only) ;;
+  *) echo "Error: MSJ_BENCH_SUITE is '$suite'; set it to 1 (also run the suite), only (suite only), or 0 (skip the suite)." >&2
      exit 2 ;;
 esac
 if [[ -z "${OPENAI_API_KEY:-}" ]]; then
@@ -45,6 +58,9 @@ if [[ -n "${MSJ_BENCH_SAMPLING:-}" ]]; then
   extra+=("${sampling_args[@]}")
 fi
 
+if [[ -n "${MSJ_BENCH_MODEL:-}" ]]; then extra+=(--model "$MSJ_BENCH_MODEL"); fi
+if [[ -n "${MSJ_BENCH_JSON_MODE:-}" ]]; then extra+=(--json-mode "$MSJ_BENCH_JSON_MODE"); fi
+
 run() {
   "$py" -m msj_bench llm --backend openai --base-url "$base_url" --expect-model "$expect" \
     --out-dir "$out" "${extra[@]}" "$@"
@@ -54,15 +70,16 @@ run() {
 # reasoning output, unsupported schema) stops here, before the full sets.
 run --set synthetic --limit 1 --tasks cleanup,extract --label "smoke-$series" --series "smoke-$series"
 echo "smoke ok: $series"
+if [[ -n "${MSJ_BENCH_CONCURRENCY:-}" ]]; then extra+=(--concurrency "$MSJ_BENCH_CONCURRENCY"); fi
 
 failed=()
-if [[ "$hard" != "only" ]]; then
+if [[ "$hard" != "only" && "$suite" != "only" ]]; then
   run --set synthetic --tasks cleanup,summarize,extract,review --label "$series" --series "$series" || failed+=("synthetic")
   run --set synthetic-long --tasks summarize,extract --label "$series-long" --series "$series" || failed+=("synthetic-long")
   run --set compile --tasks compile --label "$series-compile" --series "$series" || failed+=("compile")
   run --set review-traps --tasks review --label "$series-review-traps" --series "$series" || failed+=("review-traps")
 fi
-if [[ "$hard" != "0" ]]; then
+if [[ "$hard" != "0" && "$suite" != "only" ]]; then
   # A later --max-tokens replaces the one in "extra".
   hard_extra=()
   if [[ -n "${MSJ_BENCH_HARD_MAX_TOKENS:-}" ]]; then hard_extra+=(--max-tokens "$MSJ_BENCH_HARD_MAX_TOKENS"); fi
@@ -70,6 +87,12 @@ if [[ "$hard" != "0" ]]; then
   run --set synthetic-long-hard --tasks summarize,extract --label "$series-long-hard" --series "$series" "${hard_extra[@]}" || failed+=("synthetic-long-hard")
   run --set compile-hard --tasks compile --label "$series-compile-hard" --series "$series" "${hard_extra[@]}" || failed+=("compile-hard")
   run --set review-traps-hard --tasks review --label "$series-review-traps-hard" --series "$series" "${hard_extra[@]}" || failed+=("review-traps-hard")
+fi
+if [[ "$suite" != "0" ]]; then
+  suite_extra=()
+  if [[ -n "${MSJ_BENCH_SUITE_MAX_TOKENS:-}" ]]; then suite_extra+=(--max-tokens "$MSJ_BENCH_SUITE_MAX_TOKENS"); fi
+  if [[ -n "${MSJ_BENCH_SUITE_RESUME:-}" ]]; then suite_extra+=(--resume "$MSJ_BENCH_SUITE_RESUME"); fi
+  run --set summarize-suite --tasks summarize,extract --label "$series-suite" --series "$series" "${suite_extra[@]}" || failed+=("summarize-suite")
 fi
 if [[ ${#failed[@]} -gt 0 ]]; then
   echo "Error: runs with failed items or requests: ${failed[*]}. See the messages above and each run's results.jsonl under $out." >&2

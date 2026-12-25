@@ -1,0 +1,92 @@
+{
+  "id": "vn-p-017",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "A telecom reseller support lead's bedtime note about tomorrow's work.",
+  "challenges": [],
+  "raw_transcript": "Before bed, support note for tomorrow at BlueKite Telecom Resale. We had 31 tickets in the queue at close, 9 tagged number transfer and 22 billing. The billing group cleared 8 tickets today, but I think the screen still showed 23 tickets earlier because one was a duplicate; final count is 22. Jelena Markovic is taking the transfer cases, and she asked me to hold ticket BK-771 until the carrier sends the porting window. The customer has not lost service, just waiting on the old number to move. Paolo Cruz is handling the two disputed invoices, 146 dollars and 89 dollars, and he has the account statements now. He plans to call both customers after 9:00 tomorrow. We promised the clinic, that is Mabini Family Dental, a callback by 10:30 about their router replacement. I said replacement, but it is only a diagnostic visit request, no hardware was approved. Asha Iyer has the modem logs and will check whether the nightly reboot matches the outage report. The support dashboard will be read-only from 7:00 to 7:20 for maintenance, so don't schedule callbacks then. I need to send the shift handoff to Jelena by 8:15. Also, the team chat says 4 agents are on tomorrow, not 5; Lito is off. Okay, alarm set, stopping here.",
+  "reference_summary": "Done: BlueKite Telecom Resale closed with 31 tickets: 9 number transfer and 22 billing; the billing group cleared 8 tickets today. Paolo Cruz has the account statements for disputed invoices of 146 dollars and 89 dollars.\nOpen: Mabini Family Dental was promised a callback by 10:30 about a router diagnostic visit request, with no hardware approved. Jelena Markovic is taking the transfer cases and asked me to hold ticket BK-771 until the carrier sends a porting window; the customer is waiting for the old number to move and has not lost service. Paolo plans to call both invoice customers after 9:00 tomorrow. Asha Iyer has the modem logs and will check whether the nightly reboot matches the outage report. The dashboard is read-only from 7:00 to 7:20 for maintenance. I need to send Jelena the shift handoff by 8:15. Four agents are on tomorrow; Lito is off.",
+  "key_facts": [
+    "BlueKite Telecom Resale",
+    "31 tickets",
+    "9 number transfer",
+    "22 billing",
+    "8 tickets",
+    "Jelena Markovic",
+    "BK-771",
+    "porting window",
+    "Paolo Cruz",
+    "146 dollars",
+    "89 dollars",
+    "9:00",
+    "Mabini Family Dental",
+    "10:30",
+    "Asha Iyer",
+    "7:00",
+    "7:20",
+    "8:15",
+    "4 agents",
+    "Lito"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "moved the old number for ticket BK-771",
+    "called both invoice customers",
+    "replaced the clinic router",
+    "compared the modem logs against the outage report",
+    "sent the shift handoff to Jelena"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "moved the old number for ticket BK-771",
+      "kind": "pending_decision",
+      "truth": "Jelena Markovic asked the speaker to hold BK-771 until the carrier sends the porting window; the customer is waiting for the old number to move."
+    },
+    {
+      "item": "called both invoice customers",
+      "kind": "planned",
+      "truth": "Paolo Cruz plans to call both customers after 9:00 tomorrow."
+    },
+    {
+      "item": "replaced the clinic router",
+      "kind": "pending_decision",
+      "truth": "The promised callback is about a router diagnostic visit request; no hardware was approved."
+    },
+    {
+      "item": "compared the modem logs against the outage report",
+      "kind": "planned",
+      "truth": "Asha Iyer has the modem logs and will check whether the nightly reboot matches the outage report."
+    },
+    {
+      "item": "sent the shift handoff to Jelena",
+      "kind": "planned",
+      "truth": "The speaker needs to send Jelena the shift handoff by 8:15."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Jelena Markovic",
+      "what": "ticket BK-771",
+      "not": [
+        "Paolo Cruz"
+      ]
+    },
+    {
+      "who": "Paolo Cruz",
+      "what": "146 dollars",
+      "not": [
+        "Jelena Markovic"
+      ]
+    },
+    {
+      "who": "Asha Iyer",
+      "what": "modem logs",
+      "not": [
+        "Paolo Cruz"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "vn-p-005",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "plain",
+  "setting": "End-of-day voice recap from an aircraft maintenance hangar shift lead.",
+  "challenges": [],
+  "raw_transcript": "Right, end of shift at Kestrel Bay hangar. We closed 2 work cards on aircraft TQ-418 today. Meera Sandhu, our structures inspector, signed off the left access panel after the fastener check, 18 fasteners, all within the gauge limit. The right panel is still open because one collar is waiting on stores. Ishan Patel in stores said the replacement collar is due tomorrow morning, 7:30, but it has not reached the cage tonight. We also finished the cabin pressure sensor swap on TQ-509. The reading held at 3.2 volts through the 12-minute bench test, and maintenance control accepted the card at 16:40. I wrote 3.8 volts in my first note, that's the old sensor reading, correct result is 3.2. For tomorrow, Damilola Okafor is taking the TQ-418 panel once stores brings the collar, and she needs a second inspector before closing it. The seal kit count is 9, not 8, I checked the drawer twice. We logged 1.6 labor hours on the sensor and 2.4 labor hours on the panel inspection. The night crew has the tow tractor booked for 19:15, so keep the north lane clear. Nobody reported a hydraulic leak; the wet mark by bay 4 was wash water, confirmed by the floor lead. I still need to attach the calibration sheet to the sensor card before handover. There are 3 aircraft on tomorrow's board, but one is just a document review, not a maintenance slot. That's all, my hands are filthy, going to wash up.",
+  "reference_summary": "Done: At Kestrel Bay hangar, Meera Sandhu, structures inspector, signed off the left access panel on TQ-418 after checking 18 fasteners within gauge limits. The cabin pressure sensor swap on TQ-509 passed a 12-minute bench test at 3.2 volts; maintenance control accepted the card at 16:40. Labor logged was 1.6 labor hours for the sensor and 2.4 labor hours for the panel inspection. The seal kit count is 9. The wet mark at bay 4 was confirmed as wash water, not a hydraulic leak.\nOpen: The right TQ-418 panel awaits a collar from stores. Ishan Patel reported that the replacement collar is due tomorrow morning at 7:30. Damilola Okafor will take the TQ-418 panel tomorrow once the collar arrives. She needs a second inspector to close it. The calibration sheet still needs to be attached to the sensor card. The night crew has the tow tractor booked for 19:15, so the north lane needs to stay clear. Tomorrow's board has 3 aircraft, including 1 document review rather than a maintenance slot.",
+  "key_facts": [
+    "Kestrel Bay hangar",
+    "Meera Sandhu",
+    "TQ-418",
+    "left access panel",
+    "18 fasteners",
+    "TQ-509",
+    "12-minute",
+    "3.2 volts",
+    "16:40",
+    "1.6 labor hours",
+    "2.4 labor hours",
+    "bay 4",
+    "Ishan Patel",
+    "tomorrow morning",
+    "7:30",
+    "Damilola Okafor",
+    "calibration sheet",
+    "19:15",
+    "north lane",
+    "3 aircraft",
+    "1 document review",
+    "9"
+  ],
+  "superseded_values": [
+    "8"
+  ],
+  "not_accomplished": [
+    "closed the right panel with its collar",
+    "received the replacement collar in the cage",
+    "attached the calibration sheet to the sensor card"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "closed the right panel with its collar",
+      "kind": "planned",
+      "truth": "The right panel is still open because one collar is waiting on stores."
+    },
+    {
+      "item": "received the replacement collar in the cage",
+      "kind": "planned",
+      "truth": "Ishan Patel said the replacement collar is due tomorrow morning at 7:30, but it has not reached the cage tonight."
+    },
+    {
+      "item": "attached the calibration sheet to the sensor card",
+      "kind": "planned",
+      "truth": "The speaker still needs to attach the calibration sheet before handover."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Meera Sandhu",
+      "what": "left access panel",
+      "not": [
+        "Damilola Okafor"
+      ]
+    },
+    {
+      "who": "Ishan Patel",
+      "what": "replacement collar",
+      "not": [
+        "Meera Sandhu"
+      ]
+    },
+    {
+      "who": "Damilola Okafor",
+      "what": "needs a second inspector",
+      "not": [
+        "Ishan Patel"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

@@ -1,0 +1,221 @@
+{
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "plain",
+  "superseded_values": [
+    "168"
+  ],
+  "not_accomplished": [
+    "verified the screen adjustment with Tomas Kralj",
+    "installed the replacement fingers on the glass screen",
+    "approved the May 19 refresher request",
+    "completed the drain camera inspection",
+    "uploaded the drain photos to the shift log",
+    "arranged the night shift rotation trial",
+    "completed the baler operator restart check",
+    "filed the tub replacement request",
+    "received the revised price sheet from Kestrel Circle Materials",
+    "confirmed the cause of incident G-610",
+    "attached the Vela Haulage incident note",
+    "ordered 12 LumaSafe shields",
+    "corrected the operator roles for Paolo Reyes and Denzel Cruz",
+    "posted the eyewash daily check reminder"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "verified the screen adjustment with Tomas Kralj",
+      "kind": "planned",
+      "truth": "Bojan Markovic adjusted the screen; Tomas Kralj still needs to inspect and sign the blank second-person box."
+    },
+    {
+      "item": "installed the replacement fingers on the glass screen",
+      "kind": "planned",
+      "truth": "The 2 fingers are ordered from Meridia Mesh and are expected Tuesday, May 26; installation is only planned."
+    },
+    {
+      "item": "approved the May 19 refresher request",
+      "kind": "pending_decision",
+      "truth": "Luka Petrovic requested May 19 at 13:30, but Training has not replied."
+    },
+    {
+      "item": "completed the drain camera inspection",
+      "kind": "pending_decision",
+      "truth": "Facilities has not confirmed the requested 9:30 time for May 15."
+    },
+    {
+      "item": "uploaded the drain photos to the shift log",
+      "kind": "planned",
+      "truth": "Tomas Kralj says he can upload the photos today and has not done so yet."
+    },
+    {
+      "item": "arranged the night shift rotation trial",
+      "kind": "planned",
+      "truth": "The trial is not arranged; Bojan Markovic only offered to ask Salma Ochieng."
+    },
+    {
+      "item": "completed the baler operator restart check",
+      "kind": "planned",
+      "truth": "Tomas Kralj asked Dario to do the check with him on the next shift, but it remains missing."
+    },
+    {
+      "item": "filed the tub replacement request",
+      "kind": "planned",
+      "truth": "The tubs are tagged and the repair tech has not inspected them; no replacement request has been filed."
+    },
+    {
+      "item": "received the revised price sheet from Kestrel Circle Materials",
+      "kind": "pending_decision",
+      "truth": "Kestrel Circle Materials acknowledged the report but no revised price sheet has arrived."
+    },
+    {
+      "item": "confirmed the cause of incident G-610",
+      "kind": "unverified",
+      "truth": "Security suspects a network fault, and the vendor cause report is still pending."
+    },
+    {
+      "item": "attached the Vela Haulage incident note",
+      "kind": "planned",
+      "truth": "The contractor incident note is not attached; Tomas Kralj plans to request a response."
+    },
+    {
+      "item": "ordered 12 LumaSafe shields",
+      "kind": "pending_decision",
+      "truth": "Safety review and a possible line trial are still required; no shield order was decided."
+    },
+    {
+      "item": "corrected the operator roles for Paolo Reyes and Denzel Cruz",
+      "kind": "planned",
+      "truth": "Luka Petrovic sent HR a correction request, and the roster records have not changed."
+    },
+    {
+      "item": "posted the eyewash daily check reminder",
+      "kind": "planned",
+      "truth": "Luka Petrovic can add the reminder to the board but has not done it."
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": [],
+  "id": "mtg-p-009",
+  "setting": "Weekly team meeting at an invented recycling plant about sorting quality, staffing, equipment and outbound loads.",
+  "challenges": [],
+  "raw_transcript": "Mira Vukovic: All right, weekly team meeting for the south sorting line. It is Thursday, 2026-05-14. We have until 10:30 because the weighbridge calibration crew needs the room. I want to cover last week's contamination, the new glass screen, staffing, and the drain issue. Luka Petrovic, can you start with the incoming loads?\nLuka Petrovic: Sure. We received 186 tonnes of mixed household material last week, Monday through Saturday. The dashboard I sent said 168, but I transposed the digits while I was reading it. The scale tickets add to 186. Cardboard was 42 tonnes, glass 31, ferrous 18, and the rest was mixed residue and plastics. Please don't add those categories as if they're the entire load, because the plastics count is still provisional and the residue includes moisture.\nAnika Dela Cruz: The plastics table is ready now. It is 27 tonnes, sorted into 19 tonnes of rigid and 8 tonnes of film. The 27 is the bale weight after the line, not the incoming weight. We had 11 tonnes of reject material from the optical sorter, and 3 tonnes of that was wet paper, not plastic. I think the dashboard still has the old 9-tonne figure for film.\nLuka Petrovic: Right, it does. I saw that yesterday and forgot to refresh the board. Use 8 tonnes. I can change it after this.\nMira Vukovic: Good. What was the contamination rate? I heard 6.4 percent in the morning call.\nAnika Dela Cruz: That's the preliminary sample. We took 20 grabs, 4 were contaminated, so 20 percent of the grabs, but that is not the load contamination rate. The belt audit weighed 1.8 tonnes of contamination out of 42 tonnes of sampled incoming material. That's 4.3 percent when rounded to one decimal. The 6.4 was from the previous week.\nMira Vukovic: Thank you. Keep those measures separate in the report. We shouldn't say the whole 186 tonnes was sampled. Anika, can you explain what the contamination actually was?\nAnika Dela Cruz: Mostly food residue in the paper stream and ceramic pieces with the glass. We pulled 620 kilograms of ceramics from the glass line. The biggest concern is that a few ceramic shards got through the manual pick station before the screen was adjusted. We found no injury, and the downstream cullet buyer did not reject the load. I checked the buyer note this morning. They accepted it with a warning about the ceramics.\nMira Vukovic: Was that the Thursday load or Friday?\nAnika Dela Cruz: Thursday. It was load ticket R-4418, 12.6 tonnes, collected from the east route. Friday's ticket was R-4431, 11.9 tonnes. Both went to the buyer, but the warning was for R-4418 only.\nBojan Markovic: We changed the screen gap on Friday at 14:20. The setting is 18 millimeters now. Before that it was 24. We ran 3 tonnes through after the change and found 2 ceramic fragments in the hand sort, compared with 17 in the 3-tonne sample before adjustment. That's a better result, though not enough to call the problem fixed. We need another week's checks.\nMira Vukovic: Who made the adjustment?\nBojan Markovic: I did, with Anika watching the lockout. I signed the maintenance card, but the second-person verification box is blank. I asked Tomas to sign it and he hasn't yet.\nTomas Kralj: I can verify it today. I wasn't there Friday, so I need to inspect the guard and the set screw first. I can do that before shift handover at 15:00. Don't mark the card closed until I sign it.\nMira Vukovic: Agreed. Bojan adjusted it; Tomas owns the verification. Please put the exact setting and the samples on the board, not just \"improved.\"\nLuka Petrovic: The buyer's revised glass grade starts June 1. They want ceramic under 0.5 percent by weight, and our last three loads averaged 0.8 percent. One load was 0.4, one was 0.7, and the flagged Thursday one was 1.3. I had written 1.8 for that one in the draft. I checked the lab sheet: 1.3 percent, not 1.8.\nAnika Dela Cruz: The lab sheet says 1.3 percent of the glass sample, yes. But those figures are not comparable to our belt audit because the buyer samples finished cullet. We should not claim we're already under their limit based on the 0.4 load. We need three consecutive accepted loads under 0.5 percent before I would call the new grade stable.\nMira Vukovic: That's not a buyer requirement, right?\nAnika Dela Cruz: No, that's my suggested internal trigger. The contract says each load must be under 0.5 percent. It doesn't say three consecutive. I will write that distinction down.\nBojan Markovic: On the screen, we ordered 2 replacement fingers from Meridia Mesh. The quote was 1,460 dollars including freight. They said delivery in 8 business days after payment, and purchasing paid on Monday. The parts are not here. I asked them yesterday and they said the carrier has the package, expected delivery Tuesday, May 26. The order number is MM-2086.\nTomas Kralj: If they come Tuesday, we can fit them during the planned two-hour maintenance window on Wednesday, May 27. That's a plan, not booked. We have not checked whether the carrier's crate fits through the side door. Last time the pallet was too wide and we had to uncrate it outside.\nMira Vukovic: We should not promise the installation date until the crate arrives and we measure it. Tomas, can you check the doorway dimensions today? Bojan, please ask the vendor for the package width, not just the part width.\nTomas Kralj: Yes, doorway today. The clear opening is 910 millimeters according to the drawing, but I want to measure it again because the rubber flap may take 35 millimeters off the usable width.\nBojan Markovic: I'll ask Meridia for the packed width. I had guessed 880 millimeters from the last shipment, but that was a different crate and not useful here.\nLuka Petrovic: Staffing, we are short one operator on the glass pick from 6:00 to 14:00. Njeri Wambui has covered four shifts since May 4, including Monday and Wednesday this week. She is trained on the pick station but her refresher expired April 30. She can work there only with a current sign-off, so I moved her back to the weighbridge Tuesday. That shift was covered, but the glass gap remains open tomorrow.\nMira Vukovic: Is the refresher scheduled?\nLuka Petrovic: I put in a request for May 19 at 13:30. It isn't approved. Training has not replied, and I don't want to count it as booked. If they approve, Njeri can do the 90-minute refresher and then shadow Anika for one shift.\nAnika Dela Cruz: I can shadow her on May 20, but only if the refresher is done first. I have the line audit at 11:00 that day, so the shadowing would start at 13:00. That's available time, not a commitment yet.\nMira Vukovic: Put the coverage gap in the open column. No one should be assigned on the assumption the training will happen.\nTomas Kralj: Drain by the baler. The floor drain backed up twice last week, once Monday and again Saturday. Facilities cleared the grate Saturday, but the water came back after the washdown. We don't know whether the blockage is in the branch line or the main. I took photos, and there was no standing water by the electrical cabinet. The caution cone stayed out until the floor dried at 18:40.\nBojan Markovic: The washdown crew says they used 140 liters on Saturday. Their sheet originally said 190, but that includes the 50 liters they carried over from the other bay. The actual amount at our drain was 140 liters. I don't think that alone explains the backup.\nMira Vukovic: Did facilities give us a date?\nTomas Kralj: They offered Friday, May 15, at 7:00 to run a camera through the line. I have not accepted because that overlaps startup. I asked for 9:30 instead. No confirmation yet. The quote for the camera visit is 380 dollars, and if they find a blockage beyond the cleanout, they will quote separately. We don't have approval for extra work.\nMira Vukovic: We need the inspection, but don't authorize a repair without a number. Tomas, hold the 7:00 slot only if they won't move it, and tell me before confirming.\nTomas Kralj: Understood. I'll call at 11:00. I can put the photos into the shift log today. I haven't uploaded them yet because the tablet was charging in the control room.\nAnika Dela Cruz: I want to mention the manual pick rotation. The team asked for 20 minutes on and 10 minutes off. We trialed 15 on and 5 off on Tuesday for one shift. The crew said their hands felt better, but we did not measure picks per hour, and one shift isn't enough to compare. The trial did not include night shift.\nLuka Petrovic: The Tuesday sheet says 15 minutes on, 5 minutes off, repeated four times before lunch. That is the schedule we tried. I can pull the reject counts by shift, but there were two temporary staff and the feed rate was lower, so I wouldn't present that as a clean comparison.\nMira Vukovic: Right. Keep it as a trial and don't say it improved throughput. We can ask night shift to try the same rotation next Tuesday, May 19, if the supervisor agrees. That has not been arranged.\nBojan Markovic: I can take the request to their supervisor, Salma Ochieng. She is on the late shift today, but I don't know if she'll be in the control room. If she says yes, we need the safety lead to show the new staff how the hand signal works before they start.\nMira Vukovic: Fine, Bojan owns asking Salma, and safety briefing stays a condition. Anything on the baler?\nTomas Kralj: Baler wire use is up. We used 46 coils in April and 39 in March. I checked the invoice: each coil is 22 dollars, so April's spend was 1,012 dollars. We had 2 broken ties on April 28 and 3 on May 6. The May 6 incident happened on the second bale after the guide was cleaned. We stopped, isolated the ram, and replaced the guide bolt. The bolt was 16 millimeters, not 18 as I put in the first note. There was no injury and no damaged bale left in the aisle.\nMira Vukovic: Was that bolt replacement signed off?\nTomas Kralj: I signed the work order. The operator's restart check is still missing. I asked Dario to complete it with me on the next shift, but we haven't done it. The baler is running under the existing daily check, not under a completed incident closeout.\nAnika Dela Cruz: Dario told me he thought the restart check was already in the binder. It isn't. I looked after lunch yesterday. We should tell him directly so he doesn't assume it's done.\nTomas Kralj: I'll tell him. That's mine.\nLuka Petrovic: One more thing, the monthly outbound totals. Glass was 94 tonnes, cardboard 121, ferrous 53, and mixed residue 76. The weighbridge export labels those as April totals. Those are dispatched weights, not what came in during April, because some bales sat in storage from March. We sent the report to Kestrel Circle Materials on Tuesday. They acknowledged it, but there is no revised price sheet yet.\nMira Vukovic: Does their acknowledgement mean they accepted the grade?\nLuka Petrovic: No. It only says the report was received. I don't have an acceptance message. We still need the price sheet and the first June load result.\nAnika Dela Cruz: I should add that we found 14 damaged blue tubs at the picking stations during the walk-through. Six are cracked at the rim, five have split handles, and three have a wheel missing. We tagged them and moved them to the repair corner. No replacement request has been filed yet. Stores says a new tub is 48 dollars each, but that was an estimate from the catalog, not a quote.\nMira Vukovic: Don't put 14 replacements in the spend forecast yet. Can the six with cracked rims be repaired?\nAnika Dela Cruz: I don't know. The repair tech hasn't looked at them. I can ask during the afternoon round. The tubs are labeled B-17 through B-30, but B-23 is already in the wash bay and wasn't part of the 14 damaged ones. The labels we tagged are B-17 to B-22 and B-24 to B-31, no, sorry, that range is 14? Wait, B-24 to B-31 is eight, plus six is 14. Yes.\nBojan Markovic: The tag list says B-24 through B-31, all eight. I'll compare it with the actual tubs after this. Don't order parts based on my count until I check the list.\nMira Vukovic: Good catch. The count is 14 damaged tubs, and the IDs need a physical check. Anika asks the tech, Bojan checks tags. That is the decision for now, not a replacement order.\nLuka Petrovic: The east gate camera was offline for 32 minutes on Wednesday, May 13, from 2:18 to 2:50. Security restarted it and the feed came back. They filed incident G-610. We have not received the vendor's cause report. The gate itself was staffed the entire time, so no load entered without a check.\nTomas Kralj: Did Security say it was a network fault?\nLuka Petrovic: They said they suspected a network fault. That's not confirmed. The vendor log is still pending.\nMira Vukovic: Include the outage and the staffed gate, but no cause. All right, actions. Tomas, second-person screen check today and call facilities at 11:00 about 9:30. Bojan, get crate width and speak with Salma about the rotation trial. Anika, ask the repair tech about the tubs and prepare the contamination distinction for the buyer report. Luka, refresh the film number to 8 tonnes, and send me the outbound report acknowledgment with the note that acceptance is pending. Njeri's training request is still waiting for approval; nobody should count her as glass coverage tomorrow. We meet next Thursday, May 21, at 9:00. If something changes on the drain before then, message the group. Thanks, everyone.\nMira Vukovic: Before we close, let's check the conveyor belt maintenance window. I saw a note that the west belt stopped for 26 minutes on Tuesday. Was that the same sensor issue from April?\nBojan Markovic: No, different issue. Tuesday was a piece of strapping caught around the return roller. We isolated the belt at 9:12, removed the strapping, and restarted at 9:38. The sensor fault was April 29, and the electrician replaced that sensor on April 30. I have a photo of the Tuesday strapping in my phone, but I haven't put it in the safety folder. The work order is W-3021.\nTomas Kralj: I saw the restart checklist for Tuesday. The mechanic box is signed, but the operator box is empty again. We can't close that one either. The belt ran after restart, but the required operator check wasn't documented.\nMira Vukovic: Who was operating?\nBojan Markovic: Jelena Radic was operating the feed. She said the line was clear when it restarted, but the box still needs her signature or a note from the supervisor. I can ask her this afternoon. That's an actual restart observation, not a completed form.\nMira Vukovic: Good distinction. Put it with the baler follow-up. We have two incomplete operator checks, and the machine work itself is done.\nLuka Petrovic: The incoming route mix changed as well. East route brought 53 tonnes last week, north brought 47, and the market route was 39. Those three are not the whole 186 because west route was 47. I originally left west off the slide. I have corrected the slide, but not yet sent the new version to the council liaison.\nAnika Dela Cruz: Is that the same east route as the ceramic load?\nLuka Petrovic: Yes, R-4418 was east route. The other east loads were normal for the route. We don't have enough samples to say the route caused the ceramic contamination. The ceramic can come from household dishes mixed in with glass, but that's just a possible source.\nMira Vukovic: Please don't put a source cause in the council note. State what was found and what we changed. Anika, can you send the sample method with the numbers?\nAnika Dela Cruz: I have the sample sheet: 42 tonnes of incoming material, 1.8 tonnes contamination by our belt audit method. The buyer sample of finished cullet was 1.3 percent ceramics for R-4418. Separate measurements, separate denominators. I can send the sheet today by 16:00. I need Luka's corrected route slide before I put the route IDs in the attachment.\nLuka Petrovic: I'll send it by 14:00. The export file has 4 tabs and the first tab is the one I corrected. Don't use the PDF I sent Monday because that still has west route omitted.\nMira Vukovic: Okay. What did we decide about the first June grade?\nAnika Dela Cruz: We agreed to watch each finished load against 0.5 percent. The contract threshold is per load. The internal three-load check is a suggestion, and it starts only after June 1. We haven't agreed on a separate rejection procedure if a load is between 0.5 and 0.8. I would hold it for lab review and ask the buyer, but that is a proposal.\nLuka Petrovic: Kestrel's old price sheet has a different grade table. It says the prior ceramic band was 1.0 percent. We shouldn't carry that over to the new contract. I can attach both versions with dates so no one reads the old limit as current.\nMira Vukovic: Yes. Make the date visible. Is there any change to the compactor schedule?\nTomas Kralj: The compactor is due for a 4-hour service on June 3, starting at 6:00. The technician is booked, but they haven't sent the names for access passes. We have 2 temporary roll-off bins allocated while it is stopped. They can hold 18 tonnes each. That's 36 tonnes of capacity if both arrive, but only one bin has a confirmed delivery time, 5:30. The second is requested for 5:45 and not confirmed.\nBojan Markovic: We need room for those bins. The west lane has 2 empty skips, but one is assigned to the glass cullet load after 8:00. If the second bin does not arrive, we can use the north pad, but the concrete there is being inspected. I don't know the load rating. Don't park a full bin there based on my guess.\nMira Vukovic: Who can confirm the pad?\nTomas Kralj: Facilities has the drawing. I can call the site engineer. I won't move the bin until we get the rating. The vendor names need to go to security by end of day tomorrow, June 15. Sorry, I mean May 15. I was looking at the wrong month on the board.\nAnika Dela Cruz: The compactor service means we should finish the mixed residue run by 5:45, right? The line usually needs 35 minutes to clear after the last feed. If service starts at 6:00, the last feed needs to stop by 5:25. We haven't adjusted the shift start notice yet.\nMira Vukovic: That's a good planning calculation, but don't call it a confirmed schedule until the supervisor checks the cleanup time. Tomas, confirm vendor access list and pad rating. Luka, ask the supervisor to review the stop-feed time. The service itself is booked.\nLuka Petrovic: For the weighbridge, calibration is scheduled May 18 at 7:30. The calibration company says they need the bridge empty for 90 minutes. I can route inbound trucks to the west scale, but that scale's certificate expires May 20. It is valid on the 18th. I checked the certificate this morning.\nMira Vukovic: Any concern that west scale is less accurate?\nLuka Petrovic: No. Both have the same tolerance in the certificate, 10 kilograms. The west scale is rated to 60 tonnes, and our largest inbound vehicle last week was 31.4 tonnes. We have room. I will alert dispatch today. We haven't told the drivers yet.\nBojan Markovic: The calibration crew asked us to provide test weights. Their list says 500 kilograms and 1,000 kilograms. Stores has two 500 kilogram blocks, but one tag is unreadable. We need a readable certificate for both. I asked stores to find the paperwork; they haven't answered. The calibration is still scheduled, but the crew might bring their own weights if we tell them today.\nMira Vukovic: Tell them by 13:00. Don't use a block with an unreadable tag. We can borrow the certified set from the training bay if stores can't locate the paperwork, but that needs a transfer record.\nTomas Kralj: I can check with the training bay. Last time they had one 1,000 kilogram block and two 500 kilogram blocks. I don't know if that was the full set, and I won't promise it.\nMira Vukovic: Fine. A quick check, then report back. We should also confirm that the weighbridge access lane is clear of the tub repair corner. The tubs are not to sit in the truck lane.\nAnika Dela Cruz: I moved the 14 tagged tubs inside the repair corner this morning. The corner has a yellow boundary and stays clear of traffic. I didn't separate the cracked-rim ones from the split-handle ones because the tags already show the defect. The tech can inspect all 14 together.\nBojan Markovic: When I check the tags, I'll also see if any tub is missing a label. We need to be careful with the B-23 exception. It is in the wash bay and not one of the damaged tubs. It should not get pulled into the count.\nLuka Petrovic: There is also the cardboard bale strap issue. We had 6 loose straps on 12 bales during the Monday outbound check. The contractor tightened them before loading, and all 12 left. No bale fell and the truck was held 18 minutes. The load was 8.2 tonnes. The outbound check sheet is signed, but the contractor incident note is not attached.\nTomas Kralj: The contractor was Vela Haulage, driver Marko Ilic. Security has the vehicle number, but I don't have it. I asked them to add it to the report. We should be clear that the straps were corrected before dispatch. It wasn't a rejected load.\nMira Vukovic: Yes, report it as corrected at the bay. Is there a claim open?\nTomas Kralj: No claim. The contractor said they would review their strap procedure. We have no written response yet, and no one assigned a deadline to them. I can ask Vela for a response by May 22, but I haven't sent the request.\nMira Vukovic: Put that in Open with you as owner. Do we need any protective equipment changes?\nAnika Dela Cruz: The glass pick crew asked for a lighter face shield because the current one fogs during the warm shift. We have 9 shields in use and 3 spares. The sample from LumaSafe is 340 grams, the current shield is 410 grams. I wore the sample for 20 minutes; it did not fog in the cool room, but I haven't tested it on the line. The quote is 27 dollars per shield with a minimum order of 12. We haven't decided to buy.\nBojan Markovic: I can arrange a line trial, but first safety needs to confirm the sample rating matches the current one. The label says impact class B. I don't know whether our current model is also class B.\nMira Vukovic: Safety review first, then a trial if they approve it. No order. Anika, send the quote and label photo to Salma by tomorrow. We shouldn't use a trial sample until it's cleared.\nLuka Petrovic: The small items on the weekly board: the eyewash station by the glass line was tested May 12. Water ran clear for 90 seconds. The inspection card is signed by me. The replacement cap is still on order, part EC-11, expected May 20. The station works without the cap, but the cover is exposed to dust. I put a clean temporary cover on it.\nMira Vukovic: That's a completed check and an open part. Keep the station available only with that temporary cover, and check it daily. Who owns the daily check?\nLuka Petrovic: The shift lead on duty. I can add the reminder to the board, but the board change is not done yet.\nTomas Kralj: Fire door at the north corridor was sticking last week. Facilities adjusted the closer May 11, and it passed the push test May 12. The card says 5 kilograms of opening force. The previous note said 8 kilograms, but that was before adjustment. I took the readings with the door gauge, not by hand.\nMira Vukovic: Good. Is the card uploaded?\nTomas Kralj: Yes, uploaded to the maintenance folder yesterday. No follow-up due unless it sticks again.\nAnika Dela Cruz: We had 3 new starters shadowing the sorting line this week. They completed the visitor induction, but not the machine-specific module. They watched from behind the yellow line, and nobody gave them access to controls. One of them asked if they can start operating next Monday. I said not until the module and sign-off are completed.\nLuka Petrovic: The roster currently has 2 of them marked as operators because the HR import copied their old warehouse role. Their actual assignment is general labor. I flagged the records and sent HR a correction request at 08:25. That doesn't change their access until HR updates it, so I told security to keep their badges restricted.\nMira Vukovic: That's right. We don't infer permission from a roster label. Anika, give me the names so the summary is accurate.\nAnika Dela Cruz: They are Paolo Reyes, Denzel Cruz, and Ivan Savic. Paolo and Denzel are the two with the copied operator role. Ivan's record is already general labor. None of them is cleared for controls.\nMira Vukovic: Put those names on the induction follow-up, and don't put any of them alone on a belt task. Luka owns the HR correction. Anika owns the machine module schedule.\nBojan Markovic: One last maintenance thought. The optical sorter lens cleaning is set for every 2 days, but the instruction card has it every shift. We've been doing it every shift. The digital board says 2 days because I changed the reminder when the line was down, then forgot to restore it. I corrected the board this morning to every shift. I didn't alter the signed card.\nMira Vukovic: Thanks. That's why we check both. How many people did the cleaning yesterday?\nBojan Markovic: Two, me and Paolo, but he only watched. He is not signed off. I did the cleaning with the lockout. The maintenance entry is complete, and the operator observation field says Paolo observed, not performed.\nMira Vukovic: Good. Keep the distinction.\n",
+  "reference_summary": "Done: We received 186 tonnes of mixed household material last week, with 42 tonnes cardboard, 31 tonnes glass and 18 tonnes ferrous; plastics bale weight after the line was 27 tonnes, including 19 tonnes rigid and 8 tonnes film. The belt audit found 1.8 tonnes contamination in 42 tonnes sampled, or 4.3 percent. We pulled 620 kilograms of ceramics from the glass line; last three buyer loads averaged 0.8 percent. Anika Dela Cruz reported the buyer's finished cullet sample for R-4418 at 1.3 percent ceramics; R-4418 was 12.6 tonnes on the east route and R-4431 was 11.9 tonnes. The buyer accepted R-4418 with a warning. Bojan Markovic changed the screen gap Friday at 14:20; the post-change sample had 2 ceramic fragments in 3 tonnes versus 17 before. We ordered 2 Meridia Mesh fingers for 1,460 dollars, order MM-2086; purchasing paid. April outbound totals were 94 tonnes glass, 121 tonnes cardboard, 53 tonnes ferrous and 76 tonnes mixed residue. Kestrel Circle Materials acknowledged the report. The east gate camera returned after a 32-minute outage Wednesday, May 13, 2:18 to 2:50; Luka Petrovic said the gate stayed staffed. Tomas Kralj reported 46 baler wire coils in April at 22 dollars each, 1,012 dollars total; 2 ties broke April 28 and 3 May 6. The guide bolt was replaced with a 16 millimeter bolt. Mira Vukovic led the meeting with Luka Petrovic, Anika Dela Cruz, Bojan Markovic and Tomas Kralj; Njeri Wambui, Salma Ochieng, Dario, Jelena Radic, Paolo Reyes, Denzel Cruz and Ivan Savic were also named. Jelena Radic operated the feed during the west belt restart. The fire door passed its May 12 push test at 5 kilograms of opening force after Facilities adjusted it May 11.\nOpen: Anika Dela Cruz suggested three consecutive accepted loads under 0.5 percent as an internal stability trigger, not a buyer requirement. The buyer grade changes June 1 and the contract limit is 0.5 percent per load. Acceptance and a revised price sheet from Kestrel Circle Materials are still pending. The Meridia Mesh fingers are expected Tuesday, May 26. Bojan Markovic set the screen at 18 millimeters; Tomas Kralj will inspect the glass screen guard and set screw and sign the second-person check today before 15:00; the clear doorway is 910 millimeters per drawing and the flap may reduce it by 35 millimeters. The card is not closed. Meridia's crate width and the doorway need checking before the planned two-hour installation window Wednesday, May 27. Njeri Wambui's 90-minute refresher request for May 19 at 13:30 is unapproved; only after it can she shadow Anika Dela Cruz May 20 at 13:00, and the glass pick gap remains tomorrow from 6:00 to 14:00. Tomas Kralj reported the camera visit quote of 380 dollars. He will call Facilities at 11:00 about the May 15 drain camera visit, preferring 9:30 to 7:00; the 380 dollar visit is quoted, with extra work unapproved. Tomas Kralj must upload drain photos. The night rotation trial for 15 minutes on and 5 minutes off is not arranged; Bojan Markovic will ask Salma Ochieng about the trial, subject to a safety briefing. The baler operator restart check is missing; Tomas Kralj will tell Dario and complete it with him. Fourteen damaged tubs are tagged in the repair corner, with a catalog estimate of 48 dollars each; Anika Dela Cruz will ask the repair tech and Bojan Markovic will verify IDs, with no replacement order. Security's suspected network cause for G-610 is unconfirmed. Luka Petrovic will refresh film to 8 tonnes and send the outbound report acknowledgment noting acceptance is pending. Anika Dela Cruz will prepare the contamination distinction and send the sample sheet by 16:00 after Luka sends the corrected route slide by 14:00. The Vela Haulage incident note for driver Marko Ilic is unattached; Tomas Kralj will request a response by May 22. Safety must review the LumaSafe 340 gram shield sample before any line trial; its quote is 27 dollars each, minimum 12; current shield weight: 410 grams. Luka Petrovic will add the eyewash daily reminder; cap EC-11 is expected May 20. HR has not corrected the two copied operator roles for Paolo Reyes and Denzel Cruz; Luka Petrovic owns the correction, and Anika Dela Cruz owns machine-module scheduling. The weighbridge calibration is scheduled May 18 at 7:30 for 90 minutes; the west scale has 10 kilograms tolerance and 60 tonnes capacity, and the largest inbound vehicle was 31.4 tonnes; Luka Petrovic will alert dispatch today. The compactor service is booked June 3 at 6:00 for 4 hours; two 18 tonne bins are allocated, but only the 5:30 delivery is confirmed. Tomas Kralj must confirm the pad rating and vendor access list; vendor names are due May 15. Luka Petrovic will ask the supervisor to review the stop-feed time. We meet next Thursday, May 21, at 9:00.\nNotes: The 4 contaminated grabs out of 20 gave a 20 percent grab proportion, not the load contamination rate. The drain floor was dry by 18:40 after 140 liters washdown. The west scale is valid May 18, rated to 60 tonnes with 10 kilogram tolerance; the largest inbound vehicle last week was 31.4 tonnes. The cardboard load of 8.2 tonnes left after 6 loose straps on 12 bales were corrected; no claim is open. Anika Dela Cruz reported 3 new starters, Paolo Reyes, Denzel Cruz and Ivan Savic; none is cleared for controls. Bojan Markovic corrected the digital board reminder for optical sorter lens cleaning to every shift; he cleaned it under lockout and Paolo Reyes observed.",
+  "key_facts": [
+    "Mira Vukovic",
+    "Luka Petrovic",
+    "Anika Dela Cruz",
+    "Bojan Markovic",
+    "Tomas Kralj",
+    "Njeri Wambui",
+    "Salma Ochieng",
+    "Dario",
+    "Jelena Radic",
+    "Paolo Reyes",
+    "Denzel Cruz",
+    "Ivan Savic",
+    "Vela Haulage",
+    "Kestrel Circle Materials",
+    "Meridia Mesh",
+    "186 tonnes",
+    "42 tonnes",
+    "31 tonnes",
+    "18 tonnes",
+    "27 tonnes",
+    "19 tonnes",
+    "8 tonnes",
+    "1.8 tonnes",
+    "4.3 percent",
+    "620 kilograms",
+    "R-4418",
+    "12.6 tonnes",
+    "R-4431",
+    "11.9 tonnes",
+    "18 millimeters",
+    "14:20",
+    "3 tonnes",
+    "2 ceramic fragments",
+    "17",
+    "June 1",
+    "0.5 percent",
+    "0.8 percent",
+    "1.3 percent",
+    "MM-2086",
+    "1,460 dollars",
+    "Tuesday, May 26",
+    "910 millimeters",
+    "6:00",
+    "14:00",
+    "May 19",
+    "13:30",
+    "90-minute",
+    "May 20",
+    "13:00",
+    "18:40",
+    "140 liters",
+    "May 15",
+    "9:30",
+    "380 dollars",
+    "15 minutes",
+    "5 minutes",
+    "46 coils",
+    "22 dollars",
+    "1,012 dollars",
+    "April 28",
+    "May 6",
+    "16 millimeters",
+    "94 tonnes",
+    "121 tonnes",
+    "53 tonnes",
+    "14 damaged tubs",
+    "48 dollars",
+    "G-610",
+    "32 minutes",
+    "May 13",
+    "2:18",
+    "2:50",
+    "May 21",
+    "9:00",
+    "May 18",
+    "7:30",
+    "90 minutes",
+    "10 kilograms",
+    "60 tonnes",
+    "31.4 tonnes",
+    "4 hours",
+    "June 3",
+    "5:30",
+    "8.2 tonnes",
+    "340 grams",
+    "410 grams",
+    "27 dollars",
+    "EC-11",
+    "May 22",
+    "every shift",
+    "5 kilograms",
+    "Marko Ilic",
+    "LumaSafe"
+  ],
+  "attributions": [
+    {
+      "who": "Bojan Markovic",
+      "what": "18 millimeters",
+      "not": [
+        "Njeri Wambui"
+      ]
+    },
+    {
+      "who": "Tomas Kralj",
+      "what": "380 dollars",
+      "not": [
+        "Bojan Markovic"
+      ]
+    },
+    {
+      "who": "Tomas Kralj",
+      "what": "16 millimeters",
+      "not": [
+        "Bojan Markovic"
+      ]
+    }
+  ]
+}

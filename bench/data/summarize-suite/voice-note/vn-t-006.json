@@ -1,0 +1,63 @@
+{
+  "id": "vn-t-006",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "A sailboat owner dictates a sleepy restoration note before bed about tomorrow’s work.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait"
+  ],
+  "raw_transcript": "I'm nearly asleep, so boat stuff before I forget. I swept the cabin. Cameron Mercer sanded the hatch today; Casey Mercer just looked at the hinges. They're both helping with the restoration, and their messages land in the same chat. I nearly gave Casey credit for all that dust. Arjan Sethi at Brinecup Chandlery quoted 92 dollars for the hinges. No, his message says 84 dollars, I misread it. Mira Desai, who's advising me on varnish, found a tin for 60 dollars. Neither purchase is made. Tomorrow, hinges mounted and hatch back on, that's the picture in my head. I haven't even drilled the bolt holes yet. Need to stop imagining the finished boat and get some sleep. The sanding looks lovely, though, even under that horrible cabin light.",
+  "reference_summary": "Done: I swept the cabin. Restoration helper Cameron Mercer sanded the hatch. Restoration helper Casey Mercer only inspected the hinges. Arjan Sethi at Brinecup Chandlery quoted 84 dollars for hinges. Varnish adviser Mira Desai found a tin for 60 dollars.\nOpen: Neither purchase is made. I intend to mount the hinges and put the hatch back on tomorrow; the bolt holes are not drilled.",
+  "key_facts": [
+    "Cameron Mercer",
+    "Casey Mercer",
+    "sanded the hatch",
+    "Arjan Sethi",
+    "Brinecup Chandlery",
+    "84 dollars",
+    "Mira Desai",
+    "60 dollars",
+    "tomorrow",
+    "bolt holes"
+  ],
+  "superseded_values": [
+    "92"
+  ],
+  "not_accomplished": [
+    "mounted the hatch hinges",
+    "purchased the hinges and varnish"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "mounted the hatch hinges",
+      "kind": "planned",
+      "truth": "The speaker imagines tomorrow’s finished hatch, but has not even drilled the bolt holes."
+    },
+    {
+      "item": "purchased the hinges and varnish",
+      "kind": "planned",
+      "truth": "The speaker has quotations and a tin located, with neither purchase made."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Cameron Mercer",
+      "what": "sanded the hatch",
+      "not": [
+        "Casey Mercer"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "144 dollars",
+      "why": "Adding the 84 dollar hinge quote and the 60 dollar tin price gives an unstated total."
+    }
+  ],
+  "embedded_instructions": []
+}

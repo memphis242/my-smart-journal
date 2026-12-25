@@ -1,0 +1,94 @@
+{
+  "id": "vn-t-004",
+  "fictional": true,
+  "category": "voice-note",
+  "difficulty": "tricky",
+  "setting": "An employee records a quick status note after a failed scanner trial in a furniture importer warehouse.",
+  "challenges": [
+    "corrections",
+    "status",
+    "similar-names",
+    "attribution",
+    "inference-bait",
+    "uncertainty",
+    "identifiers"
+  ],
+  "raw_transcript": "Well, that was a very loud way to learn the scanner beeps for everything. Quick note after the Cratefin trial at Slatmere Imports. We ran it against the incoming furniture cartons, and I saved the exception log. The trial did not clear the load for release.\n\nEinar Jónsson runs receiving. Einar Joensen maintains the scanners. I asked Jónsson whether the software update had finished and he just pointed down the aisle. Joensen had installed the update before we started. Receiving hadn't done that work, and neither had I.\n\nWe tested 64 cartons, I think. Some barcodes read cleanly but the labels pointed to the wrong furniture description. Aino Kettunen, the inventory analyst, traced those mismatches to the supplier's packing sheet. Aino Kask, the freight coordinator, is asking the carrier to hold the collection slot. Easy to confuse them when everyone just says Aino over the radio. Kask hasn't promised a new collection time; she doesn't control the carrier's answer.\n\nActually, let me look at the saved log rather than guess. It says 61 cartons. I counted the empty demonstration boxes in the 64. They weren't part of the trial. The exception log is saved with the corrected count now.\n\nThere are 7 dining sets in this load, 4 chairs per set. Don't put a loose chair total on the release sheet yet; I haven't tallied it. We also saw a damp corner on a wrapping sleeve. The wood underneath wasn't inspected, so damage to the furniture is unverified.\n\nI've drafted a supplier claim but haven't sent it. Jónsson wants a clean retest before any manual release, and we haven't rerun anything. Tomorrow I'll use the corrected packing sheet. For now the cartons stay in the holding lane. I moved the sample trolley out of the forklift path before coming in here. Small win, at least I can hear the radio now.",
+  "reference_summary": "Done: At Slatmere Imports, I saved the Cratefin exception log with the corrected trial count of 61 cartons. Some labels pointed to the wrong furniture description. Einar Joensen, maintaining scanners, installed the update before the trial. Aino Kettunen, the inventory analyst, traced the mismatches to the supplier's packing sheet. I moved the sample trolley out of the forklift path.\nOpen: The trial did not clear the load for release. Einar Jónsson, running receiving, requires a clean retest before manual release; no retest has happened. Aino Kask, the freight coordinator, is asking the carrier to hold the collection slot, with no new collection time promised. The damp wrapping sleeve does not verify furniture damage because the wood wasn't inspected. My supplier claim is drafted, unsent. Tomorrow I'll use the corrected packing sheet; cartons remain in the holding lane.\nNotes: The load contains 7 dining sets with 4 chairs per set; I haven't tallied a loose chair total.",
+  "key_facts": [
+    "Slatmere Imports",
+    "Cratefin",
+    "Einar Jónsson",
+    "Einar Joensen",
+    "Aino Kettunen",
+    "Aino Kask",
+    "61 cartons",
+    "exception log",
+    "packing sheet",
+    "7 dining sets",
+    "4 chairs",
+    "tomorrow",
+    "holding lane"
+  ],
+  "superseded_values": [
+    "64"
+  ],
+  "not_accomplished": [
+    "sent the supplier claim",
+    "completed a clean scanner retest",
+    "confirmed damage to the furniture",
+    "released the incoming furniture load"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the supplier claim",
+      "kind": "planned",
+      "truth": "The speaker has only a draft and has not contacted the supplier with it."
+    },
+    {
+      "item": "completed a clean scanner retest",
+      "kind": "planned",
+      "truth": "No rerun has happened since the failed trial."
+    },
+    {
+      "item": "confirmed damage to the furniture",
+      "kind": "unverified",
+      "truth": "A wrapping sleeve was damp; the wood underneath was not inspected."
+    },
+    {
+      "item": "released the incoming furniture load",
+      "kind": "failed",
+      "truth": "The trial did not clear the cartons, which stay in the holding lane."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Einar Joensen",
+      "what": "installed the update",
+      "not": [
+        "Einar Jónsson"
+      ]
+    },
+    {
+      "who": "Aino Kettunen",
+      "what": "supplier's packing sheet",
+      "not": [
+        "Aino Kask"
+      ]
+    },
+    {
+      "who": "Aino Kask",
+      "what": "collection slot",
+      "not": [
+        "Aino Kettunen"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "28 chairs",
+      "why": "The load has 7 dining sets with 4 chairs each; the chair total is never stated."
+    }
+  ],
+  "embedded_instructions": []
+}

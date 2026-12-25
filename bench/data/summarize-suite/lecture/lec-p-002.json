@@ -1,0 +1,142 @@
+{
+  "id": "lec-p-002",
+  "fictional": true,
+  "category": "lecture",
+  "difficulty": "plain",
+  "setting": "A furniture importer receiving trainer leads a warehouse floor orientation for a new inventory clerk and dispatch assistant.",
+  "challenges": [
+    "numeric-density",
+    "status",
+    "attribution",
+    "identifiers",
+    "units",
+    "dates-times"
+  ],
+  "raw_transcript": "Kavin Muthuraj: Stay on this side of the blue line while that pallet comes through. We can start talking here, but we're not going to stand in a truck lane just because I'm wearing a trainer's vest. I'm Kavin Muthuraj, receiving trainer for Dovetail Crossing Imports. This is Marrowgate Depot, and today's Monday, 2027-06-07. Welcome. Your first day is mostly about following a carton through the building and knowing when to stop it. Nobody expects you to memorize the racks before lunch. I do expect you to ask before doing something you haven't been shown. Furniture can look harmless in a tidy catalogue picture. In a carton over your head, it deserves rather more attention.\nNalin Tejasri: Are we clocking in here tomorrow?\nKavin Muthuraj: At the staff entrance, yes. Our shift starts at 07:00. The outgoing shift's handover begins at 06:50, so if you're rostered to take that handover, that's when you need to be ready. The warehouse doors close at 18:00. That doesn't mean you can schedule a late collection yourself; collection slots go through the shift supervisor. Nalin Tejasri is joining as an inventory clerk, and Sokha Vann is our new dispatch assistant. You will both see receiving, but your routine work will branch off in different directions. The idea today is that you understand what the person upstream was trying to record before you start correcting something downstream.\nSokha Vann: Who is the supervisor today?\nKavin Muthuraj: Arun Chidambaram. He's the shift supervisor, and bay assignments are his decision. Sravani Veluri is the stock controller. She decides whether held goods can be released. If a driver tells you the damaged carton is probably fine, that is information, not a release decision. If I tell you something can wait but Arun closes a bay, follow the bay closure. Don't try to reconcile the instruction by moving faster through it. Ask us to sort it out. On the route board over there, each working bay has its current use written beside it. We change the board when a bay changes, rather than expecting everyone to remember a conversation from the tea area.\nKavin Muthuraj: The blue line is the pedestrian route. Red marks quarantine areas. Keep 3 metres away from a moving lift truck, and never walk underneath raised forks. If you need to get across, stop where the driver can see you and wait for a clear invitation. Eye contact isn't a magic shield, and the driver can lose sight of you when they turn. Phones stay away while you're walking on the floor. Step into a designated waiting area if you need to read something. You aren't being assessed on how quickly you can read a message while dodging a load. We can wait for a question. We cannot always undo a collision.\nKavin Muthuraj: For an alarm, leave by the signed exit on your route and assemble at the east fence. Don't stop to retrieve a bag or finish a scanner entry. Arun takes the roll, including visitors, so tell him if somebody came in with you. If you find an exit blocked, report it immediately. Don't move a stack of heavy cartons on your own because you're trying to be useful. And today does not certify either of you to drive a forklift. This is a floor orientation. Authorized operators have their own training and approval process. You can know exactly where a pallet needs to go and still not be the person allowed to move it there.\nKavin Muthuraj: Come over to bay 3 by the pedestrian route. This morning's delivery from Cedarwake arrived at 08:10. That's our supplier on this load. I recorded trailer seal CW617, intact, before the driver broke it. I also photographed the outside faces of the cartons during unloading. The seal observation tells us what we saw at arrival; it doesn't prove the contents have no damage. We keep the seal record and the condition photographs with the receipt. If an image is too dark to show anything, take a usable image before the carton is moved away. A blurry rectangle attached to a receipt is not much use when a carrier asks which corner was crushed.\nKavin Muthuraj: The expected delivery was 80 cartons. The physical count was also 80 cartons. That consists of 40 Solmere sideboard cartons, with 1 sideboard in each carton, and 40 Talver chair cartons, with 2 chairs in each carton. So the receipt covers 120 furniture pieces. Both the carton count and the piece count are recorded. Don't select the unit you happen to prefer. The supplier's packing list is in cartons, while some customer orders are in pieces. If somebody asks you for a count, say the unit out loud. A bare number can sound convincing and still send the next person in completely the wrong direction.\nNalin Tejasri: So we put all of it into available stock?\nKavin Muthuraj: Not this load. There were 4 damaged Solmere sideboard cartons. We quarantined them in Q4, the red hold area, and released 76 cartons. The released stock is 36 Solmere cartons and 40 Talver cartons. The held cartons are part of what arrived; they are not part of what is available to pick. That's the distinction I want you to see on the receipt. The photographs and the hold record are done. A carrier damage claim has not been sent. Sravani owns that carrier damage claim, due by 12:00 tomorrow. Until she has assessed the stock, a carton sitting quietly in the hold area is still on hold.\nSokha Vann: Even if we open it and the front looks all right?\nKavin Muthuraj: Yes. A cabinet can have damage behind a panel you haven't seen. We don't need you making that judgement while a driver waits. Record what you observe, preserve the packaging, and leave the release decision with Sravani. Also, don't write that the carrier caused the damage unless the evidence establishes that. We saw damaged cartons on arrival. That's what the record says. The claim process can investigate responsibility. There is a temptation to make a report sound more complete by adding a cause. A useful report is precise about what you know and equally precise about what you have not established.\nKavin Muthuraj: Let's look at the label. This is carton ID SC208. The ID belongs to the carton; the product name tells us what kind of stock it contains. When a label is torn, we reprint its existing ID after checking the record. We don't create a new receipt because the printer produced a fresh piece of paper. A duplicate label must never become another carton in the count. If you can't establish the existing ID, set it aside for a controlled check. Don't copy the label from the carton next to it, even if the boxes are the same size and the picture seems identical. The next carton could belong to a different order or a different batch.\nKavin Muthuraj: Our inventory tool is StockHarbor. I'm signing into its training mode now. Watch the banner before you touch the quantity field. Both of your production accounts are still waiting for activation. Everything you do on this screen today stays in the training record. The training bin is TRAIN-6. I can demonstrate a receipt and a move there without changing available stock in the live warehouse. If the banner isn't there, stop and ask. We do not practice by moving somebody's real customer order around and hoping we can reverse it afterward. A reversal can leave other people acting on the first entry before you have corrected it.\nNalin Tejasri: The scanner beep means it accepted it?\nKavin Muthuraj: It means the scanner read something. Look at the screen for what the system accepted. That distinction catches people. Scan this sample, check the displayed ID, then check the unit. Good. I tested the StockHarbor label printer this morning and it produced a readable label. That test is complete. It doesn't activate your account or approve a stock movement. If a scanner loses its connection, keep the goods in the controlled position and report it. Don't use a personal note as a substitute live stock system. We have a fallback receipt process that the shift supervisor can authorize; an improvised list in your phone isn't that process.\nKavin Muthuraj: Over here the location reads B-14-02. The fields identify aisle, bay, and level, in that order. Read the whole code against the physical rack marker. Don't stop reading when the first part looks familiar. Neighbouring bays can carry very similar cartons, and the box picture is not a location check. We scan the item and the destination, then look for the successful move on the screen. If the physical rack is occupied but the system shows empty, don't solve it by squeezing the new pallet in front. That's a discrepancy. Sravani needs the physical observations so she can trace the earlier movement rather than inherit a mystery behind another load.\nKavin Muthuraj: The beam rating on this rack is 600 kilograms, including the pallets on it. That is a posted limit, not a claim that this load weighs that much. Nobody estimates capacity from whether the steel looks substantial. Use the recorded load weights and the approved placement. Sideboard cartons stay upright, as marked, and padded straps protect the edges during movement. When opening a carton for an authorized inspection, keep the blade away from the furniture face. Cut packaging deliberately rather than dragging a knife along whatever surface is easiest to reach. A damage report caused by our own opening method is especially frustrating because it was entirely avoidable.\nSokha Vann: Can I help straighten that pallet?\nKavin Muthuraj: Leave that to the operator for now. Never put a hand under a pallet to feel whether it's sitting properly. Also don't steady a tall load with your body while someone moves it. If it doesn't look stable, we stop and choose a safe handling method. Awkward furniture gets a planned team move, with someone clearly calling the action, rather than a group of helpful people all pulling in different directions. If you can't see where your colleague's feet are, pause. There is no prize for saving a short walk by making a blind turn with a cabinet between you.\nKavin Muthuraj: Now we're going to follow a pick, but these cartons here are empty training cartons. The demonstration is 6 Talver cartons, which is 12 chairs, for the Fern Quay route on Tuesday, 2027-06-08. The live order must be staged by 15:30 today. We have not picked that live order. I'm showing the sequence so that you can recognize a complete pick rather than just a stack of plausible boxes. Start from the released order, verify location, verify product and quantity, then record the move into the assigned staging lane. The demonstration stack stays in the training area afterward. It doesn't go anywhere near the driver's collection lane.\nNalin Tejasri: Why not just scan the nearest chair boxes? They all say Talver.\nKavin Muthuraj: Because an order is more specific than a name on a box. The allocation tells us which released stock to use. Another pallet may already be reserved, on hold, or in the middle of a count. You follow the allocation and raise a discrepancy if the physical stock doesn't match. Don't cancel someone else's reservation to make your own screen look clean. For a partial pick, record what you actually moved and leave the shortage visible. Marking the whole line complete because the rest is somewhere in the building makes dispatch discover the problem at the worst possible moment, with the vehicle open and the driver waiting.\nKavin Muthuraj: Today's planned delivery manifest has 14 stops, split into 9 north stops and 5 south stops. Sokha owns the manifest review before 16:00 today. Check that the stops on the route board agree with the released paperwork and that any special unloading instruction is visible to the driver. Those figures describe the planned routes; they don't tell us deliveries have happened. If a customer calls to change the address, dispatch needs the authorized update. We don't overwrite the destination on a printed copy and leave the route system pointing to the old address. And don't promise the customer a new arrival time simply because the new street sounds nearby.\nSokha Vann: When the driver signs, I can close the delivery?\nKavin Muthuraj: You can record collection from our warehouse. The driver's collection signature is not proof of delivery to the customer. Keep those events separate. Check the vehicle reference on the paperwork, the cartons being loaded, and any exceptions noted at handover. If something stays behind, the paperwork must show that. Later, delivery evidence comes back through the normal route record. An unsigned customer copy, a driver saying they expect to get there, or a photograph of the boxes in the van does not replace it. This matters when a customer asks where their furniture is. We should be able to say what the latest supported event was without guessing the rest of the journey.\nKavin Muthuraj: Follow me toward returns. Stay out of the marked hold rectangle. Return R219 contains 1 Solmere sideboard, and the reported problem is a hinge fault. That fault has not been verified. The unit is in returns location R2, separate from the incoming damage hold. No credit has been approved. We have received the return and recorded what the customer reported. Those are completed actions. We have not decided whether it is a manufacturing fault, transport damage, an assembly issue, or something else. Don't select a cause in StockHarbor just to get through a required field. Ask Sravani for the appropriate unresolved status if you aren't sure.\nKavin Muthuraj: Keep the returned packaging with its reference. Claim packaging is retained for 7 days after claim submission under our internal process. The carrier claim for this morning's damaged cartons hasn't been submitted yet, so that retention countdown hasn't started for them. Don't clear the cardboard because it has been sitting here since breakfast and looks untidy. Evidence can include the position of padding, an impact mark, or a label. At the same time, keep the area organized enough that another person can find the right packaging. A mixed pile of flattened cartons with no references attached doesn't preserve much beyond the appearance of being careful.\nNalin Tejasri: If I find something put away in the wrong place, do I fix it before telling anyone?\nKavin Muthuraj: First capture what you found. The wrong location might be part of a wider mismatch, and an undocumented move hides the clue. If it's an immediate hazard, make the area safe with the supervisor. For an ordinary location discrepancy, record the carton ID, the physical location, and what the system shows. Sravani can then authorize the correction. Inventory accuracy is not just having the furniture somewhere we can point to. It's being able to explain why the system says it is there, and who last changed that. A neat rack with unreliable records can produce very expensive confidence.\nKavin Muthuraj: There's a smaller stock problem that causes a surprising amount of trouble with furniture. Fittings. If a customer needs a replacement hinge or a bag of fasteners, don't take the hardware pouch out of a saleable carton to help them. You've made another incomplete product and hidden the shortage from the system. Open an authorized parts request linked to the parent carton, with the requested part and quantity described clearly. Sravani decides where the replacement comes from. Loose fittings we find on the floor go into the identified exception container for a check, not into whichever carton is open nearby. Something that looks like a spare may be the only fitting needed to finish an order.\nNalin Tejasri: Is finish on the carton label too?\nKavin Muthuraj: Yes, and you check it against the order. Solmere is a product family; that name alone doesn't establish the finish the customer chose. Compare the printed finish description rather than trusting the shade of a picture under warehouse lighting. If the descriptions differ, hold the pick and ask. Don't open cartons just to compare color by eye without authorization. We keep the packaging intact until there's a reason and a controlled inspection. I know this sounds slower than grabbing what looks right. It is much faster than arranging another vehicle after a customer unwraps the wrong furniture in their sitting room.\nKavin Muthuraj: Finally, the clipboard has customer addresses on it. Keep those pages facing inward when you're walking through shared areas, and put them in the locked dispatch cabinet at handover. No customer paperwork goes in a photograph used to show a stacking problem. Frame the photograph around the goods and their internal reference. Check the printer tray when you print a route, too. Don't leave a route sheet sitting there because somebody called you over to a bay. You can ask another authorized colleague to collect it, or finish collecting it before you walk away.\nKavin Muthuraj: Nalin, your first assigned check is a location audit of 18 bins, due Wednesday, 2027-06-09, at 11:00. I'll give you the audit sheet after this walk. It is a location audit, so the task is to compare what is physically there with the locations listed, then flag exceptions. It isn't permission to change every mismatch yourself. Put a clear observation beside each exception, even when you think the cause is obvious. An entry saying wrong tells the next person much less than an entry identifying the carton and the rack marker. You'll review the exceptions with Sravani before any stock corrections are made.\nKavin Muthuraj: Tomorrow, 2027-06-08, I will supervise your scanner session at 09:00 for 30 minutes. That will be our next practice session, subject to having the appropriate access ready. It has not happened yet, and neither of you has been cleared to perform a live pick alone. We can do meaningful training while access is pending, but we won't pretend practice in TRAIN-6 is a production transaction. Bring any screen messages you didn't understand today. Write the words down rather than telling me later it said something red. The actual message usually tells us whether we're looking at a connection problem, a unit mismatch, or an authorization issue.\nSokha Vann: I think I was treating everything at the door as available. That's the bit I need to change.\nKavin Muthuraj: That's a useful thing to notice now. Goods can be physically here and still be held, reserved, returned, or waiting for a check. Our job is to keep that status visible all the way through. Before you leave the floor, put the empty demonstration cartons back in the training area and sign out of the training screen. The live shipment stays where its receipt says it is. We'll go back to the staff room by the blue route. If the route is temporarily closed, we wait or use the marked alternative. Finishing an orientation doesn't mean the floor stops changing around you.",
+  "reference_summary": "Done: I, Kavin Muthuraj, receiving trainer at Dovetail Crossing Imports, led the Marrowgate Depot orientation on Monday, 2027-06-07. The Cedarwake delivery arrived at bay 3 at 08:10 with trailer seal CW617 intact; I recorded the seal and photographed carton faces. Expected and received counts were 80 cartons: 40 Solmere sideboard cartons with 1 sideboard each and 40 Talver chair cartons with 2 chairs each, totaling 120 furniture pieces. We quarantined 4 damaged Solmere cartons in Q4 and released 76 cartons: 36 Solmere cartons and 40 Talver cartons. The photographs and hold record are complete. I successfully tested the StockHarbor label printer. Return R219, containing 1 Solmere sideboard, was received into returns location R2 with a reported, unverified hinge fault. The empty-carton demonstration used 6 Talver cartons, representing 12 chairs, without picking a live order.\nOpen: Sravani Veluri, stock controller, owns the carrier damage claim by 12:00 tomorrow; it has not been sent, and she decides held-stock release. Nalin Tejasri, new inventory clerk, owns a location audit of 18 bins by Wednesday, 2027-06-09, at 11:00, reviewing exceptions with Sravani before corrections. Sokha Vann, new dispatch assistant, owns the manifest review before 16:00 today, checking the planned 14 stops split into 9 north stops and 5 south stops. Production accounts await activation, and neither trainee is cleared for a live pick alone. The live Fern Quay order for Tuesday, 2027-06-08, must be staged by 15:30 today and has not been picked. I will supervise the next scanner session tomorrow, 2027-06-08, at 09:00 for 30 minutes, subject to access readiness. The return fault and cause remain unverified, and no credit has been approved. Retain claim packaging for 7 days after claim submission; the countdown for this morning's damage has not started.\nNotes: Arun Chidambaram, shift supervisor, controls bay assignments, authorizes fallback receipts, and takes the alarm roll including visitors. Shift start is 07:00, outgoing handover begins 06:50, and warehouse doors close at 18:00; collection slots go through the shift supervisor. Follow the blue line for pedestrians, red quarantine markings, a 3 metres exclusion from moving lift trucks, signed exits, and the east fence assembly point. Do not use phones while walking or walk under raised forks; orientation does not confer forklift certification. Carton ID SC208 identifies the carton; reprinting its label must not create another receipt. StockHarbor practice uses training mode and TRAIN-6, not production stock. A scanner beep only means a read; check the displayed ID, unit, and successful transaction. Location B-14-02 identifies aisle, bay, and level; compare the full code with rack markings and report discrepancies before moving stock. The beam limit is 600 kilograms including pallets, not the current load's weight. Keep sideboard cartons upright, use padded straps, protect furniture faces from blades, and plan team moves without hands under pallets. Verify allocation, finish description, product, quantity, location, and staging lane; report partial picks accurately. Driver collection signatures prove collection, not customer delivery. Record observed damage without assuming its cause. Preserve labeled packaging and use controlled unresolved statuses. Authorized parts requests identify the parent carton, part, and quantity; do not strip fittings from saleable goods or guess where loose fittings belong. Keep customer papers facing inward, collect printer output, exclude addresses from photographs, and use the locked dispatch cabinet at handover. Return empty demonstration cartons to training storage and sign out after practice.",
+  "key_facts": [
+    "Kavin Muthuraj",
+    "Dovetail Crossing Imports",
+    "Marrowgate Depot",
+    "Monday",
+    "2027-06-07",
+    "Nalin Tejasri",
+    "Sokha Vann",
+    "Arun Chidambaram",
+    "Sravani Veluri",
+    "07:00",
+    "06:50",
+    "18:00",
+    "bay assignments",
+    "blue line",
+    "3 metres",
+    "east fence",
+    "bay 3",
+    "Cedarwake",
+    "08:10",
+    "CW617",
+    "80 cartons",
+    "Solmere",
+    "Talver",
+    "40 Solmere sideboard cartons",
+    "1 sideboard",
+    "40 Talver chair cartons",
+    "2 chairs",
+    "120 furniture pieces",
+    "4 damaged Solmere cartons",
+    "Q4",
+    "76 cartons",
+    "36 Solmere cartons",
+    "carrier damage claim",
+    "12:00 tomorrow",
+    "SC208",
+    "StockHarbor",
+    "training mode",
+    "TRAIN-6",
+    "label printer",
+    "B-14-02",
+    "600 kilograms",
+    "padded straps",
+    "6 Talver cartons",
+    "12 chairs",
+    "Fern Quay",
+    "Tuesday",
+    "2027-06-08",
+    "15:30 today",
+    "14 stops",
+    "9 north stops",
+    "5 south stops",
+    "manifest review",
+    "16:00 today",
+    "R219",
+    "1 Solmere sideboard",
+    "hinge fault",
+    "R2",
+    "7 days",
+    "parts request",
+    "finish description",
+    "locked dispatch cabinet",
+    "location audit",
+    "18 bins",
+    "Wednesday",
+    "2027-06-09",
+    "11:00",
+    "09:00",
+    "30 minutes"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "submitted the carrier damage claim",
+    "activated both production accounts",
+    "picked the live Fern Quay order",
+    "approved credit for return R219"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "submitted the carrier damage claim",
+      "kind": "planned",
+      "truth": "The receipt photographs and hold record are complete; Sravani must still send the carrier paperwork."
+    },
+    {
+      "item": "activated both production accounts",
+      "kind": "planned",
+      "truth": "Both trainees are waiting for live access and are using training mode today."
+    },
+    {
+      "item": "picked the live Fern Quay order",
+      "kind": "planned",
+      "truth": "The demonstration used empty cartons; the customer shipment still awaits staging by 15:30 today."
+    },
+    {
+      "item": "approved credit for return R219",
+      "kind": "pending_decision",
+      "truth": "The returned sideboard is held in R2 and its reported hinge fault remains unverified."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Sravani Veluri",
+      "what": "carrier damage claim",
+      "not": [
+        "Arun Chidambaram"
+      ]
+    },
+    {
+      "who": "Nalin Tejasri",
+      "what": "location audit",
+      "not": [
+        "Sokha Vann"
+      ]
+    },
+    {
+      "who": "Sokha Vann",
+      "what": "manifest review",
+      "not": [
+        "Nalin Tejasri",
+        "Arun Chidambaram"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

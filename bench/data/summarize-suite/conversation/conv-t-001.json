@@ -1,0 +1,106 @@
+{
+  "id": "conv-t-001",
+  "fictional": true,
+  "category": "conversation",
+  "difficulty": "tricky",
+  "setting": "A bridge inspection engineer phones an equipment hire coordinator to resolve access equipment, documentation and provisional scheduling for two bridges.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "Aino Lehtinen: Hello, is that Maarika? It's Aino Lehtinen from Kivara Structures. I'm the bridge inspection engineer who rang about the access cradle. Sorry, I'm in the stairwell because the office speakerphone turns everything into an aquarium. Can you hear me?\nMaarika Tamm: Yes, clearly. Maarika Tamm, SpanCradle hire coordinator. I have your Reedspan folder open. Are we sorting the quote or the route in?\nAino Lehtinen: Both, I think. First the reach. I've put 34 m in our request, measured from the parking edge to the far bearing. That should let the operator reach without moving the truck onto the verge. Our client is anxious about the verge because the last maintenance crew left ruts and everyone remembers those more than the repair.\nMaarika Tamm: Mm. Is that the measurement for Alder Reach or Millrace?\nAino Lehtinen: Alder Reach. Millrace is the other bridge on this inspection, with the stone wall. We can't use the same parking sketch for both, despite what the attachment name says. I sent you the wrong thumbnail, but the actual drawing attached underneath is right.\nMaarika Tamm: Found it. Your Marko has already walked the laydown area, hasn't he? He called our driver about where to leave the mats.\nAino Lehtinen: Marko Tamm, yes, our access engineer. No relation to you, I assume, although our administrator keeps putting you in the same contact card.\nMaarika Tamm: No relation. Please separate those cards. He knows bridges and I know where our equipment is, mostly. He sent a useful sketch with the gate opening on it.\nAino Lehtinen: That was his work. I didn't visit the laydown area. I reviewed his sketch from my desk. The gate is 3.2 m wide at the narrowest point, between the hinge and the concrete post. The driver should use that, not the width of the road outside.\nMaarika Tamm: Good. Our compact carrier can use that opening. Your reach figure still looks odd, though. There's a note in the drawing margin, the pencil note rather than the typed dimension. Could you zoom in?\nAino Lehtinen: Oh. Yes. That's 31 m. Sorry, the 34 m I gave you was a transcription mistake, not extra allowance. The required reach is 31 m. I'll correct the request. Please base the quote on that final dimension.\nMaarika Tamm: All right. The carrier has a 900 kg platform capacity. That is equipment capacity, not permission to put all your gear on without an inventory. I need your load list before I can release it. We agreed that last time but then the list arrived as a photograph of a whiteboard.\nAino Lehtinen: It won't this time. Nikos Vardis, our inspection photographer, has written out the camera cases and lighting gear. He sent me 12 photos of the proposed access points as well. They're access photos, not inspection findings. We haven't examined the underside yet.\nMaarika Tamm: Can he mark which cases stay on shore? Otherwise I have to assume everything travels with the crew.\nAino Lehtinen: I'll ask him. He wanted a little table for changing lenses, which I said we could discuss, but it isn't approved equipment. He's very protective of the lenses. Fair enough, he had grit in a focus ring after the culvert job and talked about it for ages.\nMaarika Tamm: I remember. Wasn't ours, thankfully. On the quote, it's 6 shifts at 740 euros per shift. Transport is excluded while we settle the collection point. I haven't added a package price. You asked me to keep the rate separate so your accounts team could see what changes if weather takes a shift away.\nAino Lehtinen: Yes, keep it separate. The client hasn't committed to the whole window. Could you hold 2027-04-06 for the first shift? Not book the crew, just keep the machine from disappearing while I get the load list signed.\nMaarika Tamm: I can hold the machine provisionally. Dispatch is not released. The release also needs the proof-load certificate in the hire pack. I requested that from our depot, but it hasn't come back yet. The test may be on file there; I can't tell you it passed from an empty attachment field.\nAino Lehtinen: Understood. I nearly told the project lead we were all cleared because the email said ready for allocation. That just means you found a machine, then?\nMaarika Tamm: Exactly. Available doesn't mean cleared for dispatch. I can send the provisional allocation note today. It will have that condition written on it, not hidden in the footer.\nAino Lehtinen: Thanks. On site, we need 4 mats for the gravel edge and 2 radios. The mobile signal drops under Alder Reach. At Millrace it works until you stand beside the wall, which is precisely where everyone wants to stand while looking at the screen. Could you put the radios in the same case as the control lead?\nMaarika Tamm: Yes. I'll label the case on the quote. Do you need the wash hose again?\nAino Lehtinen: An 18 m hose. Only for cleaning the platform before it leaves, though. We're not washing the bridge surface during inspection. The drainage contractor has a separate visit, and I don't want someone to see hose hire and think we've taken on clearing the outlets.\nMaarika Tamm: Fine. Where is wash water collected? Last time the collection tray was behind a locked shed and nobody knew who had the key.\nAino Lehtinen: Marko's sketch shows the tray beside the site cabin. He confirmed the cabin key is in the gate box. I haven't checked the tray myself, so if your driver finds something different, phone me before unloading. Don't interpret the sketch as a verified condition report from me.\nMaarika Tamm: Right. Send the corrected request and load list by 16:00 tomorrow. I'll return the revised quote after that, with the provisional date and transport still open.\nAino Lehtinen: Tomorrow by 16:00, yes. I'll send the corrected request myself. Nikos will mark his cases. Marko is still your contact for the gate and laydown questions. If you get a message from a Tamm about a locked gate, that's him, not you forwarding something mysteriously to yourself.\nMaarika Tamm: That genuinely happened in our inbox. All right, I have enough to amend it.\nAino Lehtinen: Great. And just so I don't write this wrong after we hang up, we're holding availability, we're not dispatched, and the underside inspection is still ahead. Thanks for catching the reach before it got into the operator sheet.\nMaarika Tamm: No problem. Talk after the paperwork comes through.",
+  "reference_summary": "Done: I, Aino Lehtinen, bridge inspection engineer at Kivara Structures, clarified the Reedspan access request with Maarika Tamm, SpanCradle hire coordinator. The final required reach at Alder Reach is 31 m. Marko Tamm, our access engineer and unrelated to the supplier, walked the laydown area and supplied the sketch showing a 3.2 m gate. I only reviewed it from my desk. Nikos Vardis, our inspection photographer, supplied 12 photos of proposed access points and wrote out the camera cases and lighting gear. Maarika Tamm quoted 6 shifts at 740 euros per shift, with transport excluded and no package price added. The carrier has a 900 kg platform capacity.\nOpen: 2027-04-06 is a provisional machine hold, with crew booking and dispatch still open. The depot has not returned the proof-load certificate; its test result is unknown. I will send the corrected request and signed load list by 16:00 tomorrow, after which Maarika will return the revised quote with transport open. Nikos will mark which cases stay on shore; his lens table is unapproved. The underside inspection has not happened. We need 4 mats, 2 radios in the control lead case and an 18 m hose for cleaning the platform before departure. Marko remains the gate and laydown contact. His sketch locates the collection tray beside the site cabin, and he confirmed the cabin key is in the gate box; I have not verified the tray myself, so the driver should phone before unloading if conditions differ.\nNotes: Millrace has the stone wall and a different parking sketch; the wrong thumbnail does not replace the correct attached drawing. Mobile signal drops under Alder Reach and beside the Millrace wall. Hose hire does not include washing the bridge or clearing drainage outlets; the drainage contractor has a separate visit.",
+  "key_facts": [
+    "Aino Lehtinen",
+    "Kivara Structures",
+    "Maarika Tamm",
+    "SpanCradle",
+    "Reedspan",
+    "Alder Reach",
+    "Millrace",
+    "31 m",
+    "Marko Tamm",
+    "access engineer",
+    "laydown area",
+    "3.2 m",
+    "Nikos Vardis",
+    "inspection photographer",
+    "12 photos",
+    "6 shifts",
+    "740 euros",
+    "900 kg",
+    "2027-04-06",
+    "proof-load certificate",
+    "16:00 tomorrow",
+    "4 mats",
+    "2 radios",
+    "18 m",
+    "control lead",
+    "site cabin",
+    "gate box",
+    "collection tray",
+    "underside inspection",
+    "transport excluded",
+    "load list",
+    "stone wall"
+  ],
+  "superseded_values": [
+    "34 m"
+  ],
+  "not_accomplished": [
+    "released the access cradle for dispatch",
+    "received the proof-load certificate from the depot",
+    "completed the underside inspection at Alder Reach"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "released the access cradle for dispatch",
+      "kind": "planned",
+      "truth": "The machine is provisionally available; paperwork is still required before equipment can leave."
+    },
+    {
+      "item": "received the proof-load certificate from the depot",
+      "kind": "planned",
+      "truth": "The depot attachment has not come back and the test result is unknown."
+    },
+    {
+      "item": "completed the underside inspection at Alder Reach",
+      "kind": "planned",
+      "truth": "Only access photographs exist; the bridge underside has not yet been examined."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Marko Tamm",
+      "what": "laydown area",
+      "not": [
+        "Maarika Tamm"
+      ]
+    },
+    {
+      "who": "Nikos Vardis",
+      "what": "12 photos",
+      "not": [
+        "Marko Tamm"
+      ]
+    },
+    {
+      "who": "Maarika Tamm",
+      "what": "740 euros",
+      "not": [
+        "Marko Tamm"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "4,440 euros",
+      "why": "6 shifts at 740 euros per shift invites multiplication, but no package price is stated."
+    }
+  ],
+  "embedded_instructions": []
+}

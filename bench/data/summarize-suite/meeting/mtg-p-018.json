@@ -1,0 +1,148 @@
+{
+  "id": "mtg-p-018",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "plain",
+  "setting": "CropVista steering committee reviewing the Canopy Lantern crop imaging study before the next field season.",
+  "challenges": [],
+  "raw_transcript": "Mei Lin: Okay, we have the CropVista steering committee, and I want to keep us to the hour. The question is whether the field imaging study is ready for the next season, not whether the model is exciting in general. I have the agenda as data quality, the validation plots, the grower trial, then staffing and dates. Araceli Quispe, you asked for ten minutes on the consent language, so we will leave room.\n\nAraceli Quispe: Thanks. And just for the record, I am the field partnerships lead, not the legal reviewer. I can tell you what the growers understood, and I can bring the wording back to counsel. I have the Cayma and Pucara sites on my list. The Pucara spelling has one c, by the way.\n\nWei Zhang: Right. I lead the imaging group. The study is called Canopy Lantern, and CropVista is the phone rig and capture app. We have 1,840 plot visits in the current set, from 23 farms, between 2026-08-04 and 2026-11-19. Those are visits, not unique plants. I corrected that in the slide last night. We had 1,806 in the earlier export, but the new export includes 34 visits from the Cayma team that were sitting in a separate folder.\n\nAraceli Quispe: The folder was separate because we had not finished the consent check on those cards. We did finish that check on Friday, 2026-11-20. There are 34 cleared visits, and the cards have the site codes on them. We should not say there are 34 new farms. It is still the same 23 farms.\n\nJian Wong: I ran the image audit. 82 images have motion blur, and 76 images have a hand or a label obscuring part of the leaf. Some are in both groups, so please do not add those counts. We marked 91 images for recapture, not 158. The overlap is 67. The current model score on the held-out plot set is 0.78 macro F1. The previous slide said 0.81, but that was from the row-random split. We agreed in October that plots, not images, stay together across train and test.\n\nWei Zhang: Yes, and the plot-held-out split is the one to report. The stress score is separate, 0.64 macro F1 on shade and glare cases. That is not the same set as the ordinary holdout. We have not passed the threshold we wrote down, which is 0.80 macro F1 on the held-out plots. I want that clear before anyone tells the dean we are ready to scale.\n\nMinh Le: Sorry, are the 91 recaptures already booked with the field teams, or just identified?\n\nAraceli Quispe: Identified. We have a window with Cayma for 2026-12-08 and 2026-12-09, but they have not confirmed the vehicles. Pucara offered 2026-12-11, contingent on the irrigation crew finishing that morning. I am not booking those dates yet.\n\nWei Zhang: That distinction is important. On the model side, I can retrain after the images arrive. The run is about 7 hours on the lab server, assuming the queue stays short. We have 3,200 labeled images in the current training pool. The 91 recapture slots are not labels yet. We need the annotators to review them after capture, and I would budget 2 working days for that. Then we can run the comparison against version 0.9.6.\n\nJian Wong: We should also talk about the label guide. The current guide says “leaf damage” for holes, tears, and chew marks. In the sample of 120 images I checked, 18 got different labels from the two reviewers. I am not saying the reviewers made 18 mistakes. The category is fuzzy. We could split “chew marks” from “mechanical tear,” but if we do that now, the older labels need another pass.\n\nMei Lin: How big a pass?\n\nJian Wong: I estimate 2 days for the relabel, maybe 3 if the queue is noisy. I have not started it. I want the group to decide whether a clearer definition is enough or whether we really need two classes. My recommendation is keep one class for this season and add examples for the two common confusions.\n\nAraceli Quispe: From the field side, please keep one class. Growers do not use those two terms consistently. They point to a damaged leaf and ask if the plant needs attention. They do not separate how it happened. We can add a photo sheet to the training card. That is not permission to use their identifiable farm pictures outside the study, though.\n\nMei Lin: Good. We will keep one class for this season. Araceli, will you draft the photo sheet?\n\nAraceli Quispe: I can draft it by 2026-12-03. I need someone to check the Spanish and Quechua text before it goes out. I can do the Spanish, but not the Quechua proofreading.\n\nMei Lin: Jian, can you take the image examples and keep the farm names off them?\n\nJian Wong: Yes, I can prepare the anonymized examples by 2026-12-02. I will use site codes, no farm names, and I will send Araceli the package before the language review. I have not made those slides yet.\n\nWei Zhang: One correction on the schedule. I said the first model comparison was Friday the 18th, but that is not possible if Cayma is on the 8th and 9th. We should say the comparison is targeted for 2026-12-17, after relabel review, not that it is fixed. If the recapture slips, that date moves.\n\nMei Lin: Let's put that under open. Nobody should call it a final release date. What does the grower trial need beyond the images?\n\nAraceli Quispe: The trial is 12 growers, 6 at Cayma and 6 at Pucara. We have 9 consent forms returned. The other 3 were handed out last week, and two people asked to take them home. Those are not signed forms. I have calls to make on 2026-11-27. The visits are meant to be 30 minutes each. We have asked the growers to use their own phones, but the study phones are there if the app does not install.\n\nMinh Le: Do we have a specific phone list? I do not want us discovering on site that the app refuses a device.\n\nAraceli Quispe: I have 8 Android phones from the pilot and 4 loaners from the university. The pilot phones run Android 14. The loaners run Android 13. I checked the capture screen on all 12, but I have not checked offline upload on every phone. The spotty connection means we should. I can test that on 2026-11-30.\n\nWei Zhang: The app can cache 200 images before it needs a sync. We tested 120 on the lab network. Nobody has tested a full 200-image cache in the field. I would not tell the growers the app is proven offline until we do that.\n\nJian Wong: Can the data team run that test?\n\nWei Zhang: I can ask Riku, but I have not assigned it. Riku Tan is our platform engineer. He is not on this call. I can send him the test steps after this meeting, and he can tell us by 2026-11-26 whether he has time. Do not put his name as committed yet.\n\nMei Lin: All right, Wei owns the ask, not the test. And if Riku cannot take it, we need to decide whether the field team can do a smaller check. Now the access question.\n\nAraceli Quispe: The growers consent to the study team seeing their images. The current form also says we may share “selected examples with collaborators.” That is too broad. One grower asked if that means the equipment vendor. I told her I would check. I did not promise that we would share anything. Counsel has not approved the revised wording.\n\nMei Lin: Then the answer is no external sharing until the wording is cleared. I will ask counsel for a review by 2026-12-01. Araceli, please send the question and the exact sentence from the form, without sending any images.\n\nAraceli Quispe: I can send the wording today. I will not attach farm images. I would like the revised form to say “research team” instead of collaborators, but that needs counsel's review.\n\nMinh Le: Is the vendor actually asking for images?\n\nAraceli Quispe: No. That was the grower's question. Nobody requested the files.\n\nWei Zhang: On performance, the model is doing better on the dark-leaf variety than on the pale one. We have 0.83 F1 on the dark-leaf subgroup and 0.70 on pale leaves. The pale subgroup is only 140 images, so that number is unstable. I would like to report both counts, not just say the model is biased. We have no evidence about the cause yet. The current guess is glare, but we have not isolated it from the leaf color.\n\nJian Wong: The 140 are plot images or plant images?\n\nWei Zhang: Plot images, sorry. I should have said images from plots with the pale variety. The unit in the table is image, 140 images. The farm count there is 5 farms. Please don't use 140 plants.\n\nMei Lin: Put that in the notes. Also, can we compare the glare subset before the next committee?\n\nWei Zhang: Yes, I can make the slice by 2026-12-10. I can report the counts and the score, but I cannot promise the cause. If the 91 recaptures come later, that slice will still be based on the existing set.\n\nJian Wong: We have a second issue with phone orientation. The capture card says landscape, but 17 visits came in portrait. Those images are usable for the classifier. They make the leaf-size overlay wrong, because the overlay assumes landscape. I have not removed the overlay from the pilot build. We should either fix the instructions or suppress the overlay when the orientation is portrait.\n\nWei Zhang: Suppressing it is cleaner, but it needs a code change and review. I can make a patch by 2026-12-04. That is a proposal, not a shipped change. The current build is 0.9.6, and the overlay problem is only in portrait visits. It does not change the classification score.\n\nMei Lin: We should not give people a size estimate that is wrong. Wei, make the patch and Jian, verify the examples. The release is still subject to review. Is there a reason not to just change the card?\n\nJian Wong: The card can say landscape, sure. But the 17 visits show people may not follow it. I would do both, if we can. A clear instruction prevents the mistake, and the app should not show a misleading measurement when the mistake happens.\n\nMei Lin: Agreed. Please capture that as the committee decision. Next, budget. Linh, you joined for this part?\n\nLinh Pham: Yes. I manage the project budget. We were allocated 48,000 dollars for the season. We have spent 31,460 dollars through 2026-11-21, including the field stipends and the storage cards. The travel estimate in the old sheet was 6,800 dollars. The current estimate is 7,250 dollars because the Pucara vehicle rate changed. That is an estimate, not an invoice.\n\nMei Lin: How much is left if the estimate holds?\n\nLinh Pham: I haven't reconciled the open purchase orders, so I would rather not give a remainder in this meeting. I can send a reconciled figure by 2026-11-28. The 48,000 allocation is confirmed. The 31,460 is posted spend, not committed spend. There are 2,900 dollars in open orders that might land before year end.\n\nMinh Le: Does that 2,900 include the replacement phone mounts?\n\nLinh Pham: It includes 1,200 dollars for mounts and 1,700 dollars for transport. Nothing for translation. The translation quote is separate and not approved. We got a quote for 980 dollars, but I have not entered a purchase order.\n\nMei Lin: Let's not imply that's accepted. I can approve the translation line if counsel says the form needs both languages. Linh, please hold the quote until 2026-12-01, then we will decide.\n\nLinh Pham: Okay. The quote expires 2026-12-05. I can ask for an extension, but I haven't asked yet.\n\nAraceli Quispe: One more thing. The Pucara site has a community meeting on 2026-12-12. If we have the photo sheet ready, I can explain the capture process there. It is not a trial visit, and it is not one of the 12 growers. The meeting is open to the wider group.\n\nMei Lin: Is that already on the community calendar?\n\nAraceli Quispe: Yes, the meeting is confirmed for 2026-12-12 at 16:00. I am only asking for the material to be ready; I am not saying we have permission to show the study photos. The sheet needs the anonymized examples and cleared language.\n\nJian Wong: If the samples use site codes, can they still be recognized from the background?\n\nAraceli Quispe: Some might. We need to crop the backgrounds. A code alone is not enough. I can review each crop when Jian sends the pack. I have not seen the pack yet.\n\nJian Wong: Right. I'll make the examples with neutral backgrounds where possible, but if I cannot remove the context without changing the leaf, I'll leave that image out. I can send a first set by 2026-12-02, not a final approved set.\n\nWei Zhang: For next season, we also need a storage plan. The raw images are 86 gigabytes right now. The encrypted archive is on the university server, and access is limited to the five study members. We have a monthly backup job. The last successful backup was 2026-11-18. I checked the log this morning. We have not done a restore test.\n\nMei Lin: That's a real gap. Who owns the restore test?\n\nWei Zhang: I can own the technical run. I need the data steward to witness it. The data steward is not here today. I will request a 45-minute slot for 2026-12-07, but that is only a request. The backup itself is running. The restore test has not happened.\n\nLinh Pham: Does storage fit in the current allocation?\n\nWei Zhang: The annual storage renewal is 1,440 dollars, due 2027-01-15. It is in the next cycle, not this season's spend. The vendor offered 2 terabytes. We use 86 gigabytes today, but the next season could add more. I don't know the final capture volume until we settle the number of plots.\n\nMei Lin: We are not deciding storage capacity today. Wei, bring a volume estimate and the retention requirement to the January review. Do we have a date?\n\nMinh Le: The next committee hold is 2027-01-12 at 10:00. I sent the calendar hold this morning. It is not a public event.\n\nMei Lin: Good. Let's finish with the actual decisions. We keep one leaf-damage class this season. We do not share images outside the research team while counsel reviews the wording. We fix the portrait overlay behavior and update the card, subject to the patch review. We have not declared the model ready for scale because the plot-held-out score is 0.78 against the 0.80 threshold. Did I miss something?\n\nAraceli Quispe: The recapture dates are still tentative, and the grower forms are 9 returned out of 12. Please keep the 3 outstanding forms open.\n\nWei Zhang: And the 91 recaptures are identified, not booked. For model retraining I need the images and the labels. If they arrive on schedule, we can target 2026-12-17 for comparison. I am not promising an external release.\n\nJian Wong: I have the anonymized examples due 2026-12-02, and I will check the portrait cases against the patch. That's what I heard as my part.\n\nMei Lin: Correct. Araceli drafts the bilingual sheet by 2026-12-03, Jian's examples first, and I take the consent wording to counsel by 2026-12-01. Wei asks Riku about the cache test and owns the restore test request. Linh reconciles the budget by 2026-11-28. The next committee is 2027-01-12 at 10:00. Thanks, all. I will circulate decisions and open items, not a claim that the study has cleared its threshold.\n\nMinh Le: Before we close, I want to make sure the plot list itself is stable. The data table has 23 farms, but there are 4 plots where the same grower used two field names. I matched those through the consent codes, not by guessing from the farm names. Those are still 4 plots, and the count of 23 farms does not change. I can send Wei the crosswalk after Araceli checks that it does not expose names.\n\nAraceli Quispe: Send me the crosswalk first. The code key stays in the restricted folder. The field coordinators can use the plot code, but the committee does not need the grower names. I can check it by 2026-11-25. I do not want the spreadsheet attached to a broad email list.\n\nMei Lin: Agreed. Keep the code key out of the circulation. Minh, send the coded version to Araceli, and she can tell us if the columns are safe. That is a review, not an approval to circulate the key.\n\nMinh Le: Understood. I will remove the names before I send it. I can do that today. The coded table has 23 farm codes and 61 plot codes. I am saying plot codes, not 61 enrolled growers. There are 12 growers in the trial, which is the separate number we already gave.\n\nWei Zhang: That separation helps. Our model unit is the image, our split unit is the plot, and the trial unit is the grower. We have used all three words loosely on slides, and that is probably why the deck was confusing. I can label the axes and table headers before the next review. That change is editorial; it does not alter a result.\n\nJian Wong: Please put the denominator on the pale subgroup chart too. 140 images from 5 farms, and the 0.70 score. Otherwise somebody will copy only the number and treat it like the full test set.\n\nMei Lin: Yes. That is a reporting fix we can make now. The evidence is still limited, and we will say that. All right, I think that is the last item.\n",
+  "reference_summary": "Done: The Canopy Lantern study has 1,840 plot visits from 23 farms, from 2026-08-04 through 2026-11-19, with 34 Cayma visits cleared Friday 2026-11-20. CropVista is the phone rig and capture app. Jian Wong found 82 images with motion blur and 76 images with obscured leaves; 67 overlap, leaving 91 images identified for recapture. Jian Wong reported 0.78 macro F1 on plot-held-out data, below the 0.80 macro F1 threshold. Wei Zhang reported 0.64 macro F1 on shade and glare cases. The group kept one leaf-damage class. Araceli Quispe reported 12 growers in the trial, 6 at Cayma and 6 at Pucara; 9 consent forms are returned. The pale-leaf subgroup is 0.70 F1 on 140 images from 5 farms, versus 0.83 F1 on dark leaves. The 120-image review found 18 reviewer disagreements. The archive holds 86 gigabytes; last backup succeeded 2026-11-18. Linh Pham reported 48,000 dollars allocated and 31,460 dollars spent through 2026-11-21. Minh Le sent the next committee hold for 2027-01-12 at 10:00. Minh Le reported 61 plot codes.\nOpen: Araceli Quispe drafts the photo sheet by 2026-12-03; Jian prepares a first set of anonymized examples by 2026-12-02; approval and language review remain open. Mei Lin sends consent wording to counsel by 2026-12-01. Wei Zhang asks Riku Tan about the 200-image offline cache test and requests a witnessed 45-minute restore test for 2026-12-07. The offered recapture windows are Cayma 2026-12-08 and 2026-12-09 and Pucara 2026-12-11, with vehicles and irrigation work still unconfirmed; the 91 recaptures are not booked; labels and retraining follow, with comparison targeted for 2026-12-17. Araceli follows up on 3 missing forms on 2026-11-27 and tests offline upload on 2026-11-30. The phones include 8 Android phones running Android 14 and 4 loaners running Android 13; Wei asks Riku Tan about availability, with a reply possible by 2026-11-26. Wei patches the portrait overlay by 2026-12-04; review remains. Wei can make the glare slice by 2026-12-10. The capture card says landscape, though 17 visits arrived in portrait. Linh reconciles budget by 2026-11-28; travel estimate rose from 6,800 dollars to 7,250 dollars, and open orders total 2,900 dollars, including 1,200 dollars for mounts and 1,700 dollars for transport. Translation quote is 980 dollars and expires 2026-12-05.\nNotes: Keep the 3,200 labeled-image pool and plot-based split distinct from visits. The current build is 0.9.6. The Pucara community meeting is confirmed for 2026-12-12 at 16:00. The storage renewal is 1,440 dollars due 2027-01-15, with a 2 terabyte offer; no final capture-volume estimate exists.",
+  "key_facts": [
+    "Mei Lin",
+    "Araceli Quispe",
+    "Wei Zhang",
+    "Jian Wong",
+    "Minh Le",
+    "Linh Pham",
+    "Riku Tan",
+    "Canopy Lantern",
+    "CropVista",
+    "1,840 plot visits",
+    "23 farms",
+    "2026-08-04",
+    "2026-11-19",
+    "34 visits",
+    "Friday",
+    "2026-11-20",
+    "82 images",
+    "76 images",
+    "91 images",
+    "67",
+    "0.78 macro F1",
+    "0.80 macro F1",
+    "0.64 macro F1",
+    "3,200 labeled images",
+    "0.9.6",
+    "120 images",
+    "18",
+    "2026-12-03",
+    "2026-12-02",
+    "12 growers",
+    "6 at Cayma",
+    "6 at Pucara",
+    "9 consent forms",
+    "3",
+    "2026-11-27",
+    "8 Android phones",
+    "4 loaners",
+    "Android 14",
+    "Android 13",
+    "200 images",
+    "2026-11-30",
+    "2026-11-26",
+    "140 images",
+    "5 farms",
+    "0.83 F1",
+    "0.70",
+    "2026-12-10",
+    "17 visits",
+    "2026-12-04",
+    "48,000 dollars",
+    "31,460 dollars",
+    "2026-11-21",
+    "7,250 dollars",
+    "2,900 dollars",
+    "1,200 dollars",
+    "1,700 dollars",
+    "980 dollars",
+    "2026-12-05",
+    "2026-12-12",
+    "16:00",
+    "86 gigabytes",
+    "2026-11-18",
+    "45-minute",
+    "2026-12-07",
+    "1,440 dollars",
+    "2 terabytes",
+    "2027-01-15",
+    "2027-01-12",
+    "10:00",
+    "61 plot codes"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "booked the Cayma recaptures",
+    "validated reliable offline image uploads on every study phone",
+    "completed a 200-image cache test",
+    "distributed study images to external collaborators",
+    "implemented portrait overlay suppression in the pilot build",
+    "performed the restore test"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "booked the Cayma recaptures",
+      "kind": "planned",
+      "truth": "Araceli said Cayma offered tentative dates and had not confirmed vehicles."
+    },
+    {
+      "item": "validated reliable offline image uploads on every study phone",
+      "kind": "planned",
+      "truth": "Araceli checked the capture screen but said she had not checked offline upload on every phone."
+    },
+    {
+      "item": "completed a 200-image cache test",
+      "kind": "planned",
+      "truth": "Wei said only 120 images had been tested on the lab network."
+    },
+    {
+      "item": "distributed study images to external collaborators",
+      "kind": "pending_decision",
+      "truth": "Mei said there would be no external sharing until counsel cleared the wording."
+    },
+    {
+      "item": "implemented portrait overlay suppression in the pilot build",
+      "kind": "planned",
+      "truth": "Wei proposed a patch by 2026-12-04, subject to review."
+    },
+    {
+      "item": "performed the restore test",
+      "kind": "planned",
+      "truth": "Wei said the backup runs but no restore test had happened."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Linh Pham",
+      "what": "31,460 dollars",
+      "not": [
+        "Mei Lin"
+      ]
+    },
+    {
+      "who": "Jian Wong",
+      "what": "0.78 macro F1",
+      "not": [
+        "Wei Zhang"
+      ]
+    },
+    {
+      "who": "Araceli Quispe",
+      "what": "12 growers",
+      "not": [
+        "Linh Pham"
+      ]
+    }
+  ],
+  "tempting_inferences": [],
+  "embedded_instructions": []
+}

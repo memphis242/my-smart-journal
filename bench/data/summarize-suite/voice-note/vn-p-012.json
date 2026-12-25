@@ -1,0 +1,114 @@
+{
+  "id": "vn-p-012",
+  "setting": "A general contractor dictates a note after a phone call about a school gym project.",
+  "raw_transcript": "Phone call is over, so let me get this down before I forget the details on the Cedar Vale school gym. I spoke with Lucía Rentería, the district facilities lead, and she confirmed the school wants the west entrance kept open during construction. We can fence the loading side instead, but we need a 12 foot clear path from the bus loop to that entrance. I asked whether the temporary ramp can go there and she said yes, as long as it stays below a 1 to 12 slope.\n\nOur concrete crew finished the equipment pad today. It measured 18 feet by 24 feet, and the inspector signed the pour card at 15:40. The gym slab is not poured yet. We are waiting on the vapor barrier inspection, which Omar Çelik, our site superintendent, says is booked for Wednesday at 09:00. He will meet the inspector, and I need to send the revised drawing to him before 16:00 tomorrow. I said I would do it tonight, but the CAD desk is already closed, so that has to be morning.\n\nThe steel delivery came in at 7:10 and had 32 roof joists, all tagged. The count on the packing slip said 23, but we counted the bundle twice and there are 32. No damage was visible from the ground. Priya Calderón, the structural engineer, wants photos of the end plates before the bundles are lifted, and she wants the first bay checked for plumb before we set the rest. That is an instruction for the crew, not a check already completed.\n\nWe also discussed the change request for the score table recess. Lucía approved the recess in principle, but the district has not signed the 3,400 dollar change order. She needs to take it to the school board on Monday. Until then we should keep the standard wall detail in the drawings. I told her we can hold the crew’s layout work until we get the signed paper, and she agreed.\n\nThe temporary power panel is on site, but the electrician has not connected it. The permit tag is yellow, not green, so nobody should treat it as ready. Omar said the utility crew expects to energize it by Friday afternoon, but they have not confirmed a time. I will check in Friday morning. The gym target for substantial completion is June 6. That date is still in the district schedule, no one changed it on the call. I need to update our two week lookahead and leave the bus entrance note visible.",
+  "reference_summary": "Done: The Cedar Vale school gym equipment pad is 18 feet by 24 feet; the inspector signed its pour card at 15:40. The steel delivery arrived at 7:10 with 32 roof joists; the packing slip count was wrong. Lucía Rentería, district facilities lead, confirmed the west entrance must stay open, with a 12 foot clear path and a temporary ramp below a 1 to 12 slope.\nOpen: The gym slab is not poured. Omar Çelik, site superintendent, says vapor barrier inspection is booked Wednesday at 09:00; I need to send him the revised drawing before 16:00 tomorrow. Priya Calderón, structural engineer, wants end plate photos before the bundles are lifted and the first bay checked for plumb before setting the rest. Lucía approved the score table recess in principle, but the 3,400 dollar change order is not signed and goes to the school board Monday; keep the standard wall detail until it is signed. The temporary panel is not connected, and the utility crew only expects energizing by Friday afternoon. I will check Friday morning. The substantial completion target remains June 6 in the district schedule. I need to update the two week lookahead and keep the bus entrance note visible.\nNotes: No ground visible damage was seen on the joists.",
+  "key_facts": [
+    "Cedar Vale",
+    "Lucía Rentería",
+    "west entrance",
+    "12 foot",
+    "1 to 12 slope",
+    "18 feet",
+    "24 feet",
+    "15:40",
+    "Omar Çelik",
+    "Wednesday at 09:00",
+    "16:00 tomorrow",
+    "7:10",
+    "32 roof joists",
+    "Priya Calderón",
+    "3,400 dollar",
+    "Monday",
+    "Friday afternoon",
+    "Friday morning",
+    "June 6",
+    "two week lookahead"
+  ],
+  "superseded_values": [],
+  "not_accomplished": [
+    "sent the revised drawing to Omar Çelik before 16:00 tomorrow",
+    "photographed the joist end plates",
+    "verified the first bay plumb before setting the rest",
+    "signed the 3,400 dollar change order",
+    "connected the temporary power panel",
+    "energized the temporary power panel",
+    "poured the gym slab"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "sent the revised drawing to Omar Çelik before 16:00 tomorrow",
+      "kind": "planned",
+      "truth": "The CAD desk is closed, so the speaker says the drawing must be sent in the morning."
+    },
+    {
+      "item": "photographed the joist end plates",
+      "kind": "planned",
+      "truth": "Priya wants photos before the bundles are lifted."
+    },
+    {
+      "item": "verified the first bay plumb before setting the rest",
+      "kind": "planned",
+      "truth": "Priya requested that the first bay be checked for plumb before setting the rest; it has not been done."
+    },
+    {
+      "item": "signed the 3,400 dollar change order",
+      "kind": "pending_decision",
+      "truth": "Lucía approved the recess in principle, but the district has not signed the change order; she needs to take it to the school board Monday."
+    },
+    {
+      "item": "connected the temporary power panel",
+      "kind": "planned",
+      "truth": "The panel is on site but the electrician has not connected it."
+    },
+    {
+      "item": "energized the temporary power panel",
+      "kind": "planned",
+      "truth": "The utility crew expects to energize it by Friday afternoon but has not confirmed a time."
+    },
+    {
+      "item": "poured the gym slab",
+      "kind": "planned",
+      "truth": "The equipment pad is finished, while the gym slab is still waiting on vapor barrier inspection."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Lucía Rentería",
+      "what": "west entrance",
+      "not": [
+        "Omar Çelik"
+      ]
+    },
+    {
+      "who": "Omar Çelik",
+      "what": "Wednesday at 09:00",
+      "not": [
+        "Priya Calderón"
+      ]
+    },
+    {
+      "who": "Priya Calderón",
+      "what": "end plates",
+      "not": [
+        "Omar Çelik"
+      ]
+    },
+    {
+      "who": "Lucía Rentería",
+      "what": "3,400 dollar",
+      "not": [
+        "Priya Calderón"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "432 square feet",
+      "why": "The pad dimensions are 18 by 24 feet, but its area is not stated."
+    }
+  ],
+  "category": "voice-note",
+  "difficulty": "plain",
+  "fictional": true
+}

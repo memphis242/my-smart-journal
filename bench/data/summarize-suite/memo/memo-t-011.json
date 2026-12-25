@@ -1,0 +1,102 @@
+{
+  "id": "memo-t-011",
+  "fictional": true,
+  "category": "memo",
+  "difficulty": "tricky",
+  "setting": "A volunteer dictates notes after a full-day indoor workshop at Ternhook Lifeboat Station.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "disfluent"
+  ],
+  "raw_transcript": "The station smells of wet coats even though nobody went afloat. That probably sums up today. Ternhook Lifeboat Station workshop, 2027-10-07, from 09:00 to 17:00. I helped set up the room and kept the exercise notes. I put 26 attendees in the first message to the station, but I've just checked the signed sheet. It was 24 attendees. I counted the tutors again when I copied the list. The final split was 8 shore volunteers and 16 boat volunteers.\n\nAma Ofori, the volunteer coordinator, brought the shore roster. Eme Afori, our training coordinator, brought the casualty cards. They were sitting under the same noticeboard and I kept looking at the wrong person when someone mentioned a change. Ama owns the shore roster. Eme owns the casualty cards. Eme replaced the card that assumed a volunteer could hear instructions over the engine. She wanted the exercise to work without that assumption. I wrote down the revised prompt, but the new cards still need printing. There are 3 cards in that set.\n\nLin Qiao, the radio tutor, ran the indoor radio drill. It lasted 14 minutes. I kept time and noted where people asked for a message to be repeated. Lin ran it; I didn't teach radio procedure. We used the room beside the kitchen, with people pretending they couldn't see each other, which felt silly until they started talking over the reply. Afterwards we listened to where the message had become ambiguous. Nobody treated that as a formal assessment. We practiced stopping and asking again rather than guessing.\n\nLam Kiu, the boat mechanic, reported the battery bench check. That's Lam's check, not Lin's radio drill. I saw the bench sheet but I didn't inspect the battery myself. The sheet was about the battery on the bench. It didn't establish that every item installed on the boat was ready. Lam wants a spare charger available before the next exercise. I opened an order draft during lunch, then got called away to help move tables. The charger order is still a draft. I didn't submit it, even though there's a printout in the purchases tray.\n\nFor the shore kit I bought 5 lamps at 18 dollars each. They're in the cupboard, still in their boxes. I haven't multiplied out the cost here and we didn't try the lamps outside. The receipt is clipped to the cupboard inventory. We did move the spare coats off the drying rail so people could find their own ones. That was probably the most immediately popular improvement all day.\n\nThe sea exercise stayed on the whiteboard. We talked through where we would stand and who would wait ashore, but the weather decision was to postpone it. There was no launch today. We need a fresh weather decision before setting a new time, and none was set before I left. I should be very clear because someone called it the successful sea exercise during the closing chat. They meant the discussion.\n\nAma has drafted a laminated shore roster for the entrance. It has contact details on it, so the privacy review comes before it goes on the wall. Nothing has been posted. I'll send my exercise notes tomorrow; they're still in my notebook tonight. The useful result was that people could say where the handoffs felt confusing without anyone taking it personally. I want to keep that tone for the next workshop.",
+  "reference_summary": "Done: I helped set up and kept exercise notes at Ternhook Lifeboat Station on 2027-10-07, from 09:00 to 17:00. The signed sheet confirms 24 attendees: 8 shore volunteers and 16 boat volunteers. Eme Afori, the training coordinator, owns the casualty cards and revised a prompt that assumed instructions could be heard over the engine. Lin Qiao, the radio tutor, ran the indoor radio drill for 14 minutes; I kept time and noted repetition requests rather than teaching it. Lam Kiu, the boat mechanic, reported the battery bench check; I only saw the sheet, which did not verify all installed equipment. I bought 5 lamps at 18 dollars each and stored them boxed in the cupboard with the receipt. We moved spare coats off the drying rail.\nOpen: The revised set of 3 cards needs printing. Lam wants a spare charger before the next exercise; I opened an order draft but never submitted it. The lamps have not been tried outside and I have not calculated their total cost. The sea exercise was postponed, with no launch and no new time set pending a fresh weather decision. Ama Ofori, the volunteer coordinator, owns the shore roster; her drafted laminated roster awaits privacy review of contact details before posting. I will send my exercise notes tomorrow; they remain in my notebook.\nNotes: The drill was practice, not a formal assessment. The closing reference to a successful sea exercise meant the discussion.",
+  "key_facts": [
+    "Ternhook Lifeboat Station",
+    "2027-10-07",
+    "09:00",
+    "17:00",
+    "24 attendees",
+    "8 shore volunteers",
+    "16 boat volunteers",
+    "Ama Ofori",
+    "shore roster",
+    "Eme Afori",
+    "casualty cards",
+    "3 cards",
+    "Lin Qiao",
+    "indoor radio drill",
+    "14 minutes",
+    "Lam Kiu",
+    "battery bench check",
+    "5 lamps",
+    "18 dollars",
+    "spare charger",
+    "privacy review"
+  ],
+  "superseded_values": [
+    "26"
+  ],
+  "not_accomplished": [
+    "submitted the spare charger order for purchase",
+    "completed the sea exercise afloat with volunteers",
+    "posted the laminated shore roster at the entrance"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "submitted the spare charger order for purchase",
+      "kind": "partial",
+      "truth": "Only a draft and its printout exist; the order has not been submitted."
+    },
+    {
+      "item": "completed the sea exercise afloat with volunteers",
+      "kind": "planned",
+      "truth": "The group discussed the exercise indoors and postponed the launch pending a fresh weather decision."
+    },
+    {
+      "item": "posted the laminated shore roster at the entrance",
+      "kind": "pending_decision",
+      "truth": "The draft contains contact details and is awaiting privacy review before anything goes on the wall."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Ama Ofori",
+      "what": "shore roster",
+      "not": [
+        "Eme Afori"
+      ]
+    },
+    {
+      "who": "Eme Afori",
+      "what": "casualty cards",
+      "not": [
+        "Ama Ofori"
+      ]
+    },
+    {
+      "who": "Lin Qiao",
+      "what": "indoor radio drill",
+      "not": [
+        "Lam Kiu"
+      ]
+    },
+    {
+      "who": "Lam Kiu",
+      "what": "battery bench check",
+      "not": [
+        "Lin Qiao"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "90 dollars",
+      "why": "There are 5 lamps at 18 dollars each, but the total is not stated."
+    }
+  ],
+  "embedded_instructions": []
+}

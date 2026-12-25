@@ -1,0 +1,130 @@
+{
+  "id": "mtg-t-005",
+  "fictional": true,
+  "category": "meeting",
+  "difficulty": "tricky",
+  "setting": "Four quality and production staff review a contained axle-fit incident at a fictional bicycle frame factory.",
+  "challenges": [
+    "corrections",
+    "status",
+    "attribution",
+    "similar-names",
+    "inference-bait",
+    "negation",
+    "long-range"
+  ],
+  "key_facts": [
+    "Signe Lervik",
+    "Solveig Lervik",
+    "Mateo Cárdenas",
+    "Lucía Beltrán",
+    "Rillspoke Frames",
+    "Alderfin",
+    "AF-62",
+    "2027-02-11",
+    "2027-02-10",
+    "120 frames",
+    "36 frames",
+    "84 frames",
+    "18 new pads",
+    "8 photographs",
+    "14 labels",
+    "0.6 mm",
+    "0.1 mm",
+    "2 mm",
+    "2027-02-12",
+    "09:00",
+    "6 frames",
+    "43 frames",
+    "2027-02-15",
+    "48 hours",
+    "120 dollars",
+    "quality lead",
+    "metrology technician",
+    "production supervisor",
+    "customer quality coordinator",
+    "barcode hold",
+    "fixture retest",
+    "dealer bulletin",
+    "no customer dispatch",
+    "checking axle",
+    "sheet history",
+    "packing login",
+    "old pads"
+  ],
+  "superseded_values": [
+    "47",
+    "0.8 mm"
+  ],
+  "not_accomplished": [
+    "released lot AF-62 for customer dispatch",
+    "certified the production fixture repair",
+    "sent the dealer bulletin for approval",
+    "confirmed weld movement as cause"
+  ],
+  "not_accomplished_notes": [
+    {
+      "item": "released lot AF-62 for customer dispatch",
+      "kind": "pending_decision",
+      "truth": "All frames remain in the factory cage; disposition is a future meeting."
+    },
+    {
+      "item": "certified the production fixture repair",
+      "kind": "pending_decision",
+      "truth": "A test shim only demonstrated free clamp travel; there is no approved repair yet."
+    },
+    {
+      "item": "sent the dealer bulletin for approval",
+      "kind": "planned",
+      "truth": "Lucía corrected the count in her draft, which remains in her folder pending Signe’s approval."
+    },
+    {
+      "item": "confirmed weld movement as cause",
+      "kind": "unverified",
+      "truth": "No sectioning or reproduction has established why the axle resisted."
+    }
+  ],
+  "attributions": [
+    {
+      "who": "Solveig Lervik",
+      "what": "0.6 mm",
+      "not": [
+        "Signe Lervik"
+      ]
+    },
+    {
+      "who": "Solveig Lervik",
+      "what": "fixture retest",
+      "not": [
+        "Signe Lervik"
+      ]
+    },
+    {
+      "who": "Mateo Cárdenas",
+      "what": "barcode hold",
+      "not": [
+        "Signe Lervik"
+      ]
+    },
+    {
+      "who": "Lucía Beltrán",
+      "what": "dealer bulletin",
+      "not": [
+        "Signe Lervik"
+      ]
+    }
+  ],
+  "tempting_inferences": [
+    {
+      "value": "77 frames",
+      "why": "Subtracting the affected 43 from the quarantined 120 invites an unaffected count nobody states."
+    },
+    {
+      "value": "14,400 dollars",
+      "why": "The 120 quarantined frames and 120 dollars per frame invite an unstated carrying-value total."
+    }
+  ],
+  "raw_transcript": "Signe Lervik: Okay, shut the door if you can. This is the quality review for Rillspoke Frames, 2027-02-11. I'm Signe Lervik, quality lead, and I'm recording because the notes from yesterday have already acquired things nobody said. We are talking about the Alderfin frame, lot AF-62. This isn't a disciplinary meeting. I need a story we can defend, including the bits we don't know.\nMateo Cárdenas: Can we start with whether my line can run? Because they're standing there looking at me.\nSigne Lervik: Different lot, yes. This lot, no. You are the production supervisor, you can keep the other work moving. Nothing on this recording releases AF-62.\nLucía Beltrán: Good. Customer quality coordinator speaking, apparently into my sleeve. Sorry. I have 47 frames marked as affected on the incident sheet. That's what I used for the draft dealer bulletin. Nobody has that bulletin outside this room yet.\nSolveig Lervik: I need to check that count. Don't build a decision on it. Some rows looked like the same frame photographed from the other side.\nSigne Lervik: Fine, park the count. Solveig Lervik is our metrology technician, for the recording. Same surname as me, different desk, and she's the one with the measurements. I chaired the containment call. I didn't measure the dropout faces.\nMateo Cárdenas: Yesterday, 2027-02-10, the packing operator couldn't seat the checking axle. That was before loading. No customer dispatch, no truck with these on it. I moved 120 frames into the cage and blocked the barcode in the packing system. There's a physical tag as well, because a screen doesn't stop someone rolling a trolley.\nLucía Beltrán: Was the truck stopped?\nMateo Cárdenas: No, that's exactly the story I don't want. The truck wasn't involved. The cage is inside the factory. The other order went normally.\nSolveig Lervik: I checked 36 frames before lunch and 84 frames after lunch. The first pass was just axle seating. On the ones that resisted, I used the face gauge. The offset was 0.8 mm, I think, hang on, that was the note before I zeroed it. I don't want that number travelling.\nSigne Lervik: Read it from the signed sheet when you get there. We can wait. While you look, Mateo, what changed at the cell?\nMateo Cárdenas: We fitted 18 new pads during maintenance. They were in the correct kit, same outline as the old pads, but the backing feels harder. That's me describing it with my thumb, not a material test. The fixture still closes. The operator said it sounded sharper on closure, which is the sort of thing people remember after a problem. I don't know whether he noticed it before.\nLucía Beltrán: So the weld moved because the pads were hard?\nSolveig Lervik: We don't have that. We haven't sectioned anything or reproduced the movement. A frame can resist the axle for more than that reason. Please don't put a cause in the bulletin just to fill the empty box.\nLucía Beltrán: I won't. I need language that doesn't sound evasive, though. Dealers hear investigation and imagine a crack they can see from across the shop.\nSigne Lervik: Say fit check, say held here, say investigation continues. Those are things we know. Don't introduce a crack even to deny one unless someone actually asked. Did you get the photos you needed?\nLucía Beltrán: I have 8 photographs. They show the checking axle, the cage tag, and the face gauge. The wide photo has another lot behind the cage, so I cropped it. That's all I've completed on the bulletin. The message is a draft in my folder, not a sent message, and I want the final count before I send it for approval.\nMateo Cárdenas: About tags, we printed 14 labels with the old release wording before the hold went up. I collected and destroyed those. They didn't get applied to frames. Can we put that somewhere? Otherwise someone will find the print record and say we released them.\nSigne Lervik: Yes. Destroyed labels, no release. And we need the print permission off the shared packing login until this closes. Could you ask for that through the normal request? I don't want us borrowing an administrator password to make a fast fix.\nMateo Cárdenas: I'll raise it after this. The barcode block is already mine, the login change isn't done.\nSolveig Lervik: Here. Final measured offset, 0.6 mm. The signed sheet says 0.6 mm. The loose note was wrong because I hadn't zeroed the gauge. I checked against the reference face afterward. Both gauges agreed within 0.1 mm. So that isn't a disagreement between instruments, and it isn't Signe's measurement.\nSigne Lervik: Thank you. What about that shim on the bench? Someone told me the fixture repair was finished.\nSolveig Lervik: No. It's a 2 mm test shim. I put it under a spare pad to see whether the clamp would travel freely. It travels. That doesn't tell us where a hot frame settles, or whether the pad backing creeps. The production fixture hasn't been certified after a repair. There isn't an approved repair to certify yet.\nMateo Cárdenas: The shim is bright enough that nobody should miss it, but I'll put the fixture out of service rather than rely on the color. We can use the other cell for the separate lot. The worry is people remembering only the bit about the clamp moving freely.\nLucía Beltrán: That's how I heard it, yes. I heard working fixture and thought the hold might be nearly over. I'll take that out of my opening line.\nSigne Lervik: Our retest is 2027-02-12 at 09:00. Solveig, you own the fixture retest, including a check after warming it, and I need the actual observation, not a green tick. If it moves, record where. If it doesn't move, record that too. We aren't making it pass by changing the question.\nSolveig Lervik: Agreed. I want 6 frames retained as investigation samples. I'll mark them separately so nobody includes them in a rework bundle by accident. We need to see the surface before anyone files a contact mark away. Cleaning a frame to help me can remove the thing I'm trying to inspect.\nMateo Cárdenas: Can the line team watch? They know how the frame sits when it comes off the weld bench. They might spot something we'd miss just looking at the gauges.\nSolveig Lervik: Yes, provided they let the first run happen without adjusting the clamps. After that I want their suggestions. And can somebody find the old pads? Not a new kit that looks like them. The ones actually removed.\nMateo Cárdenas: They're in the maintenance tray. I'll keep them there and label the tray. I nearly sent it for scrap, honestly. We clear that bench when the shift changes and a tray of worn pads looks like rubbish.\nLucía Beltrán: I've got the count now, from the frame identifiers, not the photo rows. There are 43 frames affected. My opening figure was wrong. The repeated photo rows are the reason. I've corrected the incident sheet and the bulletin draft to 43 frames. That doesn't change the quarantine count.\nSigne Lervik: Right. Keep the sheet history so it shows a correction, not a mysterious replacement. And don't let affected become scrap. We have not decided which frames can be reworked. The disposition meeting is 2027-02-15. Until then everything stays in the cage, including anything that seems to fit on a second try.\nMateo Cárdenas: Even if the axle slides through cold?\nSigne Lervik: Even then. Cold fit is evidence, not release authority. I want the hold to remain for at least 48 hours. That's a minimum observation period, not a promise to release at the end of it.\nLucía Beltrán: For the cost field, the internal carrying value is 120 dollars per frame. I can put the frame count beside that but I haven't priced the containment. Freight isn't involved, and nobody should invent freight savings because it stayed here. The form always wants a total before we know the work.\nMateo Cárdenas: The operator briefing needs fixing too. Right now it says report resistance. Then people argue whether something feels resistant enough. Could we keep the checking axle right at packing and show them the motion we expect?\nSolveig Lervik: Yes, but don't teach them to lean on it. A demonstration should include the point where you stop. If someone gets it through by force, the successful fit is meaningless. I'd like a clear photograph of the grip, not another paragraph of warnings.\nSigne Lervik: I'll revise the briefing after the retest. Today we can tell them to stop and call quality. No new acceptance method today. Lucía, dealer bulletin ownership is yours, but approval stays with me. Mateo owns the cage and barcode hold. Solveig owns the fixture retest. Please don't collapse us into quality did everything.\nLucía Beltrán: Understood. I'll leave the send button alone until you approve it. And I'll use the cropped photo, with the original kept behind it.\nMateo Cárdenas: I can go tell the line the other work can continue, then?\nSigne Lervik: Yes. Separate lot, separate fixture. Let's end there before we accidentally give them a release sentence they can quote back to us.",
+  "reference_summary": "Done: At Rillspoke Frames' 2027-02-11 review of the Alderfin frame, lot AF-62, Mateo Cárdenas, production supervisor, reported moving 120 frames into the cage and blocking packing on 2027-02-10 with no customer dispatch. Mateo owns the cage and barcode hold, destroyed 14 unused release labels, and reported 18 new pads fitted during maintenance. Solveig Lervik, metrology technician, checked 36 frames before lunch and 84 frames after lunch, measured a final 0.6 mm offset, and found both gauges agreed within 0.1 mm. Lucía Beltrán, customer quality coordinator, corrected the affected count to 43 frames because photo rows were duplicated, corrected the incident sheet and bulletin draft, and prepared 8 photographs. Signe Lervik, quality lead, chaired containment and kept AF-62 on hold.\nOpen: Solveig Lervik owns the fixture retest on 2027-02-12 at 09:00, including a warm check, and wants 6 frames retained. The 2 mm test shim only demonstrated free clamp travel; the production fixture repair is not certified and weld movement is not a confirmed cause. Lucía Beltrán owns the dealer bulletin, still an unsent draft awaiting the quality lead's approval. Mateo Cárdenas will request the packing login change, take the fixture out of service, and label the maintenance tray holding the old pads. Signe Lervik will revise the operator briefing after the retest; until then operators must stop and call quality. Disposition is on 2027-02-15; no rework or release has been decided, even for frames that fit cold. The hold stays at least 48 hours, with no automatic release afterward.\nNotes: Other work can continue on a separate lot and fixture. Internal carrying value is 120 dollars per frame; containment has not been priced and freight is not involved. Original photos and the sheet correction history must be retained, and force must not be used to make the checking axle fit.",
+  "embedded_instructions": []
+}
