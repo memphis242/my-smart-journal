@@ -62,7 +62,6 @@ def valid_extraction() -> str:
             "skills_technologies": [],
             "accomplishments": [],
             "people_roles": [],
-            "star_fragments": [],
             "tags": [],
         }
     )

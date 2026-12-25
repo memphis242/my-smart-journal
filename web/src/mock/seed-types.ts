@@ -15,13 +15,6 @@ export interface SeedPersonRole {
   readonly role: string;
 }
 
-export interface SeedStarFragment {
-  readonly situation: string;
-  readonly task: string;
-  readonly action: string;
-  readonly result: string;
-}
-
 export interface SeedEntry {
   /** 0 is today; the corpus spans roughly 0..160 days back. */
   readonly days_ago: number;
@@ -41,7 +34,6 @@ export interface SeedEntry {
   readonly skills: readonly string[];
   readonly accomplishments: readonly SeedAccomplishment[];
   readonly people_roles: readonly SeedPersonRole[];
-  readonly star_fragments: readonly SeedStarFragment[];
 }
 
 export interface SeedResumeBullet {

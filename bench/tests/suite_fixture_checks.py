@@ -121,7 +121,7 @@ def reference_extraction(summary: str, key_facts: Sequence[str]) -> str:
         (done if label == "done" else other).extend(sentence for sentence in SENTENCE_SPLIT_RE.split(body) if sentence.strip())
     return json.dumps({"projects": [], "skills_technologies": [],
                        "accomplishments": [{"description": sentence, "metrics": []} for sentence in done],
-                       "people_roles": [], "star_fragments": [], "tags": [*other, *key_facts]}, ensure_ascii=False)
+                       "people_roles": [], "tags": [*other, *key_facts]}, ensure_ascii=False)
 
 
 def _shape_problems(row: Mapping[str, Any], path: Path | None) -> list[str]:

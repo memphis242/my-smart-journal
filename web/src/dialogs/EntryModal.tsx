@@ -350,42 +350,20 @@ function EntryBody({
         </Section>
       )}
 
-      {extraction !== null && (extraction.people_roles.length > 0 || extraction.star_fragments.length > 0) && (
+      {extraction !== null && extraction.people_roles.length > 0 && (
         <details class="entry-more">
           <summary>
-            People and STAR fragments
-            <span class="muted"> {extraction.people_roles.length + extraction.star_fragments.length}</span>
+            People
+            <span class="muted"> {extraction.people_roles.length}</span>
           </summary>
-          {extraction.people_roles.length > 0 && (
-            <dl class="people">
-              {extraction.people_roles.map((person) => (
-                <div class="person" key={person.name}>
-                  <dt>{person.name}</dt>
-                  <dd>{person.role}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {extraction.star_fragments.map((star, index) => (
-            <dl class="star" key={index}>
-              <div>
-                <dt>Situation</dt>
-                <dd>{star.situation}</dd>
+          <dl class="people">
+            {extraction.people_roles.map((person) => (
+              <div class="person" key={person.name}>
+                <dt>{person.name}</dt>
+                <dd>{person.role}</dd>
               </div>
-              <div>
-                <dt>Task</dt>
-                <dd>{star.task}</dd>
-              </div>
-              <div>
-                <dt>Action</dt>
-                <dd>{star.action}</dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>{star.result}</dd>
-              </div>
-            </dl>
-          ))}
+            ))}
+          </dl>
         </details>
       )}
 

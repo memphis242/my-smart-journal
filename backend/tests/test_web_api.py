@@ -263,7 +263,6 @@ def test_final_extraction_gates_facets_filters_and_exports(tmp_path: Path) -> No
                             {"description": "Built release", "metrics": ["2 days"]}
                         ],
                         "people_roles": [],
-                        "star_fragments": [],
                         "tags": [],
                     }
                 ),

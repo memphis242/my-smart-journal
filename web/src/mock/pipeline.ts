@@ -216,7 +216,6 @@ export class Pipeline {
           skills_technologies: this.#store.knownSkills.filter((value) => text.toLowerCase().includes(value.toLowerCase())),
           accomplishments: [],
           people_roles: [],
-          star_fragments: [],
           tags: entry.tags,
         })).id;
         break;

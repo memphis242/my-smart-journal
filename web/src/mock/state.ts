@@ -55,7 +55,7 @@ const MODELS: Readonly<Record<string, string>> = {
   cleaned: 'phi-4-mini-instruct', summary: 'gemma-4-26b-a4b', extraction: 'gemma-4-26b-a4b',
   review: 'gemma-4-26b-a4b', raw_transcript: 'faster-whisper-large-v3',
 };
-export const emptyExtraction = (): Extraction => ({ projects: [], skills_technologies: [], accomplishments: [], people_roles: [], star_fragments: [], tags: [] });
+export const emptyExtraction = (): Extraction => ({ projects: [], skills_technologies: [], accomplishments: [], people_roles: [], tags: [] });
 function sessions(): Record<ReviewTarget, StoredSession> {
   const pending = (): StoredSession => ({ status: 'pending', turns_used: 0, remaining_claims: [], final_artifact: null, history: [] });
   return { cleanup: pending(), summarize: pending(), extract: pending() };
@@ -87,7 +87,7 @@ export class Store {
       this.artifact(entry, 'cleaned', seed.cleaned, entry.created_at);
       this.artifact(entry, 'summary', seed.summary, entry.created_at);
       this.artifact(entry, 'extraction', JSON.stringify({ projects: seed.projects, skills_technologies: seed.skills, accomplishments: seed.accomplishments,
-        people_roles: seed.people_roles, star_fragments: seed.star_fragments, tags: seed.tags } satisfies Extraction), entry.created_at);
+        people_roles: seed.people_roles, tags: seed.tags } satisfies Extraction), entry.created_at);
       for (const job of entry.jobs) { job.status = 'done'; job.attempts = 1; job.finished_at = entry.created_at; }
       for (const target of ['cleanup', 'summarize', 'extract'] as const) this.accept(entry, target);
       return entry;
@@ -293,7 +293,9 @@ export class Store {
     const entries = compilation.entry_ids.flatMap((id) => this.entries.get(id) ?? []);
     compilation.result = {
       resume_bullets: entries.flatMap((entry) => this.extraction(entry).accomplishments.map((item) => ({ text: `${item.description}${item.metrics.length === 0 ? '' : ` (${item.metrics.join('; ')})`}`, evidence_dates: [entry.entry_date] }))),
-      star_stories: entries.flatMap((entry) => this.extraction(entry).star_fragments.map((fragment) => ({ ...fragment, title: entry.title ?? entry.entry_date,
+      // One story per entry that reports a measured result.
+      star_stories: entries.flatMap((entry) => this.extraction(entry).accomplishments.filter((item) => item.metrics.length > 0).slice(0, 1).map((item) => ({
+        title: entry.title ?? entry.entry_date, situation: this.summary(entry).text, task: '', action: item.description, result: item.metrics.join('; '),
         evidence_dates: [entry.entry_date], competencies: this.extraction(entry).skills_technologies }))),
       technical_topics: entries.flatMap((entry) => this.extraction(entry).skills_technologies.map((topic) => ({ topic, depth_notes: `Applied ${topic} in ${entry.title ?? 'journal work'}.`, evidence_dates: [entry.entry_date] }))),
       open_threads: entries.flatMap((entry) => this.summary(entry).text.split(/(?<=[.!?])\s+|\n+/).filter((line) => /\b(not yet|still|pending|waiting|plan|next week|TODO)\b/i.test(line))),

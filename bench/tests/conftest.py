@@ -25,4 +25,4 @@ def offline(monkeypatch):
 @pytest.fixture
 def empty_extraction():
     return {"projects": [], "skills_technologies": [], "accomplishments": [],
-            "people_roles": [], "star_fragments": [], "tags": []}
+            "people_roles": [], "tags": []}

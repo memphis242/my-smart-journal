@@ -153,7 +153,7 @@ silently dropping constraints. No streaming is used.
 Each LLM task has a separate prompt under `prompts/`. Cleanup removes
 speech disfluencies without changing facts. Summarize produces a shorter
 first-person paragraph. Extract returns projects, skills/technologies,
-accomplishments with metrics, people/roles, STAR fragments, and tags according
+accomplishments with metrics, people/roles, and tags according
 to [the schema](schemas/extraction.schema.json). Prompts distinguish completed
 work from plans and resolve explicit corrections to the final value.
 

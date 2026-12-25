@@ -18,7 +18,6 @@ def valid_extraction(project: str = "Atlas") -> str:
             "skills_technologies": [],
             "accomplishments": [],
             "people_roles": [],
-            "star_fragments": [],
             "tags": [],
         }
     )

@@ -1058,12 +1058,6 @@ dialog.dialog-entry {
   color: var(--ink-2);
 }
 
-.entry-more .star {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: var(--hairline) dashed var(--rule);
-}
-
 .claims {
   margin-top: 4px;
 }

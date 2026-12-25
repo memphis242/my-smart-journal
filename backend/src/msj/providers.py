@@ -360,7 +360,6 @@ class InferenceProvider:
                         "skills_technologies": [],
                         "accomplishments": [],
                         "people_roles": [],
-                        "star_fragments": [],
                         "tags": [],
                     }
                 )

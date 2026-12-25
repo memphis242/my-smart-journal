@@ -52,7 +52,7 @@ def content_terms(text: str) -> frozenset[str]:
     return frozenset(word for word in normalize(text).split() if word not in STOPWORDS)
 
 
-METRICS_VERSION: Final = 6
+METRICS_VERSION: Final = 7
 
 NUMBER_WORDS: Final = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -849,12 +849,12 @@ def status_claims(summary: str) -> list[str]:
 
 
 def extraction_claims(value: Any) -> list[str]:
-    """The fields of an extraction that report results: accomplishment descriptions and STAR actions and results."""
+    """The fields of an extraction that report results: its accomplishment descriptions."""
     if not isinstance(value, dict):
         return []
-    rows = [(value.get("accomplishments"), ("description",)), (value.get("star_fragments"), ("action", "result"))]
-    return [row[key] for section, keys in rows if isinstance(section, list) for row in section if isinstance(row, dict)
-            for key in keys if isinstance(row.get(key), str) and row[key].strip()]
+    section = value.get("accomplishments")
+    return [row["description"] for row in section if isinstance(row, dict) and isinstance(row.get("description"), str)
+            and row["description"].strip()] if isinstance(section, list) else []
 
 
 def extraction_units(value: Any) -> list[str]:

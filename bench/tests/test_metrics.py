@@ -53,8 +53,7 @@ def test_json_validation_and_nested_grounding(empty_extraction):
     value = {**empty_extraction,
              "projects": ["Lantern"],
              "accomplishments": [{"description": "Reduced latency", "metrics": ["20 ms"]}],
-             "people_roles": [{"name": "Mira", "role": "engineer"}],
-             "star_fragments": [{"situation": "slow sensor", "task": "", "action": "Reduced latency", "result": "20 ms"}]}
+             "people_roles": [{"name": "Mira", "role": "engineer"}]}
     source = "Mira, the engineer on Lantern, reduced latency to 20 ms for a slow sensor."
     valid = llm_metrics("extract", source, json.dumps(value))
     assert valid["json_parses"] and valid["schema_valid"] and valid["all_strings_grounded"]

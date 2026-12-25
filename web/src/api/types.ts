@@ -115,12 +115,6 @@ export interface Extraction {
   readonly skills_technologies: readonly string[];
   readonly accomplishments: readonly { readonly description: string; readonly metrics: readonly string[] }[];
   readonly people_roles: readonly { readonly name: string; readonly role: string }[];
-  readonly star_fragments: readonly {
-    readonly situation: string;
-    readonly task: string;
-    readonly action: string;
-    readonly result: string;
-  }[];
   readonly tags: readonly string[];
 }
 

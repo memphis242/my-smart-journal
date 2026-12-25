@@ -21,7 +21,6 @@ function fixture(overrides: Partial<SeedEntry> = {}): SeedEntry {
     skills: ['TypeScript'],
     accomplishments: [{ description: 'Reduced response time', metrics: ['18 ms'] }],
     people_roles: [{ name: 'Lee', role: 'reviewer' }],
-    star_fragments: [{ situation: 'A slow endpoint', task: 'Improve the endpoint', action: 'Removed extra work', result: '18 ms response time' }],
     ...overrides,
   };
 }

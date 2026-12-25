@@ -68,7 +68,6 @@ class RecordingProvider:
                         "skills_technologies": [],
                         "accomplishments": [],
                         "people_roles": [],
-                        "star_fragments": [],
                         "tags": [],
                     }
                 ),
@@ -181,6 +180,29 @@ def test_compilation_created_before_audio_processing_snapshots_final_transcript(
             ).fetchone()[0]
         )
     assert saved == source["entries"]
+
+
+def test_compilation_input_leaves_out_stored_star_fragments(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    entry = store.create_entry(text="Built the Atlas import pipeline.", entry_date="2026-11-01")
+    provider = RecordingProvider()
+    runner = Runner(store, store.settings, provider=provider)
+    assert runner.run_batch()["failed"] == 0
+    fragment = {"situation": "slow", "task": "", "action": "built", "result": ""}
+    with store.connect() as db:
+        stored = db.execute(
+            "UPDATE artifacts SET content=json_set(content,'$.star_fragments',json(?)) "
+            "WHERE entry_id=? AND kind='extraction'",
+            (json.dumps([fragment]), entry["id"]),
+        )
+        assert stored.rowcount == 1
+
+    _ = CompilationService(store).create([entry["id"]], "Resume bullets", "November 2026")
+    assert runner.run_batch()["failed"] == 0
+    assert provider.compile_source is not None
+    extraction = json.loads(provider.compile_source)["entries"][0]["extraction"]
+    assert "tags" in extraction
+    assert "star_fragments" not in extraction
 
 
 def test_failed_entry_processing_keeps_compilation_queued_and_unmaterialized(

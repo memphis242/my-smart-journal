@@ -63,7 +63,6 @@ def _extraction_lines(item: dict[str, Any], markdown: bool) -> list[str]:
         ("Skills and technologies", "skills_technologies"),
         ("Accomplishments", "accomplishments"),
         ("People and roles", "people_roles"),
-        ("STAR stories", "star_fragments"),
         ("Tags", "tags"),
     )
     for label, key in fields:

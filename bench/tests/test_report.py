@@ -125,6 +125,19 @@ def test_report_rescores_stored_outputs_with_current_metrics(tmp_path):
     assert "keep stored metrics" not in compare_runs([run], tmp_path / "cmp2", rescore=False)
 
 
+def test_rescoring_leaves_star_fragments_out_of_stored_extractions(empty_extraction):
+    from msj_bench.datasets import load_dataset
+    from msj_bench.report import rescore_run, without_unscored_fields
+    item = load_dataset("synthetic")[2]
+    current = {**empty_extraction, "tags": list(item.key_facts)}
+    fragment = {"situation": "An invented 999 cm shelf", "task": "", "action": "", "result": ""}
+    summary, records = _run("old", "synthetic", "extract", {item.id: (json.dumps({**current, "star_fragments": [fragment]}), {})})
+    records[0]["source"] = item.raw_transcript
+    metrics = rescore_run(summary, records)[0][0]["metrics"]
+    assert metrics["schema_valid"] and metrics["key_fact_recall"] == 1 and metrics["ungrounded_field_count"] == 0
+    assert all(without_unscored_fields(text) == text for text in ("not JSON", "[]", json.dumps(current)))
+
+
 def test_failed_items_block_best_marks_and_count_as_zero_recall():
     from msj_bench.report import side_by_side
     items = [f"i{n}" for n in range(8)]

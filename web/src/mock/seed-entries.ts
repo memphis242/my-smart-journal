@@ -25,7 +25,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Yuki Haverford", role: "site reliability engineer" },
       { name: "Ilse", role: "mother" },
     ],
-    star_fragments: [],
   },
   // 1
   {
@@ -46,14 +45,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Priya Natarajan", role: "new-hire mentee" }],
-    star_fragments: [
-      {
-        situation: "Priya joined the team a few months ago and had never run a production release alone.",
-        task: "Get her releasing independently.",
-        action: "Walked her through the deploy pipeline early on, then stayed hands off while she ran the Beacon 2.14.0 release.",
-        result: "She caught the stale config map in the canary, rolled back and redeployed on her own; the release took 22 minutes.",
-      },
-    ],
   },
   // 2
   {
@@ -69,7 +60,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [{ description: "Completed first taper run", metrics: ["6 km at 6:02/km"] }],
     people_roles: [],
-    star_fragments: [],
   },
   // 3
   {
@@ -93,7 +83,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Anselm Duarte", role: "professor" },
       { name: "Tobias Wren", role: "classmate and project partner" },
     ],
-    star_fragments: [],
   },
   // 4
   {
@@ -114,7 +103,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Desmond Achterberg", role: "database administrator" }],
-    star_fragments: [],
   },
   // 5
   {
@@ -130,7 +118,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: ["Grafana", "code review"],
     accomplishments: [],
     people_roles: [{ name: "Priya Natarajan", role: "new-hire mentee" }],
-    star_fragments: [],
   },
   // 6
   {
@@ -149,7 +136,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Odile Brandt", role: "book club organizer" },
       { name: "Marcus", role: "book club member" },
     ],
-    star_fragments: [],
   },
   // 7
   {
@@ -170,7 +156,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Callum Prewitt", role: "product manager" }],
-    star_fragments: [],
   },
   // 8
   {
@@ -186,7 +171,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [],
     people_roles: [{ name: "Dalia", role: "sister" }],
-    star_fragments: [],
   },
   // 9
   {
@@ -213,7 +197,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Priya Natarajan", role: "new-hire mentee" },
       { name: "Renata Kovacs", role: "engineering manager" },
     ],
-    star_fragments: [],
   },
   // 10
   {
@@ -229,7 +212,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [{ description: "Completed the 18 km peak long run", metrics: ["18 km at 6:08/km avg", "41 km weekly total"] }],
     people_roles: [],
-    star_fragments: [],
   },
   // 11
   {
@@ -253,7 +235,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Priya Natarajan", role: "new-hire mentee" },
       { name: "Yuki Haverford", role: "site reliability engineer" },
     ],
-    star_fragments: [],
   },
   // 12
   {
@@ -269,7 +250,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [{ description: "Planted garlic bed at Plot 14", metrics: ["60 cloves", "15 cm spacing"] }],
     people_roles: [{ name: "Mr. Fenwick", role: "garden plot neighbor" }],
-    star_fragments: [],
   },
   // 13
   {
@@ -290,7 +270,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Callum Prewitt", role: "product manager" }],
-    star_fragments: [],
   },
   // 14
   {
@@ -311,14 +290,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Tobias Wren", role: "classmate and project partner" }],
-    star_fragments: [
-      {
-        situation: "Kestrel KV's replication milestone was late and 17 of 200 randomized partition runs failed.",
-        task: "Find the cause of the log divergence after partitions heal.",
-        action: "Traced failing seed 4471 with Tobias using a log diff script and changed truncation to happen only on a term conflict.",
-        result: "All 200 randomized partition runs passed and milestone 2 was completed 12 days late.",
-      },
-    ],
   },
   // 15
   {
@@ -334,7 +305,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [],
     people_roles: [],
-    star_fragments: [],
   },
   // 16
   {
@@ -358,14 +328,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Desmond Achterberg", role: "database administrator" },
       { name: "Yuki Haverford", role: "site reliability engineer" },
     ],
-    star_fragments: [
-      {
-        situation: "Beacon consumer restarts were writing duplicate parcel events into PostgreSQL and inflating Ledgerline billing totals.",
-        task: "Stop the duplicates at the source and clean up the existing rows with minimal downtime.",
-        action: "Wrote the ON CONFLICT insert (PR #2231) and sequenced the dedupe, a concurrent unique index build and the Beacon 2.13.0 deploy with Desmond.",
-        result: "Zero duplicates in the first 10 hours after deploy, 41,212 rows removed, and insert p95 moved from 18 ms to 21 ms.",
-      },
-    ],
   },
   // 17
   {
@@ -384,7 +346,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Desmond Achterberg", role: "database administrator" },
       { name: "Yuki Haverford", role: "site reliability engineer" },
     ],
-    star_fragments: [],
   },
   // 18
   {
@@ -405,7 +366,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [],
-    star_fragments: [],
   },
   // 19
   {
@@ -421,7 +381,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [],
     people_roles: [],
-    star_fragments: [],
   },
   // 20
   {
@@ -445,7 +404,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Tobias Wren", role: "classmate and project partner" },
       { name: "Anselm Duarte", role: "professor" },
     ],
-    star_fragments: [],
   },
   // 21
   {
@@ -466,7 +424,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Desmond Achterberg", role: "database administrator" }],
-    star_fragments: [],
   },
   // 22
   {
@@ -491,7 +448,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Desmond Achterberg", role: "database administrator" },
       { name: "Yuki Haverford", role: "site reliability engineer" },
     ],
-    star_fragments: [],
   },
   // 23
   {
@@ -507,7 +463,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: ["PostgreSQL", "SQL", "database indexing"],
     accomplishments: [],
     people_roles: [{ name: "Desmond Achterberg", role: "database administrator" }],
-    star_fragments: [],
   },
   // 24
   {
@@ -525,7 +480,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { description: "Reproduced the Beacon duplicate-event bug locally with a chaos script", metrics: ["3-4 duplicate rows per 10,000 events"] },
     ],
     people_roles: [{ name: "Priya Natarajan", role: "new-hire mentee" }],
-    star_fragments: [],
   },
   // 25
   {
@@ -546,7 +500,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Yuki Haverford", role: "site reliability engineer" },
       { name: "Callum Prewitt", role: "product manager" },
     ],
-    star_fragments: [],
   },
   // 26
   {
@@ -564,7 +517,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { description: "Explained Beacon's retry-queue design to Priya and spotted a wrong code comment to fix", metrics: [] },
     ],
     people_roles: [{ name: "Priya Natarajan", role: "new-hire mentee" }],
-    star_fragments: [],
   },
   // 27
   {
@@ -585,7 +537,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Priya Natarajan", role: "new-hire mentee" }],
-    star_fragments: [],
   },
   // 28
   {
@@ -604,7 +555,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Odile Brandt", role: "book club organizer" },
       { name: "Marcus", role: "book club member" },
     ],
-    star_fragments: [],
   },
   // 29
   {
@@ -622,14 +572,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { description: "Corrected the recorded Ledgerline speedup after separating queue wait from run time", metrics: ["run time 52 min -> 25 min"] },
     ],
     people_roles: [],
-    star_fragments: [
-      {
-        situation: "Ledgerline reconciliation took 52 minutes per run and the first post-fix production run was recorded as 40 minutes.",
-        task: "Confirm the real speedup delivered by PR #1187.",
-        action: "Re-read the Grafana run panel and separated the 15-minute worker-slot wait from the actual run time.",
-        result: "Corrected the record to 25 minutes of run time (52 -> 25) and queued a fix to the PR description.",
-      },
-    ],
   },
   // 30
   {
@@ -650,7 +592,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Callum Prewitt", role: "product manager" }],
-    star_fragments: [],
   },
   // 31
   {
@@ -671,7 +612,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Priya Natarajan", role: "new-hire mentee" }],
-    star_fragments: [],
   },
   // 32
   {
@@ -690,7 +630,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Priya Natarajan", role: "new-hire mentee" },
       { name: "Renata Kovacs", role: "engineering manager" },
     ],
-    star_fragments: [],
   },
   // 33
   {
@@ -709,7 +648,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Tobias Wren", role: "classmate and project partner" },
       { name: "Anselm Duarte", role: "professor" },
     ],
-    star_fragments: [],
   },
   // 34
   {
@@ -730,7 +668,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [],
-    star_fragments: [],
   },
   // 35
   {
@@ -749,7 +686,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Anselm Duarte", role: "professor" },
       { name: "Tobias Wren", role: "classmate and project partner" },
     ],
-    star_fragments: [],
   },
   // 36
   {
@@ -765,7 +701,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [{ description: "Completed the first long run of the half marathon plan", metrics: ["8 km at 6:25/km"] }],
     people_roles: [{ name: "Dalia", role: "sister" }],
-    star_fragments: [],
   },
   // 37
   {
@@ -781,7 +716,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [{ description: "Harvested tomatoes and made tomato sauce at Plot 14", metrics: ["3.2 kg harvest", "about 2 kg tomatoes -> 1.2 L sauce"] }],
     people_roles: [{ name: "Mr. Fenwick", role: "garden plot neighbor" }],
-    star_fragments: [],
   },
   // 38
   {
@@ -802,7 +736,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       },
     ],
     people_roles: [{ name: "Renata Kovacs", role: "engineering manager" }],
-    star_fragments: [],
   },
   // 39
   {
@@ -821,7 +754,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
       { name: "Ilse", role: "mother" },
       { name: "Dalia", role: "sister" },
     ],
-    star_fragments: [],
   },
   // 40
   {
@@ -837,7 +769,6 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: ["technical writing"],
     accomplishments: [],
     people_roles: [{ name: "Renata Kovacs", role: "engineering manager" }],
-    star_fragments: [],
   },
   // 41
   {
@@ -853,6 +784,5 @@ export const SEED_ENTRIES: readonly SeedEntry[] = [
     skills: [],
     accomplishments: [],
     people_roles: [],
-    star_fragments: [],
   },
 ];

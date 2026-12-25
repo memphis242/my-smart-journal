@@ -57,33 +57,6 @@
         ]
       }
     },
-    "star_fragments": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "situation": {
-            "type": "string"
-          },
-          "task": {
-            "type": "string"
-          },
-          "action": {
-            "type": "string"
-          },
-          "result": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "situation",
-          "task",
-          "action",
-          "result"
-        ]
-      }
-    },
     "tags": {
       "type": "array",
       "items": {
@@ -96,7 +69,6 @@
     "skills_technologies",
     "accomplishments",
     "people_roles",
-    "star_fragments",
     "tags"
   ]
 }

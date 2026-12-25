@@ -117,6 +117,9 @@ class CompilationService:
                     extraction_content = json.loads(extraction["content"]) if extraction else None
                 except ValueError, TypeError, RecursionError:
                     extraction_content = None
+                if isinstance(extraction_content, dict):
+                    # A stored field the schema lacks; STAR stories are written by the compilation.
+                    extraction_content.pop("star_fragments", None)
                 source.append(
                     {
                         "entry_date": entry["entry_date"],

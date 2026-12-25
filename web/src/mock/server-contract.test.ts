@@ -21,7 +21,6 @@ function seed(overrides: Partial<SeedEntry> = {}): SeedEntry {
     skills: ['TypeScript'],
     accomplishments: [{ description: 'Improved the service', metrics: ['18 ms'] }],
     people_roles: [{ name: 'Morgan', role: 'reviewer' }],
-    star_fragments: [{ situation: 'The endpoint was slow', task: 'Reduce latency', action: 'Removed excess work', result: '18 ms response time' }],
     ...overrides,
   };
 }

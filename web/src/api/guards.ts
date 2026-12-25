@@ -269,7 +269,6 @@ export const extraction: Guard<Extraction> = object({
   skills_technologies: withDefault(strings, []),
   accomplishments: withDefault(arrayOf(object({ description: str, metrics: withDefault(strings, []) })), []),
   people_roles: withDefault(arrayOf(object({ name: str, role: str })), []),
-  star_fragments: withDefault(arrayOf(object({ situation: str, task: str, action: str, result: str })), []),
   tags: withDefault(strings, []),
 });
 

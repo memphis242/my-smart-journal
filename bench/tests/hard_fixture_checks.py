@@ -92,7 +92,7 @@ def reference_extraction(summary: str, key_facts: Sequence[str]) -> str:
     sentences = [sentence for sentence in CLAIM_SPLIT_RE.split(summary) if sentence.strip()]
     return json.dumps({"projects": [], "skills_technologies": [],
                        "accomplishments": [{"description": sentence, "metrics": []} for sentence in sentences],
-                       "people_roles": [], "star_fragments": [], "tags": list(key_facts)}, ensure_ascii=False)
+                       "people_roles": [], "tags": list(key_facts)}, ensure_ascii=False)
 
 
 def journal_problems(row: Mapping[str, Any], dataset: str) -> list[str]:

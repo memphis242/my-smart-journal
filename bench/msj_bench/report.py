@@ -154,6 +154,21 @@ def series_of(summary: Mapping[str, Any]) -> str:
     return series if isinstance(series, str) and series else SERIES_SUFFIX_RE.sub("", summary["label"])
 
 
+# Extraction fields that stored runs may hold and the current schema does not have.
+UNSCORED_EXTRACTION_FIELDS: Final = frozenset({"star_fragments"})
+
+
+def without_unscored_fields(answer: str) -> str:
+    """A stored extraction without the fields the schema lacks, so that its other fields can still be scored."""
+    try:
+        value = json.loads(answer)
+    except (ValueError, RecursionError):
+        return answer
+    if not isinstance(value, dict) or not UNSCORED_EXTRACTION_FIELDS & value.keys():
+        return answer
+    return json.dumps({key: field for key, field in value.items() if key not in UNSCORED_EXTRACTION_FIELDS}, ensure_ascii=False)
+
+
 def rescore_run(summary: Mapping[str, Any], records: Sequence[Record]) -> tuple[list[dict[str, Any]], str | None]:
     """Recompute quality metrics from stored outputs with the current metric code and fixture annotations.
 
@@ -189,6 +204,8 @@ def rescore_run(summary: Mapping[str, Any], records: Sequence[Record]) -> tuple[
                     # The candidate was that run's cleanup output; there is no ground truth to re-read.
                     item = type(item)(item.id, item.raw_transcript)
                 answer = visible_answer(record["output"]) if summary.get("thinking_allowed") else record["output"]
+                if record["task"] == "extract":
+                    answer = without_unscored_fields(answer)
                 updated["output"] = answer
                 updated["metrics"] = {**score_output(record["task"], item, answer),
                                       "thinking_detected": record["metrics"].get("thinking_detected")}
