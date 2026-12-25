@@ -142,10 +142,10 @@ class Load:
 
 def request_bodies(args: argparse.Namespace) -> list[bytes]:
     sampling = {"temperature": args.temperature}
-    bodies = [json.dumps(chat_body(messages_for(task, item.raw_transcript), "local", args.max_tokens, task_schema(task),
+    bodies = [json.dumps({**chat_body(messages_for(task, item.raw_transcript), "local", args.max_tokens, task_schema(task),
                                    passthrough=False, stream=True, reasoning_effort=args.reasoning_effort,
-                                   sampling=sampling)).encode()
-              for item in load_dataset(SUITE) for task in SUITE_TASKS]
+                                   sampling=sampling), **args.extra}).encode()
+              for item in load_dataset(SUITE) for task in args.tasks.split(",")]
     random.Random(SEED).shuffle(bodies)
     return bodies
 
@@ -154,19 +154,27 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", required=True, help="Server URL including /v1")
     parser.add_argument("--levels", default="1,8,16,32,64,128", help="Rising numbers of simultaneous requests")
-    parser.add_argument("--warmup", type=float, default=20, help="Seconds before each level's window")
+    parser.add_argument("--warmup", default="20", help="Seconds before each level's window: one value, or one per level "
+                        "(a level is only settled once the prompts it added have been read)")
     parser.add_argument("--window", type=float, default=40, help="Seconds measured at each level")
     parser.add_argument("--max-tokens", type=int, default=131072)
     parser.add_argument("--reasoning-effort", choices=REASONING_EFFORTS)
     parser.add_argument("--temperature", type=float, default=0.0)
+    parser.add_argument("--tasks", default=",".join(SUITE_TASKS), help="Comma-separated suite tasks to draw requests from")
+    parser.add_argument("--extra", type=json.loads, default={}, metavar="JSON",
+                        help='Extra request fields, for example {"backend_sampling": true}')
     parser.add_argument("--out", type=Path, required=True, help="JSON result file outside the source tree")
     args = parser.parse_args()
     try:
         levels = [int(level) for level in args.levels.split(",")]
-        if levels != sorted(set(levels)) or levels[0] < 1 or args.window <= 0 or args.warmup < 0:
+        warmups = [float(seconds) for seconds in args.warmup.split(",")]
+        warmups = warmups * len(levels) if len(warmups) == 1 else warmups
+        if levels != sorted(set(levels)) or levels[0] < 1 or args.window <= 0 or min(warmups) < 0 or len(warmups) != len(levels):
             raise ValueError
     except ValueError:
-        parser.error("--levels needs rising positive integers, --window a positive and --warmup a non-negative number")
+        parser.error("--levels needs rising positive integers, --window a positive and --warmup one non-negative number or one per level")
+    if not set(args.tasks.split(",")) <= set(SUITE_TASKS) or not isinstance(args.extra, dict):
+        parser.error(f"--tasks takes {','.join(SUITE_TASKS)}; --extra takes a JSON object")
     key = os.environ.get("OPENAI_API_KEY", "")
     if not key:
         parser.error("set OPENAI_API_KEY to the server's key")
@@ -178,9 +186,9 @@ def main() -> int:
         return 1
     rows: list[dict[str, Any]] = []
     try:
-        for level in levels:
+        for level, warmup in zip(levels, warmups, strict=True):
             load.grow(level)
-            time.sleep(args.warmup)
+            time.sleep(warmup)
             before, started = load.snapshot(), time.monotonic()
             time.sleep(args.window)
             after, seconds = load.snapshot(), time.monotonic() - started
@@ -197,7 +205,7 @@ def main() -> int:
         # How many tokens one streamed event stands for, by the server's own count.
         ratio = total["finished_tokens"] / total["finished_events"] if total["finished_events"] else None
         out.parent.mkdir(parents=True, exist_ok=True)
-        _written = out.write_text(json.dumps({"levels": rows, "tokens_per_event": ratio, "totals": dict(total)}, indent=2) + "\n")
+        _written = out.write_text(json.dumps({"tasks": args.tasks, "extra": args.extra, "levels": rows, "tokens_per_event": ratio, "totals": dict(total)}, indent=2) + "\n")
         print(f"tokens per event: {ratio if ratio is None else round(ratio, 3)}; totals: {dict(total)}; saved {out}")
     return 0
 
