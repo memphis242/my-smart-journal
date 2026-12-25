@@ -369,20 +369,24 @@ counts, not output lengths:
 
 | Band | Words | Weight per item | Full-score summary ratio |
 | --- | --- | --- | --- |
-| short | 0-299 | 1 | 0.9 |
+| short | 0-299 | 1 | 0.75 |
 | medium | 300-999 | 2 | 0.7 |
-| long | 1,000-2,999 | 4 | 0.5 |
-| xlong | 3,000 and up | 6 | 0.4 |
+| long | 1,000-2,999 | 4 | 0.4 |
+| xlong | 3,000 and up | 6 | 0.3 |
 
 Long recordings weigh more because they are the inputs the suite is meant
 to distinguish. The report shows the item counts and shares of total weight
 in each band so changes in the fixture mix remain visible.
 
-A summary keeps its score up to the band's summary ratio, then loses it
-linearly over another 0.5 of the source length, down to zero:
-`min(1, max(0, (band ratio + 0.5 - compression ratio) / 0.5))`.
-This prevents preserving facts by handing a long transcript back unchanged;
-short, dense notes are allowed to retain more of their text.
+Brevity counts for both tasks. An answer keeps its score up to an allowed
+length, then loses it linearly, down to zero at twice that length:
+`min(1, max(0, 2 - compression ratio / allowed ratio))`.
+A summary is allowed the band's summary ratio, which is about the longest a
+reference summary may be. An extraction is allowed 1.25 times that, because its
+prompt asks for every fact and its schema repeats some; only the words in its
+values count, not JSON keys. Without this limit, listing nearly everything
+would find every fact. Reasoning tokens do not count: they cost time and
+money, but nobody reads them.
 
 Comparisons show scores from 0 to 100 overall, by task, length band, category
 and difficulty. Paired differences use shared items only, averaging the
@@ -477,7 +481,7 @@ LLM results contain these diagnostics:
 | `reworded_field_count`, `reworded_fields` | For extract, grounded fields that still contain content words with no relative in the source (`novel_terms`): a synonym ("BigQuery cost" for "BigQuery bill"), a task framed in the model's words ("investigate the gap"), or an invention around source words ("improved export reliability"). No lexical rule separates these, so the count is context for the prompt's "use exact source words" instruction and a review list for a human or an LLM judge, not a hallucination count. |
 | `key_fact_recall`, `key_facts_found` / `key_facts_total`, `missing_key_facts` | A fact is present when all its canonical tokens (stopwords dropped, but "not", "no" and "never" kept) occur within one window of its length plus three tokens, in any order, and each of its numbers sits next to its own unit there ("12 mm" is absent from "12 cm error, 3 mm drift"). Canonical tokens equate renderings of a quantity: digits and number words, "%" and "percent", unit symbols and names, "minus 10" and "-10", "$5" and "5 dollars", ISO and written dates, singular and plural. The counts let reports pool facts across items. |
 | `superseded_value_mentions` / count | `superseded_values` that the output still states. Meaningful for summarize and extract, whose prompts ask for the final value only; a cleanup may legitimately narrate a correction. Lower is better. |
-| `compression_ratio` | Summary word count / source word count after normalization. Lower means shorter, not necessarily better. An empty source yields `null`. |
+| `compression_ratio` | Summary word count, or word count of an extraction's string values, / source word count after normalization. An extraction that does not match the schema has none. Lower means shorter, not necessarily better. An empty source yields `null`. |
 | `sections_labeled` | Summarize: whether a Done, Open or Notes label was recognized (plain or Markdown). A label alone is enough; this does not check correct placement or coverage. The report averages the boolean. Higher is better. |
 | `unfinished_claimed_count` / `unfinished_total`, `unfinished_claimed` | Summarize/extract with `not_accomplished`: unfinished items restated as results, excluding Open sections or non-result extraction fields. Pooled in the report; lower is better. Invalid extraction JSON has unknown claims (`null`). See the lexical limits under "Summarization suite". |
 | `attributions_correct` / `attributions_total`, `attribution_recall`, `misattribution_count`, `misattributions` | Summarize/extract with `attributions`: facts tied to their annotated person, and facts tied only to a named rival. The report pools correct counts and totals wrong counts. Missing owners are neither right nor misattributed. Invalid extraction JSON gives unknown correctness and wrong counts. |

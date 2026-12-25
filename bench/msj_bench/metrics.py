@@ -52,7 +52,7 @@ def content_terms(text: str) -> frozenset[str]:
     return frozenset(word for word in normalize(text).split() if word not in STOPWORDS)
 
 
-METRICS_VERSION: Final = 7
+METRICS_VERSION: Final = 8
 
 NUMBER_WORDS: Final = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -983,6 +983,12 @@ def review_metrics(output: str, seeded_errors: Sequence[Any] | None) -> dict[str
     return result
 
 
+def length_ratio(source: str, answer: str) -> float | None:
+    """Words in the answer per word in the source; None for an empty source."""
+    words = len(normalize(source).split())
+    return len(normalize(answer).split()) / words if words else None
+
+
 def llm_metrics(task: str, source: str, output: str, reference: str | None = None,
                 key_facts: tuple[str, ...] = (), *, superseded_values: tuple[str, ...] = (),
                 seeded_errors: Sequence[Any] | None = None, inferred_values: Sequence[str] = (),
@@ -1006,11 +1012,12 @@ def llm_metrics(task: str, source: str, output: str, reference: str | None = Non
             if reference is not None:
                 result["reference_wer"] = stt_metrics(reference, output)["wer"]
         case "summarize":
-            source_length = len(normalize(source).split())
-            result["compression_ratio"] = len(normalize(output).split()) / source_length if source_length else None
+            result["compression_ratio"] = length_ratio(source, output)
             result["sections_labeled"] = any(label for label, _ in summary_sections(output))
         case "extract":
             result.update(json_checks(output, extraction_schema(), source))
+            if result["schema_valid"]:
+                result["compression_ratio"] = length_ratio(source, " ".join(text for _, text in string_fields(json.loads(output))))
     if task in ("summarize", "extract"):
         result.update(annotation_metrics(task, output, inferred_values=inferred_values, not_accomplished=not_accomplished,
                                          attributions=attributions))

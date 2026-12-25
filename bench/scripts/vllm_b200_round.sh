@@ -4,6 +4,9 @@
 # Usage: bench/scripts/vllm_b200_round.sh muse|qwen4
 # Environment: every MSJ_BENCH_* variable of model_round_openai.sh (MSJ_BENCH_SUITE, MSJ_BENCH_HARD, MSJ_BENCH_OUT, ...);
 #   MSJ_BENCH_SERIES and MSJ_BENCH_CONCURRENCY (default 128); MSJ_POD_MAX_MINUTES (default 75), after which the Pod is deleted whatever happens;
+#   MSJ_POD_KEEP_MINUTES=N (default 0) keeps the Pod N minutes after a successful round so that others can use it, and writes its URL,
+#   model and key to a file only you can read (MSJ_POD_KEEP_DIR, default the results root's "pods"); both are deleted when the time is up.
+#   Deletion is done from this machine, so it is late if the machine sleeps or is off.
 #   MSJ_POD_GPU (default "NVIDIA B200"). This starts a paid Pod. The server key is random and lives only in this process.
 set -euo pipefail
 umask 077
@@ -27,6 +30,9 @@ case "$1" in
 esac
 minutes="${MSJ_POD_MAX_MINUTES:-75}"
 [[ "$minutes" =~ ^[1-9][0-9]*$ ]] || { echo "Error: MSJ_POD_MAX_MINUTES must be a positive whole number, got '$minutes'" >&2; exit 2; }
+keep="${MSJ_POD_KEEP_MINUTES:-0}"
+[[ "$keep" =~ ^[0-9]+$ ]] || { echo "Error: MSJ_POD_KEEP_MINUTES must be a whole number, got '$keep'" >&2; exit 2; }
+keep_dir="${MSJ_POD_KEEP_DIR:-${MSJ_BENCH_OUT:-/workspace/build/my-smart-journal-phase0/results}/../pods}"
 for tool in runpodctl jq openssl curl; do
   command -v "$tool" >/dev/null || { echo "Error: $tool is not on PATH" >&2; exit 2; }
 done
@@ -46,8 +52,28 @@ pod="$(jq -r .id "$work/pod.json")"
 [[ -n "$pod" && "$pod" != null ]] || { echo "Error: no Pod id returned; check 'runpodctl pod list' and delete it by hand" >&2; exit 1; }
 echo "pod $pod created; deleted after $minutes minutes at the latest"
 
+# Deletes the Pod (and the connection file, if given) after some minutes of wall-clock time, retrying until it is gone. It runs in
+# its own process group, so it survives this script and can be ended as a whole.
+delete_later() {
+  # shellcheck disable=SC2016  # expanded by the inner shell
+  setsid bash -c 'end=$(( $(date +%s) + $1 * 60 )); while (( $(date +%s) < end )); do sleep 15; done
+    until runpodctl pod delete "$2" || ! runpodctl pod list | grep -q "$2"; do sleep 30; done; [[ -z "$3" ]] || rm -f "$3"' \
+    _ "$1" "$pod" "${2:-}" >/dev/null 2>&1 < /dev/null &
+  timer=$!
+}
+
 finish() {
   local status=$?
+  if (( status == 0 && keep > 0 )); then
+    local old=$timer file="$keep_dir/$pod.env"
+    if mkdir -p "$keep_dir" && printf 'MSJ_POD_URL=%s\nMSJ_BENCH_MODEL=%s\nOPENAI_API_KEY=%s\n' "$url/v1" "$model" "$key" > "$file"; then
+      delete_later "$keep" "$file"
+      kill -- "-$old" 2>/dev/null || true
+      echo "pod $pod stays up until $(date -d "+$keep minutes" +%H:%M); connection details: $file"
+      exit 0
+    fi
+    echo "Error: could not write $file, so the pod is deleted now" >&2
+  fi
   timeout 30 runpodctl pod logs "$pod" --source container --tail 5000 2>/dev/null | sed "s/$key/<key>/g" > "$work/server.log" || true
   for _ in 1 2 3 4 5; do
     if runpodctl pod delete "$pod" >/dev/null; then
@@ -60,9 +86,7 @@ finish() {
   echo "Error: could not delete Pod $pod; it is still billing. Run: runpodctl pod delete $pod" >&2
   exit 1
 }
-# Its own process group, so it survives this script and can be ended as a whole.
-setsid bash -c "sleep $(( minutes * 60 )); runpodctl pod delete $pod" >/dev/null 2>&1 < /dev/null &
-timer=$!
+delete_later "$minutes"
 trap finish EXIT
 trap 'exit 143' TERM INT HUP
 

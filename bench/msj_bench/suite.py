@@ -18,8 +18,8 @@ class LengthBand:
     """Transcripts of at least `min_words` words (up to the next band).
 
     weight: what one item of the band counts in a suite score. summary_ratio: the summary length, as a fraction of
-    the transcript's, up to which a summary keeps its full score; it loses it linearly over the next
-    OVERLENGTH_SPAN, so a transcript handed back as its own summary scores nothing.
+    the transcript's, up to which a summary keeps its full score. It is about the longest a reference summary of the
+    band may be, so it asks for no more brevity than a complete answer allows.
     """
     name: str
     min_words: int
@@ -28,11 +28,13 @@ class LengthBand:
 
 
 # A voice note, a long dictated note, a short meeting or call, a full meeting.
-LENGTH_BANDS: Final = (LengthBand("short", 0, 1.0, 0.9), LengthBand("medium", 300, 2.0, 0.7),
-                       LengthBand("long", 1000, 4.0, 0.5), LengthBand("xlong", 3000, 6.0, 0.4))
+LENGTH_BANDS: Final = (LengthBand("short", 0, 1.0, 0.75), LengthBand("medium", 300, 2.0, 0.7),
+                       LengthBand("long", 1000, 4.0, 0.4), LengthBand("xlong", 3000, 6.0, 0.3))
 assert all(low.min_words < high.min_words and low.weight < high.weight and low.summary_ratio > high.summary_ratio
            for low, high in zip(LENGTH_BANDS, LENGTH_BANDS[1:])), "longer bands weigh more and must compress more"
-OVERLENGTH_SPAN: Final = 0.5
+# An extraction may be this many times as long as a summary: its prompt asks for every fact, and the schema repeats
+# some of them (an accomplishment and its metrics). The prompt states about the same limits.
+EXTRACTION_ALLOWANCE: Final = 1.25
 # An unsupported statement costs as much as this many missed key facts: a missing detail can be looked up in the
 # entry, a confident wrong one is only found by rereading everything.
 ERROR_COST: Final = 3.0
@@ -49,6 +51,17 @@ def word_count(text: str) -> int:
 def length_band(words: int) -> LengthBand:
     assert words >= 0
     return next(band for band in reversed(LENGTH_BANDS) if words >= band.min_words)
+
+
+def allowed_ratio(task: str, band: LengthBand) -> float:
+    """The answer length, as a fraction of the transcript's, up to which an answer keeps its full score."""
+    assert task in SUITE_SCORE_TASKS
+    return band.summary_ratio * (EXTRACTION_ALLOWANCE if task == "extract" else 1.0)
+
+
+def length_multiplier(task: str, ratio: float, band: LengthBand) -> float:
+    """1 up to the allowed length, then falling linearly to 0 at twice that length."""
+    return min(1.0, max(0.0, 2.0 - ratio / allowed_ratio(task, band)))
 
 
 def _count(metrics: Mapping[str, Any], key: str) -> float:
@@ -74,8 +87,9 @@ def item_score(task: str, metrics: Mapping[str, Any], band: LengthBand) -> float
     """One item's score for one task, from 0 to 1; None when the item has nothing to find.
 
     found / (total + ERROR_COST * unsupported statements), where found and total count key facts and attributions.
-    An extraction that does not match the schema scores 0: nothing downstream can read it. A summary longer than the
-    band allows loses score in proportion (see LengthBand).
+    An extraction that does not match the schema scores 0: nothing downstream can read it. An answer longer than its
+    task and band allow loses score in proportion (see length_multiplier): someone has to read it, and listing nearly
+    everything would otherwise find every fact.
     """
     assert task in SUITE_SCORE_TASKS
     total = _count(metrics, "key_facts_total") + _count(metrics, "attributions_total")
@@ -86,8 +100,8 @@ def item_score(task: str, metrics: Mapping[str, Any], band: LengthBand) -> float
     found = _count(metrics, "key_facts_found") + _count(metrics, "attributions_correct")
     score = found / (total + ERROR_COST * unsupported_statements(task, metrics))
     ratio = metrics.get("compression_ratio")
-    if task == "summarize" and isinstance(ratio, (int, float)):
-        score *= min(1.0, max(0.0, (band.summary_ratio + OVERLENGTH_SPAN - ratio) / OVERLENGTH_SPAN))
+    if isinstance(ratio, (int, float)):
+        score *= length_multiplier(task, ratio, band)
     assert 0.0 <= score <= 1.0
     return score
 

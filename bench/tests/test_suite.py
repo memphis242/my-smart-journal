@@ -22,7 +22,7 @@ from msj_bench.metrics import (attribution_metrics, inferred_mentions, llm_metri
 from msj_bench.report import RESCORABLE_SETS, compare_runs, series_of, side_by_side
 from msj_bench.run import main
 from msj_bench.runpod_client import BenchmarkError
-from msj_bench.suite import (ERROR_COST, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL, OVERLENGTH_SPAN, item_score,
+from msj_bench.suite import (ERROR_COST, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL, allowed_ratio, item_score,
                              length_band, paired_weighted_difference, unsupported_statements, weighted_mean)
 from msj_bench.suite_report import collect_scores, score_summary
 
@@ -179,14 +179,23 @@ def test_item_score_perfect_invalid_missing_and_errors(task):
         assert item_score(task, {**_perfect(), "schema_valid": False}, band) == 0
 
 
+@pytest.mark.parametrize("task", ["summarize", "extract"])
 @pytest.mark.parametrize("band", LENGTH_BANDS, ids=lambda band: band.name)
-def test_length_guard(band):
-    assert item_score("summarize", {**_perfect(), "compression_ratio": band.summary_ratio}, band) == pytest.approx(1)
-    assert item_score("summarize", {**_perfect(), "compression_ratio": band.summary_ratio + OVERLENGTH_SPAN / 2}, band) == pytest.approx(0.5)
-    assert item_score("summarize", {**_perfect(), "compression_ratio": 1.5}, band) == 0
-    # A full meeting echoed back scores zero on length without needing any factual errors.
-    if band.name in ("long", "xlong"):
-        assert item_score("summarize", {**_perfect(), "compression_ratio": 1.0}, band) == 0
+def test_length_guard(task, band):
+    allowed = allowed_ratio(task, band)
+    for ratio, expected in ((allowed / 2, 1), (allowed, 1), (1.5 * allowed, 0.5), (2 * allowed, 0), (3 * allowed, 0)):
+        assert item_score(task, {**_perfect(), "compression_ratio": ratio}, band) == pytest.approx(expected)
+    # A full meeting echoed back as its summary scores zero on length without needing any factual errors.
+    if task == "summarize" and band.name in ("long", "xlong"):
+        assert item_score(task, {**_perfect(), "compression_ratio": 1.0}, band) == 0
+
+
+def test_extraction_length_counts_values_only():
+    empty = {"projects": [], "skills_technologies": [], "accomplishments": [], "people_roles": [], "tags": []}
+    source = "one two three four"
+    assert llm_metrics("extract", source, json.dumps(empty))["compression_ratio"] == 0
+    assert llm_metrics("extract", source, json.dumps({**empty, "projects": ["one two"], "tags": ["three"]}))["compression_ratio"] == .75
+    assert llm_metrics("extract", source, "invalid").get("compression_ratio") is None
 
 
 @pytest.mark.parametrize(("words", "name"), [(0, "short"), (299, "short"), (300, "medium"), (999, "medium"),

@@ -9,7 +9,7 @@ from statistics import fmean
 from typing import Any, Final
 
 from .datasets import SUITE, SUITE_CATEGORIES, SUITE_DIFFICULTIES, SUITE_TASKS, JournalItem, load_dataset
-from .suite import (BOOTSTRAP_RESAMPLES, ERROR_COST, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL, OVERLENGTH_SPAN,
+from .suite import (BOOTSTRAP_RESAMPLES, ERROR_COST, EXTRACTION_ALLOWANCE, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL,
                     item_score, length_band, paired_weighted_difference, weighted_mean, word_count)
 
 CSV_COLUMNS: Final = ("series", "item_id", "task", "category", "difficulty", "band", "words", "weight", "score")
@@ -99,8 +99,8 @@ def suite_section(runs: Sequence[tuple[Mapping[str, Any], Sequence[Mapping[str, 
              "Missing records are omitted. Unsupported statements count flags (summary) or ungrounded fields "
              "(extraction), stale values, unfinished claims, misattributions and inferred words; inferred numbers "
              "are already covered by flags or grounding.", "",
-             f"Summary length multiplier = min(1, max(0, (band ratio + {OVERLENGTH_SPAN:g} - compression ratio) / "
-             f"{OVERLENGTH_SPAN:g})). Scores below are points on a 0-100 scale. Bands use the current fixture transcript.", "",
+             "Length multiplier = min(1, max(0, 2 - compression ratio / allowed ratio)); an extraction is allowed "
+             f"{EXTRACTION_ALLOWANCE:g} times the summary ratio. Scores below are points on a 0-100 scale. Bands use the current fixture transcript.", "",
              _row(["Band", "Words", "Weight/item", "Suite items", "Share of total weight", "Summary ratio"]), _row(["---"] * 6)]
     counts = {band.name: sum(length_band(word_count(item.raw_transcript)) == band for item in items.values()) for band in LENGTH_BANDS}
     total_weight = sum(counts[band.name] * band.weight for band in LENGTH_BANDS)
