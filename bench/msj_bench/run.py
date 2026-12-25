@@ -18,6 +18,7 @@ from typing import Any, Final, TextIO
 from dotenv import load_dotenv
 import httpx
 
+from .anthropic_backend import CLAUDE_EFFORTS, AnthropicBackend, anthropic_http_client
 from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence,
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
@@ -46,12 +47,14 @@ def parser() -> argparse.ArgumentParser:
         if command == "llm":
             sub.add_argument("--resume", type=Path, help="Complete an existing run in place, keeping successful requests and retrying errors")
             sub.add_argument("--tasks", help="Comma-separated cleanup,summarize,extract,review,compile (default: summarize,extract for summarize-suite; cleanup,summarize,extract,review otherwise)")
-            sub.add_argument("--backend", choices=("runpod", "openai"), default="runpod")
+            sub.add_argument("--backend", choices=("runpod", "openai", "anthropic"), default="runpod",
+                             help="anthropic sends paid requests to the Claude API with the key in ANTHROPIC_API_KEY; it needs "
+                                  "--model and --reasoning-effort, and takes no sampling settings")
             sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
             sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
             sub.add_argument("--max-tokens", type=int, help="Positive output token cap for each request")
             sub.add_argument("--concurrency", type=int, default=1,
-                             help="Items in flight at once (openai backend; default 1). The server needs as many slots, and "
+                             help="Items in flight at once (openai and anthropic backends; default 1). A self-hosted server needs as many slots, and "
                                   "per-request timings are then not comparable with one-at-a-time runs")
             sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
                                               "puts runs of one series on one row (default: the label)")
@@ -296,8 +299,16 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
         if args.concurrency < 1:
             raise BenchmarkError("--concurrency must be at least 1")
-        if args.concurrency > 1 and args.backend != "openai":
-            raise BenchmarkError("--concurrency applies to --backend openai")
+        if args.concurrency > 1 and args.backend == "runpod":
+            raise BenchmarkError("--concurrency applies to --backend openai and anthropic")
+        if args.backend == "anthropic":
+            if not args.model or reasoning_effort not in CLAUDE_EFFORTS:
+                raise BenchmarkError(f"--backend anthropic needs --model and --reasoning-effort {'|'.join(CLAUDE_EFFORTS)}")
+            if sampling != {"temperature": 0.0}:
+                raise BenchmarkError("--backend anthropic takes no sampling settings; Claude rejects them")
+            if args.stream or args.base_url:
+                raise BenchmarkError("--stream and --base-url apply to --backend openai")
+            sampling = {}
     stored_metadata: dict[str, Any] | None = None
     records: list[dict[str, Any]] = []
     ordered_pairs = [(item.id, task) for item in items for task in tasks]
@@ -319,6 +330,9 @@ def benchmark(args: argparse.Namespace) -> int:
             whisper = WhisperBackend(_runpod(http, config, config.stt_endpoint), args.model or config.stt_model)
         elif backend_name == "runpod":
             llm = RunPodLLM(_runpod(http, config, config.llm_endpoint), args.model or config.llm_model, reasoning_effort, sampling)
+        elif backend_name == "anthropic":
+            assert args.model and reasoning_effort is not None, "validated with the arguments"
+            llm = AnthropicBackend(anthropic_http_client(), model=args.model, effort=reasoning_effort, cancelled=cancelled)
         else:
             openai = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
                                    model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),

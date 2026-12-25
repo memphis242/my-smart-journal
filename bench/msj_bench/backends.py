@@ -314,7 +314,8 @@ class OpenAIBackend:
                             merged[key] = chunk[key]
                     for choice in choices:
                         delta = choice.get("delta") or {}
-                        for parts, key in ((content, "content"), (reasoning, "reasoning_content")):
+                        # llama.cpp streams reasoning_content; vLLM streams reasoning.
+                        for parts, key in ((content, "content"), (reasoning, "reasoning_content" if "reasoning_content" in delta else "reasoning")):
                             if isinstance(delta.get(key), str) and delta[key]:
                                 parts.append(delta[key])
                                 first_token_s = first_token_s if first_token_s is not None else time.monotonic() - started

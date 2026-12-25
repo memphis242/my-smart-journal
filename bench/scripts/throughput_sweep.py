@@ -1,8 +1,9 @@
-"""Measure a llama-server's total generation speed as the number of simultaneous requests rises.
+"""Measure an OpenAI-compatible server's total generation speed as the number of simultaneous requests rises.
 
 Workers send the summarization suite's own prompts back to back; each level adds workers to the ones already
 running, waits out a warm-up, then counts streamed tokens for a fixed window. Outputs are neither kept nor scored.
-The server needs at least as many slots as the highest level. OPENAI_API_KEY holds the server's key.
+The server needs at least as many slots as the highest level. A vLLM server's own token counters (GET /metrics)
+are recorded beside the streamed events, since one event can hold several tokens there. OPENAI_API_KEY holds the server's key.
 """
 
 import argparse
@@ -14,6 +15,7 @@ from multiprocessing.connection import Connection
 import os
 from pathlib import Path
 import random
+import re
 import signal
 import sys
 import threading
@@ -81,7 +83,7 @@ class Worker:
                 lines, newline, rest = (tail + chunk).rpartition(b"\n")
                 tail = rest
                 if newline:
-                    count = lines.count(b'"content":"') + lines.count(b'"reasoning_content":"')
+                    count = lines.count(b'"content":"') + lines.count(b'"reasoning_content":"') + lines.count(b'"reasoning":"')
                     events += count
                     self._add(events=count)
                     if b'"usage"' in lines:
@@ -140,6 +142,22 @@ class Load:
             process.terminate()
 
 
+SERVER_COUNTERS: Final = re.compile(r"^vllm:(generation_tokens_total|prompt_tokens_total|num_preemptions_total)(?:\{.*\})? (\S+)$", re.MULTILINE)
+
+
+def server_counters(url: str) -> dict[str, float]:
+    """vLLM's cumulative token counters, or nothing for servers that do not publish them."""
+    try:
+        response = httpx.get(f"{url.removesuffix('/v1')}/metrics", timeout=10)
+    except httpx.HTTPError:
+        return {}
+    totals: Counter[str] = Counter()
+    if response.is_success:
+        for name, value in SERVER_COUNTERS.findall(response.text):
+            totals[name] += float(value)
+    return dict(totals)
+
+
 def request_bodies(args: argparse.Namespace) -> list[bytes]:
     sampling = {"temperature": args.temperature}
     bodies = [json.dumps({**chat_body(messages_for(task, item.raw_transcript), "local", args.max_tokens, task_schema(task),
@@ -180,7 +198,8 @@ def main() -> int:
         parser.error("set OPENAI_API_KEY to the server's key")
     try:
         out = output_root(args.out)
-        load = Load(validate_url(args.base_url).rstrip("/"), key, request_bodies(args), levels[-1])
+        url = validate_url(args.base_url).rstrip("/")
+        load = Load(url, key, request_bodies(args), levels[-1])
     except BenchmarkError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
@@ -189,13 +208,18 @@ def main() -> int:
         for level, warmup in zip(levels, warmups, strict=True):
             load.grow(level)
             time.sleep(warmup)
+            counters, counted = server_counters(url), time.monotonic()
             before, started = load.snapshot(), time.monotonic()
             time.sleep(args.window)
             after, seconds = load.snapshot(), time.monotonic() - started
             delta = Counter({name: after[name] - before[name] for name in after})
             rate = delta["events"] / seconds
-            rows.append({"requests": level, "events_per_s": rate, "per_request": rate / level, "seconds": seconds, **delta})
-            print(f"{level:4} requests: {rate:7.0f} tokens/s total, {rate / level:6.1f} each; "
+            counters_after, counter_seconds = server_counters(url), time.monotonic() - counted
+            server = {f"server_{name}_per_s": (counters_after[name] - counters[name]) / counter_seconds
+                      for name in counters.keys() & counters_after.keys()}
+            rows.append({"requests": level, "events_per_s": rate, "per_request": rate / level, "seconds": seconds, **server, **delta})
+            print(f"{level:4} requests: {rate:7.0f} events/s total, {rate / level:6.1f} each; "
+                  f"{''.join(f'{name} {value:.0f}; ' for name, value in sorted(server.items()))}"
                   f"{delta['finished']} finished, {delta['errors']} errors", flush=True)
     except KeyboardInterrupt:
         print("Interrupted; keeping the levels measured so far", file=sys.stderr)

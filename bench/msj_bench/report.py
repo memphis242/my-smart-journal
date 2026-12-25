@@ -499,6 +499,8 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
 
 def sampling_label(summary: Mapping[str, Any]) -> str:
     """"greedy" for temperature 0 with nothing else set, else the set parameters. Runs without a record were greedy."""
+    if summary.get("backend") == "anthropic":
+        return "the API's own"
     sampling = summary.get("sampling") or {}
     settings = {"temperature": 0, **sampling}
     if settings == {"temperature": 0}:
