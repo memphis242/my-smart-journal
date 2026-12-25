@@ -1,0 +1,19 @@
+{
+  "id": "mn-010",
+  "fictional": true,
+  "date": "2026-10-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Canal sketchbook",
+  "summary": "A walk and some quiet drawing beside the canal.",
+  "tags": [
+    "filler"
+  ],
+  "thread": "filler",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Took the sketchbook to the canal after breakfast. The footbridge was crowded so I sat beside the lower lock instead. The water was still and the sky was bright enough to draw without leaning over the page. My pencil broke near the end and I finished with the short spare from my pocket. I should sharpen both pencils before the next walk. The drawings can stay in the book until I find a frame."
+    }
+  ]
+}

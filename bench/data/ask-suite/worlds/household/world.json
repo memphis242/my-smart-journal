@@ -1,0 +1,240 @@
+{
+  "id": "household",
+  "fictional": true,
+  "note_prefix": "hh",
+  "today": "2026-12-19",
+  "owner": "Leena Farouqi",
+  "about": "Leena Farouqi, 44, runs the fictional Juniper Fold Upholstery workshop with one employee while sharing a household with her partner and two children. These fictional notes cover home renovation, customer work, family care, school, money, health and ordinary leisure.",
+  "cast": [
+    {
+      "name": "Tomas Ibarra",
+      "role": "Leena's partner, school kitchen worker"
+    },
+    {
+      "name": "Nia Farouqi",
+      "role": "Leena's daughter, 13"
+    },
+    {
+      "name": "Arun Farouqi",
+      "role": "Leena's son, 9"
+    },
+    {
+      "name": "Yasmin Farouqi",
+      "role": "Leena's mother, 77"
+    },
+    {
+      "name": "Celia Mensah",
+      "role": "the one employee at Juniper Fold Upholstery"
+    },
+    {
+      "name": "Priya Solanki",
+      "role": "lead builder at fictional Hearthway Rooms"
+    },
+    {
+      "name": "Emil Petrescu",
+      "role": "electrician"
+    },
+    {
+      "name": "Sam Okoro",
+      "role": "plumber"
+    },
+    {
+      "name": "Sam Wren",
+      "role": "choir librarian"
+    },
+    {
+      "name": "Hyejin Vale",
+      "role": "accountant at fictional Ledger Meadow"
+    },
+    {
+      "name": "Dario Kwon",
+      "role": "mechanic at fictional Willow Turn Garage"
+    },
+    {
+      "name": "Leila Awan",
+      "role": "independent home carer"
+    },
+    {
+      "name": "Inez Calder",
+      "role": "neighbour and hall volunteer"
+    },
+    {
+      "name": "Farid Voss",
+      "role": "neighbour"
+    },
+    {
+      "name": "Rosa Demir",
+      "role": "neighbour and gardener"
+    },
+    {
+      "name": "Asha Bell",
+      "role": "contact at fictional supplier Loom Orchard"
+    },
+    {
+      "name": "Owen Daro",
+      "role": "contact at fictional supplier Reedbank Textiles"
+    },
+    {
+      "name": "Mabel Serrano",
+      "role": "banquette customer"
+    },
+    {
+      "name": "Joelle Basri",
+      "role": "school teacher"
+    },
+    {
+      "name": "Beni Arslan",
+      "role": "leader of fictional Lantern Lane Choir"
+    },
+    {
+      "name": "Tamsin Rae",
+      "role": "physiotherapist whose name was mistranscribed as Tam Sin Ray"
+    },
+    {
+      "name": "Salma Eren",
+      "role": "curtain maker recommended by Inez"
+    },
+    {
+      "name": "Mina Takeda",
+      "role": "contact at fictional Field Basket vegetable round"
+    },
+    {
+      "name": "Dena Suri",
+      "role": "owner of fictional Elm Pier Cottage"
+    },
+    {
+      "name": "Miro Sen",
+      "role": "owner of fictional Fern Reach Cottage"
+    },
+    {
+      "name": "Saira Farouqi",
+      "role": "Leena’s aunt and Yasmin’s sister"
+    }
+  ],
+  "threads": [
+    {
+      "id": "hh-reno",
+      "what": "Bathroom renovation, access, contractor decisions and the last snag.",
+      "notes": [
+        "hh-002",
+        "hh-006",
+        "hh-015",
+        "hh-024",
+        "hh-028",
+        "hh-038",
+        "hh-064"
+      ]
+    },
+    {
+      "id": "hh-care",
+      "what": "Yasmin's hearing appointment, transport and a limited care trial.",
+      "notes": [
+        "hh-004",
+        "hh-020",
+        "hh-034",
+        "hh-045",
+        "hh-056"
+      ]
+    },
+    {
+      "id": "hh-orders",
+      "what": "Mabel Serrano's banquette and the wrong cloth batch.",
+      "notes": [
+        "hh-003",
+        "hh-026",
+        "hh-030",
+        "hh-031"
+      ]
+    },
+    {
+      "id": "hh-supplies",
+      "what": "Loom Orchard returns and a supplier credit.",
+      "notes": [
+        "hh-017",
+        "hh-050"
+      ]
+    },
+    {
+      "id": "hh-books",
+      "what": "Accountant calls, tax pots and workshop receipt habits.",
+      "notes": [
+        "hh-012",
+        "hh-044"
+      ]
+    },
+    {
+      "id": "hh-school",
+      "what": "Nia's trip transport and a later lost coat; Arun's reading support.",
+      "notes": [
+        "hh-008",
+        "hh-033",
+        "hh-053"
+      ]
+    },
+    {
+      "id": "hh-car",
+      "what": "Tyre estimate and the rear window heater under two names.",
+      "notes": [
+        "hh-016",
+        "hh-041",
+        "hh-047"
+      ]
+    },
+    {
+      "id": "hh-garden",
+      "what": "A provisional barrel rebate and greenhouse watering.",
+      "notes": [
+        "hh-014",
+        "hh-035"
+      ]
+    },
+    {
+      "id": "hh-physio",
+      "what": "Wrist exercises and the relationship between cutting sessions and soreness.",
+      "notes": [
+        "hh-011",
+        "hh-027",
+        "hh-040",
+        "hh-046"
+      ]
+    },
+    {
+      "id": "hh-choir",
+      "what": "A frustrated rehearsal, staying in the choir and concert questions.",
+      "notes": [
+        "hh-021",
+        "hh-022",
+        "hh-037",
+        "hh-054"
+      ]
+    },
+    {
+      "id": "hh-travel",
+      "what": "Two cottage quotes, packing constraints and rail plans.",
+      "notes": [
+        "hh-029",
+        "hh-048",
+        "hh-062"
+      ]
+    },
+    {
+      "id": "hh-recipes",
+      "what": "Family seed loaf, a vegetable delivery email and orange sauce.",
+      "notes": [
+        "hh-009",
+        "hh-042",
+        "hh-058"
+      ]
+    },
+    {
+      "id": "hh-community",
+      "what": "Neighbour loans and a promise about hall tables.",
+      "notes": [
+        "hh-007",
+        "hh-019",
+        "hh-051",
+        "hh-060"
+      ]
+    }
+  ]
+}

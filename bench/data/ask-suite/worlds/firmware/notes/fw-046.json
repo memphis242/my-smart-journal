@@ -1,0 +1,19 @@
+{
+  "id": "fw-046",
+  "fictional": true,
+  "date": "2026-10-08",
+  "time": "15:55",
+  "kind": "typed-note",
+  "title": "Tachometer checkout",
+  "summary": "The optical tachometer was checked out for a sorter visit.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-loan-kit",
+  "role": "Separates the returnable tachometer from consumable tape and an instrument that stayed behind.",
+  "parts": [
+    {
+      "text": "Optical tachometer checked out to Sam Qureshi for the south-site sorter visit, on loan and due back to the shared bench afterwards. Reflective tape in the pouch is consumable; the instrument is not. The team catch-up action: put a return label on the case before it leaves the office. No multimeter went with this handoff because the customer already has one at the station. I still owe Sam a printed sketch of the safe sightline so he does not need to hold the phone and instrument at once.\n\nOther sync jobs: Sam asked for the hotel address as text rather than a screenshot he cannot copy. Send the ordinary travel sheet, not an engineering folder with the address buried in a comment. Iona Petrescu is checking his booking. The office heater has started making the room too warm at lunch, while goods-in remains freezing. Leave the door shut and ask building team to look at the controls. Personal jobs: buy a light bulb for the hallway, wash the reflective vest, send Maya the curtain measurements she has asked for 3 times. I have them written down, just in the wrong bag. Need to stop answering that sort of message with yes, will do and then treating the reply as the completed task."
+    }
+  ]
+}

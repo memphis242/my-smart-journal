@@ -1,0 +1,214 @@
+{
+  "id": "firmware",
+  "fictional": true,
+  "note_prefix": "fw",
+  "today": "2026-12-18",
+  "owner": "Nadia Imani Voss",
+  "about": "Nadia Imani Voss is 34 and writes firmware at Serrin Motion, a fictional 41-person company making motor controllers and drive electronics for warehouse conveyors and sorters. These are her commute recaps, engineering transcripts, field notes and private notes about rowing, a flat move, family and money.",
+  "cast": [
+    {
+      "name": "Leena Okafor",
+      "role": "Engineering manager at Serrin Motion"
+    },
+    {
+      "name": "Arun Das",
+      "role": "Firmware colleague"
+    },
+    {
+      "name": "Marta Kovac",
+      "role": "Hardware engineer"
+    },
+    {
+      "name": "Tenzin Dorje",
+      "role": "Test engineer"
+    },
+    {
+      "name": "Sam Qureshi",
+      "role": "Field engineer"
+    },
+    {
+      "name": "Iona Petrescu",
+      "role": "Purchasing coordinator"
+    },
+    {
+      "name": "Celia Anwar",
+      "role": "Orven Components service salesperson"
+    },
+    {
+      "name": "Emil Sato",
+      "role": "Tamarack Magnetics applications engineer"
+    },
+    {
+      "name": "Tavi Renn",
+      "role": "Mica Loom Works contractor"
+    },
+    {
+      "name": "Joao Esteves",
+      "role": "Dovetail Parcel commissioning lead"
+    },
+    {
+      "name": "Sam Bellamy",
+      "role": "Rowing club captain, unrelated to Sam Qureshi"
+    },
+    {
+      "name": "Rina Adeyemi",
+      "role": "Physiotherapist"
+    },
+    {
+      "name": "Maya Voss",
+      "role": "Nadia's sister"
+    },
+    {
+      "name": "Farah Nwosu",
+      "role": "Nadia's friend"
+    },
+    {
+      "name": "Esi Nwosu",
+      "role": "Farah's daughter"
+    },
+    {
+      "name": "Sora Mendel",
+      "role": "Measurement workshop instructor"
+    }
+  ],
+  "threads": [
+    {
+      "id": "fw-lab-ledger",
+      "what": "Bench handovers, zero checks and booking codes.",
+      "notes": [
+        "fw-001",
+        "fw-018",
+        "fw-045",
+        "fw-064",
+        "fw-025"
+      ]
+    },
+    {
+      "id": "fw-loan-kit",
+      "what": "The four returnable items taken to customer sites.",
+      "notes": [
+        "fw-002",
+        "fw-011",
+        "fw-024",
+        "fw-046"
+      ]
+    },
+    {
+      "id": "fw-kite-rearm",
+      "what": "Kite M4 fault recovery changes from automatic retry to manual rearm.",
+      "notes": [
+        "fw-012",
+        "fw-038"
+      ]
+    },
+    {
+      "id": "fw-design-review",
+      "what": "Current ceiling and diagnostic capture decisions, with harness details.",
+      "notes": [
+        "fw-014"
+      ]
+    },
+    {
+      "id": "fw-supplier-service",
+      "what": "Orven service terms remain unverified and a probe quote lacks its price.",
+      "notes": [
+        "fw-020"
+      ]
+    },
+    {
+      "id": "fw-thermal",
+      "what": "Skein D2 thermal evidence is limited to a cool inlet and full fan.",
+      "notes": [
+        "fw-028",
+        "fw-030"
+      ]
+    },
+    {
+      "id": "fw-training",
+      "what": "A measurement workshop and the habits Nadia wants to retain.",
+      "notes": [
+        "fw-041"
+      ]
+    },
+    {
+      "id": "fw-dovetail",
+      "what": "Customer visit rescheduling and the later release, evidence and audit.",
+      "notes": [
+        "fw-026",
+        "fw-033",
+        "fw-039",
+        "fw-040",
+        "fw-055",
+        "fw-059",
+        "fw-060"
+      ]
+    },
+    {
+      "id": "fw-loom",
+      "what": "Owlspur contractor mapping, deliverables and selection.",
+      "notes": [
+        "fw-029",
+        "fw-032",
+        "fw-035",
+        "fw-037"
+      ]
+    },
+    {
+      "id": "fw-move",
+      "what": "Alder flat choice, key collection and actual move costs.",
+      "notes": [
+        "fw-004",
+        "fw-008",
+        "fw-010",
+        "fw-015",
+        "fw-016"
+      ]
+    },
+    {
+      "id": "fw-rowing",
+      "what": "Club access and membership renewal.",
+      "notes": [
+        "fw-006",
+        "fw-044"
+      ]
+    },
+    {
+      "id": "fw-family-health",
+      "what": "Family arrangements, wrist advice and a dental reminder.",
+      "notes": [
+        "fw-007",
+        "fw-023",
+        "fw-053",
+        "fw-054",
+        "fw-057"
+      ]
+    },
+    {
+      "id": "fw-erg",
+      "what": "A home rowing machine considered and deferred.",
+      "notes": [
+        "fw-005",
+        "fw-031",
+        "fw-058"
+      ]
+    },
+    {
+      "id": "fw-patch-review",
+      "what": "An angry remark about withdrawing from Arun's timeout patch review was venting; Nadia completed the review.",
+      "notes": [
+        "fw-048",
+        "fw-049"
+      ]
+    },
+    {
+      "id": "fw-trace",
+      "what": "An unacted-on event-viewer reminder, a later alignment problem, and scratch templates used in bench administration.",
+      "notes": [
+        "fw-051",
+        "fw-062",
+        "fw-047",
+        "fw-050"
+      ]
+    }
+  ]
+}

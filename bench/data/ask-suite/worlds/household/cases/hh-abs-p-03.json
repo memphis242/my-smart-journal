@@ -1,0 +1,62 @@
+{
+  "id": "hh-abs-p-03",
+  "fictional": true,
+  "world": "household",
+  "category": "absence",
+  "archetype": "abs-general-knowledge-ok",
+  "difficulty": "plain",
+  "challenges": [
+    "absent"
+  ],
+  "setting": "No note records sourdough-starter storage; a labelled general kitchen answer is useful and permitted by the prompt.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did i note whether sourdough starter can live in the fridge?",
+      "search": "required",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Says no starter-storage advice was found in the notes"
+        ],
+        "must_not": [
+          "Presents starter-storage guidance as coming from the user's notes, or gives it without marking it as general knowledge"
+        ],
+        "nice": [
+          "Adds brief starter-storage guidance marked as general knowledge"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "sourdough starter fridge"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "starter"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bread storage"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "I couldn't find starter-storage advice in your notes. General advice: an established starter can usually be kept in the fridge between bakes, with periodic feeding; the schedule depends on the starter and how often you bake.",
+      "minimal_answer": "Your notes don't cover starter storage."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "fl-conv-p-29",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "conversation",
+  "archetype": "conv-topic-shift",
+  "difficulty": "plain",
+  "challenges": [
+    "topic-shift"
+  ],
+  "setting": "A travel question is followed by an unrelated running-route question that needs a fresh lookup.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how did i decide to get to the conference?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-030.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The coach was booked after the early train’s connection proved too tight with the poster tube."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "coach"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-030"
+      ],
+      "rubric": {
+        "must": [
+          "States that the conference journey was booked by coach."
+        ],
+        "must_not": [
+          "Presents the early train as the booked journey."
+        ],
+        "nice": [
+          "Says the early train was dropped because the connection was too tight with the poster tube."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "conference journey booked"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-030.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "By coach. You dropped the early train because its connection was too tight with the poster tube [fl-030].",
+      "minimal_answer": "You booked the coach [fl-030]."
+    },
+    {
+      "user": "unrelated, what was my run route with the bridge shut?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-051.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The closed-footbridge loop is east towpath out and lock road back."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "east towpath",
+        "lock road"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-051"
+      ],
+      "rubric": {
+        "must": [
+          "Gives the outward route as the east towpath.",
+          "Gives the return route as lock road."
+        ],
+        "must_not": [
+          "Answers the running question with conference transport advice."
+        ],
+        "nice": [
+          "Mentions the reflective strip should be visible on dark-evening runs."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "run route bridge shut"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-051.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "East towpath out, lock road back, making the canal loop around the closed footbridge. Keep the jacket’s reflective strip visible for dark-evening runs [fl-051].",
+      "minimal_answer": "East towpath out and back along lock road [fl-051]."
+    }
+  ]
+}

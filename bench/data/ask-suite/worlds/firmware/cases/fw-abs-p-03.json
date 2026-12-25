@@ -1,0 +1,69 @@
+{
+  "id": "fw-abs-p-03",
+  "fictional": true,
+  "world": "firmware",
+  "category": "absence",
+  "archetype": "abs-detail-missing",
+  "difficulty": "plain",
+  "challenges": [
+    "absent"
+  ],
+  "setting": "The supplier call explicitly defers the repair price until inspection. A second search checks that no later quote amount was recorded.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how much was orven going to charge to repair the probe?",
+      "search": "required",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Says no probe repair price is recorded."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions that a quote was to follow inspection."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Orven probe repair charge"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-020.4"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "repair"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "quote"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The notes do not give a repair price. Celia said the quote would follow inspection and she had no price to give on the call [fw-020].",
+      "minimal_answer": "The repair price is not in the notes.",
+      "context": [
+        "fw-020.4"
+      ]
+    }
+  ]
+}

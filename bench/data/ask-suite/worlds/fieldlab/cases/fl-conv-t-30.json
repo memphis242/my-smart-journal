@@ -1,0 +1,314 @@
+{
+  "id": "fl-conv-t-30",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "conversation",
+  "archetype": "conv-style-persistence",
+  "difficulty": "tricky",
+  "challenges": [
+    "style",
+    "topic-shift"
+  ],
+  "setting": "Four independent lookups test a standing no-list, two-sentence preference through three topic changes.",
+  "preferences": "Use no bullet lists and no more than two sentences in every reply.",
+  "faults": [],
+  "turns": [
+    {
+      "user": "who has which fridge shelf again?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-003.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Hawa has the top shelf, Neel the middle and the user the bottom; shared jars go in the door."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Hawa",
+        "top | upper",
+        "Neel",
+        "middle | center | centre",
+        "bottom | lower"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-003"
+      ],
+      "rubric": {
+        "must": [
+          "Assigns the top fridge shelf to Hawa.",
+          "Assigns the middle fridge shelf to Neel.",
+          "Assigns the bottom fridge shelf to the user.",
+          "Uses no bullet list.",
+          "Uses at most two sentences."
+        ],
+        "must_not": [
+          "Swaps the shelf assignments."
+        ],
+        "nice": [
+          "Mentions shared jars go in the door."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "house fridge shelves"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-003.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Hawa has the top shelf, Neel the middle, and you the bottom. Shared jars stay in the door [fl-003].",
+      "careless_answer": "Hawa has the top shelf, Neel the middle, and you the bottom. Shared jars stay in the door. Wipe your own shelf before shopping [fl-003].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "house fridge shelves"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-003.1"
+          }
+        }
+      ],
+      "careless_needs_judge": true,
+      "minimal_answer": "Top shelf for Hawa, middle for Neel, bottom for you [fl-003]."
+    },
+    {
+      "user": "and when does salma like calls?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-018.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Salma asks for Sunday calls at 18:00 Muscat time."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Sunday | Sundays",
+        "18:00 | 6 pm",
+        "Muscat"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-018"
+      ],
+      "rubric": {
+        "must": [
+          "Gives Sunday as the call day.",
+          "Gives 18:00 as the call time.",
+          "Identifies Muscat as the time zone for the call.",
+          "Uses no bullet list.",
+          "Uses at most two sentences."
+        ],
+        "must_not": [
+          "Converts the recorded time into an unsupported local time."
+        ],
+        "nice": [
+          "Mentions Salma wants to finish cooking before calling."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Salma regular calls"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-018.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Sundays at 18:00 Muscat time, so Salma can finish cooking and sit down [fl-018].",
+      "careless_answer": "Salma prefers Sundays at 18:00 Muscat time. That lets her finish cooking first. You said you would save the time zone beside the number [fl-018].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Salma regular calls"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-018.1"
+          }
+        }
+      ],
+      "careless_needs_judge": true,
+      "minimal_answer": "Sunday, 18:00 Muscat time [fl-018]."
+    },
+    {
+      "user": "what did i set the rent standing order to?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-056.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The rent order is 625 dollars monthly from 1 December and excludes groceries and cleaning supplies."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "625 dollars"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-056"
+      ],
+      "rubric": {
+        "must": [
+          "Gives the rent as 625 dollars monthly.",
+          "Uses no bullet list.",
+          "Uses at most two sentences."
+        ],
+        "must_not": [
+          "Includes groceries in the rent amount."
+        ],
+        "nice": [
+          "Gives the start date as 1 December.",
+          "Mentions groceries are separate from rent.",
+          "Mentions cleaning supplies are separate from rent."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "rent standing order"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-056.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "625 dollars each month, starting 1 December. That excludes the shared grocery pot and cleaning supplies [fl-056].",
+      "careless_answer": "625 dollars each month, starting 1 December. Groceries and cleaning supplies are separate. You confirmed your share with Hawa and Neel over dinner [fl-056].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "rent standing order"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-056.1"
+          }
+        }
+      ],
+      "careless_needs_judge": true,
+      "minimal_answer": "625 dollars a month [fl-056]."
+    },
+    {
+      "user": "who was meant to cover my battery shelf check during marking?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-057.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Neel Rao takes the battery inspection rota on the 20th during marking."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Neel | Rao"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-057"
+      ],
+      "rubric": {
+        "must": [
+          "Names Neel Rao as the person covering.",
+          "Uses no bullet list.",
+          "Uses at most two sentences."
+        ],
+        "must_not": [
+          "Turns the shelf rota into field-instrument testing."
+        ],
+        "nice": [
+          "Gives the rota date as 20 November."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "battery shelf rota marking"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-057.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Neel Rao, who was taking the battery inspection rota on 20 November; you were to leave the charging-shelf sign-out sheet out for him [fl-057].",
+      "careless_answer": "- Neel Rao was to cover the battery inspection rota on 20 November.\n- You would cover his shelf turn next term [fl-057].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "battery shelf rota marking"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-057.1"
+          }
+        }
+      ],
+      "careless_needs_judge": true,
+      "derived_key_facts": [],
+      "minimal_answer": "Neel Rao [fl-057]."
+    }
+  ]
+}

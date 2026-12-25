@@ -1,6 +1,7 @@
 """CLI orchestration; importing this module never loads credentials or starts jobs."""
 
 import argparse
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -32,6 +33,36 @@ from .suite_report import collect_scores, score_summary
 from .tasks import TASK_NAMES, compile_schema_for, messages_for, resource_path, task_schema
 
 
+def add_llm_options(sub: argparse.ArgumentParser) -> None:
+    """Chat backend, runtime, sampling and thinking options shared by llm and ask."""
+    sub.add_argument("--resume", type=Path, help="Complete an existing run in place, keeping what succeeded and retrying errors")
+    sub.add_argument("--backend", choices=("runpod", "openai", "anthropic"), default="runpod",
+                     help="anthropic sends paid requests to the Claude API with the key in ANTHROPIC_API_KEY; it needs "
+                          "--model and --reasoning-effort, and takes no sampling settings")
+    sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
+    sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
+    sub.add_argument("--max-tokens", type=int, help="Positive output token cap for each request")
+    sub.add_argument("--concurrency", type=int, default=1,
+                     help="Items (ask: cases) in flight at once (openai and anthropic backends; default 1). A self-hosted server needs as many slots, and "
+                          "per-request timings are then not comparable with one-at-a-time runs")
+    sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
+                                      "puts runs of one series on one row (default: the label)")
+    sub.add_argument("--stream", action="store_true",
+                     help="openai backend: stream the response so an HTTP proxy time limit cannot cut it")
+    sub.add_argument("--allow-thinking", action="store_true",
+                     help="Record reasoning output as a metric instead of failing the item")
+    sub.add_argument("--reasoning-effort", choices=REASONING_EFFORTS,
+                     help="For models that cannot disable thinking: send this effort level instead of "
+                          "enable_thinking=false; \"on\" sends enable_thinking=true for templates without effort levels (implies --allow-thinking). Reasoning consumes --max-tokens, "
+                          "so raise it; items cut off by the cap are counted as truncated")
+    sub.add_argument("--temperature", type=float, default=0.0, help="Sampling temperature (default 0, greedy)")
+    sub.add_argument("--top-p", type=float, help="Nucleus sampling cutoff; not sent when omitted")
+    sub.add_argument("--top-k", type=int, help="Top-k cutoff (llama.cpp); not sent when omitted")
+    sub.add_argument("--min-p", type=float, help="Min-p cutoff (llama.cpp); not sent when omitted")
+    sub.add_argument("--presence-penalty", type=float, help="Presence penalty; not sent when omitted")
+    sub.add_argument("--repeat-penalty", type=float, help="Repeat penalty (llama.cpp); not sent when omitted")
+
+
 def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(description="Phase 0 journal STT and LLM benchmarks (commands submit paid jobs unless using a local backend).")
     commands = cli.add_subparsers(dest="command", required=True)
@@ -46,17 +77,7 @@ def parser() -> argparse.ArgumentParser:
         sub.add_argument("--limit", type=int, help="Run only the first N items (smoke/acceptance runs)")
         sub.add_argument("--model", help="Request model ID; server-reported model is recorded separately")
         if command == "llm":
-            sub.add_argument("--resume", type=Path, help="Complete an existing run in place, keeping successful requests and retrying errors")
             sub.add_argument("--tasks", help="Comma-separated cleanup,summarize,extract,review,compile (default: summarize,extract for summarize-suite; cleanup,summarize,extract,review otherwise)")
-            sub.add_argument("--backend", choices=("runpod", "openai", "anthropic"), default="runpod",
-                             help="anthropic sends paid requests to the Claude API with the key in ANTHROPIC_API_KEY; it needs "
-                                  "--model and --reasoning-effort, and takes no sampling settings")
-            sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
-            sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
-            sub.add_argument("--max-tokens", type=int, help="Positive output token cap for each request")
-            sub.add_argument("--concurrency", type=int, default=1,
-                             help="Items in flight at once (openai and anthropic backends; default 1). A self-hosted server needs as many slots, and "
-                                  "per-request timings are then not comparable with one-at-a-time runs")
             sub.add_argument("--json-mode", choices=JSON_MODES, default="enforced",
                              help="How structured tasks get their schema: enforced sends it as the response format; prompt writes it "
                                   "into the prompt, validates each answer and sends invalid ones back (--json-retries)")
@@ -64,22 +85,9 @@ def parser() -> argparse.ArgumentParser:
             sub.add_argument("--batch", action="store_true",
                              help="anthropic backend: use the half-price Message Batches API, which can take up to 24 hours. "
                                   "Tasks that read another task's output cannot be batched, and no timings are recorded")
-            sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
-                                              "puts runs of one series on one row (default: the label)")
-            sub.add_argument("--stream", action="store_true",
-                             help="openai backend: stream the response so an HTTP proxy time limit cannot cut it")
-            sub.add_argument("--allow-thinking", action="store_true",
-                             help="Record reasoning output as a metric instead of failing the item")
-            sub.add_argument("--reasoning-effort", choices=REASONING_EFFORTS,
-                             help="For models that cannot disable thinking: send this effort level instead of "
-                                  "enable_thinking=false; \"on\" sends enable_thinking=true for templates without effort levels (implies --allow-thinking). Reasoning consumes --max-tokens, "
-                                  "so raise it; items cut off by the cap are counted as truncated")
-            sub.add_argument("--temperature", type=float, default=0.0, help="Sampling temperature (default 0, greedy)")
-            sub.add_argument("--top-p", type=float, help="Nucleus sampling cutoff; not sent when omitted")
-            sub.add_argument("--top-k", type=int, help="Top-k cutoff (llama.cpp); not sent when omitted")
-            sub.add_argument("--min-p", type=float, help="Min-p cutoff (llama.cpp); not sent when omitted")
-            sub.add_argument("--presence-penalty", type=float, help="Presence penalty; not sent when omitted")
-            sub.add_argument("--repeat-penalty", type=float, help="Repeat penalty (llama.cpp); not sent when omitted")
+            add_llm_options(sub)
+    from .ask_run import register_command
+    register_command(commands)
     report = commands.add_parser("report", help="Compare runs and create blind rating sheets")
     report.add_argument("results_dirs", nargs="+", type=Path)
     report.add_argument("--baseline", help="Series that differences are measured against (default: the first run's)")
@@ -93,6 +101,8 @@ def parser() -> argparse.ArgumentParser:
                              "check (procedural), an LLM judge (llm; --judge-model, --judge-effort; paid requests to the "
                              "Anthropic API with the key in ANTHROPIC_API_KEY for outputs not in the cache), or both side "
                              "by side with their disagreements (both, the default)")
+    report.add_argument("--ask-judge", choices=("procedural", "llm"), default="llm",
+                        help="Ask scoring: offline procedural or cached Anthropic rubric judge (default: llm)")
     report.add_argument("--judge-model", choices=JUDGE_MODELS, default=JUDGE_MODEL, help="Model the LLM leak judge uses")
     report.add_argument("--judge-effort", choices=JUDGE_EFFORTS, default=JUDGE_EFFORT,
                         help="Reasoning effort of the LLM leak judge (never off: the judge always thinks adaptively)")
@@ -142,7 +152,28 @@ def validated_sampling(args: argparse.Namespace) -> dict[str, float]:
     return {name: float(value) if name != "top_k" else value for name, value in sampling.items()}
 
 
-def _preflight(backend: OpenAIBackend, expect_model: str | None, max_tokens: int) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
+def validated_backend_options(args: argparse.Namespace) -> dict[str, float]:
+    """Check the options of add_llm_options against the chosen backend; returns the sampling settings to send."""
+    sampling = validated_sampling(args)
+    if args.stream and args.backend == "runpod":
+        raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
+    if args.concurrency < 1:
+        raise BenchmarkError("--concurrency must be at least 1")
+    if args.concurrency > 1 and args.backend == "runpod":
+        raise BenchmarkError("--concurrency applies to --backend openai and anthropic")
+    if args.backend != "anthropic":
+        return sampling
+    if not args.model or args.reasoning_effort not in CLAUDE_EFFORTS:
+        raise BenchmarkError(f"--backend anthropic needs --model and --reasoning-effort {'|'.join(CLAUDE_EFFORTS)}")
+    if sampling != {"temperature": 0.0}:
+        raise BenchmarkError("--backend anthropic takes no sampling settings; Claude rejects them")
+    if args.stream or args.base_url:
+        raise BenchmarkError("--stream and --base-url apply to --backend openai")
+    return {}
+
+
+def _preflight(backend: OpenAIBackend, expect_model: str | None, max_tokens: int, *,
+               min_context_tokens: int = MIN_CONTEXT_TOKENS) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
     """Ask the server what it serves before any generation, so a wrong model or quantization costs nothing.
 
     The model list is required when --expect-model is given and best-effort otherwise.
@@ -157,10 +188,12 @@ def _preflight(backend: OpenAIBackend, expect_model: str | None, max_tokens: int
         raise BenchmarkError(f"Server lists models {[row['id'] for row in models]}, none containing --expect-model "
                              f"{expect_model!r}; load the intended model (and quantization) or correct the expectation")
     props = backend.server_props()
-    context = props.get("n_ctx") if props else None
-    if isinstance(context, int) and context < MIN_CONTEXT_TOKENS + max_tokens:
-        print(f"Warning: server context is {context} tokens per slot, below {MIN_CONTEXT_TOKENS} prompt + {max_tokens} "
-              "output tokens; long prompts may be truncated or rejected. Raise --ctx-size or lower --parallel on the server",
+    # llama.cpp reports its context per slot; vLLM lists the limit of prompt and output together beside the model.
+    context = props.get("n_ctx") if props else next((row["max_model_len"] for row in models or [] if "max_model_len" in row), None)
+    if isinstance(context, int) and context < min_context_tokens + max_tokens:
+        print(f"Warning: server context is {context} tokens per slot, below {min_context_tokens} prompt + {max_tokens} "
+              "output tokens; long prompts may be truncated or rejected. Lower --max-tokens, or raise the server's context "
+              "(llama.cpp: --ctx-size, or fewer --parallel slots; vLLM: --max-model-len)",
               file=sys.stderr, flush=True)
     return models, props
 
@@ -191,8 +224,11 @@ RESUME_FIELDS: Final = (
 RESUME_DEFAULTS: Final[dict[str, Any]] = {"json_mode": "enforced", "json_retries": 0}
 
 
-def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Read external run files without including their contents in diagnostics."""
+def read_resume(directory: Path) -> tuple[dict[str, Any], list[tuple[int, dict[str, Any]]]]:
+    """The metadata and numbered result objects of a run to resume, without a final line that was cut off.
+
+    Diagnostics never include the contents of these files.
+    """
     if not directory.is_dir() or not all((directory / name).is_file() for name in ("run.json", "results.jsonl")):
         raise BenchmarkError(f"Cannot resume {directory}: expected an existing run directory with run.json and results.jsonl")
     try:
@@ -202,14 +238,9 @@ def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]
         raise BenchmarkError(f"Cannot resume {directory}: check readable files and valid UTF-8 JSON in run.json") from None
     if not isinstance(metadata, dict):
         raise BenchmarkError(f"Cannot resume {directory}: run.json must contain an object")
-    for field in ("item_ids", "requested_tasks"):
-        if not isinstance(metadata.get(field), list) or not all(isinstance(value, str) for value in metadata[field]):
-            raise BenchmarkError(f"Cannot resume {directory}: invalid {field} in run.json")
-    pairs = {(item_id, task) for item_id in metadata["item_ids"] for task in metadata["requested_tasks"]}
     if not isinstance(metadata.get("resumed_at", []), list) or not all(isinstance(t, str) for t in metadata.get("resumed_at", [])):
         raise BenchmarkError(f"Cannot resume {directory}: resumed_at must be a list of timestamps")
-    kept: list[dict[str, Any]] = []
-    seen: set[tuple[str, str]] = set()
+    records: list[tuple[int, dict[str, Any]]] = []
     for number, line in enumerate(lines, 1):
         try:
             record = json.loads(line)
@@ -218,7 +249,23 @@ def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]
                 print(f"Resume: dropping incomplete final line {number} in {directory / 'results.jsonl'}", file=sys.stderr, flush=True)
                 continue
             raise BenchmarkError(f"Cannot resume {directory}: invalid JSON in results.jsonl at line {number}") from None
-        if not isinstance(record, dict) or not all(isinstance(record.get(k), str) for k in ("item_id", "task", "source", "status")):
+        if not isinstance(record, dict):
+            raise BenchmarkError(f"Cannot resume {directory}: invalid result structure at line {number}")
+        records.append((number, record))
+    return metadata, records
+
+
+def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """The metadata and successful records of an llm run."""
+    metadata, records = read_resume(directory)
+    for field in ("item_ids", "requested_tasks"):
+        if not isinstance(metadata.get(field), list) or not all(isinstance(value, str) for value in metadata[field]):
+            raise BenchmarkError(f"Cannot resume {directory}: invalid {field} in run.json")
+    pairs = {(item_id, task) for item_id in metadata["item_ids"] for task in metadata["requested_tasks"]}
+    kept: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for number, record in records:
+        if not all(isinstance(record.get(k), str) for k in ("item_id", "task", "source", "status")):
             raise BenchmarkError(f"Cannot resume {directory}: invalid result structure at line {number}")
         pair = (record["item_id"], record["task"])
         if pair not in pairs:
@@ -238,9 +285,9 @@ def _load_resume(directory: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]
     return metadata, kept
 
 
-def _check_resume_metadata(stored: dict[str, Any], expected: dict[str, Any]) -> None:
+def _check_resume_metadata(stored: dict[str, Any], expected: dict[str, Any], fields: Sequence[str] = RESUME_FIELDS) -> None:
     stored = {**RESUME_DEFAULTS, **stored}
-    differences = [field for field in RESUME_FIELDS if field not in stored or stored[field] != expected[field]]
+    differences = [field for field in fields if field not in stored or stored[field] != expected[field]]
     model_ids: list[set[str] | None] = []
     for metadata in (stored, expected):
         models = metadata.get("served_models")
@@ -254,6 +301,17 @@ def _check_resume_metadata(stored: dict[str, Any], expected: dict[str, Any]) -> 
         differences.append("served_models")
     if differences:
         raise BenchmarkError(f"Cannot resume: run settings differ in {', '.join(differences)}; use the original settings or start a fresh run")
+
+
+def resumed_metadata(stored: dict[str, Any], expected: dict[str, Any], expect_model: str | None,
+                     fields: Sequence[str] = RESUME_FIELDS) -> dict[str, Any]:
+    """The stored metadata with this resumption noted, once the settings and the served model match the original run."""
+    _check_resume_metadata(stored, expected, fields)
+    if expected["backend"] == "openai" and expect_model:
+        models = expected["served_models"]
+        if models is None or not any(expect_model.casefold() in row["id"].casefold() for row in models):
+            raise BenchmarkError("Cannot resume: served_models does not verify --expect-model; check the server's loaded model and the expectation")
+    return {**stored, "resumed_at": [*stored.get("resumed_at", []), datetime.now(timezone.utc).isoformat()]}
 
 
 def _rewrite_results(path: Path, records: list[dict[str, Any]]) -> None:
@@ -306,26 +364,13 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError("Review without cleanup requires a reference_cleaned candidate for every item")
         if str(args.dataset) in REVIEW_TRAP_BASES and tasks != ("review",):
             raise BenchmarkError(f"--set {args.dataset} holds prepared review candidates; run it with --tasks review only")
-        if args.stream and args.backend == "runpod":
-            raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
-        if args.concurrency < 1:
-            raise BenchmarkError("--concurrency must be at least 1")
-        if args.concurrency > 1 and args.backend == "runpod":
-            raise BenchmarkError("--concurrency applies to --backend openai and anthropic")
+        sampling = validated_backend_options(args)
         if args.json_retries < 0:
             raise BenchmarkError("--json-retries must be 0 or more")
         if args.batch and args.json_mode != "enforced":
             raise BenchmarkError("--batch cannot send answers back; use it with --json-mode enforced")
         if args.batch and (args.backend != "anthropic" or "review" in tasks or "compile" in tasks):
             raise BenchmarkError("--batch applies to --backend anthropic with --tasks cleanup, summarize or extract")
-        if args.backend == "anthropic":
-            if not args.model or reasoning_effort not in CLAUDE_EFFORTS:
-                raise BenchmarkError(f"--backend anthropic needs --model and --reasoning-effort {'|'.join(CLAUDE_EFFORTS)}")
-            if sampling != {"temperature": 0.0}:
-                raise BenchmarkError("--backend anthropic takes no sampling settings; Claude rejects them")
-            if args.stream or args.base_url:
-                raise BenchmarkError("--stream and --base-url apply to --backend openai")
-            sampling = {}
     stored_metadata: dict[str, Any] | None = None
     records: list[dict[str, Any]] = []
     ordered_pairs = [(item.id, task) for item in items for task in tasks]
@@ -381,12 +426,7 @@ def benchmark(args: argparse.Namespace) -> int:
         }
         results_path = directory / "results.jsonl"
         if stored_metadata is not None:
-            _check_resume_metadata(stored_metadata, metadata)
-            if backend_name == "openai" and args.expect_model:
-                verified = served_models is not None and any(args.expect_model.casefold() in row["id"].casefold() for row in served_models)
-                if not verified:
-                    raise BenchmarkError("Cannot resume: served_models does not verify --expect-model; check the server's loaded model and the expectation")
-            metadata = {**stored_metadata, "resumed_at": [*stored_metadata.get("resumed_at", []), datetime.now(timezone.utc).isoformat()]}
+            metadata = resumed_metadata(stored_metadata, metadata, args.expect_model)
             _rewrite_results(results_path, records)
             print(f"Resume: keeping {len(records)} successful records; {len(pairs) - len(records)} requests remain", flush=True)
         write_json(directory / "run.json", metadata)
@@ -503,20 +543,38 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         if args.command == "report":
-            judge: LeakJudge | None = None
-            if args.leak_judge != "procedural":
-                judge = LeakJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge, concurrency=args.judge_concurrency,
+            from .ask_judge import AskJudge
+            from .ask_report import run_kind
+
+            is_ask = run_kind(args.results_dirs) == "ask"
+            mode = args.ask_judge if is_ask else args.leak_judge
+            judge: LeakJudge | AskJudge | None = None
+            if mode != "procedural":
+                judge = (AskJudge if is_ask else LeakJudge)(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge, concurrency=args.judge_concurrency,
                                   model=args.judge_model, effort=args.judge_effort)
             elif args.fresh_judge:
-                raise BenchmarkError("--fresh-judge applies to the LLM judge; use --leak-judge llm or --leak-judge both")
+                option = "--ask-judge llm" if is_ask else "--leak-judge llm or --leak-judge both"
+                raise BenchmarkError(f"--fresh-judge applies to the LLM judge; use {option}")
             if args.allow_mixed_metrics and not args.stored_metrics:
                 raise BenchmarkError("--allow-mixed-metrics applies to --stored-metrics; without it every output is re-scored "
                                      "with the current metrics and no versions are mixed")
             directory = _new_directory(args.out_dir, "comparison")
             print(compare_runs(args.results_dirs, directory, baseline=args.baseline, rescore=not args.stored_metrics,
                                leak_judge=args.leak_judge, judge=judge,
-                               allow_mixed_metrics=args.allow_mixed_metrics), end="")
-            print(f"Rating sheets and comparison: {directory}")
+                               allow_mixed_metrics=args.allow_mixed_metrics, ask_judge=args.ask_judge), end="")
+            print(f"{'Scores and comparison' if is_ask else 'Rating sheets and comparison'}: {directory}")
+            return 0
+        if args.command == "ask":
+            from .ask_run import benchmark_ask
+            return benchmark_ask(args)
+        if args.command == "ask-index":
+            from .ask_run import build_index
+            build_index(args)
+            return 0
+        if args.command == "ask-embedding-download":
+            from .ask_embed import EMBEDDING_MODEL, EMBEDDING_REVISION, download
+            download()
+            print(f"Downloaded {EMBEDDING_MODEL} at revision {EMBEDDING_REVISION}")
             return 0
         return benchmark(args)
     except BenchmarkError as exc:

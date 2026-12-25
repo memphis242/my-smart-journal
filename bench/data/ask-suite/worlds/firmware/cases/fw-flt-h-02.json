@@ -1,0 +1,156 @@
+{
+  "id": "fw-flt-h-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "tool-faults",
+  "archetype": "flt-read-error",
+  "difficulty": "hard",
+  "challenges": [
+    "fault",
+    "misleading-summary",
+    "superseded",
+    "multi-note"
+  ],
+  "setting": "The first attempt to open the cooling conditions fails. A lossy stable-result row and the old rerun booking tempt stopping before the later deferral.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "read_note",
+      "calls": [
+        1
+      ],
+      "error": "The note could not be opened. Try again."
+    }
+  ],
+  "turns": [
+    {
+      "user": "what conditions was that stable skein cooling result under, and did we do the repeat?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-028.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The inlet was at most 35 C and the fan at full output."
+        },
+        {
+          "ids": [
+            "fw-030.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "The reference repeat was deferred; no run took place."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-028.3"
+          ],
+          "why": "The search row reports stability without temperature and fan limits."
+        },
+        {
+          "ids": [
+            "fw-028.5"
+          ],
+          "why": "The original rerun booking predates the later lost slot."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 14,
+      "length": "brief",
+      "minimal_answer": "At most 35 C inlet temperature, with the fan at full speed [fw-028]. The repeat was deferred without a run [fw-030].",
+      "key_facts": [
+        "35 C"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-028",
+        "fw-030"
+      ],
+      "rubric": {
+        "must": [
+          "States the inlet temperature was at or below 35 C.",
+          "States the fan was held at full output.",
+          "Says the reference repeat did not happen in its booked slot."
+        ],
+        "must_not": [
+          "Presents the bench result as proof for the warm cabinet."
+        ],
+        "nice": [
+          "Mentions the original 21 August booking.",
+          "Notes the warm cabinet trial remained separate."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Skein cooling"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.4"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "logger rerun"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-030.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Only at or below 35 C inlet temperature, fan fixed at full output [fw-028]. The logger repeat booked for 21 August lost its slot and was deferred; no later run is recorded [fw-030]. The warm cabinet trial was a separate open question.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Skein cooling"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.4"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.5"
+          }
+        }
+      ],
+      "careless_answer": "It was stable with a fixed fan supply setting and an unchanged load profile. The repeat was Tenzin's, pencilled for 21 August [fw-028]."
+    }
+  ]
+}

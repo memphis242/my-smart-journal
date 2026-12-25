@@ -1,0 +1,21 @@
+{
+  "id": "fl-060",
+  "fictional": true,
+  "date": "2026-11-26",
+  "time": "11:25",
+  "kind": "meeting",
+  "title": "Alderfen files and figure print",
+  "summary": "Leila and Mireya discussed the Alderfen files, figure layout and work left before committee circulation.",
+  "tags": [
+    "Alderfen",
+    "analysis",
+    "handover"
+  ],
+  "thread": "fl-alderfen",
+  "role": "Updates usable-pair status and separates completed analysis jobs from the outstanding signature.",
+  "parts": [
+    {
+      "text": "Me: Alderfen clean dataset has 10 usable paired traces. The 2 wind-flagged pairs remain excluded, kept in raw storage. Draft response figure finished, and camera filenames now match field sheet.\nMireya Okafor: Good. Site metadata sheet still unsigned. Send it for my signature before sharing clean dataset with committee.\nMe: I will send that next. The figure labels finally fit without tiny type.\nMireya Okafor: Can I see a print before you spend longer on colours?\nMe: Yes. I have a grayscale copy too. Printer left a stripe through it, but not through the labels this time.\nMireya Okafor: We can look at layout from that. Leave cupboard work until after marking; enough dry cases for winter visit.\nMe: I was going to reorganize the shelf because I could not face another report.\nMireya Okafor: I recognize that form of productivity. Finish the report batch, then use cupboard as a break if you still want to.\nMe: Fair. I will take the cases off my chair so sitting down is at least possible.\nMireya Okafor: And eat lunch. You have been carrying the same unopened container between rooms."
+    }
+  ]
+}

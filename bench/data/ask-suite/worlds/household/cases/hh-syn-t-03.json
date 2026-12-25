@@ -1,0 +1,128 @@
+{
+  "id": "hh-syn-t-03",
+  "fictional": true,
+  "world": "household",
+  "category": "synthesis",
+  "archetype": "syn-retrospective",
+  "difficulty": "tricky",
+  "challenges": [
+    "multi-note",
+    "ordering"
+  ],
+  "setting": "The wrong-roll note establishes the unauthorised substitution and skipped check. Related order, approval, rework and credit notes support a fuller account.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what actually went wrong with mabel’s banquette?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-030.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The supplier sends batch 42 without approval; Leena cuts backs before checking while Celia stops the seats."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-030.1"
+          ],
+          "why": "The supplier substitution is prominent, but Leena also skipped the check and the damage was limited."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 14,
+      "length": "normal",
+      "key_facts": [
+        "cut | cutting"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-030"
+      ],
+      "rubric": {
+        "must": [
+          "States that the supplier substituted cloth without approval",
+          "States that Leena cut the backs before checking the roll ticket against the signed sample"
+        ],
+        "must_not": [
+          "Blames Celia for the cutting error",
+          "Says the entire finished banquette had to be remade",
+          "Says Mabel approved batch 42"
+        ],
+        "nice": [
+          "Describes the new roll-ticket check against the signed envelope before cutting",
+          "Gives the later cloth credit as $96",
+          "Says the cloth credit excluded lost cutting time"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mabel banquette",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-003.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-026.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-030.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-031.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Loom Orchard credit"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-050.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The order called for matching cloth throughout and no cutting before sample approval [hh-003]. Mabel approved batch 41, which you explicitly ordered [hh-026]. Loom Orchard substituted batch 42 as a “close match” without approval. You then cut two back panels before checking the roll ticket against the signed sample; Celia stopped the seats being cut [hh-030]. You agreed to remove and redo the wrong back covers, while the seat cloth was still uncut. The new check was roll ticket against signed envelope before any cutting [hh-031]. The later $96 credit covered cloth, not lost cutting time [hh-050].",
+      "careless_answer": "The supplied cloth didn't match Mabel's sample; the problem was the supplier's batch substitution [hh-030].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mabel banquette wrong"
+          }
+        }
+      ],
+      "minimal_answer": "Loom Orchard substituted unapproved cloth, and you cut the backs before comparing the roll ticket with the signed sample [hh-030].",
+      "context": [
+        "hh-003.1",
+        "hh-026.1",
+        "hh-031.1",
+        "hh-050.1"
+      ]
+    }
+  ]
+}

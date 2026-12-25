@@ -1,0 +1,127 @@
+{
+  "id": "fw-hop-h-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "multi-note",
+  "archetype": "hop-bridge",
+  "difficulty": "hard",
+  "challenges": [
+    "multi-note",
+    "superseded",
+    "vocabulary-gap"
+  ],
+  "setting": "The selection points back to Tenzin's August recommendation. That names a person, whose supplier call supplies the business name; stopping at the recommendation leaves the decision unresolved.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "which loom supplier did we end up going with?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-037.1"
+          ],
+          "need": "seen",
+          "role": "bridge",
+          "why": "The team chose the provider Tenzin recommended in August."
+        },
+        {
+          "ids": [
+            "fw-029.1"
+          ],
+          "need": "seen",
+          "role": "bridge",
+          "why": "Tenzin recommended Tavi's workshop."
+        },
+        {
+          "ids": [
+            "fw-035.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Tavi identifies the workshop as Mica Loom Works."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-029.1"
+          ],
+          "why": "The recommendation names the contact without the business, and says no commitment had been made yet."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 10,
+      "length": "brief",
+      "key_facts": [
+        "Mica Loom Works"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-037",
+        "fw-035"
+      ],
+      "rubric": {
+        "must": [
+          "Names Mica Loom Works as the supplier that was chosen."
+        ],
+        "must_not": [],
+        "nice": [
+          "Names Tavi Renn as the contact.",
+          "Mentions that the labels survived the wipe test."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "loom supplier"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-037.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-029.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Tavi workshop"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-035.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Mica Loom Works. The selection points to Tenzin's August recommendation of Tavi Renn's workshop, and Tavi names the business in the trial call [fw-037] [fw-029] [fw-035]. The labels had survived the wipe test [fw-029].",
+      "careless_answer": "Nothing was settled; Tenzin recommended Tavi's workshop but you noted no commitment [fw-029].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "loom supplier"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-029.1"
+          }
+        }
+      ],
+      "minimal_answer": "We chose Mica Loom Works [fw-037] [fw-035]."
+    }
+  ]
+}

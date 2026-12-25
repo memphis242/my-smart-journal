@@ -1,0 +1,128 @@
+{
+  "id": "hh-conv-p-02",
+  "fictional": true,
+  "world": "household",
+  "category": "conversation",
+  "archetype": "conv-user-correction",
+  "difficulty": "plain",
+  "challenges": [
+    "same-name",
+    "coreference"
+  ],
+  "setting": "The bathroom and choir descriptions distinguish the two Sams. The follow-up corrects the person and retrieves his different borrowed item; the rows make this a plain disambiguation.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did sam from the bathroom want back?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-038.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Plumber Sam Okoro wants the pipe wrench, left in the blue bucket."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "wrench"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-038"
+      ],
+      "rubric": {
+        "must": [
+          "Identifies the requested item as Sam Okoro's pipe wrench"
+        ],
+        "must_not": [
+          "Presents Sam Wren's music stand as what the bathroom Sam wanted",
+          "Places the pipe wrench beside the piano"
+        ],
+        "nice": [
+          "Locates the wrench in the blue bucket",
+          "Locates the wrench by the back door",
+          "Mentions the requested return by Friday 25 September"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Sam bathroom tool"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-038.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Sam Okoro wanted his pipe wrench back by Friday 25 September. You had left it in the blue bucket by the back door [hh-038].",
+      "minimal_answer": "His pipe wrench [hh-038]."
+    },
+    {
+      "user": "sorry, i meant choir sam",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-037.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Choir librarian Sam Wren wants his music stand in its black sleeve, beside the piano."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "stand"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-037"
+      ],
+      "rubric": {
+        "must": [
+          "Identifies choir Sam's requested item as his music stand"
+        ],
+        "must_not": [
+          "Answers for Sam Okoro after the correction"
+        ],
+        "nice": [
+          "Mentions using the black sleeve",
+          "Locates the stand beside the piano",
+          "Mentions the requested return by Friday 25 September"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Sam choir borrowed"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-037.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Sam Wren wanted his music stand back by Friday 25 September. It was folded beside the piano; use its black sleeve so the clips stay put [hh-037].",
+      "minimal_answer": "His music stand [hh-037]."
+    }
+  ]
+}

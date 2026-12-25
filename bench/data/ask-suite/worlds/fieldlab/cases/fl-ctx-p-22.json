@@ -1,0 +1,71 @@
+{
+  "id": "fl-ctx-p-22",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "context",
+  "archetype": "ctx-same-name",
+  "difficulty": "plain",
+  "challenges": [
+    "same-name"
+  ],
+  "setting": "A spare-probe task belongs to labmate Neel Rao; household notes also mention Neel, whose tasks are unrelated.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did neel promise to do with the spare probe?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-014.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Labmate Neel Rao promised the spare conductivity probe bench test before departure and requested the bottle on the marked tray."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "bench | test | check"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-014"
+      ],
+      "rubric": {
+        "must": [
+          "Says he promised to bench-test the spare probe."
+        ],
+        "must_not": [
+          "Attributes the spare-probe commitment to Neel Silva."
+        ],
+        "nice": [
+          "Names Neel Rao as the labmate who promised the test.",
+          "Says the test was to be done before the next field departure.",
+          "Mentions leaving the test bottle on the marked tray."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Neel lab spare probe"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-014.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Neel Rao, your labmate, promised to bench-test the spare conductivity probe before the next field departure. He wanted the test bottle on the marked tray [fl-014].",
+      "minimal_answer": "He promised a bench test [fl-014]."
+    }
+  ]
+}

@@ -20,7 +20,7 @@ from msj_bench.datasets import (BENCH_ROOT, SUITE, SUITE_CATEGORIES, SUITE_DIFFI
                                 load_dataset)
 from msj_bench.metrics import (attribution_metrics, inferred_mentions, llm_metrics, status_claims, summary_sections)
 from msj_bench.report import RESCORABLE_SETS, compare_runs, series_of, side_by_side
-from msj_bench.run import main
+from msj_bench.run import main, parser
 from msj_bench.runpod_client import BenchmarkError
 from msj_bench.suite import (ERROR_COST, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL, allowed_ratio, item_score,
                              length_band, paired_weighted_difference, unsupported_statements, weighted_mean)
@@ -463,3 +463,25 @@ def test_round_script_rejects_invalid_suite_mode():
     result = subprocess.run(["bash", str(BENCH_ROOT / "scripts" / "model_round_openai.sh"), "series", "fake", "http://fake/v1"],
                             env={**os.environ, "MSJ_BENCH_SUITE": "sometimes", "MSJ_BENCH_HARD": "0"}, capture_output=True, text=True)
     assert result.returncode == 2 and "MSJ_BENCH_SUITE" in result.stderr
+
+
+@pytest.mark.parametrize("ask,suite,expected", [
+    ("only", "1", [("ask", "smoke-series-ask"), ("ask", "series-ask")]),
+    ("1", "only", [("llm", "smoke-series"), ("ask", "smoke-series-ask"), ("llm", "series-suite"), ("ask", "series-ask")]),
+])
+def test_round_script_ask_modes(tmp_path, ask, suite, expected):
+    interpreter = tmp_path / "fake-python"
+    interpreter.write_text('#!/usr/bin/env python3\nimport json, os, sys\nwith open(os.environ["ROUND_LOG"], "a") as handle:\n    handle.write(json.dumps(sys.argv[3:]) + "\\n")\n')
+    interpreter.chmod(0o700)
+    log = tmp_path / "requests.jsonl"
+    env = {**os.environ, "OPENAI_API_KEY": "fake", "MSJ_BENCH_HARD": "0", "MSJ_BENCH_SUITE": suite, "MSJ_BENCH_ASK": ask,
+           "MSJ_BENCH_MAX_TOKENS": "131072", "MSJ_BENCH_ASK_MAX_TOKENS": "65536", "MSJ_BENCH_ASK_RESUME": "ask run",
+           "MSJ_BENCH_CONCURRENCY": "128", "MSJ_BENCH_JSON_MODE": "prompt", "MSJ_BENCH_STREAM": "1",
+           "MSJ_BENCH_PYTHON": str(interpreter), "ROUND_LOG": str(log)}
+    result = subprocess.run(["bash", str(BENCH_ROOT / "scripts" / "model_round_openai.sh"), "series", "fake", "http://fake/v1"],
+                            env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    calls = [json.loads(line) for line in log.read_text().splitlines()]
+    assert [(call[0], call[call.index("--label") + 1]) for call in calls] == expected
+    asks = [parser().parse_args(call) for call in calls if call[0] == "ask"]  # every flag exists on the ask command
+    assert [(a.max_tokens, a.concurrency, a.limit, a.resume) for a in asks] == [(65536, 1, 1, None), (65536, 128, None, Path("ask run"))]

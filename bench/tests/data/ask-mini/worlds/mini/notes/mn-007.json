@@ -1,0 +1,19 @@
+{
+  "id": "mn-007",
+  "fictional": true,
+  "date": "2026-07-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Tracing exercise",
+  "summary": "An afternoon spent tracing wiring routes on paper.",
+  "tags": [
+    "stock"
+  ],
+  "thread": "stock",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Spent the afternoon tracing the wiring routes from the greenhouse door to the bench. The old traces on the paper were faint, so I used a fresh sheet to trace them again. Leena Varo checked the route by the window and noticed a loose cable clip. I put that clip in the repair tray. The exercise was useful but slow. Next time I will carry a ruler and mark each corner before drawing the straight sections."
+    }
+  ]
+}

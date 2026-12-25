@@ -1,0 +1,117 @@
+{
+  "id": "fw-conv-p-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "conversation",
+  "archetype": "conv-drill-down",
+  "difficulty": "plain",
+  "challenges": [
+    "coreference",
+    "buried"
+  ],
+  "setting": "The first turn can use the supplier summary; the follow-up requires the quote passage and its qualifications.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "who was going to prepare the probe repair quote?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-020"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The call summary names Celia Anwar at Orven as the person preparing a probe repair quote."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Celia"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-020"
+      ],
+      "rubric": {
+        "must": [
+          "Names Celia as the person preparing the quote."
+        ],
+        "must_not": [],
+        "nice": [
+          "Names Orven as her company.",
+          "Mentions that she would quote after inspection."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "probe repair quote"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-020.4"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Celia Anwar at Orven, after inspection [fw-020].",
+      "minimal_answer": "Celia [fw-020]."
+    },
+    {
+      "user": "what turnaround did she give, and from when?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-020.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Celia has no repair price before inspection and estimates 6 working days afterwards, excluding transit and quote acceptance."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 3,
+      "length": "brief",
+      "key_facts": [
+        "6 working days"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-020"
+      ],
+      "rubric": {
+        "must": [
+          "States the estimated repair duration was 6 working days.",
+          "Says the estimate starts after inspection."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions that transit is excluded.",
+          "Mentions that waiting for quote acceptance is excluded.",
+          "Says this was not a committed return date."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-020.4"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "An estimated 6 working days after inspection for the repair itself. It excluded transit and waiting for quote acceptance, and was not a committed return date [fw-020].",
+      "minimal_answer": "She estimated 6 working days once they'd inspected it, without committing to a return date [fw-020]."
+    }
+  ]
+}

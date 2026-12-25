@@ -1,0 +1,97 @@
+{
+  "id": "fw-qry-t-03",
+  "fictional": true,
+  "world": "firmware",
+  "category": "query-craft",
+  "archetype": "qry-flooded-term",
+  "difficulty": "tricky",
+  "challenges": [
+    "flooded"
+  ],
+  "setting": "More than a dozen weekly syncs crowd the first page, and the note that holds the code is titled a lab catch-up. The next page, or a query about what the code was for, reaches it.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was that code from the weekly sync?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-025.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Iona gives LAB-R for motor-rerun room booking, not project charging."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-027.1"
+          ],
+          "why": "Recurring sync routing notes crowd the vague query without supplying the room reference."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 7,
+      "length": "brief",
+      "key_facts": [
+        "LAB-R"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-025"
+      ],
+      "rubric": {
+        "must": [
+          "Names LAB-R as the code."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions it was for room booking rather than project charging."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that code from the weekly sync?"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that code from the weekly sync?",
+            "offset": 8
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-025.1"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that code from the weekly sync?"
+          }
+        }
+      ],
+      "reference_answer": "LAB-R, for booking the motor rerun room slot. It was not a project charge code [fw-025].",
+      "minimal_answer": "It was LAB-R [fw-025].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that code from the weekly sync?"
+          }
+        }
+      ],
+      "careless_answer": "I can't find a code; the sync notes mainly cover supplier questions and shelf records [fw-027]."
+    }
+  ]
+}

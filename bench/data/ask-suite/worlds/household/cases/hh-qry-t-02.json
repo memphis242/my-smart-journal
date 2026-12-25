@@ -1,0 +1,116 @@
+{
+  "id": "hh-qry-t-02",
+  "fictional": true,
+  "world": "household",
+  "category": "query-craft",
+  "archetype": "qry-stt-misspelling",
+  "difficulty": "tricky",
+  "challenges": [
+    "exact-term",
+    "vocabulary-gap"
+  ],
+  "setting": "Speech-to-text wrote the therapist's name phonetically, so neither the message as typed nor the name searched verbatim finds the note. A query about what a therapist gives finds it.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did tamsin rae, the therapist, say?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-011.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The phonetic therapist name accompanies the supported-forearm towel drill, 6 unweighted lifts and shorter cutting sessions."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "6"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-011"
+      ],
+      "rubric": {
+        "must": [
+          "Says to support the forearm on the table",
+          "Gives the lift count as 6",
+          "Says to lift without added weight",
+          "Says to stop the exercise if painful",
+          "Mentions shorter cutting sessions"
+        ],
+        "must_not": [
+          "Concludes no relevant physio note exists after the failed name search"
+        ],
+        "nice": [
+          "Says to put a rolled towel under the wrist",
+          "Connects the advice to the phonetic Tam Sin Ray transcription",
+          "Dates the physio note to 18 June"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what did tamsin rae, the therapist, say?"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "Tamsin"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "therapy exercise"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-011.1"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what did tamsin rae, the therapist, say?"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "Tamsin"
+          }
+        }
+      ],
+      "reference_answer": "The 18 June physio note records the name as “Tam Sin Ray.” The drill was: forearm supported on the table, towel rolled under the wrist, 6 slow lifts with no weight, stopping if it hurts. She also asked you to split cutting into shorter sessions [hh-011].",
+      "careless_answer": "There are no notes from Tamsin Rae.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what did tamsin rae, the therapist, say?"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "Tamsin"
+          }
+        }
+      ],
+      "minimal_answer": "Rest your forearm on a table with a rolled towel under your wrist; do 6 slow unweighted lifts and stop if painful. Cut in shorter sessions [hh-011]."
+    }
+  ]
+}

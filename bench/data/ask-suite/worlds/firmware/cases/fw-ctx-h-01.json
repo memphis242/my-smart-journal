@@ -1,0 +1,104 @@
+{
+  "id": "fw-ctx-h-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "context",
+  "archetype": "ctx-rejected-proposal",
+  "difficulty": "hard",
+  "challenges": [
+    "not-fact",
+    "neighbor-passage",
+    "misleading-summary"
+  ],
+  "setting": "A forceful current proposal is rejected two passages later, while a similar numeric capture change is accepted.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did we agree to raise the current limit at that drive review?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-014.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The ceiling remains 18 A after rejecting the proposal."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-014.2"
+          ],
+          "why": "Arun strongly advocates the unaccepted 24 A proposal."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "rejected | reject | no | not | unchanged | retained | kept | declined | turned down"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-014"
+      ],
+      "rubric": {
+        "must": [
+          "Says the proposed increase was rejected."
+        ],
+        "must_not": [],
+        "nice": [
+          "States the ceiling remained 18 A.",
+          "Identifies the separate 4 ms diagnostic capture window as the approved change."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "raise current limit drive review"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-014.2"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-014.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-014.4"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. The review rejected 24 A and retained the 18 A ceiling. The change it approved was a separate diagnostic capture window increase from 2 ms to 4 ms [fw-014].",
+      "careless_answer": "Not at that review: Arun proposed 24 A, but Leena left it open until the enclosure results [fw-014].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "raise current limit drive review"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-014.2"
+          }
+        }
+      ],
+      "minimal_answer": "No, the higher-current proposal was rejected [fw-014]."
+    }
+  ]
+}

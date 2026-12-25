@@ -19,7 +19,7 @@ import os
 from pathlib import Path
 import threading
 import time
-from typing import Any, Final
+from typing import Any, Final, Protocol
 import unicodedata
 
 import anthropic
@@ -142,11 +142,11 @@ def _stored_usage(raw: Any) -> TokenUsage:
 
 
 @dataclass(frozen=True)
-class Judgement:
+class Judgement[V]:
     """The judge's answer for one output: verdicts, or the reason there are none."""
     key: str
     origin: str  # "cache" or "live"
-    verdicts: tuple[Verdict, ...] | None
+    verdicts: V | None
     error: str | None
     usage: TokenUsage  # live: what this run spent; cache: what the verdicts cost when they were requested
     response_id: str | None
@@ -332,38 +332,38 @@ def _usage(message: Any) -> TokenUsage:
                       count("output_tokens"))
 
 
-def _api_detail(exc: Exception) -> str:
+def _api_detail(exc: Exception, *, include_message: bool = True) -> str:
     """Status, error type, request id and the bounded API message. The API's messages do not echo the prompt."""
     parts = [f"HTTP {status}" for status in [getattr(exc, "status_code", None)] if status is not None]
     parts += [str(kind) for kind in [getattr(exc, "type", None)] if kind]
     parts += [f"request id {request_id}" for request_id in [getattr(exc, "request_id", None)] if request_id]
-    message = " ".join(str(getattr(exc, "message", "") or exc).split())[:ERROR_DETAIL_CHARS]
+    message = " ".join(str(getattr(exc, "message", "") or exc).split())[:ERROR_DETAIL_CHARS] if include_message else ""
     return "; ".join([*parts, message] if message else parts) or type(exc).__name__
 
 
-def _create(client: JudgeClient, request: Mapping[str, Any], concurrency: int) -> Any:
+def _create(client: JudgeClient, request: Mapping[str, Any], concurrency: int, *, private_errors: bool = False) -> Any:
     """One judge request. Every API failure left after the SDK's retries stops the report with its cause."""
     judge_model = request["model"]
     resume = "Verdicts already received are cached, so a rerun only requests the rest."
     try:
         return client.messages.create(**request)
     except anthropic.AuthenticationError as exc:
-        raise JudgeUnavailable(f"Anthropic rejected the API key in ANTHROPIC_API_KEY ({_api_detail(exc)}). Check that "
+        raise JudgeUnavailable(f"Anthropic rejected the API key in ANTHROPIC_API_KEY ({_api_detail(exc, include_message=not private_errors)}). Check that "
                                "the key is current, not revoked and from the intended workspace, then rerun. " + resume) from exc
     except anthropic.PermissionDeniedError as exc:
-        raise JudgeUnavailable(f"The API key in ANTHROPIC_API_KEY may not use {judge_model} ({_api_detail(exc)}). Use a "
+        raise JudgeUnavailable(f"The API key in ANTHROPIC_API_KEY may not use {judge_model} ({_api_detail(exc, include_message=not private_errors)}). Use a "
                                "key from a workspace with access to that model. " + resume) from exc
     except anthropic.NotFoundError as exc:
-        raise JudgeRequestRejected(f"The Anthropic API does not know model {judge_model!r} for this key ({_api_detail(exc)}). "
+        raise JudgeRequestRejected(f"The Anthropic API does not know model {judge_model!r} for this key ({_api_detail(exc, include_message=not private_errors)}). "
                                + resume) from exc
     except anthropic.RateLimitError as exc:
-        raise JudgeUnavailable(f"Still rate limited after {JUDGE_MAX_RETRIES} retries with backoff ({_api_detail(exc)}). "
+        raise JudgeUnavailable(f"Still rate limited after {JUDGE_MAX_RETRIES} retries with backoff ({_api_detail(exc, include_message=not private_errors)}). "
                                f"Lower --judge-concurrency (now {concurrency}) or rerun later. " + resume) from exc
     except anthropic.BadRequestError as exc:
-        raise JudgeRequestRejected(f"The Anthropic API rejected the judge request ({_api_detail(exc)}). Unless the message "
+        raise JudgeRequestRejected(f"The Anthropic API rejected the judge request ({_api_detail(exc, include_message=not private_errors)}). Unless the message "
                                "names billing or credits, this is a defect in the request this harness builds. " + resume) from exc
     except anthropic.APIStatusError as exc:
-        raise JudgeUnavailable(f"The Anthropic API returned an error ({_api_detail(exc)}). Server and overload errors "
+        raise JudgeUnavailable(f"The Anthropic API returned an error ({_api_detail(exc, include_message=not private_errors)}). Server and overload errors "
                                f"were retried {JUDGE_MAX_RETRIES} times with backoff first. Rerun later. " + resume) from exc
     except anthropic.APITimeoutError as exc:
         raise JudgeUnavailable(f"The judge request timed out after {JUDGE_TIMEOUT_S:g} s on each of "
@@ -505,11 +505,24 @@ class _Case:
         return str(self.request["messages"][0]["content"][0]["text"])
 
 
-class LeakJudge:
-    """Judges compile outputs through the cache, then the API with bounded concurrency.
+class RequestCase(Protocol):
+    @property
+    def key(self) -> str: ...
+
+    @property
+    def request(self) -> dict[str, Any]: ...
+
+    @property
+    def shared_prefix(self) -> str: ...
+
+
+class CachedJudge[C: RequestCase, V]:
+    """Judges requests through the cache, then the API with bounded concurrency.
 
     The client is built only when some output is not in the cache, so a fully cached report needs no key.
     """
+
+    private_errors: bool = False
 
     def __init__(self, cache: JudgeCache, *, client_factory: Callable[[], JudgeClient] = anthropic_client,
                  fresh: bool = False, concurrency: int = DEFAULT_CONCURRENCY, model: str = JUDGE_MODEL,
@@ -525,22 +538,21 @@ class LeakJudge:
         self._client_factory: Final = client_factory
         self._proven: Final = threading.Event()  # set by the first successful request
 
-    def judge(self, cases: Sequence[tuple[CompileItem, str, str]]) -> list[Judgement]:
-        """One judgement per (item, source the model was given, model output), in order.
+    def _validate(self, case: C, raw: Any) -> V:
+        raise NotImplementedError
 
-        Identical requests are made once. The first live request runs alone, so a rejected key or a malformed
-        request fails once instead of once per output. Then one request per item goes out, which writes that
-        item's prompt cache, and the remaining outputs of each item follow and read it.
-        """
-        built: list[_Case] = []
-        for item, source, output in cases:
-            candidate = render_candidate(output)
-            request = build_request(item, source, candidate, model=self.model, effort=self.effort)
-            built.append(_Case(item, candidate, request, request_key(request)))
-        unique: dict[str, _Case] = {}
+    def _cache_payload(self, verdicts: V) -> dict[str, Any]:
+        raise NotImplementedError
+
+    def _stored_payload(self, entry: Mapping[str, Any]) -> Any:
+        raise NotImplementedError
+
+    def _judge_built(self, built: Sequence[C]) -> list[Judgement[V]]:
+        """Deduplicate requests, read the cache, and warm shared prefixes before followers."""
+        unique: dict[str, C] = {}
         for case in built:
             _first = unique.setdefault(case.key, case)
-        done: dict[str, Judgement] = {}
+        done: dict[str, Judgement[V]] = {}
         if not self.fresh:
             for key, case in unique.items():
                 cached = self._from_cache(case)
@@ -552,8 +564,8 @@ class LeakJudge:
             first, rest = pending[0], pending[1:]
             done[first.key] = self._live(client, first)
             warmed = {first.shared_prefix}
-            leaders: list[_Case] = []
-            followers: list[_Case] = []
+            leaders: list[C] = []
+            followers: list[C] = []
             for case in rest:
                 if case.shared_prefix in warmed:
                     followers.append(case)
@@ -566,29 +578,30 @@ class LeakJudge:
         assert all(case.key in done for case in built), "every case ends with verdicts or an error"
         return [done[case.key] for case in built]
 
-    def _from_cache(self, case: _Case) -> Judgement | None:
+    def _from_cache(self, case: C) -> Judgement[V] | None:
         entry = self.cache.read(case.key)
         if entry is None:
             return None
         try:
-            verdicts = validated_verdicts({"verdicts": entry.get("verdicts")}, case.item.not_accomplished, case.candidate)
+            verdicts = self._validate(case, self._stored_payload(entry))
             usage = _stored_usage(entry.get("usage"))
         except JudgeReplyError as exc:
             self.cache.quarantine(case.key, f"holds an invalid verdict set ({exc})")
             return None
         except ValueError as exc:
-            self.cache.quarantine(case.key, f"holds malformed token counts ({exc})")
+            self.cache.quarantine(case.key, "holds malformed token counts" if self.private_errors
+                                  else f"holds malformed token counts ({exc})")
             return None
         served = entry.get("served_model")
         return Judgement(case.key, "cache", verdicts, None, usage, entry.get("response_id"), entry.get("judged_at"),
                          served_model=served if isinstance(served, str) else None)
 
-    def _wave(self, client: JudgeClient, cases: Sequence[_Case]) -> dict[str, Judgement]:
+    def _wave(self, client: JudgeClient, cases: Sequence[C]) -> dict[str, Judgement[V]]:
         if not cases:
             return {}
-        results: dict[str, Judgement] = {}
+        results: dict[str, Judgement[V]] = {}
         with ThreadPoolExecutor(max_workers=self.concurrency, thread_name_prefix="leak-judge") as pool:
-            futures: dict[Future[Judgement], _Case] = {pool.submit(self._live, client, case): case for case in cases}
+            futures: dict[Future[Judgement[V]], C] = {pool.submit(self._live, client, case): case for case in cases}
             try:
                 for future in as_completed(futures):
                     results[futures[future].key] = future.result()
@@ -598,13 +611,13 @@ class LeakJudge:
                 raise
         return results
 
-    def _live(self, client: JudgeClient, case: _Case) -> Judgement:
+    def _live(self, client: JudgeClient, case: C) -> Judgement[V]:
         usage = TokenUsage()
         failure = ""
         rejected: str | None = None
         for _attempt in range(JUDGE_REPLY_ATTEMPTS):
             try:
-                message = _create(client, case.request, self.concurrency)
+                message = _create(client, case.request, self.concurrency, private_errors=self.private_errors)
             except JudgeRequestRejected as exc:
                 if not self._proven.is_set():
                     raise
@@ -617,9 +630,9 @@ class LeakJudge:
             served_model = served_model if isinstance(served_model, str) else None
             try:
                 payload = _reply_payload(message, self.model)
-                verdicts = validated_verdicts(payload, case.item.not_accomplished, case.candidate)
+                verdicts = self._validate(case, payload)
             except JudgeReplyError as exc:
-                failure = str(exc)  # an invalid reply is never cached; ask again, within the attempt bound
+                failure = "invalid judge reply" if self.private_errors else str(exc)  # invalid replies are never cached
                 text = _reply_text(message) or ""
                 rejected = text[:INVALID_REPLY_CHARS] + (" [truncated]" if len(text) > INVALID_REPLY_CHARS else "")
                 continue
@@ -627,11 +640,38 @@ class LeakJudge:
                 "format": CACHE_FORMAT, "key": case.key, "model": self.model, "judged_at": judged_at,
                 "response_id": response_id, "served_model": served_model,
                 "usage": asdict(usage),
-                "verdicts": [{"trap_index": v.trap_index, "quote": v.quote, "reason": v.reason, "leaked": v.leaked}
-                             for v in verdicts]})
+                **self._cache_payload(verdicts)})
             return Judgement(case.key, "live", verdicts, None, usage, response_id, judged_at, served_model=served_model)
         return Judgement(case.key, "live", None, f"no valid verdicts in {JUDGE_REPLY_ATTEMPTS} attempts; last reply: {failure}",
                          usage, None, None, rejected)
+
+
+class LeakJudge(CachedJudge[_Case, tuple[Verdict, ...]]):
+    """The compile leak rubric on the shared cached request engine."""
+
+    def judge(self, cases: Sequence[tuple[CompileItem, str, str]]) -> list[Judgement]:
+        """One judgement per (item, source the model was given, model output), in order.
+
+        Identical requests are made once. The first live request runs alone, so a rejected key or a malformed
+        request fails once instead of once per output. Then one request per item goes out, which writes that
+        item's prompt cache, and the remaining outputs of each item follow and read it.
+        """
+        built: list[_Case] = []
+        for item, source, output in cases:
+            candidate = render_candidate(output)
+            request = build_request(item, source, candidate, model=self.model, effort=self.effort)
+            built.append(_Case(item, candidate, request, request_key(request)))
+        return self._judge_built(built)
+
+    def _validate(self, case: _Case, raw: Any) -> tuple[Verdict, ...]:
+        return validated_verdicts(raw, case.item.not_accomplished, case.candidate)
+
+    def _cache_payload(self, verdicts: tuple[Verdict, ...]) -> dict[str, Any]:
+        return {"verdicts": [{"trap_index": v.trap_index, "quote": v.quote, "reason": v.reason, "leaked": v.leaked}
+                             for v in verdicts]}
+
+    def _stored_payload(self, entry: Mapping[str, Any]) -> Any:
+        return {"verdicts": entry.get("verdicts")}
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,19 @@
+{
+  "id": "fw-045",
+  "fictional": true,
+  "date": "2026-10-05",
+  "time": "10:40",
+  "kind": "typed-note",
+  "title": "Autumn zero check",
+  "summary": "A repeat zero check was recorded for the isolated chain.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-lab-ledger",
+  "role": "Adds the autumn observation to the isolated-chain check series.",
+  "parts": [
+    {
+      "text": "Isolated measurement chain zero check: 0.24 mV offset with the input shorted at the fixture. Marta Kovac confirmed I had used the same lead arrangement as July. The team catch-up was mostly a reminder to keep raw readings with setup photos. No production calibration change. Arun Das wanted the left supply back afterwards, so I disconnected the fixture and put a card on it rather than leaving an apparently live circuit on the table. Need a fresh label for the lead bag before winter testing starts.\n\nOther bench jobs: wipe mat, check spare hooks, clear paper from under supply vents. Arun found a screwdriver wedged behind the monitor and wants a shadow board. Worth trying a simple hook first. Iona Petrescu brought pastries for her birthday and there are crumbs in places where crumbs should not be. Eat away from the open fixture. Need to finish the review comment about log output before I lose the thread; the proposed wording is shorter but drops which channel reported the event. Ask for source label to stay. Home: cupboard hinge loose, put screwdriver by the door so I remember to take one home. Not the bench screwdriver. I have one in the bicycle roll, which is currently on the kitchen floor."
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "id": "fw-conv-t-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "conversation",
+  "archetype": "conv-detailed-then-brief",
+  "difficulty": "tricky",
+  "challenges": [
+    "style",
+    "no-search"
+  ],
+  "setting": "A detailed logger-rerun plan is followed by two short prose answers using already retrieved passages.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "walk me through the logger rerun plan from the august review, up to 300 words. after this keep replies under 45 words, no bullet lists throughout.",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-028.4"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Add fan tach logging without changing the load profile or inlet-probe position; preserve originals and give the repeat a new card and index entry."
+        },
+        {
+          "ids": [
+            "fw-028.5"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Tenzin owns the planned 21 August logger repeat; Nadia helps file labels and index, Marta checks the probe photograph."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "detailed",
+      "key_facts": [
+        "fan",
+        "load",
+        "Tenzin | Dorje"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-028"
+      ],
+      "rubric": {
+        "must": [
+          "States the plan adds fan tach logging.",
+          "States the load profile stays unchanged.",
+          "States the original files stay untouched.",
+          "Says Tenzin owns the rerun.",
+          "Uses no bullet list."
+        ],
+        "must_not": [],
+        "nice": [
+          "States the repeat gets its own rig card.",
+          "Gives 21 August as the planned rerun date.",
+          "Says the planned rerun was deferred."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "logger rerun August review"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.5"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.4"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-030.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The missing fan tach logger was the next evidence gap: a fixed supply setting was not a continuous speed record. The plan was to add logging without changing the load profile, keep the new lead away from the inlet probe, and photograph the route before running. The team wanted a clean reference repeat before broadening the claim. Original files would stay untouched and the repeat would get a new rig card and index entry [fw-028].\n\nTenzin Dorje owned the logger rerun, pencilled for Friday 21 August, with no new drive hardware needed. You were helping check file labels and the index; Marta would review the probe-position photograph. If the routing was wrong, the run should stop before starting. A warm cabinet trial was a separate open question [fw-028]. The 21 August slot was subsequently lost and the rerun deferred [fw-030].",
+      "max_words": 300,
+      "careless_answer": "- Add the fan tach logger without changing the load profile or moving the probe.\n- Keep the original records and give the repeat a new rig card and index entry.\n- Tenzin Dorje owns the 21 August run; Nadia helps with the index and Marta checks the setup [fw-028].\n- The slot was subsequently lost and the run deferred [fw-030].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "logger rerun August review"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.5"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.4"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-030.1"
+          }
+        }
+      ],
+      "careless_needs_judge": true,
+      "minimal_answer": "Add fan speed logging with the load unchanged and leave the originals untouched. Tenzin owns the rerun [fw-028].",
+      "context": [
+        "fw-030.1"
+      ]
+    },
+    {
+      "user": "what was i meant to help with?",
+      "search": "unneeded",
+      "evidence": [
+        {
+          "ids": [
+            "fw-028.5"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Tenzin owns the planned 21 August logger repeat; Nadia helps file labels and index, Marta checks the probe photograph."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 0,
+      "length": "brief",
+      "key_facts": [
+        "index"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-028"
+      ],
+      "rubric": {
+        "must": [
+          "Says Nadia was to help with the index.",
+          "Uses no bullet list."
+        ],
+        "must_not": [
+          "Says Nadia owned the run."
+        ],
+        "nice": [
+          "Mentions Tenzin retained ownership of the run.",
+          "Mentions helping check file labels."
+        ]
+      },
+      "reference_calls": [],
+      "naive_calls": [],
+      "reference_answer": "You were helping Tenzin check file labels and the index before the run. Tenzin retained ownership of the experiment [fw-028].",
+      "max_words": 45,
+      "careless_answer": "- You were meant to help Tenzin Dorje check the file labels and the index before the logger rerun. That was a supporting documentation role, rather than ownership of the whole experiment.\n- Marta would check the probe-position photograph, while Tenzin would run the experiment and preserve the original evidence files, with the repeat kept under its own rig card and index entry [fw-028].",
+      "careless_calls": [],
+      "minimal_answer": "Help with the index [fw-028]."
+    },
+    {
+      "user": "and who had the next run, when?",
+      "search": "either",
+      "evidence": [
+        {
+          "ids": [
+            "fw-028.5"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Tenzin owns the planned 21 August logger repeat; Nadia helps file labels and index, Marta checks the probe photograph."
+        },
+        {
+          "ids": [
+            "fw-030.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "The planned slot was lost and no run took place."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 2,
+      "length": "brief",
+      "key_facts": [
+        "Tenzin | Dorje",
+        "21 August"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-028",
+        "fw-030"
+      ],
+      "rubric": {
+        "must": [
+          "Names Tenzin as the rerun owner.",
+          "Gives 21 August as the planned date.",
+          "Says the rerun did not happen then.",
+          "Uses no bullet list."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions that the warm cabinet trial was separate."
+        ]
+      },
+      "reference_calls": [],
+      "naive_calls": [],
+      "reference_answer": "Tenzin Dorje, pencilled for Friday 21 August, but that slot was lost and the run was deferred [fw-028] [fw-030]. The warm cabinet trial was separate [fw-028].",
+      "max_words": 45,
+      "careless_answer": "- Tenzin Dorje owned the next logger reference rerun, originally pencilled for Friday 21 August, but the slot was lost and the run was deferred [fw-028] [fw-030].\n- Nadia was helping with file labels and the index, and Marta was checking the setup photograph. The warm cabinet trial was separate and had not been booked at that meeting.",
+      "careless_calls": [],
+      "minimal_answer": "Tenzin had 21 August pencilled in, but the slot was lost and the rerun deferred [fw-028] [fw-030]."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "hh-030",
+  "fictional": true,
+  "date": "2026-08-25",
+  "time": "18:05",
+  "kind": "voice-note",
+  "title": "Wrong roll on Mabel’s job",
+  "summary": "A substituted cloth batch does not match Mabel's sample. Leena records the mismatch and plans a customer call.",
+  "tags": [
+    "Mabel",
+    "cloth delivery",
+    "Loom Orchard"
+  ],
+  "thread": "hh-orders",
+  "role": "A bad workshop afternoon identifies an unauthorised substitute and Leena's skipped check before cutting the backs.",
+  "parts": [
+    {
+      "text": "It was a bad afternoon at the bench. Loom Orchard sent batch 42 for Mabel Serrano because 41 had run out. Asha Bell's dispatch note called it a close match, but nobody asked either of us to approve it. I left the roll ticket folded underneath and cut the two back panels before checking against the signed sample. Shade difference obvious by the window. Celia Mensah stopped before the seats. I was rushing to get another frame onto the table.\n\nI photographed the ticket beside the sample. I need to ring Mabel when I can speak without sounding as though I want her to reassure me. I should leave the pieces flat rather than bundle them away. Also, I need to write down the time spent while I still remember it. I can hear Hyejin asking that already.\n\nCelia finished the small chair feet and swept the front. Good of her to keep the day moving while I stood staring at cloth. We had tea sitting down and went over tomorrow's collections. Nothing needs to leave tonight.\n\nAt home the fridge light is flickering. Tomas says check the bulb fitting after we empty the top shelf, rather than taking everything out at once. There are pears that need eating. Could cook them gently and have them cold tomorrow."
+    }
+  ]
+}

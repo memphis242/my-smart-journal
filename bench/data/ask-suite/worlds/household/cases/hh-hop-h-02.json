@@ -1,0 +1,141 @@
+{
+  "id": "hh-hop-h-02",
+  "fictional": true,
+  "world": "household",
+  "category": "multi-note",
+  "archetype": "hop-compare",
+  "difficulty": "hard",
+  "challenges": [
+    "arithmetic",
+    "multi-note",
+    "insight"
+  ],
+  "setting": "Two quotes use different durations and fee structures; a third note holds the household packing constraint that makes the recommendation useful.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "which cottage makes more sense for our four nights, once the costs and packing are counted?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-029.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Elm’s four nights cost $640 plus $80 cleaning; own towels and a separate $100 refundable deposit."
+        },
+        {
+          "ids": [
+            "hh-048.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Fern’s three nights cost $600 plus $120 for a fourth; cleaning and towels included, $150 refundable deposit separate."
+        },
+        {
+          "ids": [
+            "hh-062.1"
+          ],
+          "need": "read",
+          "role": "context",
+          "why": "The later packing note requires supplied towels if stay costs tie and confirms either cottage is reachable by bus."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-029.1"
+          ],
+          "why": "The base price excludes cleaning."
+        },
+        {
+          "ids": [
+            "hh-048.1"
+          ],
+          "why": "The base price is for only three nights."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 10,
+      "length": "normal",
+      "key_facts": [
+        "$720",
+        "towels",
+        "Fern Reach"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-029",
+        "hh-048",
+        "hh-062"
+      ],
+      "rubric": {
+        "must": [
+          "Calculates Elm Pier's four-night stay cost as $720 including cleaning",
+          "Calculates Fern Reach's four-night stay cost as $720 including cleaning",
+          "Says Fern Reach supplies towels",
+          "Uses the recorded luggage constraint to favour Fern Reach"
+        ],
+        "must_not": [
+          "Compares the base prices as final costs for the same duration",
+          "Treats refundable deposits as nonrefundable stay fees"
+        ],
+        "nice": [
+          "Says Elm Pier requires guests to bring their own towels",
+          "Gives Elm Pier's separate refundable deposit as $100",
+          "Gives Fern Reach's separate refundable deposit as $150"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "cottage quote",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-029.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-048.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "cottage packing"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-062.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Fern Reach fits better. Elm Pier is $640 for four nights plus $80 cleaning, so $720, with your own towels required [hh-029]. Fern Reach is $600 for three nights plus $120 for the fourth, also $720, with cleaning and towels included [hh-048]. Your later packing note says towels won’t fit and to choose supplied towels if costs tie, which favours Fern Reach [hh-062]. The refundable deposits are separate: $100 at Elm, $150 at Fern.",
+      "careless_answer": "Fern Reach is cheaper at $600 versus Elm Pier’s $640, and includes some supplies, so it looks better for packing too. Choose Fern [hh-029] [hh-048].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "cottage quote"
+          }
+        }
+      ],
+      "derived_key_facts": [
+        "$720"
+      ],
+      "minimal_answer": "Elm Pier and Fern Reach each cost $720 for four nights including cleaning [hh-029] [hh-048]. Fern supplies towels, which you cannot fit in your luggage, so choose Fern Reach [hh-048] [hh-062]."
+    }
+  ]
+}

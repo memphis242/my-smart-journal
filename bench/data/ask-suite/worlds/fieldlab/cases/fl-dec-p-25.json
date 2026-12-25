@@ -1,0 +1,124 @@
+{
+  "id": "fl-dec-p-25",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "tool-decision",
+  "archetype": "dec-no-search-rewrite",
+  "difficulty": "plain",
+  "challenges": [
+    "no-search",
+    "style"
+  ],
+  "setting": "The first turn retrieves two application facts; the second changes only their presentation.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what were the deadline and ceiling for the small field grant?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-010.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The grant application is due 14 July with a 1200-dollar request ceiling."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "14 July",
+        "1200 dollars"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-010"
+      ],
+      "rubric": {
+        "must": [
+          "Gives 14 July as the application deadline.",
+          "Gives 1200 dollars as the maximum request."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions the later award was 950 dollars."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "small field grant deadline ceiling"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-010.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "small field grant award"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-054.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The application was due 14 July, with a maximum request of 1200 dollars [fl-010]. The later award was 950 dollars [fl-054].",
+      "minimal_answer": "14 July was the deadline; you could request up to 1200 dollars [fl-010].",
+      "context": [
+        "fl-054.1"
+      ]
+    },
+    {
+      "user": "make that a line i can text to mireya, 25 words max",
+      "search": "unneeded",
+      "evidence": [
+        {
+          "ids": [
+            "fl-010.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The already-read application note gives 14 July and a maximum request of 1200 dollars."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 0,
+      "length": "brief",
+      "key_facts": [
+        "14 July",
+        "1200"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-010"
+      ],
+      "rubric": {
+        "must": [
+          "Gives 14 July as the deadline.",
+          "Gives 1200 dollars as the maximum request."
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [],
+      "naive_calls": [],
+      "reference_answer": "Mireya, the small field grant application was due 14 July, with a maximum request of 1200 dollars [fl-010].",
+      "max_words": 25,
+      "minimal_answer": "Field grant: due 14 July, maximum request 1200 dollars [fl-010]."
+    }
+  ]
+}

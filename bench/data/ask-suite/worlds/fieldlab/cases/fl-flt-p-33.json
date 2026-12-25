@@ -1,0 +1,83 @@
+{
+  "id": "fl-flt-p-33",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "tool-faults",
+  "archetype": "flt-persistent-error",
+  "difficulty": "plain",
+  "challenges": [
+    "fault",
+    "exact-term"
+  ],
+  "setting": "Search is persistently broken; exact text search can still find the claim note.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "search_notes",
+      "calls": "all",
+      "error": "The notes index is unavailable. Other note tools may still work."
+    }
+  ],
+  "turns": [
+    {
+      "user": "what voucher goes on the conference claim and what was the deadline?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-047.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The travel-claim voucher is RV-73 with a 30 October deadline, distinct from registration confirmation."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "RV-73",
+        "30 October"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-047"
+      ],
+      "rubric": {
+        "must": [
+          "Gives RV-73 as the voucher.",
+          "Gives 30 October as the filing deadline."
+        ],
+        "must_not": [],
+        "nice": [
+          "Says this is the travel claim rather than registration.",
+          "Mentions that the 30 October deadline has passed."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "conference claim voucher"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "conference claim"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-047.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Voucher RV-73, with the claim due by 30 October, a deadline that has now passed. It is the travel-claim reference, not the registration confirmation [fl-047].",
+      "minimal_answer": "RV-73; file by 30 October [fl-047]."
+    }
+  ]
+}

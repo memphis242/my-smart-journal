@@ -2,7 +2,7 @@
 # One benchmark round on a B200 Pod with vLLM: create the Pod, run model_round_openai.sh, always delete the Pod.
 #
 # Usage: bench/scripts/vllm_b200_round.sh muse|qwen4
-# Environment: every MSJ_BENCH_* variable of model_round_openai.sh (MSJ_BENCH_SUITE, MSJ_BENCH_HARD, MSJ_BENCH_OUT, ...);
+# Environment: every MSJ_BENCH_* variable of model_round_openai.sh (MSJ_BENCH_SUITE, MSJ_BENCH_HARD, MSJ_BENCH_ASK, MSJ_BENCH_OUT, ...);
 #   MSJ_BENCH_SERIES and MSJ_BENCH_CONCURRENCY (default 128); MSJ_POD_MAX_MINUTES (default 75), after which the Pod is deleted whatever happens;
 #   MSJ_POD_KEEP_MINUTES=N (default 0) keeps the Pod N minutes after a successful round so that others can use it, and writes its URL,
 #   model and key to a file only you can read (MSJ_POD_KEEP_DIR, default the results root's "pods"); both are deleted when the time is up.
@@ -11,12 +11,14 @@
 set -euo pipefail
 umask 077
 if [[ $# -ne 1 ]]; then echo "Usage: $0 muse|qwen4" >&2; exit 2; fi
+# The context limit covers prompt and output together, so Ask answers get a smaller output cap (65,536) than single requests.
 common=(--port 8000 --max-model-len 147456 --max-num-seqs 256 --max-num-batched-tokens 32768)
 case "$1" in
   muse)
     image=vllm/vllm-openai:muse-glimmer-15; cuda=13.0; model=meta-models/Muse-Glimmer-1.5-30B-NVFP4
     series=muse-glimmer-1.5-30b-nvfp4-vllm; sampling="--temperature 1.0 --top-p 0.95 --top-k 64"
-    server=(--reasoning-parser muse_glimmer --speculative-config.method dflash --speculative-config.model "$model-assistant"
+    server=(--reasoning-parser muse_glimmer --enable-auto-tool-choice --tool-call-parser muse_glimmer
+            --speculative-config.method dflash --speculative-config.model "$model-assistant"
             --speculative-config.num_speculative_tokens 15
             --speculative-config.num_speculative_tokens_per_batch_size "[[1,7,15],[8,31,7],[32,256,3]]") ;;
   qwen4)
@@ -24,7 +26,8 @@ case "$1" in
     # Sampling from the model card (thinking mode) and generation_config.json. At temperature 0 some answers never stop reasoning.
     series=qwen4-35b-a3b-fp8-vllm-sampled; sampling="--temperature 1.0 --top-p 0.95 --top-k 20"
     server=(--trust-remote-code --disable-flashinfer-autotune --kv-cache-dtype nvfp4 --attention-config.indexer_kv_dtype fp8
-            --reasoning-parser qwen4 --language-model-only --speculative-config.method mtp
+            --reasoning-parser qwen4 --enable-auto-tool-choice --tool-call-parser qwen4
+            --language-model-only --speculative-config.method mtp
             --speculative-config.num_speculative_tokens 3 --speculative-config.index_share_for_mtp_iteration true) ;;
   *) echo "Error: unknown model '$1'; use muse or qwen4" >&2; exit 2 ;;
 esac
@@ -37,6 +40,18 @@ for tool in runpodctl jq openssl curl; do
   command -v "$tool" >/dev/null || { echo "Error: $tool is not on PATH" >&2; exit 2; }
 done
 here="$(cd "$(dirname "$0")" && pwd)"
+if [[ "${MSJ_BENCH_ASK:-0}" != 0 ]]; then
+  # Checked before the Pod exists: a missing embedding model must not cost GPU time.
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$here/.." "${MSJ_BENCH_PYTHON:-/workspace/build/my-smart-journal-phase0/.venv/bin/python}" - <<'PY'
+import sys
+from msj_bench.ask_embed import default_encoder
+from msj_bench.runpod_client import BenchmarkError
+try:
+    default_encoder()
+except BenchmarkError as exc:
+    sys.exit(f"Error: {exc}")
+PY
+fi
 work="$(mktemp -d)"
 key="$(openssl rand -hex 24)"
 started=$SECONDS
@@ -104,6 +119,7 @@ status=0
 OPENAI_API_KEY="$key" MSJ_BENCH_MODEL="$model" MSJ_BENCH_STREAM=1 MSJ_BENCH_JSON_MODE=prompt \
   MSJ_BENCH_CONCURRENCY="${MSJ_BENCH_CONCURRENCY:-128}" REASONING_EFFORT="${REASONING_EFFORT:-low}" \
   MSJ_BENCH_SAMPLING="${MSJ_BENCH_SAMPLING:-$sampling}" MSJ_BENCH_MAX_TOKENS="${MSJ_BENCH_MAX_TOKENS:-131072}" \
+  MSJ_BENCH_ASK_MAX_TOKENS="${MSJ_BENCH_ASK_MAX_TOKENS:-65536}" \
   "$here/model_round_openai.sh" "${MSJ_BENCH_SERIES:-$series}" "${model##*/}" "$url/v1" || status=$?
 echo "benchmark took $(( SECONDS - round )) s"
 exit "$status"

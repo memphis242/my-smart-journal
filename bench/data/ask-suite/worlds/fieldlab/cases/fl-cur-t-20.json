@@ -1,0 +1,105 @@
+{
+  "id": "fl-cur-t-20",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "currency",
+  "archetype": "cur-partial-update",
+  "difficulty": "tricky",
+  "challenges": [
+    "superseded",
+    "multi-note"
+  ],
+  "setting": "A newer price note deliberately omits unchanged supplier and destination, which remain on the original order.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "remind me who the bottle kit is from, what it costs now and where it goes",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-019.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The original order names Larchwick Scientific and delivery to the lab loading bay."
+        },
+        {
+          "ids": [
+            "fl-036.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "The revised price is 328 dollars with all other order terms retained."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "Larchwick | Scientific",
+        "328 dollars",
+        "loading bay"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-019",
+        "fl-036"
+      ],
+      "rubric": {
+        "must": [
+          "Names Larchwick Scientific as the supplier.",
+          "Gives the current price as 328 dollars.",
+          "Gives the destination as the lab loading bay."
+        ],
+        "must_not": [
+          "Presents 360 dollars as the current price."
+        ],
+        "nice": [
+          "Mentions Tomas is to check the seals before field use."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bottle kit order price",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-019.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-036.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Larchwick Scientific, now 328 dollars, delivered to the lab loading bay. The amended price page goes with the original order; Tomas is to check the seals before field use [fl-019] [fl-036].",
+      "careless_answer": "Larchwick Scientific, 360 dollars, to the lab loading bay [fl-019].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bottle kit supplier quote"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-019.1"
+          }
+        }
+      ],
+      "minimal_answer": "Larchwick Scientific; 328 dollars now; delivery to the loading bay [fl-019] [fl-036]."
+    }
+  ]
+}

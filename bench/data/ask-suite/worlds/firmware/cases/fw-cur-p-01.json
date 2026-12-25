@@ -1,0 +1,74 @@
+{
+  "id": "fw-cur-p-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "currency",
+  "archetype": "cur-recurring-latest",
+  "difficulty": "plain",
+  "challenges": [
+    "ordering"
+  ],
+  "setting": "The same setup has three readings; the latest one is the requested value.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what's the latest zero offset i wrote down for the isolated chain?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-064.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The latest isolated-chain check is 0.18 mV on 15 December, with no production calibration change."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "0.18 mV"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-064"
+      ],
+      "rubric": {
+        "must": [
+          "States the latest offset is 0.18 mV."
+        ],
+        "must_not": [],
+        "nice": [
+          "Dates the check to 15 December.",
+          "Mentions that it did not change production calibration."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "isolated chain zero offset"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "zero check"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-064.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "0.18 mV, recorded on 15 December with the input shorted at the fixture. It was a bench check, not a production calibration change [fw-064].",
+      "minimal_answer": "The latest was 0.18 mV [fw-064]."
+    }
+  ]
+}

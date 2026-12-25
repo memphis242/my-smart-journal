@@ -1,0 +1,19 @@
+{
+  "id": "mn-002",
+  "fictional": true,
+  "date": "2026-02-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Library return",
+  "summary": "A borrowed atlas went back to the library.",
+  "tags": [
+    "filler"
+  ],
+  "thread": "filler",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Okay, returned the atlas this morning. The library was quiet and I sat near the window while waiting for the rain to ease. I wrote down a few ideas for the weekend walk but have not chosen a route. The cafe across the square had closed early, so I brought my flask home untouched. Need to mend the loose button on the green coat before wearing it again."
+    }
+  ]
+}

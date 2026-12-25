@@ -1,0 +1,105 @@
+{
+  "id": "fw-hop-p-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "multi-note",
+  "archetype": "hop-aggregate",
+  "difficulty": "plain",
+  "challenges": [
+    "multi-note",
+    "arithmetic"
+  ],
+  "setting": "The user explicitly names all three cost components; retrieve the boxes, van and cleaning receipts and add them.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did the move actually cost me, boxes van and cleaning?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-004.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The packing boxes cost 28 pounds, paid on 19 May."
+        },
+        {
+          "ids": [
+            "fw-015.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The van hire cost 86 pounds, with no added fuel charge."
+        },
+        {
+          "ids": [
+            "fw-016.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Old-flat cleaning cost 46 pounds."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "160"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-004",
+        "fw-015",
+        "fw-016"
+      ],
+      "rubric": {
+        "must": [
+          "States the total is 160 pounds."
+        ],
+        "must_not": [
+          "Adds costs other than the boxes, van and cleaning receipts to the requested total."
+        ],
+        "nice": [
+          "Gives 28 pounds as the boxes cost.",
+          "Gives 86 pounds as the van hire cost.",
+          "Gives 46 pounds as the cleaning cost."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "move cost boxes van cleaning"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-004.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-015.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-016.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "160 pounds in total: boxes 28 pounds [fw-004], van hire 86 pounds with no extra fuel charge [fw-015], and cleaning 46 pounds [fw-016].",
+      "derived_key_facts": [
+        "160"
+      ],
+      "minimal_answer": "£160 altogether [fw-004] [fw-015] [fw-016]."
+    }
+  ]
+}

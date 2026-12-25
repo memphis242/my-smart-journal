@@ -1,0 +1,19 @@
+{
+  "id": "fw-030",
+  "fictional": true,
+  "date": "2026-08-21",
+  "time": "19:10",
+  "kind": "voice-note",
+  "title": "Logger rerun deferred",
+  "summary": "The reference rerun could not use its planned slot.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-thermal",
+  "role": "Defers the booked logger rerun without obtaining a result.",
+  "parts": [
+    {
+      "text": "Well, Tenzin Dorje lost today's logger rerun slot because the bench supply inspection ran late. So there was no run today. We are leaving the frame as it was rather than rushing a run at the end of the day. Weekly sync should say deferred, not failed. Marta Kovac checked the probe clip and it is still in place. Need to rebook before anyone unpacks the frame for unrelated work. The cabinet trial still needs its own slot.\n\nHe looked properly disappointed, which I understand. Getting a clear block of bench time takes more administration than the test sometimes. We went for coffee instead of standing there watching someone else finish. He told me about his allotment and I realised I have asked him about work every time we speak for months. Need to do better at that. At home I want to take the fabric samples down before they become permanent wall decoration. The pale one looks dirty in evening light; the darker one is probably the sensible choice. Maya says sensible is not a colour. Fair. Also must clear the kitchen table so there is somewhere to eat instead of balancing plates beside folded laundry."
+    }
+  ]
+}

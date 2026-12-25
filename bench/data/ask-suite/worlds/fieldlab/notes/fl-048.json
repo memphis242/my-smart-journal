@@ -1,0 +1,21 @@
+{
+  "id": "fl-048",
+  "fictional": true,
+  "date": "2026-10-15",
+  "time": "12:10",
+  "kind": "typed-note",
+  "title": "Methods refresher: plotting gaps",
+  "summary": "A refresher examined how plotting defaults conceal missing intervals, followed by ordinary room tasks.",
+  "tags": [
+    "methods",
+    "plots",
+    "missing data"
+  ],
+  "thread": "filler",
+  "role": "Adds methods and figure noise without introducing another named software utility.",
+  "parts": [
+    {
+      "text": "Daria Velasquez's refresher: does line across gap connect observations or imply continuous measurement? Plotting default joins everything. Test tiny table with empty interval; inspect exported figure rather than trusting notebook display. Use explicit missing marker in teaching example.\n\nWhiteboard needs cleaning. Faint old axis makes each new diagram look like a residual plot. The eraser is mostly moving ink around. Ask office for the proper cloth, not the towel from the wet bench.\n\nNeel Rao brought biscuits and we spent longer deciding where to put them than discussing the first graph. Crumbs near the keyboard are now my responsibility. Need a plate for next session. Course notes in folder, loose print in bag belongs to library copy. Return it before drawing on back. The print has useful margins, which is why I keep mistaking it for scrap."
+    }
+  ]
+}

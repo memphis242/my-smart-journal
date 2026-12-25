@@ -1,0 +1,107 @@
+{
+  "id": "fl-hop-t-17",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "multi-note",
+  "archetype": "hop-cause",
+  "difficulty": "tricky",
+  "challenges": [
+    "multi-note",
+    "not-fact"
+  ],
+  "setting": "The symptom note carries an untested guess; a later repair identifies the actual cause and tests it.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "why was that mica conductivity line stuck flat?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-016.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "Tomas finds a shield strand shorting the signal pin; replacement restores variation and the battery passes its check."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-009.1"
+          ],
+          "why": "The owner guesses battery sag but explicitly has not tested it."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "short | shorting"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-016"
+      ],
+      "rubric": {
+        "must": [
+          "Identifies a short in the lead as the cause."
+        ],
+        "must_not": [
+          "Presents battery sag as the established cause."
+        ],
+        "nice": [
+          "Mentions lead replacement restored signal variation.",
+          "Says battery sag was an early untested guess.",
+          "Says the battery passed its check."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mica conductivity flat"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-009.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mica conductivity",
+            "date_from": "2026-06-03"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-016.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "A shield strand in the Mica-4 lead was shorting the signal pin. Tomas’s inspection is noted on 25 June; replacing the lead restored variation and the battery passed its load check [fl-016]. The earlier battery-sag idea had been untested [fl-009].",
+      "careless_answer": "Your working explanation was battery sag during the bottle run [fl-009].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mica conductivity flat"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-009.1"
+          }
+        }
+      ],
+      "minimal_answer": "A shield strand was shorting the signal pin in the lead [fl-016]."
+    }
+  ]
+}

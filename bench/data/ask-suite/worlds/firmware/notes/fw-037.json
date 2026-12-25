@@ -1,0 +1,19 @@
+{
+  "id": "fw-037",
+  "fictional": true,
+  "date": "2026-09-08",
+  "time": "18:15",
+  "kind": "voice-note",
+  "title": "Tuesday desk jobs",
+  "summary": "Nadia recorded a harness handoff and several small office jobs.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-loom",
+  "role": "Selects the provider by referring back to the August recommendation.",
+  "parts": [
+    {
+      "text": "We went with the loom provider Tenzin Dorje recommended in August. Iona Petrescu has the order trail. The reason still holds: labels survived the wipe test, and we want evidence before the parcel. Weekly sync also confirmed Marta Kovac owns the board connector review. Need to get Sam Qureshi a copy of the internal handoff.\n\nThe rest of the morning was the sort of small jobs that make a day disappear. Changed the default paper size, fixed a broken link in the onboarding page, found the cable somebody had put in the box for a different cable. Arun Das made coffee and we watched the rain for a bit instead of inventing another meeting. I am trying to leave some gaps in the day. At home the new plant has a leaf pointing straight at the window and I am taking this as a sign it wants to live. Remember to open the curtain before leaving. Maya says plants are simpler than firmware because the feedback is visible, which is optimistic about both. Need to eat the leftovers before cooking something else."
+    }
+  ]
+}

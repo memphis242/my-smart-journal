@@ -1,0 +1,21 @@
+{
+  "id": "hh-052",
+  "fictional": true,
+  "date": "2026-11-10",
+  "time": "18:30",
+  "kind": "voice-note",
+  "title": "Walking route after work",
+  "summary": "Leena tries an evening walk and records ordinary errands.",
+  "tags": [
+    "health",
+    "walk",
+    "household"
+  ],
+  "thread": "filler",
+  "role": "An evening walk provides neighbour and household detail without another wrist observation.",
+  "parts": [
+    {
+      "text": "I walked the long way home from Juniper Fold. The riverside path is better lit than the cut through the allotments now. Farid Voss was there with his dog, who had decided a damp stick was too important to leave. We talked about the broken bench near the bridge. Farid is going to tell the parks desk.\n\nI bought apples and forgot the washing powder. Tomas says to put the empty packet beside the shopping bag. He is right that writing a reminder in a note I do not open at the shop is not helping.\n\nI saw a woman sitting with a sketchbook under a lamp near the river and thought of Nia. I might take her along at the weekend if it is dry. No big drawing expedition, just a walk and somewhere to sit. I tend to spoil a nice idea by making everybody pack for it."
+    }
+  ]
+}

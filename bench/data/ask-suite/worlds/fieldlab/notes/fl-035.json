@@ -1,0 +1,21 @@
+{
+  "id": "fl-035",
+  "fictional": true,
+  "date": "2026-08-31",
+  "time": "19:45",
+  "kind": "call",
+  "title": "Salma’s balcony plants",
+  "summary": "Salma’s plant recovered after a move, and a box of family photographs remained unsorted.",
+  "tags": [
+    "family",
+    "Salma Darzi",
+    "Muscat"
+  ],
+  "thread": "filler",
+  "role": "Adds family conversation without travel-document data or booked journeys.",
+  "parts": [
+    {
+      "text": "Salma: Balcony plant survived. I moved it out of the afternoon sun. I think I was solving a light problem by watering it more.\nMe: That sounds like our equipment meetings. Did the parcel of old photographs turn up?\nSalma: Yes. Still in the box. I will send a picture of the box first so you can tell me whether it is the one you remember.\nMe: Send the plant as well. Evidence of something thriving on a balcony.\nSalma: You could visit and inspect it yourself.\nMe: I would give it an alarming label and ask you to keep a log.\nSalma: Exactly. It is better off without your professional attention.\nMe: I have bread in the oven and should probably give that some attention instead. The timer is in the kitchen and I keep coming back here because this chair is comfortable."
+    }
+  ]
+}

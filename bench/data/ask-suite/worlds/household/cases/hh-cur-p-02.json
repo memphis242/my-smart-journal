@@ -1,0 +1,78 @@
+{
+  "id": "hh-cur-p-02",
+  "fictional": true,
+  "world": "household",
+  "category": "currency",
+  "archetype": "cur-status-progress",
+  "difficulty": "plain",
+  "challenges": [
+    "ordering"
+  ],
+  "setting": "July’s hearing referral is followed by a September note explicitly recording attendance.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did i ever get mum to that hearing appointment?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-034.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Mum and Leena attended the hearing visit."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "attended | took | went"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-034"
+      ],
+      "rubric": {
+        "must": [
+          "States that Leena took Mum to the hearing visit"
+        ],
+        "must_not": [],
+        "nice": [
+          "Dates the visit to 8 September",
+          "Mentions the written clinic letter was still awaited",
+          "Mentions that July's note had only recorded the referral"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mum hearing"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-020.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-034.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Yes. Your mum attended the hearing appointment with you on 8 September. You were still waiting for the written clinic letter in that note [hh-034]. July’s note had only recorded the referral [hh-020].",
+      "minimal_answer": "Yes, you took her [hh-034].",
+      "context": [
+        "hh-020.1"
+      ]
+    }
+  ]
+}

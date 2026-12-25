@@ -1,0 +1,126 @@
+{
+  "id": "hh-qry-t-03",
+  "fictional": true,
+  "world": "household",
+  "category": "query-craft",
+  "archetype": "qry-two-vocab",
+  "difficulty": "tricky",
+  "challenges": [
+    "vocabulary-gap",
+    "multi-note"
+  ],
+  "setting": "The initial demister check and the completed heated-back-window job use different wording. The full question misses the completion; both notes are needed to describe the progression.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what do my notes say about the car demister, from the first check through how it ended?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-041.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The demister check establishes only that the fuse is good and the fault remains unresolved."
+        },
+        {
+          "ids": [
+            "hh-047.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The heated-back-window update records a loose earth cleaned and tightened with a successful clearing test."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-041.1"
+          ],
+          "why": "The demister wording finds the unresolved check; the completion uses heated-back-window wording."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "fuse",
+        "loose earth"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-041",
+        "hh-047"
+      ],
+      "rubric": {
+        "must": [
+          "States that the first check found the fuse sound",
+          "States that the cause was unresolved at the first check",
+          "States that Dario repaired a loose earth connection",
+          "States that the glass cleared on the subsequent test"
+        ],
+        "must_not": [
+          "Presents the cause as still unresolved"
+        ],
+        "nice": [
+          "Mentions that no replacement element was needed",
+          "Dates the first check to 2 October",
+          "Dates the repair to 23 October"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what do my notes say about the car demister, from the first check through how it ended?"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-041.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "heated back window"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-047.1"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what do my notes say about the car demister, from the first check through how it ended?"
+          }
+        }
+      ],
+      "reference_answer": "On 2 October Dario had found the fuse was good but not the cause [hh-041]. The later “heated back window” note, on 23 October, says he found a loose earth connection, cleaned and tightened it, and the glass cleared properly afterwards. No new element was needed [hh-047].",
+      "minimal_answer": "The fuse was sound but the cause was still unknown [hh-041]. Dario later cleaned and tightened a loose earth, and the window cleared [hh-047].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what do my notes say about the car demister, from the first check through how it ended?"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-041.1"
+          }
+        }
+      ],
+      "careless_answer": "The fuse was good, but the cause remained unknown; Dario wanted the car back to trace the connection [hh-041]."
+    }
+  ]
+}

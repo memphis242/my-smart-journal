@@ -1,0 +1,17 @@
+{
+  "id": "fw-007",
+  "fictional": true,
+  "date": "2026-05-28",
+  "time": "17:50",
+  "kind": "call",
+  "title": "Farah on the walk home",
+  "summary": "Farah and Nadia arranged a picnic with Farah's daughter.",
+  "tags": [],
+  "thread": "fw-family-health",
+  "role": "Names Farah's daughter during picnic planning.",
+  "parts": [
+    {
+      "text": "Farah Nwosu: My daughter Esi wants to bring her new kite on Sunday. I told her a picnic does not automatically mean enough wind.\nMe: Esi can teach me the knots then. I will bring fruit and a blanket, nothing that needs cutting on the grass.\nFarah: Good. She still calls you the bicycle auntie. We can meet near the lower path, away from the football pitch.\nMe: I will message if the forecast looks wet. I have another flat viewing coming up but Sunday is clear.\n\nFarah: Also, how is the flat search going? You sounded fed up last time.\nMe: I am bored of looking at pictures taken from inside cupboards to make rooms look bigger. I want somewhere my bicycle can dry without making the whole hallway smell.\nFarah: Take a tape measure. And check where a drying rack goes. Estate photographs never contain anyone's wet socks.\nMe: That is a better checklist than mine. Mine currently says near station, which describes half the listings and tells me almost nothing.\nFarah: We can bring sandwiches as well if you are bringing fruit. I have too much bread in the freezer again.\nMe: Yes please. I will bring containers so you do not end up carrying the leftovers in a napkin."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "fl-024",
+  "fictional": true,
+  "date": "2026-07-23",
+  "time": "14:10",
+  "kind": "call",
+  "title": "Conference registration submitted",
+  "summary": "Leila completed registration and discussed saving the confirmation and planning travel separately.",
+  "tags": [
+    "conference",
+    "registration"
+  ],
+  "thread": "fl-travel",
+  "role": "Dates the actual conference registration through today in the transcript and the note metadata.",
+  "parts": [
+    {
+      "text": "Me: Peat Methods Exchange registration submitted today. Poster category saved on the confirmation page. It took me 3 tries to upload the little abstract file.\nImani Sato: Save that page with the claim paperwork. The page may look different when you open it again.\nMe: Screenshot or print?\nImani Sato: Download if it offers a copy, otherwise print to PDF. Check it actually includes your name. People save the empty form surprisingly often.\nMe: I still have to choose the journey. Mireya Okafor has seen the poster outline, not a final design.\nImani Sato: Registration does not book the travel, so keep those jobs separate. Use your course-free days for the journey planning.\nMe: Yes, rather than squeezing it between marking sessions. The poster tube I can borrow is quite wide.\nImani Sato: Check the carrier's luggage information before paying.\nMe: I will. Also, the confirmation text has wrapped oddly in the preview.\nImani Sato: Open the saved copy before you leave the desk. If something is missing, it is much easier to fix while the page is still there.\nMe: Good point. I was about to close every tab because I was pleased it had finally worked."
+    }
+  ]
+}

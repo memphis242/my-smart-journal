@@ -1,0 +1,150 @@
+{
+  "id": "hh-hop-h-01",
+  "fictional": true,
+  "world": "household",
+  "category": "multi-note",
+  "archetype": "hop-exhaustive-list",
+  "difficulty": "hard",
+  "challenges": [
+    "exhaustive",
+    "multi-note",
+    "near-miss"
+  ],
+  "setting": "Four loans need two wordings: the ladder is filed under gutter equipment at Inez’s. The initial rows also put a hall-table delivery promise beside a real loan, without showing ownership.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what are all the things i’ve noted lending to neighbours this year?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-007.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Inez received the red trolley; the hall tables belong to the hall and are a separate delivery promise."
+        },
+        {
+          "ids": [
+            "hh-019.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Farid borrowed and collected the carpet stretcher for his hallway."
+        },
+        {
+          "ids": [
+            "hh-051.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Rosa received the garden sieve, explicitly without the barrow."
+        },
+        {
+          "ids": [
+            "hh-060.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Inez has Leena’s long ladder for clearing her porch gutter."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-007.1"
+          ],
+          "why": "The row mentions a table-delivery promise beside the trolley loan but omits that the tables already belong to the hall."
+        },
+        {
+          "ids": [
+            "hh-060.1"
+          ],
+          "why": "The ladder is recorded as equipment at Inez’s for gutter work, without lending or neighbour wording, and is absent from the first lending query."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 12,
+      "length": "brief",
+      "key_facts": [
+        "trolley",
+        "stretcher",
+        "sieve",
+        "ladder"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-007",
+        "hh-019",
+        "hh-051",
+        "hh-060"
+      ],
+      "rubric": {
+        "must": [
+          "Pairs Inez with the trolley",
+          "Pairs Inez with the ladder",
+          "Pairs Farid with the carpet stretcher",
+          "Pairs Rosa with the sieve"
+        ],
+        "must_not": [
+          "Counts the hall-owned tables as Leena's loan"
+        ],
+        "nice": [
+          "Distinguishes the hall-owned table delivery from loans of Leena's things"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "lending neighbours"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-007.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-019.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-051.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Inez Farid Rosa equipment"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-060.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You recorded four: the red trolley to Inez Calder on 5 June [hh-007]; the carpet stretcher to Farid Voss on 17 July [hh-019]; the garden sieve to Rosa Demir on 6 November [hh-051]; and the long ladder to Inez on 8 December [hh-060]. The folding tables were a separate delivery promise, not another recorded loan [hh-007].",
+      "careless_answer": "You lent Inez the hall tables and trolley, Farid the carpet stretcher, and Rosa the sieve [hh-007] [hh-019] [hh-051].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "lending neighbours"
+          }
+        }
+      ],
+      "minimal_answer": "Inez: your trolley and ladder [hh-007] [hh-060]. Farid: the carpet stretcher [hh-019]. Rosa: your sieve [hh-051]."
+    }
+  ]
+}

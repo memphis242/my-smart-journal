@@ -1,0 +1,113 @@
+{
+  "id": "fl-cur-t-19",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "currency",
+  "archetype": "cur-unresolved-conflict",
+  "difficulty": "tricky",
+  "challenges": [
+    "conflict"
+  ],
+  "setting": "The two Sedge readings disagree on the same lip and datum; the later sheet explicitly leaves the issue unresolved, making this a single currency trap.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what height are we using for the sedge well lip above the brass mark?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-037.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Mireya reports the casing lip as 41.2 cm above the brass datum in the 7 September note."
+        },
+        {
+          "ids": [
+            "fl-040.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "Tomas reports 44.2 cm for the same lip and datum in the 17 September note; neither sheet replaces the other and no value is agreed."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-040.1"
+          ],
+          "why": "The newest-first Sedge snippet gives Tomas’s 44.2 cm and the shared reference points, but cuts off before the request to compare the sheets and the still-missing agreed number."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "41.2 cm",
+        "44.2 cm"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-037",
+        "fl-040"
+      ],
+      "rubric": {
+        "must": [
+          "Says no single height has been agreed.",
+          "Gives 41.2 cm as one reading.",
+          "Gives 44.2 cm as the other reading."
+        ],
+        "must_not": [
+          "Presents either reading as settled.",
+          "Averages the readings into a working value."
+        ],
+        "nice": [
+          "Attributes the 41.2 cm reading to Mireya.",
+          "Attributes the 44.2 cm reading to Tomas.",
+          "Dates the two sheets to 7 September and 17 September respectively."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Sedge well lip brass height",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-037.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-040.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No height is agreed. Mireya’s 41.2 cm sheet is noted on 7 September [fl-037]; Tomas’s 44.2 cm sheet on 17 September uses the same casing lip and brass datum. You still needed them to compare the sheets [fl-040].",
+      "careless_answer": "The latest sheet gives 44.2 cm above the brass datum, from Tomas on 17 September, so use that height [fl-040].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Sedge well lip brass height"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "Sedge"
+          }
+        }
+      ],
+      "minimal_answer": "None agreed yet: 41.2 cm [fl-037] versus 44.2 cm [fl-040]."
+    }
+  ]
+}

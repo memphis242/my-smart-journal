@@ -1,0 +1,19 @@
+{
+  "id": "fw-029",
+  "fictional": true,
+  "date": "2026-08-20",
+  "time": "18:30",
+  "kind": "voice-note",
+  "title": "Tenzin on harness suppliers",
+  "summary": "Tenzin recommended a loom contractor.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-loom",
+  "role": "Links Tenzin's recommendation to Tavi's workshop before a selection was made.",
+  "parts": [
+    {
+      "text": "Tenzin Dorje recommended the workshop Tavi Renn runs for the next awkward harness job. He gave me Tavi's direct contact rather than the general sales inbox. Tenzin liked that their labels stayed legible after his solvent wipe test, which is more useful than a glossy sample board. The team catch-up with Iona Petrescu was mostly about keeping small orders from getting split across too many invoices. No commitment to this supplier today, just Tenzin's recommendation. Need to keep the recommendation attached to an actual test reason rather than write down only a name and wonder later who suggested them.\n\nThen we spent lunch trying to find a shady place to sit. The courtyard is either wind or full sun, nothing in between. Iona had brought leftover noodles and I had brought something that was supposed to be salad before it spent the morning under a warm laptop. Buy a better lunch bag. The afternoon was quieter. I finally removed the old script path from my editor settings and stopped getting warnings from a directory that no longer exists. Those small repeated irritations are easy to ignore until somebody sits beside you and asks why the terminal complains every time. Need to do the same with the home printer, which still thinks it is on the old wireless network. One thing at a time."
+    }
+  ]
+}

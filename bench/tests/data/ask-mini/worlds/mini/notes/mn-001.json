@@ -1,0 +1,19 @@
+{
+  "id": "mn-001",
+  "fictional": true,
+  "date": "2026-01-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Workshop sensor stock",
+  "summary": "The workshop ordered sensor boards for the greenhouse.",
+  "tags": [
+    "stock"
+  ],
+  "thread": "stock",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Me: Leena Varo confirmed that 24 boards arrived for the greenhouse sensor project. The boards are on the lower shelf in the blue cabinet. I promised Leena Varo a stock count before the next workshop session. The packing material can go into the recycling bin beside the door. We also need to sweep the assembly bench and put the solder reels back in the drawer. Nothing else was ordered today."
+    }
+  ]
+}

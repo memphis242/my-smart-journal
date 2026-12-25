@@ -1,0 +1,117 @@
+{
+  "id": "fl-syn-t-27",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "synthesis",
+  "archetype": "syn-prep",
+  "difficulty": "tricky",
+  "challenges": [
+    "misleading-summary"
+  ],
+  "setting": "The meeting row omits its time and specific materials. Opening it supplies the requested answer; archive and metadata notes support useful preparation extras.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "seeing mireya tomorrow, what should i bring and when is it?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-063.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "The meeting is 17 December at 09:30; the plan remains owed and an uncertainty inset is requested."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 12,
+      "length": "brief",
+      "key_facts": [
+        "17 December",
+        "09:30",
+        "extraction plan",
+        "inset",
+        "whole figure"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-063"
+      ],
+      "rubric": {
+        "must": [
+          "Gives the meeting date as 17 December.",
+          "Gives the meeting time as 09:30.",
+          "Says to bring the blank extraction plan.",
+          "Names the uncertainty inset for the pilot response figure.",
+          "Says to bring a print of the whole figure."
+        ],
+        "must_not": [
+          "Treats the blank plan as already delivered.",
+          "Invents a request for another sampling round."
+        ],
+        "nice": [
+          "Explains that the blank plan covers source fields.",
+          "Explains that the blank plan covers how unknown values are recorded.",
+          "Mentions the site metadata sheet still needs Mireya’s signature."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mireya meeting"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-063.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "blank extraction plan"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-014.5"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen metadata signature"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-060.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "17 December at 09:30. Bring the still-owed blank extraction plan, a draft uncertainty inset and a print of the whole pilot response figure on paper you can write on [fl-063]. The plan covers archive fields and unknown-value handling [fl-014]. The site metadata sheet still needs Mireya’s signature before committee sharing [fl-060].",
+      "careless_answer": "Bring the outstanding archive template and the figure addition Mireya requested at your last preparation meeting [fl-063]. It is tomorrow, 17 December; I do not see a time.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mireya meeting"
+          }
+        }
+      ],
+      "minimal_answer": "17 December, 09:30: take the blank extraction plan, a draft uncertainty inset and a print of the whole figure [fl-063].",
+      "context": [
+        "fl-014.5",
+        "fl-060.1"
+      ]
+    }
+  ]
+}

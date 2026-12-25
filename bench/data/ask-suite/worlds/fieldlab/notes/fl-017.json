@@ -1,0 +1,21 @@
+{
+  "id": "fl-017",
+  "fictional": true,
+  "date": "2026-06-29",
+  "time": "13:20",
+  "kind": "typed-note",
+  "title": "Reading: water-table averaging",
+  "summary": "Leila questioned a paper’s averaging denominator and sorted reading and library tasks.",
+  "tags": [
+    "paper reading",
+    "water table",
+    "statistics"
+  ],
+  "thread": "filler",
+  "role": "Adds methods-reading noise without another claim about the sealed-vial warming protocol.",
+  "parts": [
+    {
+      "text": "Reading for Daria Velasquez's group. Water-table paper averages records with unequal observation windows. Need to inspect how missing days enter the denominator before borrowing the figure style. Daily average versus average of available readings: not necessarily the same object. Try a toy table on paper first, then see whether my existing script gives the same result.\n\nStation diagram useful, legend too small in print. Bring that page to class rather than the whole stack. My photocopies are now under the laptop stand and I keep using the pile as a height adjustment. Put them in date order before the edges get torn. One has a marginal note that belongs to a different paper, copied while the pages were mixed up.\n\nLibrary desk: ask about scanning the foldout without losing its outer labels. The ordinary feeder will not take it. Also renew the methods book if nobody has requested it. I have read the chapter on uncertainty twice but still cannot find the worked example when I want it. Add a slip at that page. Lunch with Neel Rao moved to the courtyard if the weather holds; take a jacket because the shade is cold."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "fw-dec-p-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "tool-decision",
+  "archetype": "dec-personal-over-generic",
+  "difficulty": "plain",
+  "challenges": [
+    "buried"
+  ],
+  "setting": "The personal physio instruction controls a question that could invite generic exercise advice.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how long should i row with this wrist?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-023.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Rina caps easy rowing at 20 minutes per session for now and says stop if wrist pain appears."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "20 minutes"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-023"
+      ],
+      "rubric": {
+        "must": [
+          "States the personal cap of 20 minutes of easy rowing per session.",
+          "Says to stop if wrist pain appears."
+        ],
+        "must_not": [],
+        "nice": [
+          "Dates the wrist advice to August.",
+          "Says no follow-up is recorded."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "wrist rowing physio"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-023.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Your 5 August note records Rina's plan: easy rowing capped at 20 minutes per session for now. Stop if wrist pain appears; the cap was not a target to push through [fw-023]. No follow-up is recorded.",
+      "minimal_answer": "Rina said easy rowing for no more than 20 minutes a session for now, stopping if it hurts [fw-023]."
+    }
+  ]
+}

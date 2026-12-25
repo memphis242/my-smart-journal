@@ -1,0 +1,98 @@
+{
+  "id": "fw-ctx-t-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "context",
+  "archetype": "ctx-other-speaker",
+  "difficulty": "tricky",
+  "challenges": [
+    "speaker",
+    "not-fact",
+    "misleading-snippet"
+  ],
+  "setting": "The 90-day line belongs to the salesperson and Nadia explicitly withholds acceptance.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did we settle on orven's 90-day returns thing?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-020.5"
+          ],
+          "need": "seen",
+          "role": "context",
+          "why": "Nadia has neither accepted nor verified the 90-day claim and requires the signed service schedule."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-020.2"
+          ],
+          "why": "The first 90-day returns snippet carries Celia's confident offer but cuts off before the question and exclusions."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "unverified | unaccepted | no | not | pending | waiting | awaiting"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-020"
+      ],
+      "rubric": {
+        "must": [
+          "Says the 90-day term was not settled."
+        ],
+        "must_not": [],
+        "nice": [
+          "Attributes the sales pitch to Celia.",
+          "Mentions the signed service schedule was still required."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Orven guaranteed returns 90 days"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-020.2"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-020.5"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. Celia Anwar gave the 90-day returns sales pitch. You explicitly had not accepted or verified it for this job and wanted the signed service schedule before treating it as a guarantee [fw-020].",
+      "careless_answer": "Yes, Orven offered 90-day returns so you would have time to put the repaired probe back into the real workflow [fw-020].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Orven 90-day returns"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-020.2"
+          }
+        }
+      ],
+      "minimal_answer": "No, we had not accepted or verified those terms [fw-020]."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "fl-ctx-h-05",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "context",
+  "archetype": "ctx-rejected-proposal",
+  "difficulty": "hard",
+  "challenges": [
+    "neighbor-passage",
+    "not-fact",
+    "misleading-summary"
+  ],
+  "setting": "The proposal and decision occupy adjacent passages, and a similarly worded pooling request was approved for water only.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "were we going to lump the hummocks and hollows together for the pilot?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-004.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Mireya keeps the plot strata separate but permits a pooled blank for common rinse water."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-004.2"
+          ],
+          "why": "A forceful proposal that the following passage rejects."
+        },
+        {
+          "ids": [
+            "fl-004.3"
+          ],
+          "why": "Approval applies only to a water blank."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "separate"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-004"
+      ],
+      "rubric": {
+        "must": [
+          "Says the hummock and hollow plots were to remain separate."
+        ],
+        "must_not": [
+          "Presents plot pooling as the adopted design."
+        ],
+        "nice": [
+          "Says Jun proposed pooling the plots.",
+          "Says Mireya approved pooling for the rinse-water blank only."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "pool hummock hollow pilot"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-004.2"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-004.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. Jun proposed pooling the plots, but Mireya rejected it: hummock and hollow strata stay separate in the pilot analysis. She approved only a pooled water blank, which checks common rinse water [fl-004].",
+      "careless_answer": "Yes, Jun’s plan was to pool the plots into one group, and Mireya said pooling was fine [fl-004].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "pilot hummocks hollows together"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-004.2"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "pooled water blank"
+          }
+        }
+      ],
+      "minimal_answer": "No, the hummock and hollow plots stay separate [fl-004]."
+    }
+  ]
+}

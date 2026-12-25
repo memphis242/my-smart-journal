@@ -1,0 +1,85 @@
+{
+  "id": "fw-rec-p-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "recall",
+  "archetype": "rec-relative-time",
+  "difficulty": "plain",
+  "challenges": [
+    "date-filter",
+    "multi-note"
+  ],
+  "setting": "The dental anchor is on Thursday and the actual reminder is in the following morning's note.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was that little thing i said to buy right after the dentist last month?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-054.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The next-morning reminder says to buy a soft brush."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "soft"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-054"
+      ],
+      "rubric": {
+        "must": [
+          "States the reminder was to buy a soft brush."
+        ],
+        "must_not": [],
+        "nice": [
+          "Dates the reminder to 13 November.",
+          "Places the reminder on the morning after the dentist."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "dentist",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-053.1"
+          }
+        },
+        {
+          "tool": "list_notes",
+          "args": {
+            "date_from": "2026-11-12",
+            "date_to": "2026-11-14",
+            "order": "oldest"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-054.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "A soft brush, rather than another medium one. You recorded it on Friday 13 November, the morning after the dentist [fw-054].",
+      "minimal_answer": "A soft toothbrush [fw-054]."
+    }
+  ]
+}

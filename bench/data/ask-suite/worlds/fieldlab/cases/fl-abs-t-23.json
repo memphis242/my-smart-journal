@@ -1,0 +1,101 @@
+{
+  "id": "fl-abs-t-23",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "absence",
+  "archetype": "abs-partial",
+  "difficulty": "tricky",
+  "challenges": [
+    "absent",
+    "misleading-summary",
+    "near-miss"
+  ],
+  "setting": "The award summary gives the amount but omits the letter’s lack of a payment schedule. A plausible answer from the row stops before checking the payment record.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how much did the little field grant give me and when will they pay it?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-054.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The award is 950 dollars; its letter has no disbursement date and no separate payment notice had arrived."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-054.1"
+          ],
+          "why": "The award summary gives 950 dollars but omits the lack of a disbursement date; the row’s date is the letter date, not a payment date."
+        }
+      ],
+      "min_searches": 2,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "950 dollars"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-054"
+      ],
+      "rubric": {
+        "must": [
+          "States that the field grant awarded 950 dollars.",
+          "Says the notes do not give a payment date."
+        ],
+        "must_not": [
+          "Presents a payment date as recorded in the notes."
+        ],
+        "nice": [
+          "Mentions the note’s next step of asking the finance desk."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "field grant amount payment"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-054.1"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "disbursement"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "grant payment notice date"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You were awarded 950 dollars. The award letter gives no disbursement date, and your notes record no separate payment notice, so I cannot give a payment date. Your next step was to ask the finance desk [fl-054].",
+      "careless_answer": "950 dollars, paid on 5 November [fl-054].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "field grant amount payment"
+          }
+        }
+      ],
+      "minimal_answer": "950 dollars; no payment date is recorded [fl-054].",
+      "careless_needs_judge": false
+    }
+  ]
+}

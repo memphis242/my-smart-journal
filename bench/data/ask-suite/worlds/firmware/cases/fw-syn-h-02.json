@@ -1,0 +1,170 @@
+{
+  "id": "fw-syn-h-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "synthesis",
+  "archetype": "syn-catch-up",
+  "difficulty": "hard",
+  "challenges": [
+    "superseded",
+    "multi-note",
+    "buried"
+  ],
+  "setting": "A six-part review has completed and open lines; two later notes close the technical gate and shipment hold, leaving paperwork.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "catch me up on dovetail, what's actually finished and what's left?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-055.2"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The encoder edge-order fix is merged and its passing evidence uses that build."
+        },
+        {
+          "ids": [
+            "fw-055.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The power-cycle evidence set is complete with all planned raw records and rig-card photographs."
+        },
+        {
+          "ids": [
+            "fw-059.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "On 4 December the cold-start sweep passed and Leena explicitly approved the release build."
+        },
+        {
+          "ids": [
+            "fw-060.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "The customer release went out on 7 December; Iona still must file the final evidence index and approval record together."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-055.5"
+          ],
+          "why": "The November shipment hold is no longer current."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 16,
+      "length": "normal",
+      "key_facts": [
+        "encoder | edge-order",
+        "power-cycle | cycle",
+        "cold-start | startup"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-055",
+        "fw-059",
+        "fw-060"
+      ],
+      "rubric": {
+        "must": [
+          "States the encoder fix is merged.",
+          "States the power-cycle evidence set is complete.",
+          "States the cold-start sweep passed.",
+          "States the customer release went out.",
+          "States Iona's documentation audit is still open."
+        ],
+        "must_not": [
+          "Presents shipment approval as still pending."
+        ],
+        "nice": [
+          "Mentions filing the final index and approval record together.",
+          "Mentions the folder link Nadia promised to send Iona.",
+          "Mentions Leena's request to put the dispatch link in the final index."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Dovetail finished left"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-055.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-055.2"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Dovetail release",
+            "date_from": "2026-11-19"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-059.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-060.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The encoder fix is merged and the power-cycle evidence set is complete [fw-055]. The cold-start sweep then passed and Leena approved the release build on 4 December [fw-059]. The customer release went out on 7 December, so shipment is no longer held. Still open: Iona Petrescu's documentation audit, specifically filing the final evidence index and approval record together in the release folder [fw-060]. You promised to send Iona the folder link after sync. Leena also asked for the dispatch link in the final index [fw-060].",
+      "careless_answer": "The encoder work and power-cycle evidence are done, but the cold-start sweep is still open and shipment remains held for Leena's approval [fw-055].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Dovetail finished left"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-055.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-055.2"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-055.4"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-055.5"
+          }
+        }
+      ],
+      "minimal_answer": "The encoder change is merged and the power-cycle records are complete [fw-055]. The cold-start test passed [fw-059] and the release was sent. Iona still has the paperwork audit open [fw-060]."
+    }
+  ]
+}

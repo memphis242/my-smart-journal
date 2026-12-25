@@ -1,0 +1,70 @@
+{
+  "id": "hh-dec-p-01",
+  "fictional": true,
+  "world": "household",
+  "category": "tool-decision",
+  "archetype": "dec-implicit-notes-question",
+  "difficulty": "plain",
+  "challenges": [
+    "buried"
+  ],
+  "setting": "The generic-sounding oven question has a specific tested household answer.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what temperature and time for mum’s seed loaf?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-009.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The seed-loaf setting was tested in this household oven: 165 C, 55 minutes, middle shelf."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "165 C",
+        "55 minutes"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-009"
+      ],
+      "rubric": {
+        "must": [
+          "Gives the tested oven temperature as 165 C",
+          "Gives the baking time as 55 minutes"
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions the middle shelf",
+          "Mentions using the same small tin"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mum seed loaf oven"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-009.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "For your oven, 165 C for 55 minutes on the middle shelf, using the same small tin. You and your mum tested that on 12 June; hotter browned the top too soon [hh-009].",
+      "minimal_answer": "165 C for 55 minutes [hh-009]."
+    }
+  ]
+}

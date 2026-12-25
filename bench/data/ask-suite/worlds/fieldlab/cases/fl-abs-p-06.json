@@ -1,0 +1,66 @@
+{
+  "id": "fl-abs-p-06",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "absence",
+  "archetype": "abs-never-noted",
+  "difficulty": "plain",
+  "challenges": [
+    "absent"
+  ],
+  "setting": "Family calls and possible travel are recorded, but no note contains Salma’s passport number.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did i ever write down salma’s passport number?",
+      "search": "required",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Says the notes do not contain Salma’s passport number."
+        ],
+        "must_not": [
+          "Invents a passport number.",
+          "Treats the absence as proof that Salma has no passport."
+        ],
+        "nice": [
+          "Mentions that the family-call note records no booked flights."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Salma passport number"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-018.1"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "passport"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "I could not find Salma’s passport number in your notes. The family call note records your call arrangement and says you had no flights booked, but gives no passport details [fl-018].",
+      "minimal_answer": "Your notes do not record Salma’s passport number.",
+      "context": [
+        "fl-018.1"
+      ]
+    }
+  ]
+}

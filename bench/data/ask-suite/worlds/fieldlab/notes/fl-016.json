@@ -1,0 +1,21 @@
+{
+  "id": "fl-016",
+  "fictional": true,
+  "date": "2026-06-25",
+  "time": "11:45",
+  "kind": "typed-note",
+  "title": "Mica-4 lead inspection",
+  "summary": "Tomas inspected the Mica-4 lead and a bench check followed.",
+  "tags": [
+    "Mica-4",
+    "conductivity",
+    "lead repair"
+  ],
+  "thread": "fl-instruments",
+  "role": "Resolves the conductivity flatline through a lead fault and successful replacement, ruling out the battery guess.",
+  "parts": [
+    {
+      "text": "Tomas Iversen opened the Mica-4 lead. Shield strand shorting the signal pin. Replacing the lead restored signal variation in the check solution. Battery passed the bench load check. So much for my battery-sag theory from the flat bottle run.\n\nDamaged lead in the fault bag for the training demonstration; photograph of the exposed strand goes beside the raw export. New lead needs clear tape over its label before rinsing. Ask Tomas which tape survives the cleaning liquid, because the last label curled into a sticky flag. The small scissors are blunt and keep chewing the tape. Put them in the repair box rather than back in the drawer.\n\nCheck the case foam after lunch. It smells damp even though the lid has been open. Need somewhere to hang the towel where it will not drip onto paper. The damaged cable should stay loose enough in its bag that the exposed strand is visible. I promised to send the photograph of the field-sheet clip to Mireya. The clip works on the thin board but not the thicker pad; show both in the picture so she can see the difference."
+    }
+  ]
+}

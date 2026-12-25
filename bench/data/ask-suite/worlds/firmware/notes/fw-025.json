@@ -1,0 +1,19 @@
+{
+  "id": "fw-025",
+  "fictional": true,
+  "date": "2026-08-12",
+  "time": "18:50",
+  "kind": "voice-note",
+  "title": "Wednesday lab catch-up",
+  "summary": "The team discussed rerun booking and bench housekeeping.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-lab-ledger",
+  "role": "Records the motor-room booking reference among unrelated calendar and lab errands.",
+  "parts": [
+    {
+      "text": "Okay, the weekly sync today was mostly calendars. For the motor reruns, the booking code is LAB-R, not a project charge code. Iona Petrescu said to put that in the room request so the test slot does not get billed as customer support. Tenzin Dorje wants each rerun to have its own setup photo. Also the right bench supply is back from inspection and the cracked probe hook has finally gone in the scrap bin. I still owe Iona the room request; I meant to send it before lunch.\n\nAlso came back from lunch to a small flood under the sink. Not a pipe failure, somebody had balanced a tray under the draining rack and it overflowed. I helped mop it up and now my shoes make a noise in the corridor. Leena Okafor suggested keeping the mop where people can find it rather than in the meeting cupboard. An admirably modest process improvement. Arun Das showed me a compiler warning he had spent the morning chasing; the warning was right and the comment above the code was wrong. Need to update the comment while the reason is fresh. At home there is laundry drying across the chair, so do not promise myself a productive evening at the desk. Walk, dinner, maybe read something on paper."
+    }
+  ]
+}

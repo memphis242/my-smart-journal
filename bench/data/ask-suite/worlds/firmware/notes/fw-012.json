@@ -1,0 +1,20 @@
+{
+  "id": "fw-012",
+  "fictional": true,
+  "date": "2026-06-17",
+  "time": "16:20",
+  "kind": "typed-note",
+  "title": "Kite M4 recovery sketch",
+  "summary": "The team chose automatic retry for the Kite M4 jam latch.",
+  "tags": [
+    "sync",
+    "Kite M4"
+  ],
+  "thread": "fw-kite-rearm",
+  "role": "The June pilot recovery plan, later changed in the September closeout.",
+  "parts": [
+    {
+      "text": "Recovery sketch from Leena Okafor's desk: Kite M4 jam latch, automatic retry after 500 ms for the pilot. Marta Kovac to check the line interlock assumptions. Keep timer visible in the bench trace. Need a drawing Sam Qureshi can use at the panel, including what the lamp does while waiting.\nOther jobs from sync: fan cable clips, mounting hole sketch, spare front covers. Marta wants the hole sketch printed at actual size; print dialog keeps shrinking it to fit. Leave ruler in the photograph. Arun Das has the build script cleanup and asked me to stop checking generated files into the scratch folder beside his examples. Fair request.\nAfternoon: replacement desk feet arrived with no screws. Ask stores before opening the enormous bag on the shelf. It probably belongs to a fixture. Lunch with Iona Petrescu was mostly her train delay. Need to send her the expense attachment while I remember which file is the receipt. Cycle home via the park; building work has narrowed the bridge path again."
+    }
+  ]
+}

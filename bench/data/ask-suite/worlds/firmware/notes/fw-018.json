@@ -1,0 +1,19 @@
+{
+  "id": "fw-018",
+  "fictional": true,
+  "date": "2026-07-06",
+  "time": "11:50",
+  "kind": "typed-note",
+  "title": "Zero check in July",
+  "summary": "The isolated measurement chain was checked with its input shorted.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-lab-ledger",
+  "role": "Starts the dated series of isolated-chain zero checks.",
+  "parts": [
+    {
+      "text": "Zero check, isolated measurement chain, input shorted at the fixture: offset 0.31 mV. Same leads as last time, left supply off during the check. Marta Kovac watched the meter settle before I wrote it down. No adjustment to the production calibration from this reading. The team catch-up needs the fixture photo, not a slide of unexplained digits. Wiped the clips and returned them to the tray. Next time note the ambient reading as well, so we do not compare a warm box with a cold one and call it drift.\n\nAlso checked the extraction fan grille. Dust collecting along the lower edge; building team will clean it when the room is empty. Leave bench mat rolled back for them so they do not put a stepladder on the loose lead pile. Iona Petrescu found the missing delivery note behind the printer, which is exactly where I would hide something if I wanted it never to be seen again. Scan and return it. Need a lunch container that actually seals; the current one has turned the bottom of my bag into a lentil sample. Home jobs: hang towels, put the bike pump somewhere reachable, reply to Farah about her Sunday plan. None of those requires opening the laptop tonight."
+    }
+  ]
+}

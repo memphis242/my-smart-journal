@@ -1,0 +1,272 @@
+{
+  "id": "fl-conv-h-09",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "conversation",
+  "archetype": "conv-detailed-then-brief",
+  "difficulty": "hard",
+  "challenges": [
+    "buried",
+    "neighbor-passage",
+    "style"
+  ],
+  "setting": "A detailed marking overview is followed by two new passage lookups; the initial brevity instruction covers both later answers.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "give me the full picture of how i should mark wetland methods. after this keep your replies short",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-034.2"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The report totals 100 marks, split 60/40, with separate section assessment and annotation before scoring."
+        },
+        {
+          "ids": [
+            "fl-034.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Feedback names a strength, a specific issue and a concrete next action."
+        },
+        {
+          "ids": [
+            "fl-049.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "The issue box now needs a short report quote instead of a page number alone."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 10,
+      "length": "detailed",
+      "key_facts": [
+        "60",
+        "40"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-034",
+        "fl-049"
+      ],
+      "rubric": {
+        "must": [
+          "Gives 60 marks for methods.",
+          "Gives 40 marks for interpretation.",
+          "Says feedback should identify one strength.",
+          "Says the specific issue in feedback now needs a short report quote.",
+          "Says feedback should give one next action."
+        ],
+        "must_not": [
+          "Recommends automatically deducting a method error again in interpretation."
+        ],
+        "nice": [
+          "Says the sections are assessed separately.",
+          "Says to annotate evidence before entering the score.",
+          "Mentions escalating rubric gaps for calibration."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "wetland methods marks evidence"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-034.2"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "marking feedback strength"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-034.4"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-049.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The report totals 100 marks: 60 for methods and 40 for interpretation. Assess the sections separately, so a method error is not automatically deducted again from a cautious interpretation. Annotate the evidence before entering the score, then check that the score follows the annotation [fl-034].\n\nFeedback should give one strength, one specific issue and one next action. Make that action concrete, such as defining the comparison unit, rather than saying “be clearer.” Distinguish requirements from suggestions, and do not penalize a valid alternative method simply because you prefer another. If the rubric cannot represent a legitimate answer, flag it for calibration instead of inventing a private scoring adjustment [fl-034]. The October revision requires a short quoted phrase from the report in the issue box, replacing a page number alone; the section marks and feedback structure stay the same [fl-049].",
+      "careless_answer": "The report totals 100 marks: 60 for methods and 40 for interpretation. Annotate the evidence before entering the score, and assess the sections separately so a method error is not automatically deducted again from interpretation [fl-034].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "wetland methods marks evidence"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-034.2"
+          }
+        }
+      ],
+      "minimal_answer": "Use 100 marks, 60 for methods and 40 for interpretation, assessed separately; note evidence before scoring, then give a strength, a specific issue and a next step [fl-034]. The issue box now needs a short quote from the report [fl-049]."
+    },
+    {
+      "user": "and if the appendix turns up late?",
+      "search": "either",
+      "evidence": [
+        {
+          "ids": [
+            "fl-034.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The deadline version is assessed, the late appendix goes to Ana, and forwarding is recorded without a private mark change."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Ana"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-034"
+      ],
+      "rubric": {
+        "must": [
+          "Says to assess the report as submitted at the deadline.",
+          "Says to forward the late appendix to Ana.",
+          "Says not to use the late appendix to change the mark privately.",
+          "Answers in at most five sentences."
+        ],
+        "must_not": [
+          "Reconstructs the assessed method from the late appendix."
+        ],
+        "nice": [
+          "Mentions recording that the appendix was forwarded."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "late appendix marking"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-034.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Mark the report as submitted at the deadline. Forward the late appendix to Ana; do not silently use it to change the mark. Record that you forwarded it [fl-034].",
+      "careless_answer": "Mark the report as submitted at the deadline [fl-034]. Do not reconstruct its missing method from a later appendix. Forward that appendix to Ana through the course process. Tell her which submission it belongs to. Keep the submitted version rather than replacing it with an improved copy. Put a note on the working record that you forwarded the appendix. Do not paste the email exchange into student feedback. Ana handles whether the formal process admits the new material. If that changes the assessed material, the change must be recorded explicitly. You should not make a private exception because the appendix clarifies the student’s intention. If it arrives directly in your inbox, forward it through the course address. Open it only enough to identify what was sent, if necessary. Do not begin a second assessment while trying to finish the first. Ask Ana if the boundary is unclear.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "late appendix marking"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-034.3"
+          }
+        }
+      ],
+      "minimal_answer": "Mark the deadline submission, forward the appendix to Ana and leave any mark change to the formal process [fl-034]."
+    },
+    {
+      "user": "what was i meant to take to calibration?",
+      "search": "either",
+      "evidence": [
+        {
+          "ids": [
+            "fl-034.5"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Calibration is tomorrow, Friday the 28th at 11:00; bring 3 anonymized scripts and provisional scores."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "3"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-034"
+      ],
+      "rubric": {
+        "must": [
+          "Says to bring 3 anonymized practice scripts.",
+          "Says to bring provisional scores.",
+          "Answers in at most five sentences."
+        ],
+        "must_not": [
+          "Calls for finalized practice scores."
+        ],
+        "nice": [
+          "Gives the calibration date as 28 August.",
+          "Suggests bringing a range of scripts.",
+          "Suggests including a difficult script."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "marking calibration preparation"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-034.5"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Bring 3 anonymized practice scripts, a range including a difficult case, and provisional scores. Calibration is Friday 28 August at 11:00 in the teaching room; do not finalize those scores beforehand [fl-034].",
+      "careless_answer": "Bring 3 anonymized practice scripts and your provisional scores [fl-034]. Do not finalize the scores before the discussion. Bring a range, including a script that made you pause. Keep a separate note of questions for the group. Ana wants uncertainty visible rather than a selection of only easy cases. Remove the names from practice copies even though the originals are in the restricted folder. The copies may be spread on the table. Bring enough printed copies to compare passages together. You may also bring working notes on a laptop if another marker can see the passage. The meeting was Friday 28 August at 11:00 in the teaching room. Leave time for the printer to be uncooperative. The course office has spare paper. Check page counts before leaving the printer. Keep the reason for any score change beside the working version after calibration.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "marking calibration preparation"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-034.5"
+          }
+        }
+      ],
+      "derived_key_facts": [],
+      "minimal_answer": "Take 3 anonymized scripts and tentative scores [fl-034]."
+    }
+  ]
+}

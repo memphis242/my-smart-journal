@@ -1,0 +1,119 @@
+{
+  "id": "fw-qry-t-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "query-craft",
+  "archetype": "qry-indirect-entity",
+  "difficulty": "tricky",
+  "challenges": [
+    "multi-note",
+    "vocabulary-gap"
+  ],
+  "setting": "Owlspur points to Tavi, whose evidence call never names the project.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was the owlspur contractor promising ahead of the delivery?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-032.1"
+          ],
+          "need": "seen",
+          "role": "bridge",
+          "why": "Owlspur first-article questions go to Tavi Renn, whose name labels the purchasing folder."
+        },
+        {
+          "ids": [
+            "fw-035.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Tavi will send the continuity report and terminal photos before the physical bundle for comparison with the pin map."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-032.1"
+          ],
+          "why": "The project contact map leads the initial results, but it records a question to ask rather than the promised deliverables."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "continuity",
+        "terminal"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-035"
+      ],
+      "rubric": {
+        "must": [
+          "Names the continuity report as a pre-bundle deliverable.",
+          "Names terminal photos as a pre-bundle deliverable."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions comparing them with the pin map."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was the owlspur contractor promising ahead of the delivery?"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-032.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Tavi Renn first article"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-035.1"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was the owlspur contractor promising ahead of the delivery?"
+          }
+        }
+      ],
+      "reference_answer": "Tavi Renn was to send the continuity report and terminal photos before the physical bundle, so you could check them against the pin map [fw-032] [fw-035].",
+      "careless_answer": "Tavi Renn was the first-article contact, with Iona handling the purchasing paperwork; you were going to ask Tavi what evidence arrived before the bundle [fw-032].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was the owlspur contractor promising ahead of the delivery?"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-032.1"
+          }
+        }
+      ],
+      "minimal_answer": "A continuity report and photographs of the terminals were to arrive first [fw-035]."
+    }
+  ]
+}

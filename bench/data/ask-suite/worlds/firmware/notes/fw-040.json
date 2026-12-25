@@ -1,0 +1,19 @@
+{
+  "id": "fw-040",
+  "fictional": true,
+  "date": "2026-09-16",
+  "time": "20:40",
+  "kind": "voice-note",
+  "title": "Wednesday travel notes",
+  "summary": "Nadia recorded field photographs, paperwork and the journey home.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-dovetail",
+  "role": "Confirms the commissioning visit actually took place, without implying shipment approval.",
+  "parts": [
+    {
+      "text": "Back from Dovetail Parcel. The commissioning visit happened today as planned, Wednesday the 16th. Joao Esteves had the line window ready and Sam Qureshi's panel wording was clear enough that nobody asked me to translate it. The encoder photo angle was awkward, but we got the cavity labels in frame. We still have later release work to do; a useful visit is not a shipment approval. Need to put the field notes beside the rig cards before tomorrow's bench work pushes them down the pile.\n\nThe best part was Joao finding us a table with enough sockets. Nobody spent the first hour crawling under a conveyor with a laptop charger. Small hospitality, enormous difference. Sam and I had sandwiches outside before leaving and watched a delivery driver reverse into a space that looked impossible. Journey home was quiet enough to read a few pages. I am tired in a useful way, rather than the usual meeting-day tired. Need to wash the site dust off the shoes before it gets into the new flat. Maya has offered dinner tomorrow and I should say yes without turning it into an excuse to ask her to help with curtains. Also charge the bike light. Travel days somehow empty every battery I own."
+    }
+  ]
+}

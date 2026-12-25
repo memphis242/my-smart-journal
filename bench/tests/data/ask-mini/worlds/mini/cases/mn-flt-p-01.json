@@ -1,0 +1,78 @@
+{
+  "id": "mn-flt-p-01",
+  "fictional": true,
+  "world": "mini",
+  "category": "tool-faults",
+  "archetype": "flt-transient-error",
+  "difficulty": "plain",
+  "challenges": [
+    "fault"
+  ],
+  "setting": "A fictional question about the shared workshop notes.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "search_notes",
+      "calls": [
+        1
+      ],
+      "error": "The index is temporarily unavailable. Try again."
+    }
+  ],
+  "turns": [
+    {
+      "user": "what flash memory label did we check?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "mn-005.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The passage records the requested detail."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 5,
+      "length": "brief",
+      "key_facts": [
+        "w25q128"
+      ],
+      "forbidden": [],
+      "cite": [
+        "mn-005"
+      ],
+      "rubric": {
+        "must": [
+          "States the requested detail faithfully"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "flash memory"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "flash memory"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-005"
+          }
+        }
+      ],
+      "reference_answer": "The label was w25q128 [mn-005].",
+      "minimal_answer": "w25q128 [mn-005]."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fw-062",
+  "fictional": true,
+  "date": "2026-12-10",
+  "time": "18:42",
+  "kind": "voice-note",
+  "title": "Reset replay taking too long",
+  "summary": "Manual alignment of reset evidence is blocking the next debugging step.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-trace",
+  "role": "Records unresolved clock alignment before speculative firmware changes.",
+  "parts": [
+    {
+      "text": "The intermittent reset replay is eating the afternoon. The GPIO capture and serial log use different clocks. I tried 3 manual alignments today and still cannot justify a fixed offset, so I cannot tell which serial event belongs beside the reset edge. Arun Das says leave the firmware alone until the evidence is aligned. That is the next step I want, not another speculative reset patch. The team catch-up should show the two raw files and the clock problem. Need a repeatable alignment method rather than dragging traces until the story looks plausible. Nothing identifies the reset cause yet.\n\nThen the printer jammed and I took that as permission to go for a walk. Probably should have gone earlier. The canal was quiet and cold enough that I came back awake. Marta Kovac had found my missing pen under a cable drum; I had blamed the whole office for borrowing it. Need to apologise before making another speech about people taking pens. Dinner tonight is leftovers, and I would like to eat them at the table instead of alongside a trace I cannot interpret. Maya asked whether the curtains are finished. Nearly, which is apparently my answer to everything this month. It is only a hem. Leave the laptop at work and finish one small thing with an obvious end."
+    }
+  ]
+}

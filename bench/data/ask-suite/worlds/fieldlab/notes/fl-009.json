@@ -1,0 +1,21 @@
+{
+  "id": "fl-009",
+  "fictional": true,
+  "date": "2026-06-02",
+  "time": "12:40",
+  "kind": "voice-note",
+  "title": "Mica-4 bottle run stopped",
+  "summary": "A flat conductivity channel stopped a bench run; Leila saved the raw record and planned drying and errands.",
+  "tags": [
+    "Mica-4",
+    "conductivity",
+    "flatline"
+  ],
+  "thread": "fl-instruments",
+  "role": "Preserves the symptom and an untested battery guess before the later lead diagnosis.",
+  "parts": [
+    {
+      "text": "Mica-4 conductivity line went flat again in the bottle run, just when I thought I could leave it going and get lunch. Tomas Iversen watched the last bit with me. Battery sag, maybe? We have not checked that. Stopped the run and left the export alone. Mireya Okafor wants it with the photograph of the bottle label, which is currently on the camera, so copy that before the card goes back into the field case.\n\nThe spare cable is damp from washing. I have left the case open on the rack until it dries, and I need to stop shutting things away because the bench looks messy. The foam underneath was still wet when the top felt dry. There is a clean towel on the chair, unless someone has used it for the kettle spill.\n\nI missed the library desk opening again. The notebook I want is smaller than the one in the shop window, enough to fit the case pocket without bending the cover. I could cut down an old exercise book but the loose bits would end up everywhere. Also, I need to buy lunch before the cafe closes. There is nothing heroic about diagnosing equipment while hungry."
+    }
+  ]
+}

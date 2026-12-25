@@ -1,0 +1,21 @@
+{
+  "id": "fl-028",
+  "fictional": true,
+  "date": "2026-08-06",
+  "time": "18:50",
+  "kind": "typed-note",
+  "title": "House energy estimates",
+  "summary": "The house compared an estimated tariff with its actual habits and planned a meter check.",
+  "tags": [
+    "house",
+    "money",
+    "energy"
+  ],
+  "thread": "filler",
+  "role": "Adds household money noise without another rent figure or banking identifier.",
+  "parts": [
+    {
+      "text": "Hawa compared energy estimates. Cheaper tariff assumes more overnight use than we probably manage. Neel to photograph actual meter before any change. Put the estimate beside the old bill, including the back page. The headline number on its own is not much help.\n\nPay my share from house pot after checking list. Travel buffer is getting treated like a second current account. Paper bills in one envelope, not slipped between cookbooks. The sticky kettle switch still works but should be checked. I keep standing beside it waiting to hear whether it clicked. Ask Hawa before buying anything, she may already have asked the landlord.\n\nShopping list on fridge: soap, bin bags, onions. We have enough rice despite appearances; the full bag is behind the empty tin."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mn-004",
+  "fictional": true,
+  "date": "2026-04-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Roof lunch",
+  "summary": "Lunch outside after the roof inspection.",
+  "tags": [
+    "filler"
+  ],
+  "thread": "filler",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "The roof was dry enough for lunch after the inspection. My sandwich box still smells of the mint from yesterday. I watched the clouds and sketched the shape of the chimney on the back of an old envelope. The sketch is only for fun. I should leave a spare pencil in the lunch bag. The afternoon was quiet and I walked home by the canal rather than through the market."
+    }
+  ]
+}

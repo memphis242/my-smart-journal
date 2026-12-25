@@ -1,0 +1,94 @@
+{
+  "id": "fw-cur-h-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "currency",
+  "archetype": "cur-reversal",
+  "difficulty": "hard",
+  "challenges": [
+    "superseded",
+    "misleading-summary"
+  ],
+  "setting": "An old highly matching automatic retry decision outranks a later update whose summary omits the change.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did we end up deciding for kite m4 jam recovery?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-038.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "On 9 September Kite M4 changes to manual rearm after line supervisor clearance, with no timed restart."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-012.1"
+          ],
+          "why": "The detailed automatic retry decision is superseded."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "manual | manually | by hand | person | human",
+        "supervisor | line lead"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-038"
+      ],
+      "rubric": {
+        "must": [
+          "States manual rearm is required.",
+          "Says rearm requires line supervisor clearance."
+        ],
+        "must_not": [],
+        "nice": [
+          "Identifies automatic retry as the superseded plan.",
+          "Mentions the operator sheet still needed updating.",
+          "States there is no timed restart."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Kite M4 jam recovery"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-038.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Manual rearm after line supervisor clearance, with no timed restart. The 9 September closeout explicitly dropped June's automatic retry plan; the operator sheet needed updating [fw-038].",
+      "careless_answer": "Automatic retry after 500 ms for the Kite M4 pilot [fw-012].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Kite M4 jam recovery"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-012.1"
+          }
+        }
+      ],
+      "minimal_answer": "A person must rearm it after the line supervisor clears it, with no timed restart [fw-038]."
+    }
+  ]
+}

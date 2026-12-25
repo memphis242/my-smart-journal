@@ -1,0 +1,19 @@
+{
+  "id": "fw-059",
+  "fictional": true,
+  "date": "2026-12-04",
+  "time": "16:45",
+  "kind": "typed-note",
+  "title": "Friday at the bench",
+  "summary": "Nadia filed records and caught up on several jobs before the weekend.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-dovetail",
+  "role": "Closes the technical sweep and approval gate while leaving documentation work open.",
+  "parts": [
+    {
+      "text": "Dovetail Parcel cold-start sweep passed. Tenzin Dorje filed the complete records and rig-card photo. Leena Okafor reviewed them and explicitly approved the release build today. Iona is arranging dispatch. Iona Petrescu still owns the documentation audit, including filing the final index beside the approval record. Need the approval link in the sync update. I sent Sam Qureshi the link so his customer update can be specific.\n\nOther jobs completed: cleaned the laptop keyboard, returned the drawing folder to Marta Kovac, sent Iona the expense attachment. Still owe Arun Das a reply on the error-message wording. Need to preserve the channel name in the short message. Lunch was the soup I finally remembered to defrost. The office microwave has an optimistic timer, so stir before assuming the middle is warm. Weekend: groceries first, then Maya at the station. Move the bicycle out of the hall before she arrives with the sewing box. Need a clear bit of table for the fabric. No point inviting someone to help if the first hour is finding a place to put the scissors. Put work papers away tonight rather than tomorrow morning."
+    }
+  ]
+}

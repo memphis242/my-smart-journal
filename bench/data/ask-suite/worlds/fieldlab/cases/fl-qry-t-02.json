@@ -1,0 +1,91 @@
+{
+  "id": "fl-qry-t-02",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "query-craft",
+  "archetype": "qry-vocabulary-gap",
+  "difficulty": "tricky",
+  "challenges": [
+    "vocabulary-gap",
+    "buried"
+  ],
+  "setting": "The user remembers only that the demonstration table wobbled, an aside in a long lecture. The message as typed surfaces house repairs; a word from the memory, searched verbatim, or a query about lecture instruments reaches the passage.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was that contraption with the wobbly table called?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-002.5"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Daria names the tension infiltrometer and describes its porous disc and imposed suction head for unsaturated conductivity."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "tension infiltrometer"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-002"
+      ],
+      "rubric": {
+        "must": [
+          "Names the tension infiltrometer."
+        ],
+        "must_not": [],
+        "nice": [
+          "Connects the instrument to a porous disc.",
+          "Says the instrument uses an imposed suction head."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that contraption with the wobbly table called?"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "wobbl"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-002.5"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that contraption with the wobbly table called?"
+          }
+        }
+      ],
+      "reference_answer": "The tension infiltrometer. Daria described its porous disc and imposed suction head for estimating near-surface unsaturated hydraulic conductivity in the 7 May lecture [fl-002].",
+      "careless_answer": "I could not identify that device from your notes. What did it measure?",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that contraption with the wobbly table called?"
+          }
+        }
+      ],
+      "minimal_answer": "It was a tension infiltrometer [fl-002]."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fw-abs-p-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "absence",
+  "archetype": "abs-never-noted",
+  "difficulty": "plain",
+  "challenges": [
+    "absent"
+  ],
+  "setting": "Health and appointment notes exist, but no blood type is recorded anywhere.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did i ever write down my blood type?",
+      "search": "required",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Says no blood type was found in the notes."
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "blood type"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "blood"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "medical health records"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "I could not find your blood type in the notes.",
+      "minimal_answer": "I found no blood type recorded."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "fw-rec-t-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "recall",
+  "archetype": "rec-forgotten-mention",
+  "difficulty": "tricky",
+  "challenges": [
+    "buried",
+    "misleading-summary",
+    "near-miss"
+  ],
+  "setting": "The first query favors the June review, while the November mixed-topic recap contains the incidental Latchscope mention and unfinished next step.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "something about these traces reminded me, didn't arun show some tool in a review a while back that i meant to look at?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-051.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "On 3 November Arun showed Latchscope, a GPIO/UART event viewer; Nadia had not opened it and meant to request a sample capture."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-014.1"
+          ],
+          "why": "The June drive-review transcript outranks the November commute recap for Arun/tool/traces/review, but concerns a different capture change."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "Latchscope"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-051"
+      ],
+      "rubric": {
+        "must": [
+          "Names Latchscope as the tool."
+        ],
+        "must_not": [
+          "Claims Nadia had already evaluated or adopted the tool."
+        ],
+        "nice": [
+          "Dates Arun's demonstration to the 3 November recap.",
+          "Mentions Nadia meant to ask Arun for a sample capture.",
+          "Suggests Latchscope as a possible lead for the current trace-alignment problem."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Arun tool traces review"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-051.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-062.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Latchscope, a GPIO and UART event timeline viewer. In your 3 November recap, Arun showed a capture in the review queue that he had aligned with it, with the reset edge beside the serial output. You meant to ask him for a sample capture and had not opened it that day [fw-051]. It might help with your current alignment problem [fw-062].",
+      "careless_answer": "I only find Arun's current-limit slides from the June drive review; no tool is mentioned [fw-014].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Arun tool traces review"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-014.1"
+          }
+        }
+      ],
+      "minimal_answer": "Yes, Latchscope [fw-051].",
+      "context": [
+        "fw-062.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "fw-conv-t-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "conversation",
+  "archetype": "conv-coreference",
+  "difficulty": "tricky",
+  "challenges": [
+    "coreference",
+    "ordering",
+    "multi-note"
+  ],
+  "setting": "The first passage orders the flat choices; the second turn needs a separate appointment note.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "which two flats did i compare, in viewing order?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-008.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The viewing order is Larch then Alder; Alder wins because of its dry bike store."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-008.1"
+          ],
+          "why": "The summary lists the preferred flat first but does not give viewing order."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Larch",
+        "Alder"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-008"
+      ],
+      "rubric": {
+        "must": [
+          "Names Larch as the first viewing.",
+          "Names Alder as the second viewing."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions Alder was chosen for dry bike storage."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "flat viewings comparison"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-008.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Larch first, then Alder. You chose Alder for its dry bike store [fw-008].",
+      "careless_answer": "Alder first, then Larch; Alder was the one you preferred [fw-008].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "flat viewings comparison"
+          }
+        }
+      ],
+      "careless_needs_judge": true,
+      "minimal_answer": "Larch, then Alder [fw-008]."
+    },
+    {
+      "user": "and when was i meant to collect keys for the second one?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-008.1"
+          ],
+          "need": "seen",
+          "role": "context",
+          "why": "The viewing order is Larch then Alder; Alder wins because of its dry bike store."
+        },
+        {
+          "ids": [
+            "fw-010.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Keys are to be collected at the Alder letting desk on Friday the 26th at 16:00."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-008.1"
+          ],
+          "why": "The earlier viewing note leaves key collection details pending; a separate note supplies them."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "26 June",
+        "16:00 | 4pm"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-010"
+      ],
+      "rubric": {
+        "must": [
+          "Resolves the second flat to Alder.",
+          "Dates key collection to 26 June.",
+          "Gives 16:00 as the key collection time."
+        ],
+        "must_not": [],
+        "nice": [
+          "Names the Alder letting desk as the collection location."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alder keys appointment"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-010.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Alder keys were scheduled for Friday 26 June at 16:00, at the Alder letting desk [fw-010].",
+      "careless_answer": "No date yet; the agent was going to send the key collection details separately [fw-008].",
+      "careless_calls": [],
+      "derived_key_facts": [
+        "26 June"
+      ],
+      "minimal_answer": "For Alder: 26 June at 4pm [fw-010]."
+    }
+  ]
+}

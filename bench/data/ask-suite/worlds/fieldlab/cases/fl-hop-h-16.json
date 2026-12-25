@@ -1,0 +1,170 @@
+{
+  "id": "fl-hop-h-16",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "multi-note",
+  "archetype": "hop-timeline",
+  "difficulty": "hard",
+  "challenges": [
+    "multi-note",
+    "ordering"
+  ],
+  "setting": "The pilot timeline spans baseline, installation, storm retrieval, a support redesign and recovery across five notes.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how did the alderfen pilot go from the first visit to getting the traces back?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-001.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The 4 May visit takes baseline photographs before collars are installed."
+        },
+        {
+          "ids": [
+            "fl-015.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The 22 June visit installs the pilot; its first trace is a settling test outside analysis."
+        },
+        {
+          "ids": [
+            "fl-022.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "By the 16 July note the storm had stopped deployment and the support had been retrieved."
+        },
+        {
+          "ids": [
+            "fl-029.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "On 10 August the team switched from floats to a bank-mounted boom."
+        },
+        {
+          "ids": [
+            "fl-039.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "On 14 September the team brings back 12 paired traces with 2 wind flags."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 14,
+      "length": "normal",
+      "key_facts": [
+        "photographs | photos",
+        "installed | installation | place",
+        "storm",
+        "boom",
+        "recovered | recovery | back"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-001",
+        "fl-015",
+        "fl-022",
+        "fl-039",
+        "fl-029"
+      ],
+      "rubric": {
+        "must": [
+          "Says the first visit took baseline photographs.",
+          "Says the pilot was then installed.",
+          "Says a storm stopped deployment.",
+          "Says the support was changed to a bank-mounted boom.",
+          "Says the paired traces were recovered afterwards."
+        ],
+        "must_not": [
+          "Calls the May visit an installation.",
+          "Calls the June settling trace the complete analysis series."
+        ],
+        "nice": [
+          "Dates the steps to 4 May, 22 June, by 16 July, 10 August and 14 September respectively.",
+          "Describes the first June trace as a settling test.",
+          "Says the June settling trace was excluded from analysis."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen pilot",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-001.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-015.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen storm paired recovery",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-022.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-029.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-039.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "4 May: baseline photographs, before collar installation [fl-001]. 22 June: pilot installed, with a settling-only first trace [fl-015]. By 16 July: the storm had interrupted deployment and you retrieved the support [fl-022]. 10 August: switched to a bank-mounted boom after the floats tilted the collar [fl-029]. After redeployment at the end of August, 14 September: recovered the paired traces, with wind flags retained [fl-039].",
+      "careless_answer": "You took baseline photographs on 4 May before any collars were installed [fl-001], then put the pilot out on the boom at the end of August. On 14 September you brought back 12 paired traces with 2 wind flags, leaving the filename reconciliation to do in the lab [fl-039].",
+      "careless_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "baseline photographs"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "12 paired traces"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-039.1"
+          }
+        }
+      ],
+      "minimal_answer": "Baseline photos first [fl-001], then pilot installation [fl-015]. A storm stopped deployment [fl-022]; the support changed to a bank-mounted boom [fl-029], and the paired traces came back [fl-039]."
+    }
+  ]
+}

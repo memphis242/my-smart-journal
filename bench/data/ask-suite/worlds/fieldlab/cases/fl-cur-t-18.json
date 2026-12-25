@@ -1,0 +1,104 @@
+{
+  "id": "fl-cur-t-18",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "currency",
+  "archetype": "cur-correction",
+  "difficulty": "tricky",
+  "challenges": [
+    "superseded"
+  ],
+  "setting": "The original map transcription remains searchable; the later note corrects digits rather than changing the catchment.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what area should i put for the pilot drainage patch?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-033.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "The map check gives 14.8 hectares and attributes the discrepancy to transposed digits, with the boundary unchanged."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-026.1"
+          ],
+          "why": "The provisional figure was later corrected."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "14.8 hectares"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-033"
+      ],
+      "rubric": {
+        "must": [
+          "States the corrected area of 14.8 hectares."
+        ],
+        "must_not": [
+          "Presents 18.4 hectares as current."
+        ],
+        "nice": [
+          "Explains that the earlier area had transposed digits.",
+          "Says the catchment boundary did not change."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "pilot drainage area"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-026.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "drainage area correction"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-033.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "14.8 hectares. On 24 August you corrected transposed digits in the July figure; the catchment boundary did not change [fl-033]. The earlier 18.4-hectare entry was provisional [fl-026].",
+      "careless_answer": "Use 18.4 hectares from the marked map [fl-026].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "pilot drainage area"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-026.1"
+          }
+        }
+      ],
+      "minimal_answer": "Use 14.8 hectares [fl-033]."
+    }
+  ]
+}

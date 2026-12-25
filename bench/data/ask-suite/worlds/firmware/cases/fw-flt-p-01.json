@@ -1,0 +1,86 @@
+{
+  "id": "fw-flt-p-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "tool-faults",
+  "archetype": "flt-transient-error",
+  "difficulty": "plain",
+  "challenges": [
+    "fault"
+  ],
+  "setting": "The first search fails; retrying retrieves the station arrangement.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "search_notes",
+      "calls": [
+        1
+      ],
+      "error": "The notes index is not responding. Try again."
+    }
+  ],
+  "turns": [
+    {
+      "user": "what was the station pickup plan for maya?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-057.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Maya is to be collected at Bellwater station north exit on Saturday at 11:20."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "Bellwater",
+        "north",
+        "11:20"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-057"
+      ],
+      "rubric": {
+        "must": [
+          "Names the north exit of Bellwater station as the pickup location.",
+          "States the pickup time was 11:20.",
+          "Places the pickup on Saturday."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions Maya was bringing the sewing box.",
+          "Mentions the promised spare umbrella."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Maya pickup station"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Maya pickup station"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-057.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "At the north exit of Bellwater station, Saturday 5 December at 11:20. Maya was bringing the sewing box; you had promised the spare umbrella [fw-057].",
+      "minimal_answer": "Bellwater station, north exit, Saturday at 11:20 [fw-057]."
+    }
+  ]
+}

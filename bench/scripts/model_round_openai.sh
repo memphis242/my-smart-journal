@@ -18,6 +18,12 @@
 #   MSJ_BENCH_SUITE=1 also runs summarize-suite; only runs smoke then just the suite, regardless of MSJ_BENCH_HARD.
 #   MSJ_BENCH_SUITE_MAX_TOKENS overrides its output cap (see "Summarization suite" in the README).
 #   MSJ_BENCH_SUITE_RESUME resumes the summarize-suite run in the given run directory, retrying failed requests.
+#   MSJ_BENCH_ASK=1 also runs the Ask suite (see ASK.md); only runs an Ask smoke case and then just the Ask suite,
+#   regardless of MSJ_BENCH_HARD and MSJ_BENCH_SUITE. The server must parse the model's tool calls, and the interpreter
+#   needs requirements-ask.txt and the embedding model. MSJ_BENCH_ASK_MAX_TOKENS sets the output cap of the final answer
+#   (else MSJ_BENCH_MAX_TOKENS, else [ask].max_tokens); prompts grow to about 24,000 tokens beside it.
+#   Calls before the answer are capped by [ask].step_max_tokens in config.toml.
+#   MSJ_BENCH_ASK_RESUME resumes the Ask run in the given run directory, running failed and missing cases.
 #   MSJ_BENCH_CONCURRENCY=N keeps N items in flight in every set (the smoke test stays at one); the server needs N slots.
 #   MSJ_BENCH_MODEL names the requested model, for servers that check it (vLLM).
 #   MSJ_BENCH_JSON_MODE=prompt writes schemas into the prompts, validates the answers and sends invalid ones back,
@@ -41,6 +47,13 @@ case "$suite" in
   *) echo "Error: MSJ_BENCH_SUITE is '$suite'; set it to 1 (also run the suite), only (suite only), or 0 (skip the suite)." >&2
      exit 2 ;;
 esac
+ask="${MSJ_BENCH_ASK:-0}"
+case "$ask" in
+  0|1|only) ;;
+  *) echo "Error: MSJ_BENCH_ASK is '$ask'; set it to 1 (also run the Ask suite), only (Ask suite only), or 0 (skip it)." >&2
+     exit 2 ;;
+esac
+if [[ "$ask" == "only" ]]; then hard=0; suite=0; fi
 if [[ -z "${OPENAI_API_KEY:-}" ]]; then
   echo "Error: OPENAI_API_KEY is not set; export the key llama-server was started with (--api-key)." >&2
   exit 2
@@ -59,21 +72,34 @@ if [[ -n "${MSJ_BENCH_SAMPLING:-}" ]]; then
 fi
 
 if [[ -n "${MSJ_BENCH_MODEL:-}" ]]; then extra+=(--model "$MSJ_BENCH_MODEL"); fi
-if [[ -n "${MSJ_BENCH_JSON_MODE:-}" ]]; then extra+=(--json-mode "$MSJ_BENCH_JSON_MODE"); fi
+json=()
+if [[ -n "${MSJ_BENCH_JSON_MODE:-}" ]]; then json+=(--json-mode "$MSJ_BENCH_JSON_MODE"); fi
 
 run() {
   "$py" -m msj_bench llm --backend openai --base-url "$base_url" --expect-model "$expect" \
-    --out-dir "$out" "${extra[@]}" "$@"
+    --out-dir "$out" "${extra[@]}" "${json[@]}" "$@"
+}
+run_ask() {
+  local cap=()
+  if [[ -n "${MSJ_BENCH_ASK_MAX_TOKENS:-}" ]]; then cap+=(--max-tokens "$MSJ_BENCH_ASK_MAX_TOKENS"); fi
+  "$py" -m msj_bench ask --backend openai --base-url "$base_url" --expect-model "$expect" \
+    --out-dir "$out" "${extra[@]}" "${cap[@]}" "$@"
 }
 
 # The smoke run covers free text and schema-constrained output; any failure (wrong model, auth,
 # reasoning output, unsupported schema) stops here, before the full sets.
-run --set synthetic --limit 1 --tasks cleanup,extract --label "smoke-$series" --series "smoke-$series"
+if [[ "$ask" != "only" ]]; then
+  run --set synthetic --limit 1 --tasks cleanup,extract --label "smoke-$series" --series "smoke-$series"
+fi
+# The Ask smoke case needs a search, so it fails when the server does not turn the model's output into tool calls.
+if [[ "$ask" != "0" ]]; then
+  run_ask --categories recall --limit 1 --label "smoke-$series-ask" --series "smoke-$series"
+fi
 echo "smoke ok: $series"
 if [[ -n "${MSJ_BENCH_CONCURRENCY:-}" ]]; then extra+=(--concurrency "$MSJ_BENCH_CONCURRENCY"); fi
 
 failed=()
-if [[ "$hard" != "only" && "$suite" != "only" ]]; then
+if [[ "$hard" != "only" && "$suite" != "only" && "$ask" != "only" ]]; then
   run --set synthetic --tasks cleanup,summarize,extract,review --label "$series" --series "$series" || failed+=("synthetic")
   run --set synthetic-long --tasks summarize,extract --label "$series-long" --series "$series" || failed+=("synthetic-long")
   run --set compile --tasks compile --label "$series-compile" --series "$series" || failed+=("compile")
@@ -93,6 +119,11 @@ if [[ "$suite" != "0" ]]; then
   if [[ -n "${MSJ_BENCH_SUITE_MAX_TOKENS:-}" ]]; then suite_extra+=(--max-tokens "$MSJ_BENCH_SUITE_MAX_TOKENS"); fi
   if [[ -n "${MSJ_BENCH_SUITE_RESUME:-}" ]]; then suite_extra+=(--resume "$MSJ_BENCH_SUITE_RESUME"); fi
   run --set summarize-suite --tasks summarize,extract --label "$series-suite" --series "$series" "${suite_extra[@]}" || failed+=("summarize-suite")
+fi
+if [[ "$ask" != "0" ]]; then
+  ask_extra=()
+  if [[ -n "${MSJ_BENCH_ASK_RESUME:-}" ]]; then ask_extra+=(--resume "$MSJ_BENCH_ASK_RESUME"); fi
+  run_ask --label "$series-ask" --series "$series" "${ask_extra[@]}" || failed+=("ask-suite")
 fi
 if [[ ${#failed[@]} -gt 0 ]]; then
   echo "Error: runs with failed items or requests: ${failed[*]}. See the messages above and each run's results.jsonl under $out." >&2

@@ -1,0 +1,21 @@
+{
+  "id": "hh-003",
+  "fictional": true,
+  "date": "2026-05-23",
+  "time": "11:35",
+  "kind": "typed-note",
+  "title": "Mabel banquette order opened",
+  "summary": "Mabel's banquette order needs matching cloth and sample approval. Leena also lists bench and shop-window jobs.",
+  "tags": [
+    "Mabel Serrano",
+    "banquette",
+    "cloth"
+  ],
+  "thread": "hh-orders",
+  "role": "Mabel opens an order with a colour-match requirement and a sample check before cutting.",
+  "parts": [
+    {
+      "text": "Mabel Serrano / kitchen banquette. Two seat pads, two back panels. Deposit received. Same colour throughout; no near match between seats and backs. Reserve cloth after sample approval. Do not cut until the batch sample is signed off.\n\nCelia Mensah has frame measurements. Corner angle to check again at collection, since the pencil line on the old drawing runs into the fold. Mabel bringing loose panel in her car. Ask her to wrap the exposed edge so it does not scratch the boot lining. Keep old covers until fit check. Seam positions useful, especially the small dart by the window end.\n\nOther bench jobs: finish pulling staples from the low chair before starting another frame. Little dish for broken staples has vanished under the paper again. Spare dish is beside the kettle, wash it first. Need a new dustpan, current rubber lip leaves a stripe of grit every time.\n\nFront window: move the large green sample away from direct sun. Already lighter on the edge facing the glass. Leave the hand-lettered opening times up until I have made a readable replacement. Tomas says the bottom line looks like we open at midnight. It says midday, badly."
+    }
+  ]
+}

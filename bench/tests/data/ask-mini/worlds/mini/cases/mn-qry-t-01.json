@@ -1,0 +1,81 @@
+{
+  "id": "mn-qry-t-01",
+  "fictional": true,
+  "world": "mini",
+  "category": "query-craft",
+  "archetype": "qry-misremembered-name",
+  "difficulty": "tricky",
+  "challenges": [
+    "vocabulary-gap"
+  ],
+  "setting": "A fictional question about the shared workshop notes.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was suggested for the sunflasher?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "mn-003.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The passage records the requested detail."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "silver mirror"
+      ],
+      "forbidden": [],
+      "cite": [
+        "mn-003"
+      ],
+      "rubric": {
+        "must": [
+          "States the requested detail faithfully"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "optical signal repair"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-003"
+          }
+        }
+      ],
+      "reference_answer": "Ravi Solen recommended a silver mirror for the Heliograph [mn-003].",
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "sunflasher"
+          }
+        }
+      ],
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "sunflasher"
+          }
+        }
+      ],
+      "careless_answer": "I cannot find that instrument.",
+      "minimal_answer": "A silver mirror [mn-003]."
+    }
+  ]
+}

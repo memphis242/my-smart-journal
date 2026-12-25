@@ -1,0 +1,115 @@
+{
+  "id": "fw-syn-h-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "synthesis",
+  "archetype": "syn-decision-brief",
+  "difficulty": "hard",
+  "challenges": [
+    "multi-note",
+    "superseded",
+    "misleading-summary"
+  ],
+  "setting": "May convenience, August space constraints and December club access form a three-note decision chain. The latest summary omits the decision.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "should i get that home rowing machine after all, based on what i've said?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-031.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Alder lacks setup space and its floor carries noise; the erg has not been purchased."
+        },
+        {
+          "ids": [
+            "fw-058.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "Winter off-peak club access covers short sessions, so defer buying the erg until spring; no order or deposit."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "normal",
+      "key_facts": [
+        "spring"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-031",
+        "fw-058"
+      ],
+      "rubric": {
+        "must": [
+          "States the notes favor delaying until spring.",
+          "Identifies lack of space as a constraint.",
+          "Identifies noise as a constraint.",
+          "States winter club access covers the short sessions."
+        ],
+        "must_not": [
+          "Presents the machine as already purchased."
+        ],
+        "nice": [
+          "Mentions convenience as the reason for considering the erg.",
+          "Mentions no machine had been ordered.",
+          "Mentions the considered price was 640 pounds."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "home rowing machine"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-005.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-031.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-058.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Your notes lean toward waiting until spring. The 640-pound erg offered convenient short sessions [fw-005], but Alder has no sensible setup space and noise carries downstairs [fw-031]. Winter off-peak club access now covers those morning sessions; you recorded a decision to defer, with no machine ordered or deposit paid [fw-058].",
+      "careless_answer": "Your notes lean against it for space and noise; you were going to ask the club about winter hours [fw-031].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "home rowing machine"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-031.1"
+          }
+        }
+      ],
+      "minimal_answer": "Wait until spring: Alder lacks room and carries sound downstairs [fw-031], and winter club access covers the short sessions [fw-058].",
+      "context": [
+        "fw-005.1"
+      ]
+    }
+  ]
+}

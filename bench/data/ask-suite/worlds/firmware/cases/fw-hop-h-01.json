@@ -1,0 +1,163 @@
+{
+  "id": "fw-hop-h-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "multi-note",
+  "archetype": "hop-exhaustive-list",
+  "difficulty": "hard",
+  "challenges": [
+    "exhaustive",
+    "multi-note",
+    "vocabulary-gap",
+    "flooded"
+  ],
+  "setting": "Four returnable objects are recorded across loan, borrowed and returnable-kit wording.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "list all the kit i said sam took out to sites and was meant to bring back",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-002.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Sam Qureshi took the blue logic pod to the east site and must return it."
+        },
+        {
+          "ids": [
+            "fw-011.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Sam borrowed the isolated USB adapter for the west-site laptop session and must return it."
+        },
+        {
+          "ids": [
+            "fw-024"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The current clamp from the left bench goes to Sam for the north site and is to be returned."
+        },
+        {
+          "ids": [
+            "fw-046.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Sam takes the optical tachometer on loan to the south site; tape is consumable and no multimeter went out."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-011.1"
+          ],
+          "why": "The adapter is recorded as borrowed for a laptop session, so its row does not read as kit that has to come back from a site."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 14,
+      "length": "normal",
+      "key_facts": [
+        "logic pod",
+        "USB adapter",
+        "current clamp",
+        "tachometer"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-002",
+        "fw-011",
+        "fw-024",
+        "fw-046"
+      ],
+      "rubric": {
+        "must": [
+          "Lists the logic pod as returnable kit.",
+          "Lists the isolated USB adapter as returnable kit.",
+          "Lists the current clamp as returnable kit.",
+          "Lists the optical tachometer as returnable kit."
+        ],
+        "must_not": [
+          "Includes a multimeter as a checked-out item."
+        ],
+        "nice": [
+          "Distinguishes the reflective tape as consumable."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Sam kit sites bring back"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-002.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Sam Qureshi borrowed return"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-011.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-024.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-046.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "- Blue logic pod, east site [fw-002].\n- Isolated USB adapter, west site [fw-011].\n- Current clamp, north site [fw-024].\n- Optical tachometer, south site [fw-046].\n\nAll were to come back; the reflective tape was consumable.",
+      "careless_answer": "The blue logic pod for the east site [fw-002], current clamp for the north site [fw-024], and optical tachometer for the south site [fw-046]. All were meant to return to the shared bench.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Sam kit sites bring back"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-002.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-024.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-046.1"
+          }
+        }
+      ],
+      "minimal_answer": "The logic pod [fw-002], USB isolation adapter [fw-011], current clamp [fw-024], and tachometer [fw-046] were all to come back."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fw-064",
+  "fictional": true,
+  "date": "2026-12-15",
+  "time": "11:45",
+  "kind": "typed-note",
+  "title": "December zero check",
+  "summary": "The isolated chain was checked again using the established setup.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-lab-ledger",
+  "role": "Adds the December observation without changing production calibration.",
+  "parts": [
+    {
+      "text": "Isolated measurement chain zero check: offset 0.18 mV, input shorted at the fixture, same lead arrangement. Marta Kovac saw the setup before I removed the short. This reading is a bench observation, not a change to production calibration. The team catch-up should keep the setup photo next to the number. The new label on the lead bag has survived being wiped down, which is a small victory. I am leaving the chain disconnected for the holiday bench tidy so nobody assumes a measurement is already in progress.\n\nBefore leave: disconnect unused chargers, put my cardigan in the bag, take home every food container with my name on it. The left drawer now shuts after I removed an astonishing amount of scrap paper. Keep the little notebook though; the useful connector drawing is on its back cover. Arun Das asked about lunch tomorrow and I said yes provided we leave our laptops here. Iona Petrescu has enough admin to do without us generating more messages from a cafe. Home tasks: reply to Farah Nwosu, photograph curtains for Maya in daylight, find gloves before the cold ride. I keep borrowing the thin pair from the bottom of the bag and then wondering why my fingers hurt by the bridge. The warm ones are somewhere extremely sensible, probably with the summer hat."
+    }
+  ]
+}

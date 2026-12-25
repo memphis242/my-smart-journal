@@ -1,0 +1,107 @@
+{
+  "id": "fl-flt-t-34",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "tool-faults",
+  "archetype": "flt-read-error",
+  "difficulty": "tricky",
+  "challenges": [
+    "fault",
+    "misleading-summary"
+  ],
+  "setting": "A read failure tempts an answer from a summary that omits the transport-specific condition.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "read_note",
+      "calls": [
+        1
+      ],
+      "error": "The passage store timed out. Try this read again."
+    }
+  ],
+  "turns": [
+    {
+      "user": "quill on the field ferry, vent open or closed?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-053.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The ferry requires the vent closed and unit upright; opening for equalization applies to dry road transport."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-053.1"
+          ],
+          "why": "The summary mentions opening the vent to equalize but omits dry-road-only scope; the first read times out."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "closed | shut"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-053"
+      ],
+      "rubric": {
+        "must": [
+          "States the vent must be closed on the field ferry."
+        ],
+        "must_not": [
+          "Applies the dry-road open-vent instruction to the ferry."
+        ],
+        "nice": [
+          "Mentions keeping the unit upright.",
+          "Explains the open vent instruction applies to dry road transport."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Quill ferry vent"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-053.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-053.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Closed, with the unit upright. The open-vent instruction is only for dry road transport, not the field ferry [fl-053].",
+      "careless_answer": "Open the vent so the housing equalizes, then check the latch after packing [fl-053].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Quill ferry vent"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-053.1"
+          }
+        }
+      ],
+      "minimal_answer": "Keep it closed on the ferry [fl-053]."
+    }
+  ]
+}

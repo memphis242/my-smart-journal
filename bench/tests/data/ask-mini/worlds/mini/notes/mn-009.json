@@ -1,0 +1,19 @@
+{
+  "id": "mn-009",
+  "fictional": true,
+  "date": "2026-09-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Greenhouse follow-up",
+  "summary": "The sensor boards were tested successfully.",
+  "tags": [
+    "stock"
+  ],
+  "thread": "stock",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Okay, Leena Varo finished testing the sensor boards. All of them passed the simple power check. We returned the boards to the blue cabinet and put a green sticker on the box so nobody repeats the same check next week. I still owe Leena Varo the stock count, but the test itself is done. The workshop floor needs another sweep after the delivery. I will leave the broom beside the cabinet rather than behind the door."
+    }
+  ]
+}

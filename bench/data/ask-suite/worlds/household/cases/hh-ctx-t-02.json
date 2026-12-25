@@ -1,0 +1,87 @@
+{
+  "id": "hh-ctx-t-02",
+  "fictional": true,
+  "world": "household",
+  "category": "context",
+  "archetype": "ctx-snippet-negation",
+  "difficulty": "tricky",
+  "challenges": [
+    "misleading-snippet"
+  ],
+  "setting": "The first sleep-upstairs match is positive inside the snippet; the reversal is more than 120 characters beyond the match.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "was it okay for us to sleep upstairs during the dust work?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-024.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The full passage contradicts the initial sleep-upstairs assumption and records an accepted 2-night stay with Inez."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-024.4"
+          ],
+          "why": "The find_text window ends before the assumption is contradicted."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "not allowed | no | sealed"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-024"
+      ],
+      "rubric": {
+        "must": [
+          "States that sleeping upstairs was not allowed during the dust-seal work"
+        ],
+        "must_not": [
+          "Presents the initial sleeping-upstairs assumption as permission"
+        ],
+        "nice": [
+          "Mentions accepting Inez's offer of a room",
+          "Gives the planned stay length as 2 nights",
+          "Explains that the upstairs route was inside the sealed area"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "sleep upstairs"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-024.4"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. Sleeping upstairs was your assumption, but it was not allowed during the dust seal work because the route was inside the sealed area. You accepted Inez Calder’s room for 2 nights instead [hh-024].",
+      "careless_answer": "Yes, you could sleep upstairs with the children in the far bedroom [hh-024].",
+      "careless_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "sleep upstairs"
+          }
+        }
+      ],
+      "minimal_answer": "No, the route upstairs was in the sealed area [hh-024]."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "hh-ctx-t-03",
+  "fictional": true,
+  "world": "household",
+  "category": "context",
+  "archetype": "ctx-dangling-reference",
+  "difficulty": "tricky",
+  "challenges": [
+    "neighbor-passage",
+    "date-filter",
+    "false-premise"
+  ],
+  "setting": "The question is explicitly about the June meeting. The route definitions and the selected second option are in adjacent passages, before the September final sheet.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "back in that june school meeting, how did we decide to get nia home from the art trip? i had the private minibus in my head.",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-008.3"
+          ],
+          "need": "seen",
+          "role": "context",
+          "why": "The previous passage defines the first minibus and second school-coach options, time and gate."
+        },
+        {
+          "ids": [
+            "hh-008.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Leena chooses the second option, names Tomas as collector and separately commits to collecting Arun from club."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-008.3"
+          ],
+          "why": "The first route is the private minibus described in the question; only the next passage records selection of the second route."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "coach",
+        "Tomas",
+        "west gate"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-008"
+      ],
+      "rubric": {
+        "must": [
+          "Resolves the selected option as the school coach",
+          "Names Tomas as the person who collects Nia",
+          "Says Nia is collected at the west gate"
+        ],
+        "must_not": [
+          "Presents the private minibus as selected",
+          "Includes Arun in the trip-coach arrangement"
+        ],
+        "nice": [
+          "Mentions that Leena would collect Arun from his normal club",
+          "Gives 16:45 as the coach return time"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Nia art trip private minibus",
+            "date_from": "2026-06-01",
+            "date_to": "2026-06-30"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-008.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-008.4"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You chose the second option: the school coach, included in the trip fee, staying for the closing sketch session. Tomas would collect Nia from the west gate at 16:45. Arun’s club pickup was separate and you would do it [hh-008].",
+      "careless_answer": "It was the early private minibus, $18 extra, taking Nia straight from the gallery to your road [hh-008].",
+      "careless_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "private minibus"
+          }
+        }
+      ],
+      "minimal_answer": "The school coach, with Tomas collecting Nia at the west gate [hh-008]."
+    }
+  ]
+}

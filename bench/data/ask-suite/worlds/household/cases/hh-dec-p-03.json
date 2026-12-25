@@ -1,0 +1,110 @@
+{
+  "id": "hh-dec-p-03",
+  "fictional": true,
+  "world": "household",
+  "category": "tool-decision",
+  "archetype": "dec-already-retrieved",
+  "difficulty": "plain",
+  "challenges": [
+    "coreference",
+    "no-search"
+  ],
+  "setting": "The second question asks for another detail in the passage already read, so further retrieval adds nothing.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "where was i meant to collect nia’s coat from?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-053.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The coat is to be collected from the school office below the sign-in shelf."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "school office",
+        "sign-in shelf"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-053"
+      ],
+      "rubric": {
+        "must": [
+          "Places the coat in the school office",
+          "Locates the coat below the sign-in shelf"
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions the plan to collect when taking Arun in on Monday",
+          "Mentions that the coat is in a green bag",
+          "Mentions Nia's name on the bag handle"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Nia coat collection"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-053.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "From the school office, below the sign-in shelf, rather than the classroom [hh-053].",
+      "minimal_answer": "The school office, under the sign-in shelf [hh-053]."
+    },
+    {
+      "user": "what colour bag is it in?",
+      "search": "unneeded",
+      "evidence": [
+        {
+          "ids": [
+            "hh-053.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The already-read passage also says green canvas bag with Nia’s name on the handle."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 0,
+      "length": "brief",
+      "key_facts": [
+        "green"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-053"
+      ],
+      "rubric": {
+        "must": [
+          "States that the bag is green"
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions Nia's name on the handle"
+        ]
+      },
+      "reference_calls": [],
+      "naive_calls": [],
+      "reference_answer": "A green canvas bag, with Nia’s name on the handle [hh-053].",
+      "minimal_answer": "Green [hh-053]."
+    }
+  ]
+}

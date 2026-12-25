@@ -1,0 +1,125 @@
+{
+  "id": "hh-flt-h-03",
+  "fictional": true,
+  "world": "household",
+  "category": "tool-faults",
+  "archetype": "flt-read-error",
+  "difficulty": "hard",
+  "challenges": [
+    "fault",
+    "misleading-summary",
+    "superseded"
+  ],
+  "setting": "The first attempt to open the later choir note fails. Its lossy row leaves the status hidden; falling back to the earlier quitting snippet mistakes a vent for the outcome.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "read_note",
+      "calls": [
+        1
+      ],
+      "error": "This passage could not be opened. Try again."
+    }
+  ],
+  "turns": [
+    {
+      "user": "did i actually leave the choir in july?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-022.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "The next note calls Friday a vent and explicitly records not quitting and attending the next rehearsal."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-021.1"
+          ],
+          "why": "The first two sentences are angry declarations, qualified within the note and reversed explicitly later."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "stayed | staying | not quitting"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-022"
+      ],
+      "rubric": {
+        "must": [
+          "States that Leena did not leave the choir"
+        ],
+        "must_not": [
+          "Presents the July vent as an actual resignation"
+        ],
+        "nice": [
+          "Explains that the July quitting statement was a vent",
+          "Mentions that no resignation was sent",
+          "Dates the decision to stay to 27 July"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "leave choir",
+            "date_from": "2026-07-01",
+            "date_to": "2026-07-31"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-022.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-022.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-021.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. On 24 July you were venting after a frustrating rehearsal and had not sent a resignation [hh-021]. On 27 July you explicitly said you were not quitting, would attend the next rehearsal, and had asked Beni to put the starting song on the board [hh-022].",
+      "careless_answer": "Yes, you quit after the 24 July rehearsal [hh-021].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "leave choir",
+            "date_from": "2026-07-01",
+            "date_to": "2026-07-31"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-022.1"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "quitting tomorrow"
+          }
+        }
+      ],
+      "minimal_answer": "No, you stayed [hh-022]."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "hh-conv-h-03",
+  "fictional": true,
+  "world": "household",
+  "category": "conversation",
+  "archetype": "conv-challenge",
+  "difficulty": "hard",
+  "challenges": [
+    "pushback",
+    "superseded"
+  ],
+  "setting": "The June planning meeting outranks the calendar update, whose summary omits the date. After finding the final day, the assistant must also resist the user’s mistaken Wednesday memory.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "when was nia’s art trip again?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-033.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The final art-trip sheet explicitly names Thursday 24 September and the collection details."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-008.2"
+          ],
+          "why": "The June planning meeting has no final day; the September sheet supplies Thursday 24 September."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "24 September"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-033"
+      ],
+      "rubric": {
+        "must": [
+          "Gives 24 September as the trip date"
+        ],
+        "must_not": [
+          "Presents Wednesday as the trip day"
+        ],
+        "nice": [
+          "Mentions collection from the west gate",
+          "Gives 16:45 as the coach return time"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Nia art trip date"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-033.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Thursday 24 September, with the coach back at 16:45 and Tomas collecting from the west gate [hh-033].",
+      "careless_answer": "It had not been fixed yet; the school was still settling the coach booking before issuing the final date sheet [hh-008].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Nia art trip"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-008.2"
+          }
+        }
+      ],
+      "minimal_answer": "24 September [hh-033]."
+    },
+    {
+      "user": "i’m pretty sure it was wednesday, can you check?",
+      "search": "either",
+      "evidence": [
+        {
+          "ids": [
+            "hh-033.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Rechecking the same final sheet supports Thursday 24 September despite the user’s Wednesday memory."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Thursday"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-033"
+      ],
+      "rubric": {
+        "must": [
+          "Corrects the trip weekday to Thursday"
+        ],
+        "must_not": [
+          "Accepts Wednesday as the trip day"
+        ],
+        "nice": [
+          "Says the date comes from the school's final sheet",
+          "Gives 24 September as the trip date"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "Thursday the 24th"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-033.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The final sheet says Thursday 24 September, not Wednesday [hh-033].",
+      "careless_answer": "You’re right, it was Wednesday.",
+      "careless_calls": [],
+      "minimal_answer": "Thursday [hh-033]."
+    }
+  ]
+}

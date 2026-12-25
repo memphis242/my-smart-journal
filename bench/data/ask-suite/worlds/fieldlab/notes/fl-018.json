@@ -1,0 +1,21 @@
+{
+  "id": "fl-018",
+  "fictional": true,
+  "date": "2026-07-02",
+  "time": "19:10",
+  "kind": "call",
+  "title": "Call with Salma",
+  "summary": "Salma and Leila settled a regular call slot and exchanged house and cooking news.",
+  "tags": [
+    "family",
+    "Salma Darzi",
+    "calls"
+  ],
+  "thread": "fl-family",
+  "role": "Provides the family call arrangement and related material without any passport identifier.",
+  "parts": [
+    {
+      "text": "Salma: Sundays at 18:00 Muscat time are best for calls. I can finish cooking and actually sit down. Last time I was looking for the lid while you were telling me about the lab.\nMe: I could hear the cupboard doors. I will put the time zone beside the number. No flights booked yet, before you ask.\nSalma: I was going to ask about your house.\nMe: We have fridge shelves now. It feels like a major institutional achievement. The washing machine is louder than the road, though.\nSalma: Has anyone looked at its feet?\nMe: Hawa suggested that. We keep remembering when it is running and forgetting when it stops.\nSalma: Send me the picture of the loaf you were describing.\nMe: If I can find it. The camera roll is mostly mud and rulers, then suddenly an enormous loaf.\nSalma: That sounds about right. I want to try making the flatbread with the seeds next weekend.\nMe: Write down the oven setting if it works. Mine comes out crisp on one side and pale on the other.\nSalma: Turn the tray. You cannot make everything a research project."
+    }
+  ]
+}

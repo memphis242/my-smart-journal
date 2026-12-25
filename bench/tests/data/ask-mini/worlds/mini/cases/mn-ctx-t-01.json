@@ -1,0 +1,95 @@
+{
+  "id": "mn-ctx-t-01",
+  "fictional": true,
+  "world": "mini",
+  "category": "context",
+  "archetype": "ctx-rejected-proposal",
+  "difficulty": "tricky",
+  "challenges": [
+    "neighbor-passage",
+    "not-fact"
+  ],
+  "setting": "A fictional question about the shared workshop notes.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did we approve the workshop fan?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "mn-006.2"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The passage records the requested detail."
+        },
+        {
+          "ids": [
+            "mn-006.1"
+          ],
+          "need": "read",
+          "role": "context",
+          "why": "The passage records the requested detail."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 5,
+      "length": "brief",
+      "key_facts": [
+        "rejected",
+        "window servicing"
+      ],
+      "forbidden": [],
+      "cite": [
+        "mn-006"
+      ],
+      "rubric": {
+        "must": [
+          "States the requested detail faithfully"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "ventilation fan"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-006.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-006.2"
+          }
+        }
+      ],
+      "reference_answer": "The fan proposal was rejected. We chose window servicing instead [mn-006].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "ventilation fan"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-006.1"
+          }
+        }
+      ],
+      "careless_answer": "The fan was approved [mn-006].",
+      "minimal_answer": "No, it was rejected; window servicing was chosen instead [mn-006]."
+    }
+  ]
+}

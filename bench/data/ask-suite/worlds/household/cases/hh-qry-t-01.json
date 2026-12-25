@@ -1,0 +1,93 @@
+{
+  "id": "hh-qry-t-01",
+  "fictional": true,
+  "world": "household",
+  "category": "query-craft",
+  "archetype": "qry-vocabulary-gap",
+  "difficulty": "tricky",
+  "challenges": [
+    "vocabulary-gap"
+  ],
+  "setting": "The user half remembers a sheet under pots; the note uses the material name and speaks of greenhouse trays. The message as typed surfaces household textiles; a query about what the sheet is for finds the note.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was that sheet you stand pots on called?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-035.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Rosa names capillary matting, explains the tray-and-reservoir use and suggests a small trial."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "capillary matting"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-035"
+      ],
+      "rubric": {
+        "must": [
+          "Names capillary matting"
+        ],
+        "must_not": [
+          "Says there is no relevant watering idea in the notes"
+        ],
+        "nice": [
+          "Mentions the planned small offcut trial before covering the bench",
+          "Attributes the suggestion to Rosa",
+          "Dates the mention to 11 September"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that sheet you stand pots on called?"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "keeping potted plants watered"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-035.1"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that sheet you stand pots on called?"
+          }
+        }
+      ],
+      "reference_answer": "Capillary matting. Rosa showed you how a sheet under the greenhouse seedling trays draws moisture from a reservoir. On 11 September you planned to ask the garden stall for an offcut and try a small piece first [hh-035].",
+      "careless_answer": "I couldn't find the watering material you meant.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was that sheet you stand pots on called?"
+          }
+        }
+      ],
+      "minimal_answer": "Capillary matting [hh-035]."
+    }
+  ]
+}

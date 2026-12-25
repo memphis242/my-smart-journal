@@ -11,7 +11,7 @@ from typing import Any, Final
 
 import anthropic
 
-from .backends import Generation, Message
+from .backends import Generation, Message, ToolCall
 from .runpod_client import BenchmarkError
 
 CLAUDE_EFFORTS: Final = ("low", "medium", "high", "xhigh")
@@ -40,6 +40,37 @@ def message_request(messages: Sequence[Message], model: str, max_tokens: int, sc
             "messages": [dict(message) for message in messages[1:]], "output_config": output}
 
 
+def chat_request(messages: Sequence[Message], model: str, max_tokens: int, effort: str,
+                 tools: Sequence[Mapping[str, Any]], tool_choice: str | Mapping[str, Any] | None) -> dict[str, Any]:
+    """A conversation with tools. Claude's own turns go back exactly as they came, thinking blocks included.
+
+    Every request repeats the conversation so far, so the prompt cache is on; it makes the repeated part cheap.
+    """
+    assert tool_choice in (None, "none"), tool_choice
+    turns: list[dict[str, Any]] = []
+    for message in messages[1:]:
+        match message["role"]:
+            case "tool":
+                block = {"type": "tool_result", "tool_use_id": message["tool_call_id"], "content": message["content"]}
+                # The results of parallel calls belong in one user message.
+                if turns[-1]["role"] == "user":
+                    turns[-1]["content"].append(block)
+                else:
+                    turns.append({"role": "user", "content": [block]})
+            case "assistant":
+                turns.append({"role": "assistant", "content": message["claude_content"]})
+            case role:
+                assert role == "user", role
+                turns.append({"role": "user", "content": [{"type": "text", "text": message["content"]}]})
+    body = message_request(messages[:1], model, max_tokens, None, effort)
+    body.update(messages=turns, cache_control={"type": "ephemeral"},
+                tools=[{"name": tool["function"]["name"], "description": tool["function"]["description"],
+                        "input_schema": tool["function"]["parameters"]} for tool in tools])
+    if tool_choice == "none":
+        body["tool_choice"] = {"type": "none"}
+    return body
+
+
 def _failure(exc: anthropic.APIError) -> str:
     """Status and machine code only: provider messages can quote the request."""
     kind = getattr(exc, "type", None)
@@ -61,17 +92,24 @@ def parse_message(message: Any, wall_time_s: float, *, first_token_s: float | No
     match message.stop_reason:
         case "end_turn" | "stop_sequence":
             finish = "stop"
+        case "tool_use":
+            finish = "tool_calls"
         case "max_tokens":
             finish = "length"
         case reason:
             raise BenchmarkError(f"Claude stopped without a usable answer (stop_reason {reason})")
+    calls = tuple(ToolCall(block.id, block.name, json.dumps(block.input, ensure_ascii=False))
+                  for block in message.content if block.type == "tool_use")
+    if calls and finish != "tool_calls":
+        raise BenchmarkError(f"Claude stopped inside a tool call (stop_reason {message.stop_reason}); raise --max-tokens (ask: also --step-max-tokens)")
     usage = message.usage
     thinking = getattr(getattr(usage, "output_tokens_details", None), "thinking_tokens", None)
     return Generation(
         text="".join(block.text for block in message.content if block.type == "text"), model=message.model,
         wall_time_s=wall_time_s, finish_reason=finish, first_token_s=first_token_s,
         prompt_tokens=usage.input_tokens + (usage.cache_creation_input_tokens or 0) + (usage.cache_read_input_tokens or 0),
-        completion_tokens=usage.output_tokens, reasoning_tokens=thinking if isinstance(thinking, int) else None)
+        completion_tokens=usage.output_tokens, reasoning_tokens=thinking if isinstance(thinking, int) else None,
+        tool_calls=calls, replay={"claude_content": [block.to_dict() for block in message.content]})
 
 
 class AnthropicBackend:
@@ -88,10 +126,21 @@ class AnthropicBackend:
                  schema: Mapping[str, Any] | None = None) -> Generation:
         if max_tokens <= 0:
             raise BenchmarkError("max_tokens must be positive")
+        return self._send(message_request(messages, self._model, max_tokens, schema, self._effort))
+
+    def chat(self, messages: Sequence[Message], *, max_tokens: int,
+             tools: Sequence[Mapping[str, Any]], tool_choice: str | Mapping[str, Any] | None = None) -> Generation:
+        if max_tokens <= 0:
+            raise BenchmarkError("max_tokens must be positive")
+        return self._send(chat_request(messages, self._model, max_tokens, self._effort, tools, tool_choice))
+
+    def _send(self, body: Mapping[str, Any]) -> Generation:
+        if self._cancelled.is_set():
+            raise BenchmarkError("Request cancelled")
         started = time.monotonic()
         first: float | None = None
         try:
-            with self._client.messages.stream(**message_request(messages, self._model, max_tokens, schema, self._effort)) as stream:
+            with self._client.messages.stream(**body) as stream:
                 for event in stream:
                     if self._cancelled.is_set():
                         raise BenchmarkError("Request cancelled")

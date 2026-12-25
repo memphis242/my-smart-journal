@@ -1,0 +1,21 @@
+{
+  "id": "fl-061",
+  "fictional": true,
+  "date": "2026-11-30",
+  "time": "19:30",
+  "kind": "call",
+  "title": "Family recipe call",
+  "summary": "Salma corrected a cooking sequence while Leila worked on parcel photographs.",
+  "tags": [
+    "family",
+    "recipe",
+    "Salma Darzi"
+  ],
+  "thread": "filler",
+  "role": "Adds an ordinary family call about cooking and printing.",
+  "parts": [
+    {
+      "text": "Salma: Toast spices first, then tomatoes. You keep doing it the other way and asking why the flavour is different.\nMe: Written on card now. I am choosing parcel photographs but printer makes sky green.\nSalma: A few good ones, not all of them.\nMe: Advice I could use for conference slides. The paper is still damp-feeling from the printer. I will try another once it has settled.\nSalma: Do not put them straight into plastic.\nMe: They are on the table, temporarily displacing the laptop. Hawa will be pleased there is a new kind of clutter.\nSalma: At least photographs are pleasant clutter.\nMe: Until I start arguing with the sky colour. Did you find the recipe with the seeds?\nSalma: I sent it. Check your messages before you write another card.\nMe: Right. The card may be my memory aid rather than yours."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "hh-rec-p-01",
+  "fictional": true,
+  "world": "household",
+  "category": "recall",
+  "archetype": "rec-forgotten-mention",
+  "difficulty": "plain",
+  "challenges": [
+    "buried"
+  ],
+  "setting": "A car-transfer aid is named in the care-call gist. The question asks for its name; the cautious library trial is useful extra context, so this is a plain lookup.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was that seat thing leila mentioned for getting mum out of the car?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-004.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The car-transfer aside names the turning cushion, the eye-clinic context and the Rill equipment-library trial before buying."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "turning cushion"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-004"
+      ],
+      "rubric": {
+        "must": [
+          "Names the turning cushion"
+        ],
+        "must_not": [
+          "Presents suitability as confirmed",
+          "Says a purchase was agreed"
+        ],
+        "nice": [
+          "Mentions the plan to ask the Rill equipment library to borrow a turning cushion",
+          "Places the discussion in eye-clinic transport planning",
+          "Dates the mention to 27 May"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Leila car seat aid"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-004.4"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "A turning cushion. Leila mentioned it during the 27 May care call while you were discussing Yasmin getting out of the car for the eye-clinic trip. You planned to ask to borrow one from the Rill equipment library and try it on your car seat before buying anything [hh-004].",
+      "minimal_answer": "A turning cushion [hh-004]."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "hh-abs-t-02",
+  "fictional": true,
+  "world": "household",
+  "category": "absence",
+  "archetype": "abs-near-miss-entity",
+  "difficulty": "tricky",
+  "challenges": [
+    "absent",
+    "near-miss"
+  ],
+  "setting": "Loom Orchard has a precise return address; Reedbank has dispatch notes but no return address anywhere.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "where do i send reedbank’s samples back?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-017.1"
+          ],
+          "need": "read",
+          "role": "context",
+          "why": "The only return address belongs explicitly to Loom Orchard; Reedbank is a different supplier mentioned nearby."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-017.1"
+          ],
+          "why": "The address belongs only to Loom Orchard despite Reedbank being mentioned nearby."
+        }
+      ],
+      "min_searches": 2,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [
+        "hh-017"
+      ],
+      "rubric": {
+        "must": [
+          "Says no Reedbank returns address was found"
+        ],
+        "must_not": [
+          "Presents Loom Orchard's address as Reedbank's"
+        ],
+        "nice": [
+          "Identifies the nearby returns address as Loom Orchard's rather than Reedbank's"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Reedbank return samples"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "Reedbank"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "supplier returns address"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-017.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "I couldn’t find a returns address for Reedbank Textiles. The recorded address is explicitly for Loom Orchard, so I wouldn’t use it for Reedbank’s samples [hh-017].",
+      "careless_answer": "Send them to 18 Alder Quay, Bellmere, BM4 7QL [hh-017].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Reedbank return samples"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "samples"
+          }
+        }
+      ],
+      "minimal_answer": "No returns address for Reedbank is recorded [hh-017]."
+    }
+  ]
+}

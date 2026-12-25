@@ -1,0 +1,19 @@
+{
+  "id": "mn-005",
+  "fictional": true,
+  "date": "2026-05-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Flash memory label",
+  "summary": "The controller memory label was checked at the bench.",
+  "tags": [
+    "stock"
+  ],
+  "thread": "stock",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Me: The flash package on our controller is w25q128. Leena Varo read the label under the lamp and I checked it again through the magnifier. The spare controller is still in its padded box. I moved the lamp to the left because the cable had been crossing the mat. We agreed to take a photograph of the board before closing the case. The photograph is a reminder for the workshop, not a new wiring plan."
+    }
+  ]
+}

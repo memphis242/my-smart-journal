@@ -1,0 +1,19 @@
+{
+  "id": "fw-021",
+  "fictional": true,
+  "date": "2026-07-23",
+  "time": "11:25",
+  "kind": "call",
+  "title": "Weekly sync with Tamarack",
+  "summary": "The supplier sync discussed magnetics sample labels and winding drawings.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "filler",
+  "role": "Filler: the supplier sync discussed magnetics sample labels and winding drawings.",
+  "parts": [
+    {
+      "text": "Emil Sato: For the Tamarack Magnetics samples, I need the drawing orientation fixed before I label the bags. A label that is correct only from the other side will generate a lot of unnecessary questions.\nMe: I will ask Marta Kovac to send the marked view. Our weekly sync keeps finding drawings with no obvious reference face.\nEmil: Good. This supplier sync is about the sample labels, not approval of a new winding.\nMe: Understood. I will keep the old sample photograph with the new view so people can see why the annotation changed.\n\nEmil: The bags are ready, but the courier has asked for a collection contact who will actually be at the loading door. Last time their driver rang the office number and waited while everyone looked for the phone.\nMe: Put Iona Petrescu down for that. She knows which door they mean. I can answer technical questions but will probably be in the lab with the fan running.\nEmil: Fine. Could you also tell me whether the plastic tray came back intact? We are deciding whether to keep using that shape. The narrow corner cracks if the box is folded too tightly around it.\nMe: I will look. It is in the cupboard, not discarded. I remember the lid being awkward, but not a crack. I would rather send a photo than guess.\nEmil: A photo is enough. No need to write a whole report on packaging."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Track the fictional Ask test world while other private data stays ignored.
+!data/
+!data/ask-mini/
+!data/ask-mini/**

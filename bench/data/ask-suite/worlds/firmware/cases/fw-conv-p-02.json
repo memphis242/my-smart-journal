@@ -1,0 +1,153 @@
+{
+  "id": "fw-conv-p-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "conversation",
+  "archetype": "conv-expand-on-request",
+  "difficulty": "plain",
+  "challenges": [
+    "style",
+    "neighbor-passage"
+  ],
+  "setting": "A retention lookup is followed by an explicit request for the longer explanation, requiring neighboring timing and prediction passages.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "quick version, what did the trainer say about keeping failed runs?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-041.5"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Sora advises retaining unsuccessful runs with their setup records."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "setup"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-041"
+      ],
+      "rubric": {
+        "must": [
+          "Reports the advice to keep unsuccessful runs with their setup records."
+        ],
+        "must_not": [],
+        "nice": [
+          "Distinguishes a failed hypothesis from a bad setup.",
+          "Mentions recording why a run was superseded or unusable."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "training failed runs retention"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-041.5"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Keep unsuccessful runs with their setup records and explain why they were superseded. Distinguish a failed hypothesis from a bad setup, rather than keeping only the neat final result [fw-041].",
+      "minimal_answer": "Keep failed runs with their setup and why they were abandoned [fw-041]."
+    },
+    {
+      "user": "give me the long version and how that fitted with the rest of the recording advice",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-041.5"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Sora advises retaining unsuccessful runs with their setup records."
+        },
+        {
+          "ids": [
+            "fw-041.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Write predictions before results."
+        },
+        {
+          "ids": [
+            "fw-041.3",
+            "fw-041.6"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Preserve original clock records."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 10,
+      "length": "detailed",
+      "key_facts": [
+        "prediction",
+        "setup"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-041"
+      ],
+      "rubric": {
+        "must": [
+          "Reports the advice to keep unsuccessful runs with their setup records.",
+          "Says to write predictions before inspecting results.",
+          "Says to retain original time or clock records."
+        ],
+        "must_not": [
+          "Recommends rewriting predictions after seeing results."
+        ],
+        "nice": [
+          "Mentions keeping alignment transformations.",
+          "Mentions identifying the source of values.",
+          "Distinguishes a failed hypothesis from a bad setup."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-041.4"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-041.3"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-041.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The point was to keep the path to the result understandable. Unsuccessful runs should retain their setup records and a reason for being superseded. A failed hypothesis and a disconnected lead support different conclusions, so label the difference. This was deliberate retention of useful evidence, not a demand to save every preview forever [fw-041].\n\nBefore a run, write a prediction specific enough that the result can agree, disagree or leave it undecided. If the run suggests a better question, preserve the old prediction and add the new one rather than rewriting history. For timing records, keep raw time labels and what started recording. An aligned display can be useful, but retain the transformation and original files so someone else can reconstruct how it was made [fw-041].\n\nName the source of each value so a controller report is distinguishable from a direct measurement [fw-041].",
+      "minimal_answer": "The advice was to preserve how the result was reached. Keep unsuccessful runs with setup information and a reason for abandoning them. Write the prediction before inspecting the outcome, then keep that original prediction and the original clock records with the run so later readers can reconstruct it [fw-041].",
+      "context": [
+        "fw-041.1"
+      ]
+    }
+  ]
+}

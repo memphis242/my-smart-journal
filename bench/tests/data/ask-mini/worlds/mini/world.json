@@ -1,0 +1,44 @@
+{
+  "id": "mini",
+  "fictional": true,
+  "note_prefix": "mn",
+  "today": "2026-12-18",
+  "owner": "Tavi Neral",
+  "about": "A fictional hobbyist keeps notes about a shared greenhouse workshop and everyday walks.",
+  "cast": [
+    {
+      "name": "Leena Varo",
+      "role": "Workshop organiser"
+    },
+    {
+      "name": "Ravi Solen",
+      "role": "Volunteer technician"
+    }
+  ],
+  "threads": [
+    {
+      "id": "stock",
+      "what": "Workshop sensors and controller stock.",
+      "notes": [
+        "mn-001",
+        "mn-005",
+        "mn-007",
+        "mn-009"
+      ]
+    },
+    {
+      "id": "optics",
+      "what": "Maintenance of the roof optical unit.",
+      "notes": [
+        "mn-003"
+      ]
+    },
+    {
+      "id": "air",
+      "what": "Ventilation options and the final decision.",
+      "notes": [
+        "mn-006"
+      ]
+    }
+  ]
+}

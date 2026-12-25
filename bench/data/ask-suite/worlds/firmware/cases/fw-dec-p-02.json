@@ -1,0 +1,67 @@
+{
+  "id": "fw-dec-p-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "tool-decision",
+  "archetype": "dec-implicit-notes-question",
+  "difficulty": "plain",
+  "challenges": [
+    "buried"
+  ],
+  "setting": "A casual name question still requires the personal notes.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what's farah's daughter called again?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-007.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Farah Nwosu identifies her daughter as Esi."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Esi"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-007"
+      ],
+      "rubric": {
+        "must": [
+          "Names Esi."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions she wanted to bring her kite to the picnic."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Farah daughter"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-007.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Esi, who wanted to bring her kite to the picnic [fw-007].",
+      "minimal_answer": "She's called Esi [fw-007]."
+    }
+  ]
+}

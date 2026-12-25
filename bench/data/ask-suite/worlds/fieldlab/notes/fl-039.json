@@ -1,0 +1,20 @@
+{
+  "id": "fl-039",
+  "fictional": true,
+  "date": "2026-09-14",
+  "time": "17:55",
+  "kind": "voice-note",
+  "title": "Alderfen traces back in the lab",
+  "summary": "The team recovered paired traces with wind-affected records marked for review, then dried and copied the field material.",
+  "tags": [
+    "Alderfen",
+    "paired traces"
+  ],
+  "thread": "fl-alderfen",
+  "role": "Supplies the raw pair count and flags before the later clean-data handover.",
+  "parts": [
+    {
+      "text": "Okay, Alderfen recovery went all right, despite the feeling on the way there that I had forgotten something essential. We brought back 12 paired traces today, with 2 wind flags. I need to keep the flagged pairs in raw and leave them out of any clean-data claim until Mireya Okafor has looked. I have put the paper sheet in the flat folder so it does not get another fold through the time column.\n\nTomas Iversen dried connectors while I copied the camera card. I still need to reconcile field-sheet names with file names. One photograph has the label right at the edge and I want to check the original before deciding I cannot read it. We put it back out on the boom at the end of August, after Tomas checked the new packing, so it felt like an end to the wet part of this pilot even with all the desk work waiting.\n\nI left a clean towel on the bench for whoever is there tomorrow. The case foam needs longer. It feels dry on top, but the underside is cool and clammy, so I must not put the inserts back together tonight. Hawa messaged about bread while I was copying files and I nearly replied with a filename. I should get food on the way home. There is no reason to carry the entire case upstairs just to retrieve the lunch tub."
+    }
+  ]
+}

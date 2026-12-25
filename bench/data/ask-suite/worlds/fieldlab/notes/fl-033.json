@@ -1,0 +1,20 @@
+{
+  "id": "fl-033",
+  "fictional": true,
+  "date": "2026-08-24",
+  "time": "16:40",
+  "kind": "voice-note",
+  "title": "Map check and scanning jobs",
+  "summary": "Leila checked the map with Mireya and did scanning jobs.",
+  "tags": [
+    "drainage area",
+    "map correction"
+  ],
+  "thread": "fl-survey",
+  "role": "Supplies the checked area and identifies the error as transposed digits rather than a changed boundary.",
+  "parts": [
+    {
+      "text": "I checked the map with Mireya Okafor. The drainage area is 14.8 hectares. I had transposed the digits when copying it in July. I need to fix the pilot sheet and methods draft. The boundary has not changed. The clean scan now includes the legend and the entire margin. The scanner has decided to reproduce every pencil smudge very faithfully.\n\nI found an old bus ticket behind the glass and put it in the lost-property tray. Probably not useful to anyone but neither is leaving it inside a scanner. I need to wipe the glass before the next photograph set. One mark that I thought was on the map is actually on the glass.\n\nThe library printer is almost out of paper. I should refill it before sending the long job, otherwise somebody will add a different paper size halfway through. I need a shorter version of the workflow for tomorrow's conversation, perhaps just the arrows with a sentence beneath each. I can leave the pretty colours until the content fits. The blank space in the middle looks like a missing step even though it is just a layout choice. I should rearrange it so I stop trying to invent another task to fill the page."
+    }
+  ]
+}

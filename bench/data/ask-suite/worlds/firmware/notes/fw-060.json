@@ -1,0 +1,19 @@
+{
+  "id": "fw-060",
+  "fictional": true,
+  "date": "2026-12-07",
+  "time": "19:40",
+  "kind": "voice-note",
+  "title": "Monday errands",
+  "summary": "Nadia caught up with Sam and dealt with release-folder housekeeping.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-dovetail",
+  "role": "Confirms dispatch and leaves the audit and Nadia's folder-link promise open.",
+  "parts": [
+    {
+      "text": "Dovetail Parcel customer release went out today, the 7th. Iona Petrescu confirmed dispatch of the approved build and the panel sheet. Leena Okafor asked for the dispatch link in the final index. What is still open is Iona's documentation audit: file the final evidence index and approval record together in the release folder. I promised to send Iona the folder link after sync.\n\nLunch was a long walk with Sam Qureshi because neither of us wanted another meal beside a laptop. He knows a path behind the warehouses that comes out by the river. I had assumed it was private because of the gate, but it is signed as a public path. Need to remember that for days when I leave here wound up. The curtain hem is finally pinned and it looks straighter than the wall, which is probably all we can ask. Maya took the sewing box back and left a bag of thread ends under the table. Sweep before the plant pot traps them there forever. Tomorrow I am bringing the repaired radio into work for the lunchtime cooking group to borrow while they clear the kitchen."
+    }
+  ]
+}

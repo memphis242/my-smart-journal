@@ -1,0 +1,67 @@
+{
+  "id": "fl-rec-p-12",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "recall",
+  "archetype": "rec-when",
+  "difficulty": "plain",
+  "challenges": [
+    "date-filter"
+  ],
+  "setting": "The note says today rather than a calendar date, so the answer must use its metadata.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "when did i actually submit the conference registration?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-024.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Leila says registration was submitted today in the note dated 23 July."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "23 July"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-024"
+      ],
+      "rubric": {
+        "must": [
+          "States that registration was submitted on 23 July."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions saving the confirmation with the claim paperwork."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "conference registration submitted"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-024.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You submitted conference registration on 23 July 2026. The confirmation was to be saved with the claim paperwork [fl-024].",
+      "minimal_answer": "You submitted it on 23 July [fl-024]."
+    }
+  ]
+}

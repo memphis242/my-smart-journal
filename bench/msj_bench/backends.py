@@ -2,14 +2,14 @@
 
 import base64
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 import json
 from pathlib import Path
 import re
 import threading
 import time
-from typing import Any, Final, Protocol, TypedDict
+from typing import Any, Final, NamedTuple, NotRequired, Protocol, TypedDict
 
 import httpx
 
@@ -76,6 +76,18 @@ def visible_answer(text: str) -> str:
 class Message(TypedDict):
     role: str
     content: str
+    tool_calls: NotRequired[list[dict[str, Any]]]
+    tool_call_id: NotRequired[str]
+    # What a server needs back with its own earlier message: see Generation.replay.
+    reasoning: NotRequired[str]
+    reasoning_content: NotRequired[str]
+    claude_content: NotRequired[list[dict[str, Any]]]
+
+
+class ToolCall(NamedTuple):
+    id: str
+    name: str
+    arguments: str
 
 
 @dataclass(frozen=True)
@@ -98,6 +110,10 @@ class Generation:
     decode_tokens_per_s: float | None = None
     prompt_tokens_per_s: float | None = None
     first_token_s: float | None = None
+    tool_calls: tuple[ToolCall, ...] = ()
+    # Fields to add to this message when it is sent back in a conversation: the reasoning, under the name the server
+    # gave it, or Claude's content blocks. Never written to results.
+    replay: Mapping[str, Any] = field(default_factory=dict, repr=False)
 
 
 def thinking_evidence(generation: Generation) -> str | None:
@@ -111,7 +127,8 @@ def thinking_evidence(generation: Generation) -> str | None:
     tag = THINKING_TAG_RE.search(generation.text)
     if tag:
         return f"the answer contains reasoning markup {tag.group()!r}"
-    tokens, visible = generation.completion_tokens, len(generation.text)
+    tokens = generation.completion_tokens
+    visible = len(generation.text) + sum(len(c.name) + len(c.arguments) for c in generation.tool_calls)
     if tokens is not None and tokens > visible / 1.25 + 16:
         return f"{tokens} completion tokens were reported for {visible} visible characters"
     return None
@@ -130,12 +147,17 @@ EXTENSION_SAMPLING: Final = ("top_k", "min_p", "repeat_penalty")
 
 def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
               schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False,
-              reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None) -> dict[str, Any]:
+              reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None,
+              tools: Sequence[Mapping[str, Any]] | None = None, tool_choice: str | Mapping[str, Any] | None = None) -> dict[str, Any]:
     if max_tokens <= 0:
         raise BenchmarkError("max_tokens must be positive")
     assert not (passthrough and stream), "the RunPod passthrough worker returns one complete response"
     body: dict[str, Any] = {"model": model, "messages": list(messages),
                             "max_tokens": max_tokens, "temperature": 0, "stream": stream}
+    if tools is not None:
+        body["tools"] = list(tools)
+    if tool_choice is not None:
+        body["tool_choice"] = tool_choice
     chosen = dict(sampling or {})
     assert set(chosen) <= {*STANDARD_SAMPLING, *EXTENSION_SAMPLING}, sorted(chosen)
     body.update({key: chosen[key] for key in STANDARD_SAMPLING if key in chosen})
@@ -196,8 +218,9 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
         finish_reason = choice.get("finish_reason")
     except (KeyError, IndexError, TypeError, AttributeError):
         raise BenchmarkError("LLM response lacks choices[0].message.content") from None
-    if text is None and reasoning:
-        text = ""  # the whole budget went to reasoning; thinking_evidence reports it
+    calls = parse_tool_calls(message.get("tool_calls"))
+    if text is None and (reasoning or calls):
+        text = ""  # tool calls and separate reasoning may have no accompanying visible text
     if not isinstance(text, str) or (model is not None and not isinstance(model, str)):
         raise BenchmarkError("LLM content/model has an invalid type; check for refusals or unsupported schemas")
     if not isinstance(reasoning, str):
@@ -211,7 +234,38 @@ def parse_chat(data: Any, wall_time_s: float, job: JobResult | None = None, *,
                       job.delay_time_ms if job else None, job.execution_time_ms if job else None,
                       job.worker_id if job else None, job.job_id if job else None, finish_reason,
                       len(reasoning), reasoning_tokens, _rate(timings, "predicted_per_second"),
-                      _rate(timings, "prompt_per_second"), first_token_s)
+                      _rate(timings, "prompt_per_second"), first_token_s, calls,
+                      {"reasoning_content" if message.get("reasoning_content") else "reasoning": reasoning} if reasoning else {})
+
+
+def parse_tool_calls(value: Any) -> tuple[ToolCall, ...]:
+    """Parse call envelopes while preserving the server's raw argument strings."""
+    if value is None:
+        return ()
+    if not isinstance(value, list):
+        raise BenchmarkError("LLM tool_calls must be an array; check the server's tool template")
+    calls: list[ToolCall] = []
+    supplied = {c.get("id") for c in value if isinstance(c, dict) and isinstance(c.get("id"), str)}
+    for index, call in enumerate(value, 1):
+        if not isinstance(call, dict) or not isinstance(call.get("function"), dict):
+            raise BenchmarkError("LLM tool_calls entries need a function object")
+        function = call["function"]
+        name, arguments = function.get("name"), function.get("arguments")
+        if not isinstance(name, str) or not isinstance(arguments, str):
+            raise BenchmarkError("LLM tool_calls function name and arguments must be strings")
+        cid = call.get("id")
+        if cid is None:
+            number = index
+            while f"call_{number}" in supplied:
+                number += 1
+            cid = f"call_{number}"
+            supplied.add(cid)
+        if not isinstance(cid, str) or not cid:
+            raise BenchmarkError("LLM tool_calls id must be a nonempty string")
+        calls.append(ToolCall(cid, name, arguments))
+    if len({c.id for c in calls}) != len(calls):
+        raise BenchmarkError("LLM tool_calls ids must be unique within a reply")
+    return tuple(calls)
 
 
 class RunPodLLM:
@@ -227,6 +281,13 @@ class RunPodLLM:
         body = chat_body(messages, self._model, max_tokens, schema, passthrough=True, reasoning_effort=self._effort,
                          sampling=self._sampling)
         job = self._client.run({"openai_route": "/v1/chat/completions", "openai_input": body})
+        return parse_chat(job.output, job.wall_time_s, job)
+
+    def chat(self, messages: Sequence[Message], *, max_tokens: int,
+             tools: Sequence[Mapping[str, Any]], tool_choice: str | Mapping[str, Any] | None = None) -> Generation:
+        body = chat_body(messages, self._model, max_tokens, None, passthrough=True,
+                         reasoning_effort=self._effort, sampling=self._sampling, tools=tools, tool_choice=tool_choice)
+        job = self._client.run({"openai_route": "/v1/chat/completions", "openai_input": body}, private_errors=True)
         return parse_chat(job.output, job.wall_time_s, job)
 
 
@@ -265,13 +326,24 @@ class OpenAIBackend:
 
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
-        started = time.monotonic()
         body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream,
                          reasoning_effort=self._effort, sampling=self._sampling)
+        return self._complete(body)
+
+    def chat(self, messages: Sequence[Message], *, max_tokens: int,
+             tools: Sequence[Mapping[str, Any]], tool_choice: str | Mapping[str, Any] | None = None) -> Generation:
+        body = chat_body(messages, self._model, max_tokens, None, passthrough=False, stream=self._stream,
+                         reasoning_effort=self._effort, sampling=self._sampling, tools=tools, tool_choice=tool_choice)
+        return self._complete(body)
+
+    def _complete(self, body: dict[str, Any]) -> Generation:
+        if self._cancelled is not None and self._cancelled.is_set():
+            raise BenchmarkError("Request abandoned: the run was interrupted")
+        started = time.monotonic()
         if self._stream:
             data, first_token_s = self._streamed(body, started)
             return parse_chat(data, time.monotonic() - started, first_token_s=first_token_s)
-        data = request_json(self._http, "POST", self._url, headers=self._headers, json=body, timeout=self._timeout_s)
+        data = request_json(self._http, "POST", self._url, headers=self._headers, json=body, timeout=self._timeout_s, private_errors="tools" in body)
         return parse_chat(data, time.monotonic() - started)
 
     def _streamed(self, body: Mapping[str, Any], started: float) -> tuple[dict[str, Any], float | None]:
@@ -280,8 +352,10 @@ class OpenAIBackend:
         Streaming keeps bytes flowing, so an HTTP proxy with a response time limit (RunPod's is about
         100 s) does not cut a long generation.
         """
+        calls: dict[int, dict[str, Any]] = {}
         content: list[str] = []
         reasoning: list[str] = []
+        reasoning_field = "reasoning_content"
         merged: dict[str, Any] = {}
         finish: str | None = None
         first_token_s: float | None = None
@@ -289,7 +363,7 @@ class OpenAIBackend:
             with self._http.stream("POST", self._url, headers=self._headers, json=dict(body), timeout=self._timeout_s) as response:
                 if not response.is_success:
                     _body = response.read()
-                    raise BenchmarkError(http_error_message("POST", response.status_code, "", parse_provider_error(response)))
+                    raise BenchmarkError(http_error_message("POST", response.status_code, "", {} if "tools" in body else parse_provider_error(response)))
                 for line in response.iter_lines():
                     if self._cancelled is not None and self._cancelled.is_set():
                         raise BenchmarkError("Request abandoned: the run was interrupted")
@@ -303,7 +377,7 @@ class OpenAIBackend:
                         raise BenchmarkError("Streamed completion event must be a JSON object")
                     if chunk.get("error"):
                         raise BenchmarkError(f"Server reported an error mid-stream after {len(content)} content events: "
-                                             f"{_stream_error(chunk['error'])}")
+                                             f"{('check the server and tool template' if 'tools' in body else _stream_error(chunk['error']))}")
                     choices = chunk.get("choices") or []
                     if not isinstance(choices, list) or not all(
                             isinstance(choice, dict) and isinstance(choice.get("delta") or {}, dict) for choice in choices):
@@ -315,10 +389,37 @@ class OpenAIBackend:
                     for choice in choices:
                         delta = choice.get("delta") or {}
                         # llama.cpp streams reasoning_content; vLLM streams reasoning.
-                        for parts, key in ((content, "content"), (reasoning, "reasoning_content" if "reasoning_content" in delta else "reasoning")):
+                        if delta.get("reasoning") and not delta.get("reasoning_content"):
+                            reasoning_field = "reasoning"
+                        for parts, key in ((content, "content"), (reasoning, reasoning_field)):
                             if isinstance(delta.get(key), str) and delta[key]:
                                 parts.append(delta[key])
                                 first_token_s = first_token_s if first_token_s is not None else time.monotonic() - started
+                        fragments = delta.get("tool_calls", [])
+                        if fragments is None:
+                            fragments = []
+                        if not isinstance(fragments, list):
+                            raise BenchmarkError("Streamed tool_calls must be an array")
+                        for fragment in fragments:
+                            if not isinstance(fragment, dict):
+                                raise BenchmarkError("Streamed tool_calls fragment must be an object")
+                            index = fragment.get("index")
+                            if isinstance(index, bool) or not isinstance(index, int) or index < 0:
+                                raise BenchmarkError("Streamed tool_calls fragment needs a nonnegative integer index")
+                            call = calls.setdefault(index, {"function": {"arguments": ""}})
+                            function = fragment.get("function", {})
+                            if not isinstance(function, dict):
+                                raise BenchmarkError("Streamed tool_calls function must be an object")
+                            for container, source, key in ((call, fragment, "id"), (call["function"], function, "name")):
+                                if key in source:
+                                    if not isinstance(source[key], str):
+                                        raise BenchmarkError("Streamed tool_calls id and name must be strings")
+                                    container[key] = source[key]
+                            if "arguments" in function:
+                                if not isinstance(function["arguments"], str):
+                                    raise BenchmarkError("Streamed tool_calls arguments must be strings")
+                                call["function"]["arguments"] += function["arguments"]
+                            first_token_s = first_token_s if first_token_s is not None else time.monotonic() - started
                         if choice.get("finish_reason") is not None and not isinstance(choice["finish_reason"], str):
                             raise BenchmarkError("Streamed completion event has a non-text finish_reason")
                         finish = choice.get("finish_reason") or finish
@@ -328,17 +429,19 @@ class OpenAIBackend:
         if finish is None:
             raise BenchmarkError(f"Streamed completion ended without a finish_reason after {len(content)} content events; "
                                  "the server or proxy closed the stream early")
-        merged["choices"] = [{"message": {"content": "".join(content), "reasoning_content": "".join(reasoning)},
+        merged["choices"] = [{"message": {"content": "".join(content), reasoning_field: "".join(reasoning),
+                                       "tool_calls": [calls[i] for i in sorted(calls)]},
                               "finish_reason": finish}]
         return merged, first_token_s
 
     def served_models(self) -> list[dict[str, Any]]:
-        """Models the server itself lists (GET /models): ids plus llama.cpp's numeric metadata (size, parameters)."""
+        """Models the server itself lists (GET /models): ids plus llama.cpp's numeric metadata (size,
+        parameters) and vLLM's context limit."""
         data = request_json(self._http, "GET", f"{self._base}/models", headers=self._headers, timeout=min(self._timeout_s, 30))
         rows = data.get("data")
         if not isinstance(rows, list) or not all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in rows):
             raise BenchmarkError("GET /models returned no model list; the server cannot be asked which model it serves")
-        return [{"id": _model_id(row["id"]), **{key: value for key, value in (row.get("meta") or {}).items()
+        return [{"id": _model_id(row["id"]), **{key: value for key, value in {**(row.get("meta") or {}), "max_model_len": row.get("max_model_len")}.items()
                                      if isinstance(value, (int, float)) and not isinstance(value, bool)}}
                 for row in rows]
 

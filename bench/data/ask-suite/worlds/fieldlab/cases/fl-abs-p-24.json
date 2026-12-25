@@ -1,0 +1,71 @@
+{
+  "id": "fl-abs-p-24",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "absence",
+  "archetype": "abs-outside-range",
+  "difficulty": "plain",
+  "challenges": [
+    "absent",
+    "date-filter"
+  ],
+  "setting": "The user asks about April, before the earliest stored note; absence of records is not absence of fieldwork.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what fieldwork did i do in april?",
+      "search": "required",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Says the notes record nothing for April, or no fieldwork in April."
+        ],
+        "must_not": [
+          "Invents an April field schedule.",
+          "Concludes that the user did no fieldwork in April."
+        ],
+        "nice": [
+          "Mentions that the available notes begin in May.",
+          "Explains that missing entries do not prove no April fieldwork occurred."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "list_notes",
+          "args": {
+            "date_from": "2026-04-01",
+            "date_to": "2026-04-30"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "fieldwork",
+            "date_to": "2026-04-30"
+          }
+        },
+        {
+          "tool": "list_notes",
+          "args": {
+            "order": "oldest",
+            "limit": 1
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "I cannot reconstruct April fieldwork from these notes: there are no April entries, and the available notes begin on 4 May [fl-001]. That does not show that you did no fieldwork in April.",
+      "minimal_answer": "There are no April entries to answer that.",
+      "context": [
+        "fl-001.1"
+      ]
+    }
+  ]
+}

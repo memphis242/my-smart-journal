@@ -1,0 +1,77 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_notes",
+      "description": "Semantic search over the user's notes. Describe what you are looking for in a few words or a sentence; notes are ranked by closeness of meaning, not by the exact words. Returns notes, closest first, each with the id of its best-matching passage, its title, date, kind and a short machine-written summary (for a long note also the gist of that passage). There are always closest notes, even when none is about the query: judge from the row, not from its being returned. Summaries and gists are not the note text: use read_note for that. A search reaches the 20 closest notes among those the filters allow; `total` is how many it ranked, and `offset` gives the next page.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {"type": "string", "description": "What to look for."},
+          "date_from": {"type": "string", "description": "Only notes dated on or after this day, YYYY-MM-DD."},
+          "date_to": {"type": "string", "description": "Only notes dated on or before this day, YYYY-MM-DD."},
+          "kind": {"type": "string", "enum": ["voice-note", "memo", "typed-note", "meeting", "call", "lecture"], "description": "Only notes of this kind."},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Most notes to return (default 8)."},
+          "offset": {"type": "integer", "minimum": 0, "description": "Matches to skip (default 0)."}
+        },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "find_text",
+      "description": "Exact search: finds the passages that contain the given word or phrase verbatim, ignoring case. Use it for names, identifiers, numbers and exact wording. Returns passages, newest first, each with a snippet of the text around the first match and the number of matches in the passage. A snippet is a fragment cut out of its passage. `total` is the number of matching passages; `offset` gives the next page.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string", "description": "The exact word or phrase."},
+          "date_from": {"type": "string", "description": "Only notes dated on or after this day, YYYY-MM-DD."},
+          "date_to": {"type": "string", "description": "Only notes dated on or before this day, YYYY-MM-DD."},
+          "kind": {"type": "string", "enum": ["voice-note", "memo", "typed-note", "meeting", "call", "lecture"], "description": "Only notes of this kind."},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Most passages to return (default 8)."},
+          "offset": {"type": "integer", "minimum": 0, "description": "Matches to skip (default 0)."}
+        },
+        "required": ["text"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_notes",
+      "description": "List notes by date with their title, kind, number of passages and summary. Use it to browse a period, or to see what came before or after a note. `total` is the number of notes in the range; `offset` gives the next page.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date_from": {"type": "string", "description": "Only notes dated on or after this day, YYYY-MM-DD."},
+          "date_to": {"type": "string", "description": "Only notes dated on or before this day, YYYY-MM-DD."},
+          "kind": {"type": "string", "enum": ["voice-note", "memo", "typed-note", "meeting", "call", "lecture"], "description": "Only notes of this kind."},
+          "order": {"type": "string", "enum": ["newest", "oldest"], "description": "Which end of the range comes first (default newest)."},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Most notes to return (default 8)."},
+          "offset": {"type": "integer", "minimum": 0, "description": "Notes to skip (default 0)."}
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_note",
+      "description": "Read the full text of one passage of a note. A short note is one passage. A long note (a meeting, call or lecture transcript) is split into several passages; the result names the previous and the next one. `id` is a passage id such as ab-012.3, or a note id such as ab-012 for its first passage.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "description": "A passage id (ab-012.3) or a note id (ab-012)."}
+        },
+        "required": ["id"]
+      }
+    }
+  }
+]

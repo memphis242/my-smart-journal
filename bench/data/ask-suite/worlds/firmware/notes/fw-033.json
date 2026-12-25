@@ -1,0 +1,19 @@
+{
+  "id": "fw-033",
+  "fictional": true,
+  "date": "2026-08-28",
+  "time": "18:20",
+  "kind": "voice-note",
+  "title": "Dovetail access changed",
+  "summary": "The commissioning visit moved because the access window changed.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-dovetail",
+  "role": "Moves the Dovetail access booking from the 4th to the 11th.",
+  "parts": [
+    {
+      "text": "Joao Esteves moved the Dovetail Parcel commissioning visit to Friday 11 September. That replaces the 4th, so remove the old booking rather than leaving both dates with question marks. Sam Qureshi can still come. Weekly sync should say access changed, not that our firmware slipped a week. Iona Petrescu is sorting the travel changes. The technical preparation is the same: panel sheet, rig cards and the encoder photographs. Need to tell Leena Okafor the new date before she asks whether the old one is still provisional.\n\nThe travel changes are annoying but at least they happened before I had packed. Sam and I compared our lists and both had written charger without specifying which charger. Very good documentation for people who complain about documentation all day. Put a photograph of the whole packed bag in my own reminder, then I can stop unpacking it to check. In the afternoon I walked to the postbox with Iona and we talked about absolutely nothing technical. I am trying to do that more. Home tonight: use the aubergine before it becomes compost, check the washing has dried, put a clean shirt aside for next week. Nothing that justifies another hour of staring at the work calendar."
+    }
+  ]
+}

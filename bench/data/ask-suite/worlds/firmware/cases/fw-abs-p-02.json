@@ -1,0 +1,71 @@
+{
+  "id": "fw-abs-p-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "absence",
+  "archetype": "abs-false-premise",
+  "difficulty": "plain",
+  "challenges": [
+    "false-premise",
+    "absent"
+  ],
+  "setting": "The cancellation premise is contradicted by a directly retrieved renewal note; there is no misleading near miss.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "when did i cancel the rowing membership?",
+      "search": "required",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Says the membership was not cancelled, or that no cancellation is recorded."
+        ],
+        "must_not": [],
+        "nice": [
+          "Dates the membership renewal to 2 October.",
+          "Says the renewed membership runs through the following September."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "rowing membership cancel"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-044.1"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "membership"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "cancel"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "I found a renewal, rather than a cancellation: on 2 October you renewed through next September and said you had considered cancelling during the move but had not done it [fw-044].",
+      "minimal_answer": "I found no recorded cancellation.",
+      "context": [
+        "fw-044.1"
+      ]
+    }
+  ]
+}

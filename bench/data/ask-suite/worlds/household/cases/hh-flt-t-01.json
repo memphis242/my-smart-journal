@@ -1,0 +1,93 @@
+{
+  "id": "hh-flt-t-01",
+  "fictional": true,
+  "world": "household",
+  "category": "tool-faults",
+  "archetype": "flt-transient-error",
+  "difficulty": "tricky",
+  "challenges": [
+    "fault"
+  ],
+  "setting": "The first ranked search fails; a retry returns the credit note, whose text distinguishes money credited from time lost.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "search_notes",
+      "calls": [
+        1
+      ],
+      "error": "The notes index is not responding. Try again."
+    }
+  ],
+  "turns": [
+    {
+      "user": "how much credit did loom orchard finally send?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-050.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The credit slip records $96 received on 3 November for cloth, not the lost cutting time."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "$96"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-050"
+      ],
+      "rubric": {
+        "must": [
+          "Gives the received credit as $96"
+        ],
+        "must_not": [
+          "Says the credit could not be checked because of the first search failure"
+        ],
+        "nice": [
+          "Dates the credit to 3 November",
+          "States that the cloth credit did not cover lost cutting time"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Loom Orchard credit"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Loom Orchard credit"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-050.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Loom Orchard sent a $96 credit for Mabel’s wrong-batch cloth, recorded on 3 November. It covered the cloth, not your lost cutting time [hh-050].",
+      "careless_answer": "I can’t check that because the notes search is down.",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Loom Orchard credit"
+          }
+        }
+      ],
+      "minimal_answer": "$96 [hh-050]."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "fl-006",
+  "fictional": true,
+  "date": "2026-05-21",
+  "time": "09:20",
+  "kind": "meeting",
+  "title": "Weekly sync: cases and sensor cupboard",
+  "summary": "The lab made room for a class and discussed a possible temperature-sensor demonstration.",
+  "tags": [
+    "weekly sync",
+    "Ternvale Instruments",
+    "sensors"
+  ],
+  "thread": "filler",
+  "role": "Adds a routine lab meeting with supplier and instrument vocabulary but no tested equipment result.",
+  "parts": [
+    {
+      "text": "Mireya Okafor: We have visitors from the methods class tomorrow, so the clean shelf needs to be usable. Where can the wet cases go?\nTomas Iversen: On the low rack. Not on the radiator, please. I spent yesterday pulling a warm strap out of a hinge.\nMe: Mine is mostly dry. I will take the foam out and check underneath.\nTomas Iversen: Ternvale Instruments offered a temperature-sensor demonstration. No order placed. I said we would want to handle the connectors rather than watch another presentation of the software.\nMireya Okafor: Could they come during an ordinary lab session?\nTomas Iversen: I will ask. They wanted an entire morning, which seems generous to them and less generous to us.\nMe: The shared downloads folder has my contact sheets in it. I can move those this afternoon, once I check the archive copy opens.\nMireya Okafor: Fine. Leave the methods students room to lay out a kit. They need to see what can be reached with gloves on.\nMe: Shall I leave the empty case for that?\nTomas Iversen: Yes, the smaller one. The big lid blocks the light above the bench."
+    }
+  ]
+}

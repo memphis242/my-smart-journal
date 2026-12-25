@@ -1,0 +1,132 @@
+{
+  "id": "fl-syn-h-08",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "synthesis",
+  "archetype": "syn-catch-up",
+  "difficulty": "hard",
+  "challenges": [
+    "multi-note",
+    "superseded",
+    "misleading-summary"
+  ],
+  "setting": "The raw count, exclusions and current open handover item are in separate notes; a finished figure does not mean handover is complete.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "catch me up on the alderfen data handover",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-039.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Recovery produced 12 paired traces including 2 wind flags."
+        },
+        {
+          "ids": [
+            "fl-060.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "The clean set has 10 usable pairs, a finished draft figure and reconciled filenames, but the metadata needs signature before committee sharing."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-039.1"
+          ],
+          "why": "Recovery is not the later clean-data status."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 10,
+      "length": "normal",
+      "key_facts": [
+        "12",
+        "10",
+        "signature"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-039",
+        "fl-060"
+      ],
+      "rubric": {
+        "must": [
+          "States that 12 paired traces were recovered.",
+          "States that 10 pairs are usable.",
+          "Says the draft response figure is finished.",
+          "Says the filenames have been reconciled with the field sheet.",
+          "Says Mireya’s signature on the metadata sheet is required before committee sharing."
+        ],
+        "must_not": [
+          "Calls all 12 pairs usable.",
+          "Calls dataset handover complete."
+        ],
+        "nice": [
+          "Mentions flagged pairs remain preserved in raw storage.",
+          "Mentions no later note confirms the metadata sheet was sent for signature.",
+          "Mentions the later request for an uncertainty inset."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen data handover"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-039.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-060.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mireya meeting pilot figure"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-063.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "12 pairs were recovered [fl-039], but the clean set has 10 usable pairs; the wind-flagged pairs stay excluded in raw storage. The draft figure and filename reconciliation are done. Committee sharing still needs Mireya’s signature on the metadata sheet [fl-060], and a later request adds an uncertainty inset [fl-063]. No later note confirms the sheet was sent.",
+      "careless_answer": "You have 12 paired traces back in the lab, with 2 wind flags to review. The recovery is complete and the remaining handover job is to reconcile field-sheet and file names [fl-039].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen data handover"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-039.1"
+          }
+        }
+      ],
+      "minimal_answer": "12 pairs recovered [fl-039], 10 usable; the figure is finished and filenames match the field sheet, but committee sharing awaits Mireya’s signature on the metadata sheet [fl-060].",
+      "context": [
+        "fl-063.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fw-027",
+  "fictional": true,
+  "date": "2026-08-14",
+  "time": "14:50",
+  "kind": "typed-note",
+  "title": "Weekly sync: supplier questions",
+  "summary": "The sync sorted supplier questions by technical owner.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "filler",
+  "role": "Filler: the sync sorted supplier questions by technical owner.",
+  "parts": [
+    {
+      "text": "Weekly sync routing: Marta Kovac owns the board connector questions, Iona Petrescu owns order references, and I should not answer either just because the email arrived first in my inbox. The sync with Orven is separate from the Tamarack Magnetics drawing questions. Different suppliers, different evidence, similar subject lines. Need to put the supplier name in the index rather than only the component description. Arun Das wants a single short routing table. That seems useful provided it links to the actual question and does not become another stale list nobody checks.\n\nOther jobs from the morning: the spare monitor stand is missing its plate. It is probably in the box marked monitor, which is currently holding ethernet cables. Leave the stand on the floor until it is complete. There was a useful conversation about whether our meeting notes should have an owner field or an action field. I think they need both, but I was mostly trying to finish my sandwich. Need to read the proposed form before having an opinion. Home jobs are mercifully ordinary. Buy washing liquid, dry the bike shoes properly, ask Maya whether she wants the spare shelf brackets. She keeps saying maybe and I keep putting them back in a drawer that will not close."
+    }
+  ]
+}

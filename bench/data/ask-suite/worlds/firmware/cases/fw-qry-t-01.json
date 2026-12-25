@@ -1,0 +1,92 @@
+{
+  "id": "fw-qry-t-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "query-craft",
+  "archetype": "qry-vocabulary-gap",
+  "difficulty": "tricky",
+  "challenges": [
+    "vocabulary-gap"
+  ],
+  "setting": "The user describes a fan that short-cycles; the workshop transcript names the cure in terms of thresholds and output states. The message as typed surfaces the cooling review and errands, not the workshop.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "the fan keeps cutting in and out. i learned a name for the cure once, what was it?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-041.2"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Sora calls the mechanism hysteresis: different rising and falling thresholds, retaining prior state inside the band, distinct from a timer."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "hysteresis"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-041"
+      ],
+      "rubric": {
+        "must": [
+          "Names hysteresis."
+        ],
+        "must_not": [
+          "Identifies the mechanism as a timer delay."
+        ],
+        "nice": [
+          "Explains the separate rising and falling thresholds.",
+          "States prior state is retained within the band."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "the fan keeps cutting in and out. i learned a name for the cure once, what was it?"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "output oscillating around a set point"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-041.2"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "the fan keeps cutting in and out. i learned a name for the cure once, what was it?"
+          }
+        }
+      ],
+      "reference_answer": "Hysteresis: separate rising and falling thresholds, with the previous state kept inside the band. In the 22 September measurement workshop Sora stressed that it is not the same as adding a timer [fw-041].",
+      "careless_answer": "I can't find a name for that in your notes. The closest is the Skein cooling review [fw-028].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "the fan keeps cutting in and out. i learned a name for the cure once, what was it?"
+          }
+        }
+      ],
+      "minimal_answer": "It was hysteresis [fw-041]."
+    }
+  ]
+}

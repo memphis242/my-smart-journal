@@ -1,0 +1,21 @@
+{
+  "id": "hh-032",
+  "fictional": true,
+  "date": "2026-09-01",
+  "time": "18:20",
+  "kind": "voice-note",
+  "title": "Car wash and school bags",
+  "summary": "Leena cleans the car and sorts school belongings after the holidays.",
+  "tags": [
+    "car",
+    "school",
+    "household"
+  ],
+  "thread": "filler",
+  "role": "A car-cleaning and school-bag recap provides overlap with both garage and school notes.",
+  "parts": [
+    {
+      "text": "I've washed the car. Arun had an extraordinary number of stones under his seat. He says they are all different sorts. I've put them in the tray by the back door until he chooses which to keep. There is now a clean rectangle in the carpet where the stones were, so perhaps I should wash the mats as well.\n\nTomas cleaned the inside of the windscreen. Nia has packed her school bag and left the lunch bottle beside it. We need to check the sports shirts tonight. The holiday bag has not been emptied properly and anything at the bottom will need washing. I think I'll open it outside.\n\nAt the workshop I need to sweep the dead leaves from the entrance. They seem to arrive before there are leaves on any tree I can see. Celia Mensah has brought in a new mug and I need to stop assuming it is mine because it has blue flowers on it. There are enough mugs for both of us if I wash them."
+    }
+  ]
+}

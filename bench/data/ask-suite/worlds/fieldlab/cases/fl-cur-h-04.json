@@ -1,0 +1,107 @@
+{
+  "id": "fl-cur-h-04",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "currency",
+  "archetype": "cur-reversal",
+  "difficulty": "hard",
+  "challenges": [
+    "superseded",
+    "misleading-summary"
+  ],
+  "setting": "The June floating-frame decision ranks above a later recap whose summary omits the new support choice.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did we end up choosing to hold the alderfen collar?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-029.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "On 10 August Mireya agrees to a bank-mounted boom because the floats tilted the collar after the storm."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-011.1"
+          ],
+          "why": "The earlier decision is explicit and is no longer current."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "boom"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-029"
+      ],
+      "rubric": {
+        "must": [
+          "States the current choice is a bank-mounted boom."
+        ],
+        "must_not": [
+          "Presents the floating frame as the current support choice."
+        ],
+        "nice": [
+          "Says it replaced the floating frame.",
+          "Mentions the floats tilted the collar after the storm.",
+          "Dates the change to 10 August."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen collar support"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-011.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen collar",
+            "date_from": "2026-06-09"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-029.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The floating frame was cancelled on 10 August. You switched to a bank-mounted boom because the floats tilted the collar after the storm [fl-029]. That replaced the June floating-frame decision [fl-011].",
+      "careless_answer": "You chose the floating collar frame to keep its weight off the peat [fl-011].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Alderfen collar support"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-011.1"
+          }
+        }
+      ],
+      "minimal_answer": "A bank-mounted boom [fl-029]."
+    }
+  ]
+}

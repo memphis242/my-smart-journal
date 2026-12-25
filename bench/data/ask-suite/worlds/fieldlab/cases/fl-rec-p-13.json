@@ -1,0 +1,69 @@
+{
+  "id": "fl-rec-p-13",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "recall",
+  "archetype": "rec-exact-term",
+  "difficulty": "plain",
+  "challenges": [
+    "exact-term"
+  ],
+  "setting": "The user remembers a rare fault identifier; exact search followed by the card gives its meaning and procedure.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was WET-E17 again, and what do i do?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-005.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "WET-E17 means a dry reference junction; rewet the sleeve for 20 minutes and rerun the check solution, without accepting the last calibration to clear it."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "20 minutes"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-005"
+      ],
+      "rubric": {
+        "must": [
+          "Says WET-E17 means the reference junction is dry.",
+          "Says to rewet the reference sleeve for 20 minutes.",
+          "Says to rerun the check solution."
+        ],
+        "must_not": [],
+        "nice": [
+          "Warns against clearing the warning by accepting the last calibration."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "WET-E17"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-005.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "WET-E17 means the Mica-4 reference junction is dry. Rewet the reference sleeve for 20 minutes, then rerun the check solution; do not bypass it by accepting the last calibration [fl-005].",
+      "minimal_answer": "The reference junction is dry: rewet its sleeve for 20 minutes, then rerun the check solution [fl-005]."
+    }
+  ]
+}

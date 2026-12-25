@@ -1,0 +1,19 @@
+{
+  "id": "fw-026",
+  "fictional": true,
+  "date": "2026-08-13",
+  "time": "09:45",
+  "kind": "typed-note",
+  "title": "Dovetail commissioning visit booked",
+  "summary": "The Dovetail visit is provisionally booked for early September.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-dovetail",
+  "role": "Introduces the provisional Dovetail access booking.",
+  "parts": [
+    {
+      "text": "Dovetail Parcel commissioning visit: Friday 4 September, provisional booking with Joao Esteves. Sam Qureshi takes the panel sheet and I bring the rig cards. This is the customer visit, not a shipment commitment. Iona Petrescu is checking travel paperwork separately. Weekly sync action: confirm the access window before buying tickets. Need the customer to identify a quiet space for the laptop so we are not balancing it on a moving tote. The encoder photographs can go ahead here while access is being settled.\n\nTravel jobs: check laptop charger has the right plug, print the ordinary contact sheet, take a pen that works on the rig cards. Need a dry run of packing the bag; last visit I put the useful cable beneath the food. Work beside this: Arun Das wants a second reader on the new log formatter, mostly to check it is still readable on a narrow screen. Do after lunch. The office front door is sticking in damp weather again. Building team asked us not to force the handle; use the other door and report when it happens. Iona has already sent them a photograph of the frame. Home: freezer full of soup, stop buying more containers until I have eaten some."
+    }
+  ]
+}

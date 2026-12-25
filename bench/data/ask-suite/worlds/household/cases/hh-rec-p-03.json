@@ -1,0 +1,91 @@
+{
+  "id": "hh-rec-p-03",
+  "fictional": true,
+  "world": "household",
+  "category": "recall",
+  "archetype": "rec-commitment",
+  "difficulty": "plain",
+  "challenges": [
+    "buried"
+  ],
+  "setting": "A practical commitment in the first survey passage is separate from the curtain attribution later in the call.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did i say i’d do about the landing cupboard for priya?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-002.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Leena says she can clear the landing cupboard on Sunday and will box the spare light bulbs before delivery."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 10,
+      "length": "brief",
+      "key_facts": [
+        "Sunday"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-002"
+      ],
+      "rubric": {
+        "must": [
+          "States the promise to clear the landing cupboard on Sunday"
+        ],
+        "must_not": [],
+        "nice": [
+          "States that the spare bulbs would go in a box rather than a loose bag",
+          "Says this was to be done before the first delivery",
+          "Mentions that Tomas was later to clear the cupboard"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Priya landing cupboard"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-002.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "landing cupboard"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-006.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-015.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You said you would clear the landing cupboard on Sunday, moving the school shoes, picnic rug and spare light bulbs before deliveries. You would keep the bulbs in a box, rather than loose in a bag. That was in the 20 May survey call [hh-002]. It still needed attention on 2 June; Tomas was later to clear it [hh-006] [hh-015].",
+      "minimal_answer": "Clear it on Sunday [hh-002].",
+      "context": [
+        "hh-006.1",
+        "hh-015.1"
+      ]
+    }
+  ]
+}

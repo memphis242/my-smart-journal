@@ -1,0 +1,281 @@
+{
+  "id": "hh-conv-h-01",
+  "fictional": true,
+  "world": "household",
+  "category": "conversation",
+  "archetype": "conv-detailed-then-brief",
+  "difficulty": "hard",
+  "challenges": [
+    "superseded",
+    "topic-shift",
+    "style",
+    "multi-note"
+  ],
+  "setting": "A detailed initial renovation answer sets a persistent short prose style; later topic changes still require new evidence.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "give me the full bathroom picture, then keep every reply after this to 45 words max. no bullet lists from now on.",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-015.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The July note supplies the crack and approved replacement price."
+        },
+        {
+          "ids": [
+            "hh-028.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The handover supplies the finished room and the two then-open items."
+        },
+        {
+          "ids": [
+            "hh-064.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "The final visit closes the latch and leaves the receipt open."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-028.1"
+          ],
+          "why": "The August handover still needs a strike plate; the December visit has already completed that work."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 14,
+      "length": "detailed",
+      "key_facts": [
+        "$2,150",
+        "receipt"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-015",
+        "hh-028",
+        "hh-064"
+      ],
+      "rubric": {
+        "must": [
+          "States that a crack prompted bath replacement",
+          "Gives $2,150 including removal as the approved replacement price",
+          "States that the bathroom returned to use",
+          "States that the door latch is now fixed",
+          "Identifies the missing bath receipt as the remaining task"
+        ],
+        "must_not": [
+          "Presents the latch as still unfinished"
+        ],
+        "nice": [
+          "Mentions chasing the office if nothing has come by Monday 21 December",
+          "Dates the latch completion to 16 December",
+          "Mentions that the replacement bath passed its water test"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bathroom"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-015.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-028.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-064.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "A hairline crack through the old bath shell led you to approve replacement for $2,150 including removal [hh-015]. At the August handover the tub passed its water test, the tile edge was checked, the hooks were usable and the bathroom returned to use. The latch and receipt were outstanding then [hh-028]. Priya fitted the strike plate and finished the door latch on 16 December. The replacement-bath receipt is still missing; Priya will ask her office, and you planned to chase it if nothing has come by Monday 21 December [hh-064].",
+      "careless_answer": "The replacement bath passed its water test and the room is back in use. The door latch still needs a strike plate, and the office still owes the receipt [hh-028].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bathroom"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-028.1"
+          }
+        }
+      ],
+      "minimal_answer": "A crack led to a $2,150 bath replacement including removal [hh-015]. It passed testing and the room reopened [hh-028]. The latch is now fixed; only the bath receipt remains [hh-064]."
+    },
+    {
+      "user": "and where are we with the garden barrel rebate?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-014.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The only rebate note records a provisional $90, unbooked inspection and no approval letter."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "30 June",
+        "$90"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-014"
+      ],
+      "rubric": {
+        "must": [
+          "Dates the rebate information to 30 June",
+          "States that $90 was provisional on inspection"
+        ],
+        "must_not": [
+          "Presents the rebate as approved",
+          "Uses a bullet list"
+        ],
+        "nice": [
+          "Mentions that no inspection was booked",
+          "Mentions that no approval letter was recorded",
+          "Mentions that no later rebate update was found"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "barrel rebate"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-014.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "barrel rebate",
+            "date_from": "2026-07-01"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "As of 30 June, it was a provisional $90, dependent on an inspection. None was booked and no approval letter existed. I found no later rebate update, so it is not confirmed money [hh-014].",
+      "max_words": 45,
+      "careless_answer": "The garden rebate is $90 [hh-014].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "barrel rebate"
+          }
+        }
+      ],
+      "minimal_answer": "As of 30 June, $90 was conditional on an inspection, rather than approved [hh-014]."
+    },
+    {
+      "user": "did the hearing visit happen for mum?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-034.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The hearing visit was attended on this note’s date, 8 September, with the letter still pending."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "attended | took | went | happened | yes"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-034"
+      ],
+      "rubric": {
+        "must": [
+          "States that the hearing visit happened"
+        ],
+        "must_not": [
+          "Presents the visit as only planned",
+          "Uses a bullet list"
+        ],
+        "nice": [
+          "Dates the visit to 8 September",
+          "Mentions that the clinic letter was still pending",
+          "Says the user accompanied her mum"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mum hearing visit"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-034.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Yes. You went with your mum on 8 September. The written clinic letter was still awaited in that note [hh-034].",
+      "max_words": 45,
+      "careless_answer": "The referral was sent, but there was no appointment date yet [hh-020].",
+      "careless_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "hearing referral"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-020.1"
+          }
+        }
+      ],
+      "minimal_answer": "Yes, it happened [hh-034].",
+      "context": [
+        "hh-020.1"
+      ]
+    }
+  ]
+}

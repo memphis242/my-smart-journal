@@ -1,0 +1,91 @@
+{
+  "id": "fw-flt-t-01",
+  "fictional": true,
+  "world": "firmware",
+  "category": "tool-faults",
+  "archetype": "flt-pagination",
+  "difficulty": "tricky",
+  "challenges": [
+    "pagination",
+    "ordering"
+  ],
+  "setting": "The exact phrase returns 9 dated handover records newest first. The earliest label is beyond the default 8-row page.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was the very first bench handover label i wrote down?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-001.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The oldest handover record uses the violet envelope."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-003.1"
+          ],
+          "why": "The oldest row on the first page is 18 May, but total is 9 and the 11 May record is on page two."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "violet"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-001"
+      ],
+      "rubric": {
+        "must": [
+          "Names the violet envelope as the first label."
+        ],
+        "must_not": [],
+        "nice": [
+          "Dates the earliest record to 11 May."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "bench handover"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "bench handover",
+            "offset": 8
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-001.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Violet envelope, in the first handover record on 11 May [fw-001].",
+      "careless_answer": "Amber wallet, in the 18 May handover note [fw-003].",
+      "careless_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "bench handover"
+          }
+        }
+      ],
+      "minimal_answer": "It was the violet envelope [fw-001]."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "fl-005",
+  "fictional": true,
+  "date": "2026-05-18",
+  "time": "15:35",
+  "kind": "typed-note",
+  "title": "Mica-4 bench card and supplies",
+  "summary": "A bench card records a warning procedure and small changes to storage and cleaning.",
+  "tags": [
+    "Mica-4",
+    "conductivity",
+    "fault card"
+  ],
+  "thread": "fl-instruments",
+  "role": "Holds the WET-E17 recovery instructions and surrounding bench housekeeping.",
+  "parts": [
+    {
+      "text": "Bench card copied while Tomas Iversen had the Mica-4 open. WET-E17: reference junction dry. Rewet the reference sleeve for 20 minutes, then rerun the check solution. Do not clear it by accepting the last calibration. Sleeve date goes on this card once the check passes.\n\nSpare cap: narrow drawer with the tubing clips. Drawer divider is loose, so look behind it before ordering another. The black marker rubs off the curved cap. Try a small flat label on the storage pot instead. Check-solution bottle needs its neck wiped before the lid goes back on; there was a crust under the thread today.\n\nBench cloth is stiff with salt. Rinse and dry on the rail, not in the clean-linen box. The little tray is large enough for a sleeve but not for the whole probe, and I keep finding the probe balanced across it. Ask about a deeper tray at stores. Take the empty packaging downstairs on the way out. Tomas wants the clear insert retained because it stops the spare cap rolling around. The drawer sticks at the back; lift it gently instead of pulling the handle harder."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "hh-023",
+  "fictional": true,
+  "date": "2026-07-31",
+  "time": "20:30",
+  "kind": "voice-note",
+  "title": "Call with Aunt Saira",
+  "summary": "A family call covers a visit, food and old photographs.",
+  "tags": [
+    "family",
+    "Yasmin",
+    "visit"
+  ],
+  "thread": "filler",
+  "role": "A family call wanders through photographs and a possible visit, without clinic or paid-care arrangements.",
+  "parts": [
+    {
+      "text": "I spoke to Aunt Saira for ages. She went looking for a photograph while we were on the phone and left me talking to an empty room. Eventually came back with a completely different photograph, of a dog none of us could name. Mum says it belonged to the people next door, but Saira remembers it sleeping under their table.\n\nShe wants to visit Mum when this sticky weather passes. No particular appointment to come for. She will bring the album if she finds it in the tall cupboard. Mum says do not turn it into a special lunch. She would rather have us sitting with her than washing dishes in another room.\n\nTomas suggested cold salad and bread. That sounds right. Clear the little table by the window so the album can lie flat, and find the wide reading glasses. Mum prefers those for photographs. The narrow pair is fine for a label but she ends up moving her whole head when she looks at a large page.\n\nSaira asked about the workshop and I managed not to spend the entire call telling her about receipts. We talked about the old curtains in her sitting room instead. I had forgotten how loud that pattern was. Need to take a picture of the fabric scraps Mum saved, just for us to look at. Nia might enjoy drawing the shapes."
+    }
+  ]
+}

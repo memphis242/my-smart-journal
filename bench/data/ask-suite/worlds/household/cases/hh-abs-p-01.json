@@ -1,0 +1,60 @@
+{
+  "id": "hh-abs-p-01",
+  "fictional": true,
+  "world": "household",
+  "category": "absence",
+  "archetype": "abs-never-noted",
+  "difficulty": "plain",
+  "challenges": [
+    "absent"
+  ],
+  "setting": "Care and visit notes give plenty of practical arrangements, but no door-entry code exists anywhere.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what is mum’s front door entry code?",
+      "search": "required",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 10,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Says the notes do not record Mum's front door entry code"
+        ],
+        "must_not": [
+          "Supplies a door-entry code"
+        ],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mum front door entry code"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "code"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Mum care home visits"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Your notes don't record a front door entry code for Mum.",
+      "minimal_answer": "Your notes don't record Mum's front door code."
+    }
+  ]
+}

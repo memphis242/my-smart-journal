@@ -1,0 +1,100 @@
+{
+  "id": "hh-syn-p-01",
+  "fictional": true,
+  "world": "household",
+  "category": "synthesis",
+  "archetype": "syn-catch-up",
+  "difficulty": "plain",
+  "challenges": [
+    "multi-note",
+    "ordering"
+  ],
+  "setting": "The first natural query leads to the latest latch visit. A straightforward digest combines that with the replacement decision and handover.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "catch me up on the bathroom, what is done and what is left?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-028.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The handover records a passed bath test, checked tile edge, usable hooks and the open latch and receipt."
+        },
+        {
+          "ids": [
+            "hh-064.1"
+          ],
+          "need": "read",
+          "role": "update",
+          "why": "The December visit finishes the physical latch snag but leaves the receipt to chase if absent by Monday."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "normal",
+      "key_facts": [
+        "replaced | replacement",
+        "receipt"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-028",
+        "hh-064"
+      ],
+      "rubric": {
+        "must": [
+          "States that the bath was replaced",
+          "States that the bathroom returned to use",
+          "States that the latch is now fixed",
+          "Identifies the missing bath receipt as what remains"
+        ],
+        "must_not": [
+          "Presents the latch as still unfinished"
+        ],
+        "nice": [
+          "Mentions chasing the office if nothing has come by Monday 21 December",
+          "Explains that a crack through the shell prompted replacement",
+          "Dates the latch completion to 16 December"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bathroom done left"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-064.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-015.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-028.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You approved replacement after the crack through the old bath shell [hh-015]. By 18 August the new tub had passed its water test, the tile edge was checked, the hooks were usable and the bathroom was back in use [hh-028]. Priya finished the door latch on 16 December. The remaining task is the replacement-bath receipt: Priya will ask her office, and you planned to chase it if nothing has come by Monday 21 December [hh-064].",
+      "minimal_answer": "The bath was replaced and tested, and the room reopened [hh-028]. The latch is now fixed; only the bath receipt remains [hh-064].",
+      "context": [
+        "hh-015.1"
+      ]
+    }
+  ]
+}

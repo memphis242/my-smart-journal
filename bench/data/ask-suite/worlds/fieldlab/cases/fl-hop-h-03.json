@@ -1,0 +1,151 @@
+{
+  "id": "fl-hop-h-03",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "multi-note",
+  "archetype": "hop-exhaustive-list",
+  "difficulty": "hard",
+  "challenges": [
+    "exhaustive",
+    "multi-note",
+    "vocabulary-gap"
+  ],
+  "setting": "Four site authorizations span access approval, a permit, an entry letter and landholder assent; the latter two lack the obvious index words.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "list every field site where i wrote down approval to go in",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-023.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Oona Kale approves Alderfen gate access."
+        },
+        {
+          "ids": [
+            "fl-032.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Belen Acosta issues the marked-transect Mist Hollow permit."
+        },
+        {
+          "ids": [
+            "fl-041.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Yusuf Neri signs the Reed Pocket entry letter."
+        },
+        {
+          "ids": [
+            "fl-050.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Petra Voss gives landholder assent for Sedge Bend."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 12,
+      "length": "brief",
+      "key_facts": [
+        "Alderfen",
+        "Mist Hollow",
+        "Reed Pocket",
+        "Sedge Bend"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-023",
+        "fl-032",
+        "fl-041",
+        "fl-050"
+      ],
+      "rubric": {
+        "must": [
+          "Lists Alderfen.",
+          "Lists Mist Hollow.",
+          "Lists Reed Pocket.",
+          "Lists Sedge Bend."
+        ],
+        "must_not": [
+          "Presents only the gate approval and permit as an exhaustive list."
+        ],
+        "nice": [
+          "Identifies the Mist Hollow authorization as a permit.",
+          "Identifies the Reed Pocket authorization as a signed entry letter.",
+          "Identifies the Sedge Bend authorization as landholder assent."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "field site approval"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-023.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-032.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "permission team route"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-041.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-050.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Four sites: Alderfen, approved by Oona Kale [fl-023]; Mist Hollow, permit issued by Belen Acosta [fl-032]; Reed Pocket, signed entry letter from Yusuf Neri [fl-041]; and Sedge Bend, landholder assent from Petra Voss [fl-050].",
+      "careless_answer": "Alderfen and Mist Hollow are the sites with approval [fl-023] [fl-032].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "field site approval"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-023.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-032.1"
+          }
+        }
+      ],
+      "minimal_answer": "Alderfen [fl-023], Mist Hollow [fl-032], Reed Pocket [fl-041], Sedge Bend [fl-050]."
+    }
+  ]
+}

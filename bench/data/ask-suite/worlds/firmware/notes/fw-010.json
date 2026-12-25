@@ -1,0 +1,17 @@
+{
+  "id": "fw-010",
+  "fictional": true,
+  "date": "2026-06-09",
+  "time": "18:55",
+  "kind": "voice-note",
+  "title": "Alder arrangements",
+  "summary": "Nadia recorded arrangements for moving into Alder and jobs for arrival.",
+  "tags": [],
+  "thread": "fw-move",
+  "role": "Sets the Alder key appointment after the viewing note left it pending.",
+  "parts": [
+    {
+      "text": "Agent finally replied about Alder. Key collection is Friday the 26th at 16:00, at the Alder letting desk, not at the flat door. Maya can meet me there if her train behaves. First job after entering is a meter photo before unloading anything. Then check the window catches. Parcel locker activation is still pending; I have no access details from the agent. I keep picturing a very efficient move and then remembering how many mugs I own. Put the screwdriver in my backpack rather than the van.\n\nAlso need to ask about the old appliance manuals. There is a drawer in the viewing photographs that looked full of paper, but perhaps that belongs to the current tenant. I do not need somebody else's shopping receipts. Maya has suggested making dinner before we start carrying furniture, which sounds sensible until I remember the pans will be in a box. Sandwiches are probably the answer. The desk can go in whole if the legs clear the doorway. Measure properly rather than trying to remember the angle from the viewing. At work the release script ran cleanly after I fixed a space in a directory name. Very satisfying to find something boring wrong instead of an exciting new compiler problem."
+    }
+  ]
+}

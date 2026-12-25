@@ -1,0 +1,110 @@
+{
+  "id": "fl-qry-t-14",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "query-craft",
+  "archetype": "qry-misremembered-name",
+  "difficulty": "tricky",
+  "challenges": [
+    "vocabulary-gap"
+  ],
+  "setting": "The user has altered the utility's name and gives no other clue. Neither the message as typed nor the wrong name searched verbatim finds the passage; a part of the name does.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "who told me about saltglass?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-008.4"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Daria names Siltglass, which keeps whole visit blocks together and exports the sampled identifiers."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "brief",
+      "key_facts": [
+        "Siltglass",
+        "Daria"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-008"
+      ],
+      "rubric": {
+        "must": [
+          "Names Daria as the person.",
+          "Corrects the name to Siltglass."
+        ],
+        "must_not": [],
+        "nice": [
+          "Says the resampler keeps visit blocks together.",
+          "Says it exports the sampled block identifiers."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "who told me about saltglass?"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "saltglass"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "glass"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-008.4"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "who told me about saltglass?"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "saltglass"
+          }
+        }
+      ],
+      "reference_answer": "Daria did, in the 28 May statistics lecture, though the name is Siltglass. It resamples whole visit blocks and exports the sampled block identifiers for an audit trail [fl-008].",
+      "careless_answer": "I could not find Saltglass in your notes. Are you sure that was the name?",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "who told me about saltglass?"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "saltglass"
+          }
+        }
+      ],
+      "minimal_answer": "Daria did; it is called Siltglass [fl-008]."
+    }
+  ]
+}

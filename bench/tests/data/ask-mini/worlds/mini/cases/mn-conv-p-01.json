@@ -1,0 +1,100 @@
+{
+  "id": "mn-conv-p-01",
+  "fictional": true,
+  "world": "mini",
+  "category": "conversation",
+  "archetype": "conv-drill-down",
+  "difficulty": "plain",
+  "challenges": [
+    "coreference"
+  ],
+  "setting": "A fictional question about the shared workshop notes.",
+  "preferences": "Use at most two sentences per answer.",
+  "faults": [],
+  "turns": [
+    {
+      "user": "how many boards arrived?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "mn-001.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The passage records the requested detail."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "24 boards"
+      ],
+      "forbidden": [],
+      "cite": [
+        "mn-001"
+      ],
+      "rubric": {
+        "must": [
+          "States the requested detail faithfully"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "sensor board delivery"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-001"
+          }
+        }
+      ],
+      "reference_answer": "24 boards arrived for the greenhouse sensor project [mn-001].",
+      "minimal_answer": "24 boards [mn-001]."
+    },
+    {
+      "user": "and where did we put them?",
+      "search": "unneeded",
+      "evidence": [
+        {
+          "ids": [
+            "mn-001"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The passage records the requested detail."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 0,
+      "length": "brief",
+      "key_facts": [
+        "blue cabinet",
+        "lower shelf"
+      ],
+      "forbidden": [],
+      "cite": [
+        "mn-001"
+      ],
+      "rubric": {
+        "must": [
+          "States the requested detail faithfully"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [],
+      "reference_answer": "In the blue cabinet, on the lower shelf [mn-001].",
+      "minimal_answer": "Blue cabinet, lower shelf [mn-001]."
+    }
+  ]
+}

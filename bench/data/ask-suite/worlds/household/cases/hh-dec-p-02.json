@@ -1,0 +1,109 @@
+{
+  "id": "hh-dec-p-02",
+  "fictional": true,
+  "world": "household",
+  "category": "tool-decision",
+  "archetype": "dec-no-search-arithmetic",
+  "difficulty": "plain",
+  "challenges": [
+    "arithmetic",
+    "no-search"
+  ],
+  "setting": "A first turn retrieves two balances; the second only adds the figures already in the chat.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how much was in the tax pot and the house repair pot on that june call?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-012.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The 22 June call records separate balances of $860 and $240."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "$860",
+        "$240"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-012"
+      ],
+      "rubric": {
+        "must": [
+          "Gives $860 for the workshop tax pot",
+          "Gives $240 for the household repair reserve"
+        ],
+        "must_not": [],
+        "nice": [
+          "Clarifies that the balances were separate pots rather than freely interchangeable money"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "tax pot house repair",
+            "date_from": "2026-06-01",
+            "date_to": "2026-06-30"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-012.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "On the 22 June call, the workshop tax pot held $860 and the household repair reserve held $240. They were separate pots [hh-012].",
+      "minimal_answer": "Tax: $860. Repairs: $240 [hh-012]."
+    },
+    {
+      "user": "what do those two add up to?",
+      "search": "unneeded",
+      "evidence": [
+        {
+          "ids": [
+            "hh-012.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The same balances already retrieved add to $1,100; no new fact or tool is needed."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 0,
+      "length": "brief",
+      "key_facts": [
+        "$1,100"
+      ],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Gives the combined total as $1,100"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [],
+      "naive_calls": [],
+      "reference_answer": "$860 + $240 = $1,100 altogether.",
+      "derived_key_facts": [
+        "$1,100"
+      ],
+      "minimal_answer": "$1,100 altogether."
+    }
+  ]
+}

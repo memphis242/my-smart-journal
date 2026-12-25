@@ -1,0 +1,84 @@
+{
+  "id": "fw-ctx-t-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "context",
+  "archetype": "ctx-lossy-summary",
+  "difficulty": "tricky",
+  "challenges": [
+    "misleading-summary"
+  ],
+  "setting": "The summary reports stability but only the passage has the environmental and fan conditions.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "had we actually proved skein cooling would work in warm cabinets?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-028.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The stable run only covers inlet at or below 35 C and full fan output; the warm cabinet remains untested."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-028.3"
+          ],
+          "why": "The search summary says the run was stable; neither summary nor gist supplies the 35 C inlet limit or full-fan condition."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "untested | unproven | no | not | pending | outstanding"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-028"
+      ],
+      "rubric": {
+        "must": [
+          "Says the warm cabinet installation was untested."
+        ],
+        "must_not": [],
+        "nice": [
+          "Limits the stable result to inlet temperature at or below 35 C.",
+          "Says the stable result used the fan at full output."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Skein cooling warm cabinets"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-028.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. The stable result was only at or below 35 C inlet temperature with the fan fixed at full output. The warm cabinet installation was untested, rather than passed or failed [fw-028].",
+      "careless_answer": "Yes, the Skein D2 cooling run was stable [fw-028].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Skein cooling warm cabinets"
+          }
+        }
+      ],
+      "minimal_answer": "No, the warm cabinet hadn't been tested [fw-028]."
+    }
+  ]
+}

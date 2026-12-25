@@ -1,0 +1,112 @@
+{
+  "id": "fl-syn-t-28",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "synthesis",
+  "archetype": "syn-conflicting-sources",
+  "difficulty": "tricky",
+  "challenges": [
+    "conflict",
+    "speaker",
+    "not-fact"
+  ],
+  "setting": "A seminar and paper disagree about the same named bench protocol; collection differences are recorded but do not establish a cause.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what have i got on whether warming the sealed vials changes methane?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-020.4"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Kofi reports a 12 percent relative methane increase for this collection and warns against a field-flux correction."
+        },
+        {
+          "ids": [
+            "fl-043.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Eleni Stavrakis reports no detectable response with the same protocol and another collection; the discrepancy is unexplained and neither source replaces the other."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "normal",
+      "key_facts": [
+        "12 percent",
+        "Kofi | Mensah",
+        "Eleni | Stavrakis"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-020",
+        "fl-043"
+      ],
+      "rubric": {
+        "must": [
+          "Attributes a 12 percent methane increase to Kofi Mensah’s sealed-vial experiment.",
+          "Says Eleni Stavrakis reported no detectable methane response.",
+          "Says the two studies used the same protocol.",
+          "Says the two studies used different peat collections.",
+          "Says the notes do not resolve the disagreement."
+        ],
+        "must_not": [
+          "Presents either result as universal.",
+          "Claims collection differences are the established cause of the disagreement.",
+          "Recommends a 12 percent field-flux correction."
+        ],
+        "nice": [
+          "Says Kofi’s result should not become a field-flux correction.",
+          "Says Stavrakis’s result should not become a field-flux correction.",
+          "Mentions run sheets are needed before the comparison paragraph."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "sealed vial warming methane",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-020.4"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-043.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Kofi Mensah reported a 12 percent methane increase in the paired sealed-vial warming experiment, limited to that collection and protocol; he warned against turning it into a field-flux correction [fl-020]. Eleni Stavrakis reported no detectable response under the same protocol with a different peat collection. Your notes retain the disagreement and do not establish its cause or treat either account as a correction [fl-043]. You still wanted the run sheets before writing the comparison paragraph.",
+      "careless_answer": "The 28 September paper note records no detectable methane response to warming under the paired-vial protocol [fl-043].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "sealed vial warming methane"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-043.1"
+          }
+        }
+      ],
+      "minimal_answer": "Kofi found a 12 percent methane increase for his collection [fl-020]; Stavrakis found none under the same protocol with another collection. The discrepancy is unexplained [fl-043]."
+    }
+  ]
+}

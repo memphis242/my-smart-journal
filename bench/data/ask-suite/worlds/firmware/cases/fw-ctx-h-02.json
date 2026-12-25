@@ -1,0 +1,95 @@
+{
+  "id": "fw-ctx-h-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "context",
+  "archetype": "ctx-venting",
+  "difficulty": "hard",
+  "challenges": [
+    "not-fact",
+    "misleading-summary",
+    "multi-note"
+  ],
+  "setting": "Nadia half remembers withdrawing from Arun's timeout patch review. The angry October recap ranks first and its summary reports the withdrawal remark; the following recap records the completed review and calls the remark venting, but its rowing summary omits both facts.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did i actually pull out of arun's timeout patch review back in october?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-049.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Nadia finished the timeout patch review and says the withdrawal remark was venting that she never communicated to Arun or Leena; a find_text snippet for timeout patch review also carries these facts."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-048.1"
+          ],
+          "why": "The first search row says Nadia was pulling out of Arun's timeout patch review, without showing the emotional context. The later fw-049 row only describes rowing and does not reveal the outcome."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "finished | completed | reviewed",
+        "venting | vent | outburst"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-049"
+      ],
+      "rubric": {
+        "must": [
+          "Says Nadia completed Arun's timeout patch review.",
+          "Identifies the withdrawal remark as venting rather than a decision to withdraw."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions that the problem was in Nadia's explanation rather than Arun's code.",
+          "Mentions Nadia had not told Arun the withdrawal remark.",
+          "Mentions Nadia had not told Leena the withdrawal remark."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Arun timeout patch review pulling out"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-048.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-049.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. You finished Arun's timeout patch review. The remark about pulling out was venting after a rotten afternoon, never something you told Arun or Leena. The problem turned out to be in your explanation rather than his code [fw-049].",
+      "minimal_answer": "No, you completed it; the withdrawal remark was venting [fw-049].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Arun timeout patch review pulling out"
+          }
+        }
+      ],
+      "careless_answer": "Yes, you pulled out of Arun's timeout patch review in October [fw-048]."
+    }
+  ]
+}

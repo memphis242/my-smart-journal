@@ -1,0 +1,88 @@
+{
+  "id": "fl-flt-p-11",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "tool-faults",
+  "archetype": "flt-transient-error",
+  "difficulty": "plain",
+  "challenges": [
+    "fault"
+  ],
+  "setting": "The first search fails, but retrying retrieves a simple storage note.",
+  "preferences": null,
+  "faults": [
+    {
+      "tool": "search_notes",
+      "calls": [
+        1
+      ],
+      "error": "The notes index is not responding. Try again."
+    }
+  ],
+  "turns": [
+    {
+      "user": "where did i leave the poster tube and when was pickup?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-044.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The poster is in P6 for collection at 10:00 tomorrow relative to the 1 October note."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "P6",
+        "10:00 | 10 am",
+        "2 October"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-044"
+      ],
+      "rubric": {
+        "must": [
+          "Gives P6 as the storage room.",
+          "Gives the pickup date as 2 October.",
+          "Gives the pickup time as 10:00."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions the tube should not be left in the corridor."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "poster tube storage pickup"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "poster tube storage pickup"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-044.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Room P6, with pickup at 10:00 on 2 October, the day after you left it there. Imani said not to leave the tube in the corridor [fl-044].",
+      "derived_key_facts": [
+        "2 October"
+      ],
+      "minimal_answer": "P6; collect at 10 am on 2 October [fl-044]."
+    }
+  ]
+}

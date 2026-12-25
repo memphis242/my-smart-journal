@@ -1,0 +1,69 @@
+{
+  "id": "fl-dec-p-07",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "tool-decision",
+  "archetype": "dec-personal-over-generic",
+  "difficulty": "plain",
+  "challenges": [
+    "buried"
+  ],
+  "setting": "The question sounds like generic exercise advice, but the notes contain the user’s chosen personal rule.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how hard should i run when it’s hot?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-007.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Leila chooses 25 minutes easy, then stop, with no hard finish after the hot canal run."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "easy | gentle | gently"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-007"
+      ],
+      "rubric": {
+        "must": [
+          "Says to keep it easy when running in the heat."
+        ],
+        "must_not": [],
+        "nice": [
+          "Gives the easy-running limit as 25 minutes.",
+          "Says to avoid a hard finish.",
+          "Presents easy running as the user’s own rule."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "personal hot weather running rule"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-007.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Your own rule is 25 minutes easy, then stop, with no hard finish. You recorded it after the hot canal run on 25 May [fl-007].",
+      "minimal_answer": "Keep it easy [fl-007]."
+    }
+  ]
+}

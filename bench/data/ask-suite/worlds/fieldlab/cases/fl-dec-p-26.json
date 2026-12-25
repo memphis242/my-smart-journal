@@ -1,0 +1,61 @@
+{
+  "id": "fl-dec-p-26",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "tool-decision",
+  "archetype": "dec-one-shot-budget",
+  "difficulty": "plain",
+  "challenges": [
+    "budget"
+  ],
+  "setting": "The requested deadline is stated fully in the summary, so one search suffices.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "when is the annual training renewal due?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-058"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The search-visible summary states the renewal is due 11 January 2027."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 3,
+      "length": "brief",
+      "key_facts": [
+        "11 January"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-058"
+      ],
+      "rubric": {
+        "must": [
+          "States that training renewal is due 11 January."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions the renewal form was not yet completed."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "annual training renewal"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Your training renewal is due on 11 January 2027. You had checked the form but still needed to complete it [fl-058].",
+      "minimal_answer": "It is due 11 January [fl-058]."
+    }
+  ]
+}

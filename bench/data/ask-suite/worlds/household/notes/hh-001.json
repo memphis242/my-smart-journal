@@ -1,0 +1,21 @@
+{
+  "id": "hh-001",
+  "fictional": true,
+  "date": "2026-05-18",
+  "time": "08:45",
+  "kind": "voice-note",
+  "title": "Monday opening jobs",
+  "summary": "Leena opens the workshop, lists maintenance jobs and plans the evening with the family.",
+  "tags": [
+    "workshop",
+    "Celia",
+    "household"
+  ],
+  "thread": "filler",
+  "role": "An opening-day recap introduces the workshop, family routines and the habit of misplacing keys.",
+  "parts": [
+    {
+      "text": "Right, I found the door key in the bread bag. Celia Mensah saw it while I had my head practically inside the coat cupboard. Good start to Monday. We opened Juniper Fold late enough for the man with the little footstool to see us doing it, but he only wanted to ask about parking.\n\nOil the shears before they get any worse. The pair with the red thread on the handle is catching near the tip. Also clear the empty chair frames from the front window; from outside it looks as though we have abandoned the place. The cushion with no name is still on the shelf. I remember the customer wearing a yellow coat, which is no use for ringing them.\n\nTomas is making lentils tonight. Nia has a drawing to show us and wants everyone sitting down together before she unwraps it. Arun needs a clean sports shirt. I should put a wash on as soon as I get home, before I sit down, because sitting down has become a permanent condition lately. There is enough rice in the cupboard. Take the mugs home and leave the workshop kettle empty; the water tasted of the tin this morning."
+    }
+  ]
+}

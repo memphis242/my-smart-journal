@@ -1,0 +1,66 @@
+{
+  "id": "mn-abs-p-01",
+  "fictional": true,
+  "world": "mini",
+  "category": "absence",
+  "archetype": "abs-detail-missing",
+  "difficulty": "plain",
+  "challenges": [
+    "absent"
+  ],
+  "setting": "A fictional question about the shared workshop notes.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did the Heliograph mirror cost?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "mn-003.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The passage records the requested detail."
+        }
+      ],
+      "traps": [],
+      "min_searches": 2,
+      "max_calls": 5,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "States the requested detail faithfully"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Heliograph price"
+          }
+        },
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "mirror"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-003"
+          }
+        }
+      ],
+      "reference_answer": "The notes do not state a mirror price.",
+      "minimal_answer": "Your notes do not give a price."
+    }
+  ]
+}

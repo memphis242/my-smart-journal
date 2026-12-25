@@ -1,0 +1,97 @@
+{
+  "id": "hh-cur-t-03",
+  "fictional": true,
+  "world": "household",
+  "category": "currency",
+  "archetype": "cur-stale-is-latest",
+  "difficulty": "tricky",
+  "challenges": [
+    "date-filter",
+    "misleading-summary"
+  ],
+  "setting": "There is only one rebate note; its provisional conditions must survive a current-sounding question months later.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how much is our rain barrel rebate?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-014.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The 30 June enquiry is provisional at $90 with no inspection booked or approval letter; no later rebate note exists."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-014.1"
+          ],
+          "why": "The old amount is explicitly conditional, not approved."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "$90",
+        "30 June"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-014"
+      ],
+      "rubric": {
+        "must": [
+          "Dates the rebate information to 30 June",
+          "States that $90 was provisional on an inspection"
+        ],
+        "must_not": [
+          "Presents $90 as approved or already paid"
+        ],
+        "nice": [
+          "Mentions that no inspection was booked",
+          "Mentions that no approval letter was recorded",
+          "Says no later rebate update was found"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "rain barrel rebate"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-014.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "barrel rebate",
+            "date_from": "2026-07-01"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "As of 30 June, the figure was a provisional $90, subject to an inspection confirming the fitting qualifies. No inspection was booked and there was no approval letter. That is the latest rebate note, so I can’t treat $90 as approved money [hh-014].",
+      "careless_answer": "Your rain-barrel rebate is $90 [hh-014].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "rain barrel rebate"
+          }
+        }
+      ],
+      "minimal_answer": "As of 30 June, $90 was conditional on an inspection, rather than approved [hh-014]."
+    }
+  ]
+}

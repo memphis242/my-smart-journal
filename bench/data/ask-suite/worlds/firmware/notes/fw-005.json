@@ -1,0 +1,17 @@
+{
+  "id": "fw-005",
+  "fictional": true,
+  "date": "2026-05-25",
+  "time": "18:35",
+  "kind": "voice-note",
+  "title": "Home erg temptation",
+  "summary": "Nadia is considering a rowing machine for home.",
+  "tags": [],
+  "thread": "fw-erg",
+  "role": "Introduces the considered home erg and its convenience argument.",
+  "parts": [
+    {
+      "text": "Saw a used rowing erg for 640 pounds. Tempting because I could do short sessions without travelling to the club. This is me considering it, not buying it. Iona Petrescu says owning exercise equipment makes her feel guilty, but I mostly want convenience in bad weather. Need to measure the new flat once I actually choose one. The seller can wait for an answer; I have not reserved anything. Put the money question alongside the moving costs rather than treating it as a tiny accessory purchase.\n\nCame back through the park because the road by the bridge is being resurfaced. The longer route was nicer and I was home less wound up. There is a lesson there that does not require buying anything. Work was mostly getting an old development board talking again. Arun Das found the bent pin before I had even finished blaming the bootloader. I owe him coffee for saving me an evening. Also need to return the library book. I keep renewing it because I want to finish it, but reading the same page before falling asleep is not progress. Put it by the front door. Maya sent a photograph of her curtains and asked for an opinion; I could not tell which fabric she meant."
+    }
+  ]
+}

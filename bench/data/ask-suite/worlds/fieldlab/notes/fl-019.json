@@ -1,0 +1,21 @@
+{
+  "id": "fl-019",
+  "fictional": true,
+  "date": "2026-07-06",
+  "time": "15:10",
+  "kind": "typed-note",
+  "title": "Bottle kit order",
+  "summary": "The lab ordered a small bottle kit and planned delivery handling and seal checks.",
+  "tags": [
+    "bottle kit",
+    "Larchwick Scientific",
+    "order"
+  ],
+  "thread": "fl-supply",
+  "role": "Supplies the original supplier, price and delivery destination for the later price-only revision.",
+  "parts": [
+    {
+      "text": "Bottle kit order: Larchwick Scientific, 360 dollars quoted. Small kit approved by Mireya Okafor, not the larger teaching pack. Delivery to lab loading bay, not front reception. Tomas Iversen to check seals before bottles go into field cases. Packing slip stays with order sheet for matching batch labels if there is a problem.\n\nReception message still to send. Narrow box can stay on the marked trolley if it arrives during lunch. Clear old printer paper off the trolley first. There is a wheel that sticks when the weight is all at one end; do not pile the delivery on that corner. The loading-bay bell is quiet from the upstairs office. Put a contact extension on the delivery sheet.\n\nOther supplies: use existing trays, no need for another tray order. Ask who borrowed the deep green one. The cabinet has 4 shallow trays nested so tightly they look like one. Separate them before telling stores we have run out. Take the cardboard sleeves to recycling after checking whether Tomas wants them for transport. The narrow cardboard sleeve is worth keeping until we have tried the kit in the case; it may stop the seals rubbing against the lid."
+    }
+  ]
+}

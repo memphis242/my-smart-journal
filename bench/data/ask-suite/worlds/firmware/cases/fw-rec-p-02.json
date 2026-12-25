@@ -1,0 +1,68 @@
+{
+  "id": "fw-rec-p-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "recall",
+  "archetype": "rec-buried-detail",
+  "difficulty": "plain",
+  "challenges": [
+    "buried"
+  ],
+  "setting": "A direct harness query retrieves the right passage; its summary omits the identifier, which is in the full text.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was the latch insert for harness c, from that summer review?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-014.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Tenzin identifies the harness C latch insert as R47-8K on 24 June."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "R47-8K"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-014"
+      ],
+      "rubric": {
+        "must": [
+          "Names the latch insert as R47-8K."
+        ],
+        "must_not": [],
+        "nice": [
+          "Dates the review to 24 June.",
+          "Mentions that Tenzin checked the molded mark against the packing slip."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "harness C latch insert"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-014.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "R47-8K. Tenzin identified it during the 24 June review and said he had checked the molded mark against the packing slip [fw-014].",
+      "minimal_answer": "The insert was R47-8K [fw-014]."
+    }
+  ]
+}

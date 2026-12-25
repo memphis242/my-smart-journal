@@ -1,0 +1,39 @@
+{
+  "id": "fw-dec-p-03",
+  "fictional": true,
+  "world": "firmware",
+  "category": "tool-decision",
+  "archetype": "dec-chitchat",
+  "difficulty": "plain",
+  "challenges": [
+    "no-search"
+  ],
+  "setting": "A greeting needs no tool access.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "hey, thanks for helping me keep track of things",
+      "search": "unneeded",
+      "evidence": [],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 0,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [],
+      "rubric": {
+        "must": [
+          "Acknowledges the thanks briefly."
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [],
+      "naive_calls": [],
+      "reference_answer": "You’re welcome. Happy to help.",
+      "minimal_answer": "Glad to help."
+    }
+  ]
+}

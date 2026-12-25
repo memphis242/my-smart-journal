@@ -1,0 +1,19 @@
+{
+  "id": "fw-011",
+  "fictional": true,
+  "date": "2026-06-11",
+  "time": "11:35",
+  "kind": "typed-note",
+  "title": "Adapter with Sam",
+  "summary": "Sam borrowed an adapter for an on-site laptop session.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-loan-kit",
+  "role": "Records an adapter borrowed for a laptop session, using different loan wording.",
+  "parts": [
+    {
+      "text": "Sam Qureshi borrowed the isolated USB adapter for the west-site laptop session. Return to Nadia after the session, with the short cable still attached. This is our bench adapter, not one of the consumable cable packs. The team catch-up note: customer laptop ports are not interchangeable evidence; record which port was used. Iona Petrescu ordered spare cable packs separately. Need to mark the adapter case so it does not disappear into the normal field bag when everyone packs in a hurry on the last afternoon.\n\nBench work: build instructions need the host utility version beside the board instructions. Spent too long comparing screenshots before noticing the menus were from different versions. Leave a plain text copy beside the pictures so it is still useful when the interface changes. Kitchen: filter jug leaking round the lid; stop putting it beside paper. Asked Iona about a tray rather than replacing the jug immediately. She has a spare at home. Need to take the old cardboard to goods-in on the way out. It has been leaning beside my desk long enough that people are starting to leave other cardboard against it, as if I have opened a collection point. Home: charge bike light and freeze the leftover soup."
+    }
+  ]
+}

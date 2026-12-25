@@ -1,0 +1,19 @@
+{
+  "id": "mn-003",
+  "fictional": true,
+  "date": "2026-03-03",
+  "time": "14:30",
+  "kind": "typed-note",
+  "title": "Heliograph repair",
+  "summary": "The optical signal unit needs a new mirror.",
+  "tags": [
+    "optics"
+  ],
+  "thread": "optics",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Um, the Heliograph is the optical unit on the east roof. Ravi Solen inspected it with me after lunch. Ravi Solen recommended a silver mirror for the next repair session. We labelled the mounting screws and stored them together in the small tin. The ladder stays locked in the shed. I should bring gloves because the frame has rough corners. No purchase has been placed and there is no price in this note."
+    }
+  ]
+}

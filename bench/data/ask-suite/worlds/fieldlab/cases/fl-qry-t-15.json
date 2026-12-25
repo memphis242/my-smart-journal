@@ -1,0 +1,102 @@
+{
+  "id": "fl-qry-t-15",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "query-craft",
+  "archetype": "qry-date-scoped",
+  "difficulty": "tricky",
+  "challenges": [
+    "date-filter",
+    "near-miss"
+  ],
+  "setting": "The unfiltered label query is flooded by other paperwork. Restricting the same topic to June reveals the installation-day bag entry; stopping at the winter result gives a premature absence.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was the extra thing for labels i packed around midsummer?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-015.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The 22 June bag contains a spare grease pencil because ordinary ink ran on damp labels."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-062.1"
+          ],
+          "why": "A winter bag row does not answer the midsummer question; stopping here misses the June entry."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "grease pencil"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-015"
+      ],
+      "rubric": {
+        "must": [
+          "Names the spare grease pencil."
+        ],
+        "must_not": [
+          "Gives the winter graphite pencil as the June reserve."
+        ],
+        "nice": [
+          "Explains it was packed because ordinary ink ran on damp labels.",
+          "Dates the bag note to 22 June."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was the extra thing for labels i packed around midsummer?"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was the extra thing for labels i packed around midsummer?",
+            "date_from": "2026-06-01",
+            "date_to": "2026-06-30"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-015.1"
+          }
+        }
+      ],
+      "naive_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was the extra thing for labels i packed around midsummer?"
+          }
+        }
+      ],
+      "reference_answer": "A spare grease pencil, because ordinary ink ran on damp labels. That is the 22 June field night bag [fl-015].",
+      "careless_answer": "I found the winter bag’s reserve pencil, but could not find what you packed around midsummer [fl-062].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "what was the extra thing for labels i packed around midsummer?"
+          }
+        }
+      ],
+      "minimal_answer": "A grease pencil [fl-015]."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fw-002",
+  "fictional": true,
+  "date": "2026-05-14",
+  "time": "18:45",
+  "kind": "voice-note",
+  "title": "Pod for the east site",
+  "summary": "A logic pod is going to a field site as returnable kit.",
+  "tags": [
+    "sync"
+  ],
+  "thread": "fw-loan-kit",
+  "role": "Records the east-site logic-pod loan and its return condition.",
+  "parts": [
+    {
+      "text": "Right, Sam Qureshi took the blue logic pod on loan for the east-site encoder check. It must come back to our shared bench when that capture is done. I put the short leads in the case so nobody swaps a noisy long lead into the setup and blames the firmware. The team catch-up also covered cable labels and who is taking the van. No other kit left with Sam today. I still need to turn my rough channel sketch into something a field engineer can read without phoning me.\n\nAlso, um, the journey home was ridiculous. My rear light fell off at the crossing and I had to wait for 2 changes of lights to get it out of the gutter. It still works, though the clip is gone. Tape is fine for tonight, buy a proper bracket later. At lunch Marta Kovac showed me how she keeps the tiny washers on a length of spare wire while cleaning a fixture. Such an obvious thing once someone does it. I spend more time looking for washers than fitting them. Iona Petrescu asked about the kitchen notice again. I will take my name off the wrong week before she orders food for somebody who is away."
+    }
+  ]
+}

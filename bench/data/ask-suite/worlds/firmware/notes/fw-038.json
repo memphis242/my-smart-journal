@@ -1,0 +1,20 @@
+{
+  "id": "fw-038",
+  "fictional": true,
+  "date": "2026-09-09",
+  "time": "19:35",
+  "kind": "voice-note",
+  "title": "Pilot closeout with Leena",
+  "summary": "Leena and Nadia settled recovery behavior and remaining pilot documentation.",
+  "tags": [
+    "sync",
+    "Kite M4"
+  ],
+  "thread": "fw-kite-rearm",
+  "role": "The closeout replaces timed retry with supervisor-cleared manual rearm.",
+  "parts": [
+    {
+      "text": "Right, that was the pilot closeout with Leena Okafor. We are not doing the retry thing on Kite M4 after all. The jam latch needs manual rearm after line supervisor clearance; no timed restart. Leena wants this in the operator sheet before the next build goes out. The team catch-up also had a long discussion about parts bins, which I am not recording in detail. I need to update the diagram arrows tomorrow and ask Sam Qureshi to sanity-check the wording against the real panel.\n\nAlso a surprisingly long conversation about the little warning lamp. Sam Qureshi says the legend is readable standing up but vanishes when the panel door is open. He will check the angle with a paper mockup before we print anything. I am glad he thinks about how someone actually stands there. I mostly look at it from a chair. Lunch with Arun Das, who has finally stopped his keyboard rattling by replacing a missing foot. Entire week of everyone diagnosing the keys. Home errands: collect prescription for Mum if Maya sends the pharmacy message, buy milk, take the recycling out. I need to stop parking the bicycle in front of the recycling bags and acting surprised when they stay there."
+    }
+  ]
+}

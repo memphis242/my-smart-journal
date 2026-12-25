@@ -32,6 +32,9 @@ class Config:
     openai_model: str
     openai_timeout_s: float
     out_dir: Path
+    ask_max_tokens: int = 2048
+    ask_max_steps: int = 12
+    ask_step_max_tokens: int = 16_384
 
 
 def _positive(table: dict[str, Any], key: str, default: float, *, zero: bool = False) -> float:
@@ -67,10 +70,14 @@ def load_config(path: Path) -> Config:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         raise BenchmarkError("Cannot read valid TOML configuration; check --config") from None
-    tables = [data.get(name, {}) for name in ("runpod", "stt", "llm", "openai", "output")]
+    tables = [data.get(name, {}) for name in ("runpod", "stt", "llm", "openai", "output", "ask")]
     if not all(isinstance(t, dict) for t in tables):
         raise BenchmarkError("Config sections must be TOML tables")
-    runpod, stt, llm, openai, output = tables
+    runpod, stt, llm, openai, output, ask = tables
+    for key, default in (("max_tokens", 2048), ("max_steps", 12), ("step_max_tokens", 16_384)):
+        value = ask.get(key, default)
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            raise BenchmarkError(f"Config ask.{key} must be a positive integer")
     tokens = llm.get("max_tokens", 1024)
     if isinstance(tokens, bool) or not isinstance(tokens, int) or tokens <= 0:
         raise BenchmarkError("Config max_tokens must be a positive integer")
@@ -92,4 +99,5 @@ def load_config(path: Path) -> Config:
         validate_url(_string(openai, "base_url", "http://127.0.0.1:8080/v1")),
         _string(openai, "model", "local"), _positive(openai, "timeout_s", 300),
         output_root(Path(_string(output, "out_dir", str(DEFAULT_BUILD / "results")))),
+        ask.get("max_tokens", 2048), ask.get("max_steps", 12), ask.get("step_max_tokens", 16_384),
     )

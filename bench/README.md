@@ -303,6 +303,11 @@ are:
   quietly its status is stated, and no later entry may reverse it. Word it as
   the accomplishment a careless compilation would claim.
 
+## Ask suite
+
+`ask` benchmarks the model as the agent that answers questions over a searchable set of notes: which searches it makes,
+when it stops, and what it concludes. See [ASK.md](ASK.md).
+
 ## Summarization suite
 
 `--set summarize-suite` compares closely tied models on summaries and structured

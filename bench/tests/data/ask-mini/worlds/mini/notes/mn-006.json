@@ -1,0 +1,28 @@
+{
+  "id": "mn-006",
+  "fictional": true,
+  "date": "2026-06-03",
+  "time": "14:30",
+  "kind": "meeting",
+  "title": "Ventilation meeting",
+  "summary": "The group discussed ventilation options and maintenance.",
+  "tags": [
+    "air"
+  ],
+  "thread": "air",
+  "role": "Fictional workshop diary entry.",
+  "parts": [
+    {
+      "text": "Leena Varo: The workshop gets warm in the afternoon. I would like us to talk through the fan proposal before we spend anything. The window near the soldering bench sticks, and the door is awkward to leave open when deliveries arrive. Those are separate maintenance jobs. We should write each one down rather than treating the fan as a cure for everything. Ravi Solen: I can describe the layout we measured last week. There is space above the cabinet for a bracket, though the wall behind it needs checking. The cable route could follow the existing conduit. I have brought the sketch so everyone can see the corner I mean. Me: Let us keep the sketch with these meeting notes. We also need time for the ordinary workshop jobs today: sorting the hand tools, cleaning the lamp lenses, and returning borrowed clamps to their hooks. None of those jobs requires us to choose equipment yet. The discussion about the fan is a proposal at this point, and we still need the maintenance team's view.",
+      "gist": "The group discusses a proposed fan and ordinary workshop maintenance."
+    },
+    {
+      "text": "Ravi Solen: The team checked the wall yesterday and rejected the fan proposal. The wall cannot take the mounting bracket without work that is outside this year's maintenance plan. We chose window servicing instead. Leena Varo: I will contact the window crew and ask them to inspect the catches before the next workshop. I want the request to describe the sticking frame precisely. We should avoid suggesting that a new fan has been approved. Me: I will file the sketch with the rejected options so that someone reading it later understands why we stopped. There is no equipment order from this meeting. We can move on to the cleaning rota now. The bench by the door needs wiping after each session because cardboard dust collects there. The lamp lenses can be cleaned on alternate weeks. The clamp rack is already in good shape, and everyone should return tools before leaving rather than piling them on the table. Ravi Solen: That sounds manageable, and I can help with the first cleaning session.",
+      "gist": "The team rejects the fan and chooses window servicing."
+    },
+    {
+      "text": "Leena Varo: Before we close, the storage labels need a little attention. The blue cabinet holds the sensor boards, while the lower cupboard holds cleaning supplies. These are different cupboards and the labels should make that clear. Me: I have spare card and can make the labels during the quiet hour tomorrow. I will use large letters so they can be read from the aisle. Ravi Solen: Please leave space beside each label for a date when we do the next inventory. It is easier to maintain a record when there is somewhere obvious to write the check. Leena Varo: We can also put a pencil on a string beside the cupboard, provided it does not hang in the walkway. The rest of the afternoon is free for individual projects. Nobody needs to stay late to finish the labels. Me: I will take the leftover card home and bring it back cut to size. The meeting is finished, and I will leave the room key in its usual drawer.",
+      "gist": "The group arranges storage labels and closes the meeting."
+    }
+  ]
+}

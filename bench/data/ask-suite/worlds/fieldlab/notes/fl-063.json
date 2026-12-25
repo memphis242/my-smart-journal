@@ -1,0 +1,21 @@
+{
+  "id": "fl-063",
+  "fictional": true,
+  "date": "2026-12-08",
+  "time": "10:00",
+  "kind": "meeting",
+  "title": "December advisor preparation",
+  "summary": "Mireya set the next meeting and requested an outstanding archive template and a figure addition.",
+  "tags": [
+    "Mireya Okafor",
+    "advisor meeting",
+    "archive"
+  ],
+  "thread": "fl-design",
+  "role": "Confirms the old extraction-plan deliverable remains open and supplies the December meeting and new inset request.",
+  "parts": [
+    {
+      "text": "Mireya Okafor: Next meeting 17 December at 09:30. Bring the blank extraction plan you still owe from committee, and an uncertainty inset for pilot response figure.\nMe: Empty plan still sitting in my general archive-cleanup list. I had not given it a separate box.\nMireya Okafor: Give it one now. We can talk documentation and interpretation rather than more sampling.\nMe: Template and inset draft. Do you want a print of the whole figure beside the inset?\nMireya Okafor: Yes, just so we can judge scale. It need not be a polished layout.\nMe: I have been spending too long moving the legend.\nMireya Okafor: The legend can wait until we know what needs to be shown. Mark the bits you are unsure about instead of trying to hide them with spacing.\nMe: I will leave room for comments. The previous print had almost no margin.\nMireya Okafor: Also bring whichever version you can write on. I do not want to spend the first part of the meeting finding a pencil that works on glossy paper.\nMe: Ordinary paper it is. I have quite enough glossy mistakes at home."
+    }
+  ]
+}

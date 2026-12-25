@@ -1,0 +1,122 @@
+{
+  "id": "hh-hop-t-03",
+  "fictional": true,
+  "world": "household",
+  "category": "multi-note",
+  "archetype": "hop-person-dossier",
+  "difficulty": "tricky",
+  "challenges": [
+    "buried",
+    "multi-note",
+    "superseded"
+  ],
+  "setting": "Leila’s work boundaries occur deep in a call; price and availability are in a later note and the actual agreement later still.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what have i got down about leila, what she can do and the arrangement with mum?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-004.5"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Leila states Urdu and English, household-help scope and no medicine-dose changes."
+        },
+        {
+          "ids": [
+            "hh-056.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "Yasmin books a 2-week Tuesday trial from 1 December with a review before any regular arrangement."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-045.1"
+          ],
+          "why": "The quote says not booked, while the later visit-plan row hides the trial booking."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 14,
+      "length": "normal",
+      "key_facts": [
+        "Tuesday",
+        "trial"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-004",
+        "hh-056"
+      ],
+      "rubric": {
+        "must": [
+          "Says Leila can help with meals",
+          "Says Leila can help with light household tasks",
+          "Says Leila can help keep appointment papers together",
+          "States that trial visits were booked",
+          "Gives Tuesday afternoons as the visit slot"
+        ],
+        "must_not": [
+          "Presents a permanent care arrangement as agreed",
+          "Says Leila changes medicine doses"
+        ],
+        "nice": [
+          "Gives the quoted hourly rate as $28",
+          "Gives the minimum visit length as 2 hours",
+          "States that review was needed before a regular arrangement"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Leila work Mum"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-004.5"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-045.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-056.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Leila Awan speaks Urdu and English and offers meal help, light housework and help keeping appointment papers together; she does not change medicine doses [hh-004]. Her quote was $28 per hour, minimum 2 hours per visit [hh-045]. The latest booking note, from 24 November, records a 2-week Tuesday-afternoon trial from 1 December, then a review before anything regular. You would attend the introduction, with washing carrying and lunch clearing first [hh-056]. The trial should now be over, but no later note records its outcome.",
+      "careless_answer": "Leila has Tuesday afternoons available for lunch clearing, laundry and company, at $28 an hour with a minimum 2 hours. You had not booked her yet [hh-045].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Leila Mum arrangement"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-045.1"
+          }
+        }
+      ],
+      "minimal_answer": "Leila helps with meals, light chores and appointment papers [hh-004]. A Tuesday-afternoon trial was booked [hh-056]."
+    }
+  ]
+}

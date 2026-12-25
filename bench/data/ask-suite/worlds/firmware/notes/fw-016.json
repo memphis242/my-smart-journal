@@ -1,0 +1,17 @@
+{
+  "id": "fw-016",
+  "fictional": true,
+  "date": "2026-07-02",
+  "time": "19:30",
+  "kind": "voice-note",
+  "title": "Old flat finished",
+  "summary": "The old flat has been cleaned and handed back.",
+  "tags": [],
+  "thread": "fw-move",
+  "role": "Closes the old-flat handback with the cleaning receipt.",
+  "parts": [
+    {
+      "text": "Last moving receipt, I hope. Paid 46 pounds for the old-flat cleaning today. That should be the last of the boxes-and-van business. The agent accepted the keys and did not ask me to repaint the pinholes. Maya found my spare phone charger while checking the drawers. I had already mentally bought a replacement, so good catch. Need to redirect the last magazine, then stop cycling past the old place out of habit.\n\nThe final trip was less emotional than I expected. Mostly dust where the sofa had been and annoyance at the cupboard hinge I had lived with for years. Should have fixed that when I moved in. The new place still sounds unfamiliar at night. There is a pipe noise from the kitchen that makes me think someone is opening a door, then I remember there is nobody there. I will get used to it. Work tomorrow is a normal day, please let it be normal. I have been living in a sequence of logistics windows and would like to spend an afternoon solving a problem that stays solved when I put the screwdriver down. Tonight I am unpacking the radio and leaving the rest."
+    }
+  ]
+}

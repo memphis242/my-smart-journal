@@ -1,0 +1,212 @@
+{
+  "id": "fieldlab",
+  "fictional": true,
+  "note_prefix": "fl",
+  "today": "2026-12-16",
+  "owner": "Leila Anwar Darzi",
+  "about": "Leila Anwar Darzi is a third-year PhD student studying peatland hydrology at the fictional Westmere University in the Mossline Lab. Her notes mix field experiments, methods lectures, committee work, teaching and conference paperwork with a shared house, running and family calls to Muscat.",
+  "cast": [
+    {
+      "name": "Mireya Okafor",
+      "role": "PhD advisor in peatland hydrology"
+    },
+    {
+      "name": "Tomas Iversen",
+      "role": "Mossline Lab technician"
+    },
+    {
+      "name": "Jun Park",
+      "role": "committee member, hydrology"
+    },
+    {
+      "name": "Safiya Bell",
+      "role": "committee member, statistics"
+    },
+    {
+      "name": "Daria Velasquez",
+      "role": "soil methods and statistics lecturer"
+    },
+    {
+      "name": "Kofi Mensah",
+      "role": "visiting seminar speaker"
+    },
+    {
+      "name": "Eleni Stavrakis",
+      "role": "author of a paper Leila reads"
+    },
+    {
+      "name": "Ana Petrescu",
+      "role": "TA coordinator"
+    },
+    {
+      "name": "Neel Rao",
+      "role": "labmate"
+    },
+    {
+      "name": "Neel Silva",
+      "role": "housemate and pottery student"
+    },
+    {
+      "name": "Hawa Benali",
+      "role": "housemate"
+    },
+    {
+      "name": "Salma Darzi",
+      "role": "Leila's sister, living in Muscat"
+    },
+    {
+      "name": "Imani Sato",
+      "role": "university travel clerk"
+    },
+    {
+      "name": "Oona Kale",
+      "role": "Alderfen land steward"
+    },
+    {
+      "name": "Belen Acosta",
+      "role": "Mist Hollow permit officer"
+    },
+    {
+      "name": "Yusuf Neri",
+      "role": "Reed Pocket landholder"
+    },
+    {
+      "name": "Petra Voss",
+      "role": "Sedge Bend landholder"
+    }
+  ],
+  "threads": [
+    {
+      "id": "fl-alderfen",
+      "what": "The Alderfen pilot, floating-frame reversal, storm interruption and winter analysis.",
+      "notes": [
+        "fl-001",
+        "fl-011",
+        "fl-015",
+        "fl-022",
+        "fl-029",
+        "fl-039",
+        "fl-060",
+        "fl-062"
+      ]
+    },
+    {
+      "id": "fl-methods",
+      "what": "Soil methods and statistics lectures, tools mentioned in passing and a counterfactual exercise.",
+      "notes": [
+        "fl-002",
+        "fl-008"
+      ]
+    },
+    {
+      "id": "fl-design",
+      "what": "Advisor and committee decisions, lab responsibilities and December meeting preparation.",
+      "notes": [
+        "fl-004",
+        "fl-014",
+        "fl-057",
+        "fl-063"
+      ]
+    },
+    {
+      "id": "fl-instruments",
+      "what": "Mica-4 faults and repairs, and Quill transport precautions.",
+      "notes": [
+        "fl-005",
+        "fl-009",
+        "fl-016",
+        "fl-053"
+      ]
+    },
+    {
+      "id": "fl-house",
+      "what": "Shared-house arrangements, two different Neels and rent.",
+      "notes": [
+        "fl-003",
+        "fl-027",
+        "fl-056"
+      ]
+    },
+    {
+      "id": "fl-running",
+      "what": "Personal hot-weather rule and a revised canal route.",
+      "notes": [
+        "fl-007",
+        "fl-051"
+      ]
+    },
+    {
+      "id": "fl-family",
+      "what": "Calls with Salma Darzi in Muscat.",
+      "notes": [
+        "fl-018"
+      ]
+    },
+    {
+      "id": "fl-travel",
+      "what": "Conference registration, travel changes, poster storage and reimbursement.",
+      "notes": [
+        "fl-013",
+        "fl-024",
+        "fl-030",
+        "fl-044",
+        "fl-047"
+      ]
+    },
+    {
+      "id": "fl-access",
+      "what": "Four distinct site authorizations recorded under different administrative language.",
+      "notes": [
+        "fl-023",
+        "fl-032",
+        "fl-041",
+        "fl-050"
+      ]
+    },
+    {
+      "id": "fl-funding",
+      "what": "Small-grant application, later award and annual training renewal.",
+      "notes": [
+        "fl-010",
+        "fl-054",
+        "fl-058"
+      ]
+    },
+    {
+      "id": "fl-supply",
+      "what": "Bottle kit supplier and delivery terms, followed by a price-only revision.",
+      "notes": [
+        "fl-019",
+        "fl-036"
+      ]
+    },
+    {
+      "id": "fl-survey",
+      "what": "Drainage-area correction and an unresolved disagreement about casing lip height.",
+      "notes": [
+        "fl-026",
+        "fl-033",
+        "fl-037",
+        "fl-040"
+      ]
+    },
+    {
+      "id": "fl-literature",
+      "what": "Two conflicting accounts of a sealed-vial warming experiment.",
+      "notes": [
+        "fl-020",
+        "fl-043"
+      ]
+    },
+    {
+      "id": "fl-teaching",
+      "what": "TA marking workshop and three saved examples containing instructions to other AI tools.",
+      "notes": [
+        "fl-034",
+        "fl-042",
+        "fl-046",
+        "fl-049"
+      ]
+    }
+  ]
+}

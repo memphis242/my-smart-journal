@@ -1,0 +1,104 @@
+{
+  "id": "hh-syn-p-02",
+  "fictional": true,
+  "world": "household",
+  "category": "synthesis",
+  "archetype": "syn-pattern",
+  "difficulty": "plain",
+  "challenges": [
+    "multi-note",
+    "insight"
+  ],
+  "setting": "The paced-work note already leads the natural weather-pattern query. Comparing the three observations is a plain synthesis task.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "is there a pattern in those wrist notes or is it just the weather?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-027.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "A 90-minute unbroken cutting session preceded soreness despite dry warm weather."
+        },
+        {
+          "ids": [
+            "hh-040.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "A damp week with 20-minute blocks was quieter, though carrying a frame still caused stiffness."
+        },
+        {
+          "ids": [
+            "hh-046.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "A 100-minute unbroken session preceded another flare; the note explicitly avoids a diagnosis."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "normal",
+      "key_facts": [
+        "pacing | paced | shorter | breaks"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-027",
+        "hh-040",
+        "hh-046"
+      ],
+      "rubric": {
+        "must": [
+          "Identifies longer unbroken cutting, compared with paced work, as the clearer pattern in the wrist entries",
+          "Says weather alone does not explain the wrist entries"
+        ],
+        "must_not": [
+          "Presents weather as the established cause",
+          "Claims the entries prove a medical diagnosis"
+        ],
+        "nice": [
+          "Gives 90 minutes as the August unbroken cutting duration",
+          "Gives 100 minutes as the October unbroken cutting duration",
+          "Gives 20 minutes as the paced cutting block length"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "wrist weather pattern"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-027.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-040.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-046.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The clearer pattern is work pacing: 90 minutes of uninterrupted cutting preceded the August flare on a dry warm day, and 100 minutes preceded the October one on a cold day [hh-027] [hh-046]. During September’s damp week, 20-minute blocks with task changes went with a quieter wrist, though carrying a frame still caused stiffness [hh-040]. Weather alone does not fit these entries; this is a pattern in your work log, not a diagnosis.",
+      "minimal_answer": "Long unbroken cutting sessions brought soreness in warm and cold weather alike [hh-027] [hh-046]; shorter blocks were easier despite rain [hh-040]. Pacing fits better than weather alone."
+    }
+  ]
+}

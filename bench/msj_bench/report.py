@@ -12,6 +12,7 @@ from statistics import fmean
 from typing import Any, Final
 import uuid
 
+from .ask_judge import AskJudge
 from .backends import visible_answer
 from .datasets import SUITE, load_compile_dataset, load_dataset
 from .leak_judge import LEAK_JUDGE_MODES, JudgeRunSummary, LeakJudge, judge_compile_runs, judge_section
@@ -528,7 +529,8 @@ def sampling_label(summary: Mapping[str, Any]) -> str:
 
 
 def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None = None, rescore: bool = True,
-                 leak_judge: str = "procedural", judge: LeakJudge | None = None, allow_mixed_metrics: bool = False) -> str:
+                 leak_judge: str = "procedural", judge: LeakJudge | AskJudge | None = None, allow_mixed_metrics: bool = False,
+                 ask_judge: str = "llm") -> str:
     """Compare runs and write comparison.md plus rating sheets to out_dir.
 
     With rescore=False the stored metrics are compared as they are; runs scored by different metrics versions
@@ -536,6 +538,11 @@ def compare_runs(paths: Sequence[Path], out_dir: Path, *, baseline: str | None =
 
     With leak_judge "llm" or "both", `judge` scores the compile outputs as well; its verdicts go to out_dir.
     """
+    from .ask_report import compare_runs as compare_ask_runs, run_kind
+
+    if run_kind(paths) == "ask":
+        return compare_ask_runs(paths, out_dir, baseline=baseline, rescore=rescore, ask_judge=ask_judge,
+                                judge=judge, allow_mixed_metrics=allow_mixed_metrics)
     if leak_judge not in LEAK_JUDGE_MODES:
         raise BenchmarkError(f"--leak-judge must be one of {', '.join(LEAK_JUDGE_MODES)}, got {leak_judge!r}")
     assert (judge is not None) == (leak_judge != "procedural"), "a judge is supplied exactly when the mode uses one"

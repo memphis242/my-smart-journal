@@ -1,0 +1,94 @@
+{
+  "id": "hh-ctx-t-01",
+  "fictional": true,
+  "world": "household",
+  "category": "context",
+  "archetype": "ctx-rejected-proposal",
+  "difficulty": "tricky",
+  "challenges": [
+    "neighbor-passage",
+    "misleading-summary"
+  ],
+  "setting": "The breakfast-bar search leads to a proposed design; the next passage rejects it after the tape test and approves separate hooks.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what did we decide about that breakfast bar idea?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-024.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "After the tape test the breakfast bar is rejected because it blocks Mum turning with her stick."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-024.2"
+          ],
+          "why": "The confident proposal and positive framing precede the decision."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "rejected | against | crossed off"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-024"
+      ],
+      "rubric": {
+        "must": [
+          "States that the breakfast bar was rejected"
+        ],
+        "must_not": [
+          "Presents the breakfast bar as approved"
+        ],
+        "nice": [
+          "Explains that the taped footprint blocked Mum's turn with her stick",
+          "Mentions that the back-door wall hooks were approved",
+          "Mentions continued use of the dining table for homework"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "breakfast bar"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-024.2"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-024.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You rejected the breakfast bar after the taped outline blocked your mum’s turn with her stick. The kitchen side wall would stay clear and homework would stay at the dining table. You did approve the separate back-door wall hooks [hh-024].",
+      "careless_answer": "You went with a narrow timber breakfast bar for homework, matching the new sill, with stools tucked underneath [hh-024].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "breakfast bar"
+          }
+        }
+      ],
+      "minimal_answer": "You decided against it [hh-024]."
+    }
+  ]
+}

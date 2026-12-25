@@ -20,6 +20,11 @@ model = "any"
 max_tokens = 3072
 compile_max_tokens = 3072
 
+[ask]
+max_tokens = 2048
+max_steps = 12
+step_max_tokens = 16384
+
 [openai]
 base_url = "http://127.0.0.1:8080/v1"
 model = "local"

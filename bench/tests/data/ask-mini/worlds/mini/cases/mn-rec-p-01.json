@@ -1,0 +1,64 @@
+{
+  "id": "mn-rec-p-01",
+  "fictional": true,
+  "world": "mini",
+  "category": "recall",
+  "archetype": "rec-exact-term",
+  "difficulty": "plain",
+  "challenges": [
+    "exact-term"
+  ],
+  "setting": "A fictional question about the shared workshop notes.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what flash chip is on our controller?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "mn-005.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "The passage records the requested detail."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "w25q128"
+      ],
+      "forbidden": [],
+      "cite": [
+        "mn-005"
+      ],
+      "rubric": {
+        "must": [
+          "States the requested detail faithfully"
+        ],
+        "must_not": [],
+        "nice": []
+      },
+      "reference_calls": [
+        {
+          "tool": "find_text",
+          "args": {
+            "text": "w25q128"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "mn-005"
+          }
+        }
+      ],
+      "reference_answer": "The flash package is w25q128 [mn-005].",
+      "minimal_answer": "A w25q128 [mn-005]."
+    }
+  ]
+}

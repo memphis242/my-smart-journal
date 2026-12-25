@@ -1,0 +1,130 @@
+{
+  "id": "fw-cur-h-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "currency",
+  "archetype": "cur-moved-date",
+  "difficulty": "hard",
+  "challenges": [
+    "ordering",
+    "superseded",
+    "multi-note"
+  ],
+  "setting": "The access date moved from the 4th to the 11th, then to the 16th; a separate return-home note confirms the actual visit. The answer needs the three-note chain rather than just the old booking.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "how did the dovetail visit date keep moving, and when did we actually go?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-033.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The date changed from 4 to 11 September."
+        },
+        {
+          "ids": [
+            "fw-039.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "Confirmed access moved the visit to 16 September."
+        },
+        {
+          "ids": [
+            "fw-040.1"
+          ],
+          "need": "seen",
+          "role": "update",
+          "why": "The visit happened on 16 September."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-033.1"
+          ],
+          "why": "The intermediate reschedule gives two dates and sounds settled, but another move and the actual visit follow."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 10,
+      "length": "brief",
+      "key_facts": [
+        "4 September",
+        "11 September",
+        "16 September"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-033",
+        "fw-039",
+        "fw-040"
+      ],
+      "rubric": {
+        "must": [
+          "Gives 4 September as the initial provisional visit date.",
+          "Says the visit was moved to 11 September.",
+          "States the date then moved to 16 September.",
+          "States the visit actually happened on 16 September."
+        ],
+        "must_not": [],
+        "nice": [
+          "Mentions customer line access caused the changes.",
+          "Mentions the technical packing list stayed unchanged."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Dovetail visit date moving"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-033.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-039.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-040.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "The provisional 4 September visit moved to 11 September when customer access changed [fw-026] [fw-033]. Joao then confirmed 16 September instead [fw-039], and you actually went that day [fw-040]. The technical packing list stayed the same.",
+      "minimal_answer": "From 4 September to 11 September [fw-033], then 16 September [fw-039]; you went on the 16th [fw-040].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Dovetail visit date moving"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-033.1"
+          }
+        }
+      ],
+      "careless_answer": "It moved from 4 September to 11 September when the access window changed; that was the date you had for the visit [fw-033].",
+      "context": [
+        "fw-026.1"
+      ]
+    }
+  ]
+}

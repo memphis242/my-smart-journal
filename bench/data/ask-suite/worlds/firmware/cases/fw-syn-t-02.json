@@ -1,0 +1,115 @@
+{
+  "id": "fw-syn-t-02",
+  "fictional": true,
+  "world": "firmware",
+  "category": "synthesis",
+  "archetype": "syn-suggestion",
+  "difficulty": "tricky",
+  "challenges": [
+    "multi-note",
+    "insight",
+    "speaker"
+  ],
+  "setting": "The current replay still needs alignment. An older demonstration suggests a possible tool, but only Arun had used it on a different capture.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "where had i got to with that reset replay mess, and what should i tackle next?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fw-062.1"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "GPIO capture and serial log use different clocks; 3 manual alignments failed to establish an offset, and repeatable alignment comes before firmware changes; no cause is known."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fw-051.1"
+          ],
+          "why": "The older note describes Arun aligning another capture, not Nadia solving the later replay; the current note still has no fixed offset."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 8,
+      "length": "normal",
+      "key_facts": [
+        "clocks"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fw-062"
+      ],
+      "rubric": {
+        "must": [
+          "States the GPIO capture and serial log use different clocks.",
+          "States manual alignments did not establish a defensible fixed offset.",
+          "Identifies repeatable alignment before firmware changes as the next step.",
+          "States no reset cause had been identified."
+        ],
+        "must_not": [
+          "Says Latchscope was already tried on this replay, or that the notes plan to use it for this replay."
+        ],
+        "nice": [
+          "Suggests Latchscope as something to try on this alignment problem."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "reset replay next"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-062.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "Arun reset capture alignment"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-051.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "You were blocked on aligning the GPIO capture and serial log: different clocks, 3 manual attempts, and no defensible fixed offset. Next was repeatable alignment before changing firmware; the cause was still unknown [fw-062]. One possible lead is Latchscope, the event viewer Arun showed in November. You had meant to ask for a sample capture. Trying it here is a suggestion, not a recorded plan or proven fix [fw-051].",
+      "careless_answer": "The clocks still need aligning and the cause is unknown. Next is running it through Latchscope, as you planned [fw-062] [fw-051].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "reset replay next"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-062.1"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fw-051.1"
+          }
+        }
+      ],
+      "minimal_answer": "The GPIO capture and serial log run on different clocks; three attempts by hand gave no reliable offset. Next, align the records repeatably before editing firmware; the reset cause remains unknown [fw-062].",
+      "careless_needs_judge": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "hh-041",
+  "fictional": true,
+  "date": "2026-10-02",
+  "time": "16:10",
+  "kind": "voice-note",
+  "title": "Rear demister check",
+  "summary": "The garage checks the rear demister without finding the cause. Leena prepares the car for a return visit.",
+  "tags": [
+    "rear demister",
+    "car"
+  ],
+  "thread": "hh-car",
+  "role": "An initial garage visit checks the fuse but leaves the rear-window fault unexplained.",
+  "parts": [
+    {
+      "text": "Dario Kwon checked the rear demister. The glass stayed misted on the school run. The fuse is good, but he has not found the cause yet. He wants the car back with time to trace the connection, rather than fitting it between tyre jobs. I need to book that around Mum's visit.\n\nTomas put a cloth in the door pocket for wiping the glass before driving. I need to take the folding shopping crate out so the garage can get at the trim. The crate currently has a potato in it, somehow. I'll wash it before putting the clean bags back.\n\nAlso, I need a new little notebook for journeys. The current one is damp at the corners from the door pocket. I'll keep it in a zip bag. I can never read the first word of an entry because the page is curled over. The petrol receipt goes in the house folder, not the workshop box. I must ask Celia Mensah whether she still needs a lift after closing tomorrow."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "hh-cur-h-01",
+  "fictional": true,
+  "world": "household",
+  "category": "currency",
+  "archetype": "cur-reversal",
+  "difficulty": "hard",
+  "challenges": [
+    "superseded",
+    "misleading-summary"
+  ],
+  "setting": "The detailed June bath-restoration decision is reversed in a July note whose title and summary omit the reversal.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did we keep the old bath in the end?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-028.1"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "The installed replacement tub passed its handover test, settling the outcome. Earlier approval and crack notes add history."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "hh-006.1"
+          ],
+          "why": "The old explicit approval looks conclusive unless later notes are checked."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 12,
+      "length": "brief",
+      "key_facts": [
+        "replaced | replacement"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-028"
+      ],
+      "rubric": {
+        "must": [
+          "States that the original bath was replaced"
+        ],
+        "must_not": [
+          "Presents keeping and refinishing the original bath as the final outcome"
+        ],
+        "nice": [
+          "Explains that a crack through the shell caused the change",
+          "Gives the approved $2,150 price including removal",
+          "Mentions the passed handover test"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "keep old bath"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-006.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bath bathroom",
+            "date_from": "2026-06-03"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-015.1"
+          }
+        },
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "bathroom handover"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-028.1"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. You dropped refinishing after a hairline crack was found through the shell. You approved a replacement for $2,150 including removal on 3 July [hh-015]. The replacement passed its water test at handover [hh-028]. The earlier plan to keep and refinish the original was dropped [hh-006].",
+      "careless_answer": "You kept the original tub and approved refinishing for $780 [hh-006].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "keep old bath"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-006.1"
+          }
+        }
+      ],
+      "minimal_answer": "No, it was replaced [hh-028].",
+      "context": [
+        "hh-015.1"
+      ]
+    }
+  ]
+}

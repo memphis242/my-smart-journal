@@ -1,0 +1,21 @@
+{
+  "id": "fl-038",
+  "fictional": true,
+  "date": "2026-09-10",
+  "time": "09:35",
+  "kind": "meeting",
+  "title": "Weekly sync: labels and folders",
+  "summary": "The lab discussed rinse labels, shared archive names and equipment left around rooms.",
+  "tags": [
+    "weekly sync",
+    "archive",
+    "Tomas Iversen"
+  ],
+  "thread": "filler",
+  "role": "Adds recurring lab search noise without settling either Sedge datum reading.",
+  "parts": [
+    {
+      "text": "Tomas Iversen: Rinse bottles need contents on the label, not the name of whoever used them last. I cannot tell whether Leila means clean water or a mysterious reagent.\nMe: That one is clean water. I will relabel it and put the old label in the test folder. The glue survived better than the writing.\nMireya Okafor: Also, ordinary folder convention for the shared archive. Please no new top-level folder called final.\nMe: Mine has become several variations of almost-final, which is probably worse.\nTomas Iversen: I would settle for being able to find the instructions before the instrument.\nMe: Quiet room booked for reading later. I will leave the large cases here.\nMireya Okafor: Please do. They blocked the doorway during the last session.\nTomas Iversen: And the foam goes back in the right case. The lids close on either insert, which is how they get swapped."
+    }
+  ]
+}

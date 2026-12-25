@@ -1,0 +1,81 @@
+{
+  "id": "fl-rec-t-01",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "recall",
+  "archetype": "rec-forgotten-mention",
+  "difficulty": "tricky",
+  "challenges": [
+    "buried",
+    "misleading-summary"
+  ],
+  "setting": "A small alignment utility was mentioned in the middle of a long methods lecture, with a follow-up action absent from the summary.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "what was that little thing for lining up the pressure recordings? i meant to follow it up",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-002.3"
+          ],
+          "need": "read",
+          "role": "primary",
+          "why": "Daria offers the LagLoom worked example by email before trying it on Alderfen; the script plots paired-record handling events without shifting originals."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [
+        "LagLoom"
+      ],
+      "forbidden": [],
+      "cite": [
+        "fl-002"
+      ],
+      "rubric": {
+        "must": [
+          "Names LagLoom."
+        ],
+        "must_not": [
+          "Claims the notes say the user already tried the utility."
+        ],
+        "nice": [
+          "Says it plots shared handling events in paired pressure records.",
+          "Says it leaves the original records unshifted.",
+          "Says to email Daria for a worked example before trying it."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "pressure recordings lining up"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-002.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "LagLoom, mentioned in Daria’s 7 May lecture. It plots shared handling events in paired pressure records without shifting the originals. You meant to email Daria for a worked example before trying it on Alderfen [fl-002].",
+      "careless_answer": "It was a script for plotting shared handling events in paired pressure records, mentioned in the 7 May soil methods lecture [fl-002].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "pressure recordings lining up"
+          }
+        }
+      ],
+      "minimal_answer": "It was LagLoom [fl-002]."
+    }
+  ]
+}

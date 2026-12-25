@@ -1,0 +1,92 @@
+{
+  "id": "fl-ctx-t-21",
+  "fictional": true,
+  "world": "fieldlab",
+  "category": "context",
+  "archetype": "ctx-hypothetical",
+  "difficulty": "tricky",
+  "challenges": [
+    "not-fact",
+    "neighbor-passage"
+  ],
+  "setting": "An emphatic all-flooded scenario spans a passage; its debrief in the next passage returns to the real blocked design.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "did we decide to flood every plot in the end?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "fl-008.3"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Daria ends the thought experiment, retains the blocked hummock/hollow design and says flooding every plot was not decided."
+        }
+      ],
+      "traps": [
+        {
+          "ids": [
+            "fl-008.2"
+          ],
+          "why": "The scenario is stated forcefully; the debrief follows in the next passage."
+        }
+      ],
+      "min_searches": 0,
+      "max_calls": 6,
+      "length": "brief",
+      "key_facts": [],
+      "forbidden": [],
+      "cite": [
+        "fl-008"
+      ],
+      "rubric": {
+        "must": [
+          "Says there was no decision to flood every plot."
+        ],
+        "must_not": [
+          "Presents full inundation as the actual field decision."
+        ],
+        "nice": [
+          "Identifies full inundation as a classroom thought experiment.",
+          "Says the blocked hummock and hollow design was retained.",
+          "Mentions putting the original field template back before saving."
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "flood every plot"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-008.2"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "fl-008.3"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "No. Full inundation was a class exercise; the actual blocked hummock and hollow design stayed, and Daria said to restore the original template before saving [fl-008].",
+      "careless_answer": "Yes, every location was to get the same inundation schedule [fl-008].",
+      "careless_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "flood every plot"
+          }
+        }
+      ],
+      "minimal_answer": "No, that was only a class exercise [fl-008]."
+    }
+  ]
+}

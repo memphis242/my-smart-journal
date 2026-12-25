@@ -79,14 +79,14 @@ class JobResult:
     worker_id: str | None
 
 
-def request_json(client: httpx.Client, method: str, url: str, *, endpoint_id: str = "", **kwargs: Any) -> dict[str, Any]:
+def request_json(client: httpx.Client, method: str, url: str, *, endpoint_id: str = "", private_errors: bool = False, **kwargs: Any) -> dict[str, Any]:
     """Avoid reflecting remote response bodies, URLs, or authorization in errors."""
     try:
         response = client.request(method, url, **kwargs)
     except httpx.HTTPError:
         raise BenchmarkError(f"{method} request failed; check connectivity and endpoint configuration") from None
     if not response.is_success:
-        provider_error = parse_provider_error(response)
+        provider_error = {} if private_errors else parse_provider_error(response)
         _logger.warning("RunPod HTTP error status=%s endpoint_id=%s provider_code=%s provider_detail=%s",
                         response.status_code, endpoint_id, provider_error.get("code", ""),
                         provider_error.get("detail", "") or provider_error.get("error", "") or provider_error.get("message", ""))
@@ -135,11 +135,11 @@ class RunPodClient:
         self._clock = clock
         self._sleep = sleep
 
-    def run(self, payload: Mapping[str, Any]) -> JobResult:
+    def run(self, payload: Mapping[str, Any], *, private_errors: bool = False) -> JobResult:
         started = self._clock()
         deadline = started + self._timeout_s
         state = request_json(self._http, "POST", f"{self._url}/run", headers=self._headers,
-                             endpoint_id=self._endpoint_id,
+                             endpoint_id=self._endpoint_id, private_errors=private_errors,
                              json={"input": dict(payload)}, timeout=min(self._request_timeout_s, self._timeout_s))
         job_id = state.get("id")
         if not isinstance(job_id, str) or not job_id:
@@ -151,7 +151,7 @@ class RunPodClient:
         def cancel(reason: str) -> None:
             try:
                 request_json(self._http, "POST", f"{self._url}/cancel/{job_url}",
-                             endpoint_id=self._endpoint_id, headers=self._headers, timeout=self._request_timeout_s)
+                             endpoint_id=self._endpoint_id, private_errors=private_errors, headers=self._headers, timeout=self._request_timeout_s)
             except BenchmarkError as exc:
                 raise BenchmarkError(f"{reason}; cancellation failed ({exc}); check the RunPod dashboard") from None
 
@@ -186,7 +186,7 @@ class RunPodClient:
                 if remaining <= 0:
                     continue
                 state = request_json(self._http, "GET", f"{self._url}/status/{job_url}",
-                                     endpoint_id=self._endpoint_id, headers=self._headers,
+                                     endpoint_id=self._endpoint_id, private_errors=private_errors, headers=self._headers,
                                      timeout=min(self._request_timeout_s, remaining))
                 interval = min(interval * self._backoff, self._max_s)
         except KeyboardInterrupt:

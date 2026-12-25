@@ -1,0 +1,21 @@
+{
+  "id": "hh-047",
+  "fictional": true,
+  "date": "2026-10-23",
+  "time": "15:45",
+  "kind": "typed-note",
+  "title": "Warm glass again",
+  "summary": "Dario repairs a connection for the heated back window and confirms it works.",
+  "tags": [
+    "heated back window",
+    "Dario",
+    "car repair"
+  ],
+  "thread": "hh-car",
+  "role": "The garage repair resolves the glass-heater fault with a connection repair and a successful test.",
+  "parts": [
+    {
+      "text": "Dario Kwon found loose earth connection for heated back window. Cleaned and tightened today, glass cleared properly on test. No new element. Broken trim clip replaced during job, on bill. Receipt in household car folder.\n\nCollected before school pickup. Tomas put shopping crate back in boot. Empty door pocket again, full of little bits of paper. Grey gloves underneath seat can come indoors and dry. One has a leaf stuck inside it.\n\nWorkshop tomorrow: lift long frame with Celia Mensah before counter gets busy. Do not park car across back door when unloading clean cloths. It only saves walking until somebody needs door. Tea supplies low, take small bag from home."
+    }
+  ]
+}

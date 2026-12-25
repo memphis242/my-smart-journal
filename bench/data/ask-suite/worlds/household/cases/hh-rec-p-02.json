@@ -1,0 +1,69 @@
+{
+  "id": "hh-rec-p-02",
+  "fictional": true,
+  "world": "household",
+  "category": "recall",
+  "archetype": "rec-who",
+  "difficulty": "plain",
+  "challenges": [
+    "buried",
+    "speaker"
+  ],
+  "setting": "A curtain-maker recommendation is attributed in the final passage of a renovation survey.",
+  "preferences": null,
+  "faults": [],
+  "turns": [
+    {
+      "user": "who was it that recommended someone for the landing curtains?",
+      "search": "required",
+      "evidence": [
+        {
+          "ids": [
+            "hh-002.6"
+          ],
+          "need": "seen",
+          "role": "primary",
+          "why": "Leena explicitly attributes Salma Eren’s curtain-hemming recommendation to Inez Calder during the 20 May call."
+        }
+      ],
+      "traps": [],
+      "min_searches": 0,
+      "max_calls": 4,
+      "length": "brief",
+      "key_facts": [
+        "Inez | Calder"
+      ],
+      "forbidden": [],
+      "cite": [
+        "hh-002"
+      ],
+      "rubric": {
+        "must": [
+          "Names Inez as the person who made the curtain-maker recommendation"
+        ],
+        "must_not": [],
+        "nice": [
+          "Names Salma Eren as the recommended curtain maker",
+          "Dates the mention to 20 May"
+        ]
+      },
+      "reference_calls": [
+        {
+          "tool": "search_notes",
+          "args": {
+            "query": "landing curtain recommendation"
+          }
+        },
+        {
+          "tool": "read_note",
+          "args": {
+            "id": "hh-002.6"
+          }
+        }
+      ],
+      "naive_calls": [],
+      "reference_answer": "Inez Calder recommended Salma Eren for the hemming. You mentioned it to Priya in the 20 May survey call [hh-002].",
+      "minimal_answer": "Inez [hh-002]."
+    }
+  ]
+}
