@@ -1,6 +1,7 @@
 """CLI orchestration; importing this module never loads credentials or starts jobs."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
 from datetime import datetime, timezone
 import hashlib
@@ -11,7 +12,8 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from typing import Any, Final
+import threading
+from typing import Any, Final, TextIO
 
 from dotenv import load_dotenv
 import httpx
@@ -48,6 +50,9 @@ def parser() -> argparse.ArgumentParser:
             sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
             sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
             sub.add_argument("--max-tokens", type=int, help="Positive output token cap for each request")
+            sub.add_argument("--concurrency", type=int, default=1,
+                             help="Items in flight at once (openai backend; default 1). The server needs as many slots, and "
+                                  "per-request timings are then not comparable with one-at-a-time runs")
             sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
                                               "puts runs of one series on one row (default: the label)")
             sub.add_argument("--stream", action="store_true",
@@ -289,6 +294,10 @@ def benchmark(args: argparse.Namespace) -> int:
             raise BenchmarkError(f"--set {args.dataset} holds prepared review candidates; run it with --tasks review only")
         if args.stream and args.backend == "runpod":
             raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
+        if args.concurrency < 1:
+            raise BenchmarkError("--concurrency must be at least 1")
+        if args.concurrency > 1 and args.backend != "openai":
+            raise BenchmarkError("--concurrency applies to --backend openai")
     stored_metadata: dict[str, Any] | None = None
     records: list[dict[str, Any]] = []
     ordered_pairs = [(item.id, task) for item in items for task in tasks]
@@ -299,7 +308,9 @@ def benchmark(args: argparse.Namespace) -> int:
     # A missing .env is valid when credentials are supplied through the environment.
     _loaded = load_dotenv(BENCH_ROOT.parent / ".env", override=False)
     backend_name = "runpod" if args.command == "stt" else args.backend
-    with httpx.Client(follow_redirects=False) as http:
+    concurrency: Final[int] = args.concurrency if args.command == "llm" else 1
+    cancelled: Final = threading.Event()
+    with httpx.Client(follow_redirects=False, limits=httpx.Limits(max_connections=concurrency + 1)) as http:
         llm: LLMBackend | None = None
         whisper: WhisperBackend | None = None
         served_models: list[dict[str, Any]] | None = None
@@ -311,7 +322,8 @@ def benchmark(args: argparse.Namespace) -> int:
         else:
             openai = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
                                    model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
-                                   timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling)
+                                   timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling,
+                                   cancelled=cancelled)
             llm = openai
             served_models, server_props = _preflight(openai, args.expect_model if resume is None else None, max_tokens)
         requested_model = args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model)
@@ -327,7 +339,7 @@ def benchmark(args: argparse.Namespace) -> int:
             "item_ids": [item.id for item in items], "requested_tasks": list(tasks),
             "requested_model": requested_model,
             "endpoint_id": (config.stt_endpoint if args.command == "stt" else config.llm_endpoint) if backend_name == "runpod" else None,
-            "max_tokens": max_tokens if args.command == "llm" else None,
+            "max_tokens": max_tokens if args.command == "llm" else None, "concurrency": concurrency,
             "gpu_hourly_usd": config.hourly_usd if backend_name == "runpod" else None,
             "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
             "prompt_sha256": {task: hashlib.sha256(resource_path("prompts", f"{task}.txt").read_bytes()).hexdigest() for task in tasks if task != "stt"},
@@ -348,65 +360,87 @@ def benchmark(args: argparse.Namespace) -> int:
         print(f"Results: {directory}", flush=True)
         kept = {(record["item_id"], record["task"]): record for record in records}
         interrupted = False
+        write_lock: Final = threading.Lock()
+
+        def run_item(item: Any, handle: TextIO) -> None:
+            """Run one item's missing tasks in order; a review reads the cleanup made just before it."""
+            cleanup_output: str | None = None
+            for task in tasks:
+                if cancelled.is_set():
+                    return
+                if (item.id, task) in kept:
+                    if task == "cleanup":
+                        cleanup_output = kept[(item.id, task)]["output"]
+                    continue
+                source_text = item.source if task == "compile" else item.raw_transcript
+                record: dict[str, Any] = {"item_id": item.id, "task": task, "source": source_text,
+                                          "reference_cleaned": getattr(item, "reference_cleaned", None), "status": "ok"}
+                try:
+                    if task == "stt":
+                        assert whisper is not None and item.audio is not None
+                        generation = whisper.transcribe(item.audio)
+                        answer = generation.text
+                        metrics = stt_metrics(item.raw_transcript, answer)
+                    else:
+                        assert llm is not None
+                        candidate = cleanup_output if "cleanup" in tasks else getattr(item, "reference_cleaned", None)
+                        if task == "review":
+                            if candidate is None:
+                                raise BenchmarkError("Review skipped: cleanup failed to produce a candidate")
+                            record["review_candidate"] = candidate
+                            record["review_candidate_origin"] = "cleanup" if "cleanup" in tasks else "reference_cleaned"
+                        prompt_source = json.dumps({"period": item.period, "purpose": item.purpose, "entries": list(item.entries)}, ensure_ascii=False) if task == "compile" else item.raw_transcript
+                        generation = llm.generate(messages_for(task, prompt_source, candidate=candidate),
+                                                  max_tokens=max_tokens, schema=compile_schema_for([e["date"] for e in item.entries]) if task == "compile" else task_schema(task))
+                        # Some servers echo the request's model name; then only the preflight listing identifies the model.
+                        echoed = served_models is not None and generation.model == requested_model
+                        if args.expect_model and not echoed and args.expect_model.casefold() not in (generation.model or "").casefold():
+                            raise BenchmarkError(f"Server model {generation.model!r} does not match "
+                                                 f"--expect-model {args.expect_model!r} (stale worker?)")
+                        evidence = thinking_evidence(generation)
+                        if evidence and not allow_thinking:
+                            raise BenchmarkError(
+                                f"Reasoning output detected although enable_thinking=false was requested: {evidence}. "
+                                "The chat template ignored the switch; start the server with --jinja and "
+                                "--reasoning-budget 0 (or fix the template), or pass --allow-thinking to record it")
+                        # Only the visible answer is scored and chained; reasoning_content never reaches the text.
+                        answer = visible_answer(generation.text) if allow_thinking else generation.text
+                        if task == "cleanup":
+                            cleanup_output = answer
+                        metrics = score_output(task, item, answer)
+                        metrics["thinking_detected"] = evidence is not None
+                    record.update(output=answer, server_model=generation.model, metrics=metrics,
+                                  performance=performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None))
+                except BenchmarkError as exc:
+                    record.update(status="error", error=str(exc))
+                    print(f"{item.id}/{task}: {exc}", file=sys.stderr, flush=True)
+                with write_lock:
+                    # A request cut short by the interrupt is missing, not failed.
+                    if cancelled.is_set():
+                        return
+                    records.append(record)
+                    _written = handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
+                    handle.flush()
+
         try:
             with results_path.open("a" if resume is not None else "x", encoding="utf-8") as handle:
                 results_path.chmod(0o600)
-                for item in items:
-                    cleanup_output: str | None = None
-                    for task in tasks:
-                        if (item.id, task) in kept:
-                            if task == "cleanup":
-                                cleanup_output = kept[(item.id, task)]["output"]
-                            continue
-                        source_text = item.source if task == "compile" else item.raw_transcript
-                        record: dict[str, Any] = {"item_id": item.id, "task": task, "source": source_text,
-                                                  "reference_cleaned": getattr(item, "reference_cleaned", None), "status": "ok"}
+                if concurrency == 1:
+                    for item in items:
+                        run_item(item, handle)
+                else:
+                    with ThreadPoolExecutor(max_workers=concurrency) as pool:
                         try:
-                            if task == "stt":
-                                assert whisper is not None and item.audio is not None
-                                generation = whisper.transcribe(item.audio)
-                                answer = generation.text
-                                metrics = stt_metrics(item.raw_transcript, answer)
-                            else:
-                                assert llm is not None
-                                candidate = cleanup_output if "cleanup" in tasks else getattr(item, "reference_cleaned", None)
-                                if task == "review":
-                                    if candidate is None:
-                                        raise BenchmarkError("Review skipped: cleanup failed to produce a candidate")
-                                    record["review_candidate"] = candidate
-                                    record["review_candidate_origin"] = "cleanup" if "cleanup" in tasks else "reference_cleaned"
-                                prompt_source = json.dumps({"period": item.period, "purpose": item.purpose, "entries": list(item.entries)}, ensure_ascii=False) if task == "compile" else item.raw_transcript
-                                generation = llm.generate(messages_for(task, prompt_source, candidate=candidate),
-                                                          max_tokens=max_tokens, schema=compile_schema_for([e["date"] for e in item.entries]) if task == "compile" else task_schema(task))
-                                # Some servers echo the request's model name; then only the preflight listing identifies the model.
-                                echoed = served_models is not None and generation.model == requested_model
-                                if args.expect_model and not echoed and args.expect_model.casefold() not in (generation.model or "").casefold():
-                                    raise BenchmarkError(f"Server model {generation.model!r} does not match "
-                                                         f"--expect-model {args.expect_model!r} (stale worker?)")
-                                evidence = thinking_evidence(generation)
-                                if evidence and not allow_thinking:
-                                    raise BenchmarkError(
-                                        f"Reasoning output detected although enable_thinking=false was requested: {evidence}. "
-                                        "The chat template ignored the switch; start the server with --jinja and "
-                                        "--reasoning-budget 0 (or fix the template), or pass --allow-thinking to record it")
-                                # Only the visible answer is scored and chained; reasoning_content never reaches the text.
-                                answer = visible_answer(generation.text) if allow_thinking else generation.text
-                                if task == "cleanup":
-                                    cleanup_output = answer
-                                metrics = score_output(task, item, answer)
-                                metrics["thinking_detected"] = evidence is not None
-                            record.update(output=answer, server_model=generation.model, metrics=metrics,
-                                          performance=performance_metrics(generation, config.hourly_usd if backend_name == "runpod" else None))
-                        except BenchmarkError as exc:
-                            record.update(status="error", error=str(exc))
-                            print(f"{item.id}/{task}: {exc}", file=sys.stderr, flush=True)
-                        records.append(record)
-                        _written = handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
-                        handle.flush()
+                            for future in as_completed([pool.submit(run_item, item, handle) for item in items]):
+                                future.result()
+                        except BaseException:
+                            cancelled.set()
+                            pool.shutdown(wait=False, cancel_futures=True)
+                            raise
         except KeyboardInterrupt:
             interrupted = True
         finally:
-            if resume is not None:
+            if resume is not None or concurrency > 1:
                 records.sort(key=lambda record: pairs[(record["item_id"], record["task"])])
                 _rewrite_results(results_path, records)
             summary = summarize(records, {**metadata, "interrupted": interrupted})

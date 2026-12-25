@@ -414,6 +414,11 @@ and config, prompt and schema hashes. Use the original settings and files;
 differences are refused. A truncated final result line is discarded. Reports,
 rating sheets and suite scores are regenerated even if every pair already succeeded.
 
+`--concurrency N` keeps N items in flight on a server started with at least N slots (`-np N --kv-unified`, with
+`-c` sized for all of them together). Quality scores stay comparable, but per-request timings do not, and an
+interrupted run can be resumed as usual. `scripts/throughput_sweep.py` measures total tokens per second at rising
+numbers of simultaneous requests, to pick N and the GPU.
+
 To add items, follow [AUTHORING.md](data/summarize-suite/AUTHORING.md) and run
 [the fixture checker](tests/suite_fixture_checks.py) on every new file.
 `tests/test_suite.py` checks the whole set, category minimums and pairwise
