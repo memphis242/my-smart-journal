@@ -18,6 +18,7 @@ from typing import Any, Final
 from uuid import uuid4
 
 from .config import Settings, TaskRoute
+from .json_text import parse_stored_json
 from .ownership import OwnerIdentity
 
 _logger = logging.getLogger(__name__)
@@ -73,6 +74,8 @@ class Store:
         try:
             _ = connection.execute("PRAGMA foreign_keys=ON")
             _ = connection.execute("PRAGMA busy_timeout=30000")
+            # Overwrite deleted rows: deleting an entry must remove its text from the file.
+            _ = connection.execute("PRAGMA secure_delete=ON")
             with connection:
                 yield connection
         finally:
@@ -530,7 +533,7 @@ class Store:
                 ),
                 "turns_used": session["turns_used"],
                 "status": session["status"],
-                "remaining_claims": json.loads(session["remaining_claims"]),
+                "remaining_claims": parse_stored_json(session["remaining_claims"]),
                 "history": [
                     dict(row) | {"needs_attention": bool(row["needs_attention"])}
                     for row in review_rows
@@ -972,7 +975,7 @@ class Store:
         if row is None:
             raise Conflict("Revision review result is unavailable")
         try:
-            value = json.loads(row["content"])
+            value = parse_stored_json(row["content"])
         except ValueError, RecursionError:
             raise Conflict("Pinned review result is invalid") from None
         if not isinstance(value, dict):

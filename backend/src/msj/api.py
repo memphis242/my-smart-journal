@@ -21,6 +21,7 @@ from .auth import TokenReissueRequired, token_secret, verify_token, verify_token
 from .config import Settings
 from .diagnostics import SafeMessageError, safe_exception, validation_issues
 from .entry_views import export_item, facet_values, filter_entries, summary_fields, summary_item
+from .json_text import parse_json
 from .search import tiered_search
 from .storage import AudioCleanupPending, Conflict, EntryChanged, NotFound, Store
 from .web_auth import (
@@ -69,35 +70,6 @@ def _valid_query(query: str) -> bool:
         and len(query) <= 500
         and not any(ord(character) < 32 or 127 <= ord(character) <= 159 for character in query)
     )
-
-
-def _json(data: bytes | str) -> Any:
-    """Parse a JSON request value whose strings are all valid Unicode text.
-
-    JSON escapes can encode lone surrogates (for example "\\ud800"), which decode into
-    Python strings that neither SQLite nor the UTF-8 response encoder accept. Such input
-    raises UnicodeEncodeError, a ValueError, so callers report it like any invalid JSON.
-    """
-    value = json.loads(data)
-    pending = [value]
-    while pending:
-        match pending.pop():
-            case str() as text:
-                _require_text(text)
-            case dict() as mapping:
-                for key, child in mapping.items():
-                    _require_text(key)
-                    pending.append(child)
-            case list() as items:
-                pending.extend(items)
-            case _:
-                pass
-    return value
-
-
-def _require_text(value: str) -> None:
-    if not value.isascii():
-        _ = value.encode("utf-8")
 
 
 def _validate_date_bounds(from_date: str | None, to_date: str | None) -> None:
@@ -457,7 +429,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
                 headers={"Retry-After": str(retry)},
             )
         try:
-            payload = _json(await _body(request, 4096))
+            payload = parse_json(await _body(request, 4096))
             token = payload.get("token") if isinstance(payload, dict) else None
         except ValueError, AttributeError, RecursionError:
             token = None
@@ -521,7 +493,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
         body = await _body(request, max_request_bytes)
         if content_type == "application/json":
             try:
-                payload = EntryCreate.model_validate(_json(body))
+                payload = EntryCreate.model_validate(parse_json(body))
             except ValueError, RecursionError:
                 raise APIProblem(
                     422, "Validation Error", "Provide non-empty text and valid entry fields."
@@ -572,7 +544,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
                     413, "Payload Too Large", "Audio exceeds the configured upload limit."
                 )
             try:
-                tags_value = _json(str(form.get("tags", "[]")))
+                tags_value = parse_json(str(form.get("tags", "[]")))
             except ValueError, RecursionError:
                 raise APIProblem(
                     422, "Validation Error", "Multipart tags must be a JSON array."
@@ -698,7 +670,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:  # noqa: C901, PLR0
     @app.patch("/api/v1/entries/{entry_id}", dependencies=[Depends(authorized)])
     async def patch_entry(entry_id: str, request: Request) -> dict[str, Any]:
         try:
-            changes = _json(await _body(request, actual_settings.upload_limit_bytes + 16_384))
+            changes = parse_json(await _body(request, actual_settings.upload_limit_bytes + 16_384))
         except ValueError, RecursionError:
             raise APIProblem(400, "Bad Request", "Body must be valid JSON.") from None
         try:
@@ -881,7 +853,7 @@ def _install_additional_routes(  # noqa: C901, PLR0915
     @app.post("/api/v1/retrieve", dependencies=[Depends(authorized)])
     async def retrieve(request: Request) -> dict[str, Any]:
         try:
-            payload = _json(await _body(request, 65_536))
+            payload = parse_json(await _body(request, 65_536))
             query, k, filters = (
                 payload["query"],
                 payload.get("k", 20),
@@ -926,7 +898,7 @@ def _install_additional_routes(  # noqa: C901, PLR0915
     @app.post("/api/v1/export", dependencies=[Depends(authorized)])
     async def export_entries(request: Request) -> Response:
         try:
-            payload = _json(await _body(request, 65_536))
+            payload = parse_json(await _body(request, 65_536))
             ids, format_name = payload["entry_ids"], payload["format"]
             include, order = payload.get("include", {}), payload.get("order", "desc")
             if (
@@ -1005,7 +977,7 @@ def _install_additional_routes(  # noqa: C901, PLR0915
     @app.post("/api/v1/compilations", status_code=202, dependencies=[Depends(authorized)])
     async def create_compilation(request: Request) -> dict[str, Any]:
         try:
-            payload = _json(await _body(request, 65_536))
+            payload = parse_json(await _body(request, 65_536))
             ids, purpose, period = payload["entry_ids"], payload["purpose"], payload["period"]
             if (
                 not isinstance(ids, list)

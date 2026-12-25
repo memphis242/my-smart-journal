@@ -6,6 +6,7 @@ import time
 from typing import Any
 
 from .entry_views import final_artifact, summary_fields
+from .json_text import parse_stored_json
 from .storage import Conflict, NotFound, Store, identifier, timestamp
 
 
@@ -114,7 +115,9 @@ class CompilationService:
                 fields = summary_fields(entry)
                 extraction = final_artifact(entry, "extraction")
                 try:
-                    extraction_content = json.loads(extraction["content"]) if extraction else None
+                    extraction_content = (
+                        parse_stored_json(extraction["content"]) if extraction else None
+                    )
                 except ValueError, TypeError, RecursionError:
                     extraction_content = None
                 if isinstance(extraction_content, dict):
@@ -139,7 +142,7 @@ class CompilationService:
             row = dict(row) | {"source_content": source_content}
         return json.dumps(
             {
-                "entries": json.loads(row["source_content"]),
+                "entries": parse_stored_json(row["source_content"]),
                 "purpose": row["purpose"],
                 "period": row["period"],
             },
@@ -215,7 +218,7 @@ class CompilationService:
             "entry_ids": json.loads(row["entry_ids"]),
             "purpose": row["purpose"],
             "period": row["period"],
-            "result": json.loads(row["result"]) if row["result"] is not None else None,
+            "result": parse_stored_json(row["result"]) if row["result"] is not None else None,
             "last_error": row["last_error"],
             "model": row["model"],
             "prompt_sha256": row["prompt_sha256"],

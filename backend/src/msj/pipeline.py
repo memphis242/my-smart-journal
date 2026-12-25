@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 
 from .config import Settings, TaskKind
 from .diagnostics import safe_exception
+from .json_text import parse_json
 from .providers import (
     InferenceProvider,
     Provider,
@@ -45,7 +46,12 @@ def validate_output(kind: str, content: str, *, retryable: bool = True) -> Valid
     if kind not in {"extract", "review", "compile"}:
         return ValidationResult()
     try:
-        data = json.loads(content)
+        data = parse_json(content)
+    except UnicodeEncodeError:
+        raise SafeProviderError(
+            f"{kind} returned text that is not valid Unicode; retry the job or check the model",
+            retryable=retryable,
+        ) from None
     except ValueError, RecursionError:
         raise SafeProviderError(
             f"{kind} returned invalid JSON at $; retry with a schema-capable model",

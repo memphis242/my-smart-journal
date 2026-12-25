@@ -1,10 +1,11 @@
 """Filtered entry views and facet aggregation for the API."""
 
-import json
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from datetime import date
 from typing import Any
+
+from .json_text import parse_stored_json
 
 
 def summary_fields(entry: dict[str, Any]) -> dict[str, Any]:
@@ -29,7 +30,7 @@ def summary_fields(entry: dict[str, Any]) -> dict[str, Any]:
     summary = final_artifact(entry, "summary")
     extraction = final_artifact(entry, "extraction")
     try:
-        extraction_data = json.loads(extraction["content"]) if extraction else {}
+        extraction_data = parse_stored_json(extraction["content"]) if extraction else {}
     except ValueError, TypeError:
         extraction_data = {}
     if not isinstance(extraction_data, dict):
@@ -175,7 +176,7 @@ def summary_item(entry: dict[str, Any]) -> dict[str, Any]:
 def export_item(entry: dict[str, Any]) -> dict[str, Any]:
     extraction = final_artifact(entry, "extraction")
     try:
-        extraction_data = json.loads(extraction["content"]) if extraction else None
+        extraction_data = parse_stored_json(extraction["content"]) if extraction else None
     except ValueError, TypeError:
         extraction_data = None
     if not isinstance(extraction_data, dict):
