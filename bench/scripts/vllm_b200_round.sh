@@ -18,7 +18,8 @@ case "$1" in
             --speculative-config.num_speculative_tokens_per_batch_size "[[1,7,15],[8,31,7],[32,256,3]]") ;;
   qwen4)
     image=vllm/vllm-openai:qwen4; cuda=13.2; model=Qwen/Qwen4-35B-A3B-FP8
-    series=qwen4-35b-a3b-fp8-vllm; sampling=""
+    # Sampling from the model card (thinking mode) and generation_config.json. At temperature 0 some answers never stop reasoning.
+    series=qwen4-35b-a3b-fp8-vllm-sampled; sampling="--temperature 1.0 --top-p 0.95 --top-k 20"
     server=(--trust-remote-code --disable-flashinfer-autotune --kv-cache-dtype nvfp4 --attention-config.indexer_kv_dtype fp8
             --reasoning-parser qwen4 --language-model-only --speculative-config.method mtp
             --speculative-config.num_speculative_tokens 3 --speculative-config.index_share_for_mtp_iteration true) ;;
