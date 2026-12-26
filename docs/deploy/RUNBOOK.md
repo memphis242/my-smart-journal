@@ -172,7 +172,7 @@ as you create it.
    | `msj-drill` | 31 days | 1 day |
 
    Add an email (and phone push, if you use the app) integration.
-6. **[YOU] Inference.** Prepare a dedicated home key and a DeepInfra API key. You can build the CPU servers now using step 2 of the [Fedora guide](../../deploy/home/README.md). Finish mesh setup and gateway testing once the VPS joins NetBird, before step 11. Manual runs send the eligible queue to DeepInfra.
+6. **[YOU] Inference.** Prepare a dedicated home key and [set up DeepInfra](DEEPINFRA.md). You can build the CPU servers now using step 2 of the [Fedora guide](../../deploy/home/README.md). Finish mesh setup and gateway testing once the VPS joins NetBird, before step 11. Manual runs send the eligible queue to DeepInfra.
 7. **[YOU] Password manager entries to create** (empty ones are fine until the day):
    - **Credentials:**
      - Vultr root password (the console login, step 6);
@@ -641,6 +641,8 @@ record does not stop the certificate (DNS-01 never reads it). Caddy would
 happily get a valid certificate for a name that points nowhere.
 
 ### Step 11. Write the secrets [BOX]
+
+Run the [DeepInfra chat and speech checks](DEEPINFRA.md#3-test-both-apis-from-the-vps) with fictional data before saving the worker key.
 
 All secret files are root-owned, mode 600, on the encrypted volume. systemd
 reads them as root and hands the values to the services. `read -rs` keeps

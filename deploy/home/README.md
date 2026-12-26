@@ -147,7 +147,7 @@ systemctl list-timers msj-home-window.timer
    Replace every `100.64.0.1` with the workstation's NetBird IPv4 address.
 2. Set `HOME_INFERENCE_API_KEY` and `DEEPINFRA_API_KEY` in
    `/srv/msj/secrets/app.env` (root:root 0600). Use the workstation's random
-   home key and a separate DeepInfra key. Keep the DeepInfra key off the PC
+   home key and a [dedicated DeepInfra key](../../docs/deploy/DEEPINFRA.md). Keep the DeepInfra key off the PC
    and RunPod credentials off both production services.
 3. Complete step 12 of the runbook. The production worker requires both
    routing tables and a nightly hour. On startup it reports a heartbeat and
@@ -170,18 +170,3 @@ exercises transcription and the language model.
    nightly batch is still scheduled for 07:00 UTC.
 4. Leave one more fictional entry queued overnight. Check its results the
    next morning and confirm all three PC services are inactive after 11:00 UTC.
-
-## Optional custom deployments
-
-The defaults use DeepInfra's public [Muse API](https://deepinfra.com/meta-models/Muse-Glimmer-1.5-30B/api)
-and [Whisper API](https://deepinfra.com/openai/whisper-large-v3-turbo/api).
-For a model outside the catalog, create a managed private deployment in
-DeepInfra, then edit only the relevant `[on_demand_tasks.*]` model values.
-Use the [chat deployment selector](https://docs.deepinfra.com/chat/overview)
-`deploy_id:YOUR_ID` for chat-compatible LLMs. For custom speech the deployment
-must expose the [native multipart contract](https://docs.deepinfra.com/tutorials/whisper)
-at `/v1/inference/<model>`, accepting `audio` and returning JSON with `text`.
-Use its assigned model path. Verify the chosen deployment supports that contract
-and your audio formats before switching. Arbitrary custom handlers require an
-adapter. Restart the worker after edits. The app neither provisions GPUs nor
-switches providers on error.

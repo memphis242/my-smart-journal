@@ -53,4 +53,5 @@ The [backend](backend/README.md) runs as two processes: `msj serve` (the HTTP AP
 | Embeddings | BAAI/bge-small-en-v1.5 on VPS CPU | Same VPS CPU |
 
 See the [Fedora first deployment guide](deploy/home/README.md) for the
-nightly timer, credentials, manual home runs and custom DeepInfra deployments.
+nightly timer and manual home runs. The [DeepInfra setup guide](docs/deploy/DEEPINFRA.md)
+covers account creation, billing, API keys, test requests and custom deployments.
