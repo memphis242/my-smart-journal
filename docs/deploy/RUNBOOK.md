@@ -172,7 +172,7 @@ as you create it.
    | `msj-drill` | 31 days | 1 day |
 
    Add an email (and phone push, if you use the app) integration.
-6. **[YOU] Inference.** Follow the [Fedora setup](../../deploy/home/README.md). Prepare a dedicated home key and a DeepInfra API key. Manual runs send the eligible queue to DeepInfra. For upgrades, follow the migration steps there before restarting the worker.
+6. **[YOU] Inference.** Prepare a dedicated home key and a DeepInfra API key. You can build the CPU servers now using step 2 of the [Fedora guide](../../deploy/home/README.md). Finish mesh setup and gateway testing once the VPS joins NetBird, before step 11. Manual runs send the eligible queue to DeepInfra.
 7. **[YOU] Password manager entries to create** (empty ones are fine until the day):
    - **Credentials:**
      - Vultr root password (the console login, step 6);
@@ -731,6 +731,10 @@ If the certificate is missing, read `journalctl -u caddy`. The usual causes:
 - a token scoped to the wrong zone;
 - a proxied record;
 - an `MSJ_HOSTNAME` typo.
+
+Before adding personal entries, follow the [first inference tests](../../deploy/home/README.md#5-test-both-routes-before-recording-private-entries)
+with fictional recordings. The health endpoint alone does not test either inference route.
+You can continue with step 13 while waiting for the overnight test.
 
 ### Step 13. Prove every scheduled job once, by hand [BOX, YOU]
 

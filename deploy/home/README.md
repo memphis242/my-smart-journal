@@ -20,7 +20,9 @@ limits. Check failed jobs after outages and retry them once service is restored.
 
 ## 1. Connect the two peers
 
-Follow the [VPS runbook](../../docs/deploy/RUNBOOK.md) for NetBird enrollment.
+You can build the servers and download weights in step 2 before provisioning
+the VPS. Once both peers are enrolled through the [VPS runbook](../../docs/deploy/RUNBOOK.md),
+return here to configure the mesh and gateway.
 Run `netbird status` on each machine. Record their NetBird IPv4 addresses,
 not public or Wi-Fi addresses. This config assumes the default 100.64.0.0/10
 range. In NetBird create separate groups containing just the VPS and just
@@ -138,24 +140,38 @@ sudo systemctl enable --now msj-home-window.timer
 systemctl list-timers msj-home-window.timer
 ```
 
-## 4. Configure the VPS and migrate existing installations
+## 4. Configure the first VPS install
 
-Use the [release procedure](../../docs/deploy/RUNBOOK.md). Bootstrap preserves
-existing TOML. The production worker sets `MSJ_REQUIRE_HOME_INFERENCE=true`
-and refuses to start with a legacy or interval-only config. Stop the old worker before switching secrets and configuration.
-Check for and resolve any pending manual request **before** switching because
-it would authorize a cloud batch on restart. Remove the RunPod key from the
-VPS and revoke its old dedicated credential. Keep benchmark credentials separate.
+1. At step 11 of the [VPS runbook](../../docs/deploy/RUNBOOK.md), edit
+   `/etc/msj/config.toml`. Bootstrap installs the production template for you.
+   Replace every `100.64.0.1` with the workstation's NetBird IPv4 address.
+2. Set `HOME_INFERENCE_API_KEY` and `DEEPINFRA_API_KEY` in
+   `/srv/msj/secrets/app.env` (root:root 0600). Use the workstation's random
+   home key and a separate DeepInfra key. Keep the DeepInfra key off the PC
+   and RunPod credentials off both production services.
+3. Complete step 12 of the runbook. The production worker requires both
+   routing tables and a nightly hour. On startup it reports a heartbeat and
+   waits for the next scheduled time or manual request.
 
-* Install the release's `deploy/config.production.toml` as `/etc/msj/config.toml`
-  (root:msj 0640), preserving site-specific limits. Replace **every** 100.64.0.1
-  with the PC mesh IP. Check the worker's outbound NetBird policy.
-* Set `HOME_INFERENCE_API_KEY` and `DEEPINFRA_API_KEY` in
-  `/srv/msj/secrets/app.env` (root:root 0600). Use the same random home key
-  and a separate DeepInfra API key. No cloud key belongs on the workstation.
-* Refresh scripts and units, install the new backend and restart the worker.
-  Check the queue heartbeat and next UTC date. Test with an isolated synthetic
-  queue first. Stopping or restarting a worker does not cause a daytime batch.
+## 5. Test both routes before recording private entries
+
+Start with an empty journal. Use short fictional voice entries so each test
+exercises transcription and the language model.
+
+1. Run `sudo systemctl start msj-home.target` on Fedora and wait for the
+   health check in step 3. Save a fictional recording in the app. Check that
+   it queues, then run `msj-cli run-batch --home` as root on the VPS. Inspect
+   the transcript, cleaned text, summary and job statuses in the app.
+2. Stop the PC services with `sudo systemctl stop msj-home.target`. Confirm
+   the timer remains enabled. Check that the first batch finished successfully
+   and that the queue contains no personal data.
+3. Save a second fictional recording and select **Run batch**. This makes
+   billable DeepInfra requests. Check the outputs and verify that the next
+   nightly batch is still scheduled for 07:00 UTC.
+4. Leave one more fictional entry queued overnight. Check its results the
+   next morning and confirm all three PC services are inactive after 11:00 UTC.
+
+## Optional custom deployments
 
 The defaults use DeepInfra's public [Muse API](https://deepinfra.com/meta-models/Muse-Glimmer-1.5-30B/api)
 and [Whisper API](https://deepinfra.com/openai/whisper-large-v3-turbo/api).

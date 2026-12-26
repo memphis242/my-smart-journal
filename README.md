@@ -52,5 +52,5 @@ The [backend](backend/README.md) runs as two processes: `msj serve` (the HTTP AP
 | Cleanup, review, revision, summary, extraction and compilation | llama.cpp Muse Glimmer 1.5 30B UD-Q4_K_XL | meta-models/Muse-Glimmer-1.5-30B |
 | Embeddings | BAAI/bge-small-en-v1.5 on VPS CPU | Same VPS CPU |
 
-See the [Fedora setup and upgrade guide](deploy/home/README.md) for the
+See the [Fedora first deployment guide](deploy/home/README.md) for the
 nightly timer, credentials, manual home runs and custom DeepInfra deployments.
