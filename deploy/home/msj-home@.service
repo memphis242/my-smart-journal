@@ -1,0 +1,24 @@
+[Unit]
+Description=Journal inference component %i
+PartOf=msj-home.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/msj-home
+ExecStart=/opt/msj-home/start-%i
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=20
+Nice=10
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+LimitCORE=0
+StandardOutput=null
+StandardError=null

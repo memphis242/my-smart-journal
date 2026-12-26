@@ -1,0 +1,9 @@
+#!/usr/bin/bash
+set -eu
+# Recheck wall time after a suspend or missed timer.
+now=$(date -u +%H%M)
+if (( 10#$now >= 645 && 10#$now < 1100 )); then
+    exec systemctl start msj-home.target
+else
+    exec systemctl stop msj-home.target
+fi

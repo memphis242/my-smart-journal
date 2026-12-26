@@ -1,0 +1,6 @@
+[Unit]
+Description=Apply journal inference hours (UTC)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/msj-home/apply-window

@@ -1,0 +1,7 @@
+#!/usr/bin/bash
+set -eu
+# shellcheck source=/dev/null
+source "${CREDENTIALS_DIRECTORY}/gateway.env"
+export HOME_MESH_IP VPS_MESH_IP HOME_INFERENCE_API_KEY
+: "${HOME_MESH_IP:?}" "${VPS_MESH_IP:?}" "${HOME_INFERENCE_API_KEY:?}"
+exec /usr/bin/caddy run --config /opt/msj-home/Caddyfile --adapter caddyfile

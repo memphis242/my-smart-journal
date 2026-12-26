@@ -1,0 +1,4 @@
+#!/usr/bin/bash
+exec /opt/msj-home/whisper-server --host 127.0.0.1 --port 9082 \
+  -m /opt/msj-home/ggml-large-v3-turbo.bin --threads 12 --language auto \
+  --convert --tmp-dir /tmp --inference-path /v1/audio/transcriptions

@@ -1,0 +1,34 @@
+{
+    admin off
+    persist_config off
+    auto_https off
+}
+
+http://:9080 {
+    bind {$HOME_MESH_IP}
+    @chat {
+        remote_ip {$VPS_MESH_IP}
+        header Authorization "Bearer {$HOME_INFERENCE_API_KEY}"
+        method POST
+        path /v1/chat/completions
+    }
+    @speech {
+        remote_ip {$VPS_MESH_IP}
+        header Authorization "Bearer {$HOME_INFERENCE_API_KEY}"
+        method POST
+        path /v1/audio/transcriptions
+    }
+    handle @chat {
+        reverse_proxy 127.0.0.1:9081 {
+            header_up -Authorization
+        }
+    }
+    handle @speech {
+        reverse_proxy 127.0.0.1:9082 {
+            header_up -Authorization
+        }
+    }
+    handle {
+        respond 403
+    }
+}

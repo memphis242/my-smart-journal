@@ -2,15 +2,14 @@
 
 A private journal (work, school, life) with speech-to-text, LLM cleanup/summarization,
 structured extraction, tiered search, and periodic compilation into resume and
-interview-prep material. Inference runs on self-controlled hardware: local CPU or
-on-demand rented GPUs (RunPod Serverless).
+interview-prep material. The VPS queues entries for nightly CPU inference on a home
+workstation over NetBird. Explicit on-demand batches use DeepInfra.
 
-## Why
+## Privacy
 
-Journal entries are private, so they never go to a hosted AI service. Every model runs on
-hardware under the owner's control: a local machine, or GPUs rented by the second on RunPod
-Serverless. The models are open-weight and pinned, so outputs
-are reproducible and every stored result records the model and prompt that produced it.
+**Run batch sends the entire eligible queue to DeepInfra**, including audio,
+text and compilation inputs. Nightly failures never trigger cloud inference.
+Embeddings stay on the VPS. RunPod is reserved for synthetic benchmarks.
 
 ## How it works
 
@@ -45,18 +44,13 @@ The [backend](backend/README.md) runs as two processes: `msj serve` (the HTTP AP
 
 ## Inference
 
-Each task is routed separately in the backend's TOML config (`[tasks.<name>]`) to a provider:
-`runpod` (RunPod Serverless), `openai` (any OpenAI-compatible server, such as a local
-llama.cpp), or `fake` (deterministic, for tests). Production
-([config.production.toml](deploy/config.production.toml)) uses:
+[Production configuration](deploy/config.production.toml) uses two sets of routes.
 
-| Task | Engine | Model | Runs on |
-|---|---|---|---|
-| Transcribe | RunPod `worker-faster_whisper` | Whisper large-v3-turbo | RunPod GPU (16-24 GB pools) |
-| Cleanup, review, summarize, extract, compile | llama.cpp RunPod worker, OpenAI-compatible chat | `unsloth/gemma-4-26B-A4B-it-GGUF` `UD-Q4_K_XL`, 16k context | RunPod GPU (24-32 GB pools) |
-| Semantic search embeddings | sentence-transformers | `BAAI/bge-small-en-v1.5` (pinned revision) | CPU on the VPS |
+| Task | Nightly at home | On demand via DeepInfra |
+|---|---|---|
+| Transcription | whisper.cpp large-v3-turbo | openai/whisper-large-v3-turbo |
+| Cleanup, review, revision, summary, extraction and compilation | llama.cpp Muse Glimmer 1.5 30B UD-Q4_K_XL | meta-models/Muse-Glimmer-1.5-30B |
+| Embeddings | BAAI/bge-small-en-v1.5 on VPS CPU | Same VPS CPU |
 
-`expect_model` pins the model name each worker must report; a mismatch fails the job.
-Rented GPUs start on demand, so the first job after an idle period waits a few minutes for a
-worker to start; the worker processes entries in batches to make that wait count. To run
-everything locally instead, point the tasks at a local OpenAI-compatible server.
+See the [Fedora setup and upgrade guide](deploy/home/README.md) for the
+nightly timer, credentials, manual home runs and custom DeepInfra deployments.

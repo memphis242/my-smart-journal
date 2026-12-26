@@ -177,7 +177,7 @@ msj_snapshot_db() {
 msj_app() {
   (
     local bin=${MSJ_APP_BIN:-$MSJ_CURRENT/venv/bin/msj} name
-    local keep=" MSJ_CONFIG_FILE MSJ_DATA_DIR MSJ_WEB_DIR HF_HOME HF_HUB_OFFLINE HF_HUB_DISABLE_TELEMETRY PYTHONDONTWRITEBYTECODE PYTHONUNBUFFERED RUNPOD_API_KEY "
+    local keep=" MSJ_CONFIG_FILE MSJ_DATA_DIR MSJ_WEB_DIR HF_HOME HF_HUB_OFFLINE HF_HUB_DISABLE_TELEMETRY PYTHONDONTWRITEBYTECODE PYTHONUNBUFFERED HOME_INFERENCE_API_KEY DEEPINFRA_API_KEY "
     [[ -x $bin ]] || msj_die "$bin is missing; install a release with msj-release install"
     msj_source_env /etc/msj/msj.env
     if [[ -r $MSJ_SECRETS_DIR/app.env ]]; then msj_source_env "$MSJ_SECRETS_DIR/app.env"; fi

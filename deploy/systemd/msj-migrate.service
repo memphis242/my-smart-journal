@@ -16,7 +16,6 @@ Type=oneshot
 User=msj
 Group=msj
 EnvironmentFile=/etc/msj/msj.env
-EnvironmentFile=/srv/msj/secrets/app.env
 ExecStart=/opt/msj/current/venv/bin/msj migrate
 IPAddressDeny=any
 IPAddressAllow=localhost

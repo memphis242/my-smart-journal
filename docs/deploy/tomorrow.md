@@ -16,7 +16,7 @@ account is not ready yet.
 | 0c | YOU | B2: 2FA, private bucket, lifecycle "keep prior versions 30 days", bucket-only read/write key | 10 min | item 4 |
 | 0d | YOU | Healthchecks.io: five checks, periods and graces from the table | 10 min | item 5 |
 | 0e | YOU | NetBird: account with MFA, peer approval on, your PC joined | 10 min | item 2 |
-| 0f | YOU | RunPod: a dedicated API key for the box | 5 min | item 6 |
+| 0f | YOU | Home inference key and DeepInfra API key | 5 min | item 6 |
 | 0g | YOU | Password manager: create the entries; generate the LUKS passphrase (write it on paper twice) and the restic password | 10 min | item 7 |
 
 ## The deployment, about 2 hours

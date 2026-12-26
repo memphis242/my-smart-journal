@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A private, single-user journal: text and voice entries go through speech-to-text, LLM cleanup,
 fact-checking review, summarization and structured extraction, then tiered search and periodic
-compilation into resume/interview material. Inference runs on self-controlled hardware (local
-CPU or RunPod Serverless GPUs), never a hosted LLM API. The tech stack and inference routing are
+compilation into resume/interview material. Inference runs nightly on home CPUs over NetBird.
+Manual batches use DeepInfra. RunPod is for synthetic benchmarks. The tech stack and inference routing are
 summarized in `README.md` ("Tech stack", "Inference"); each component has its own README with
 details.
 
@@ -70,7 +70,7 @@ msj worker        # separate process; or `msj run-batch` for one immediate pass
 ```
 
 Config: `MSJ_*` env vars override the TOML at `MSJ_CONFIG_FILE` (see
-`backend/config.example.toml`). `RUNPOD_API_KEY`/`OPENAI_API_KEY` come only from the
+`backend/config.example.toml`). `HOME_INFERENCE_API_KEY`/`DEEPINFRA_API_KEY` come only from the
 environment. Use `provider = "fake"` routes for offline development.
 
 ## Backend architecture
@@ -80,17 +80,16 @@ environment. Use `provider = "fake"` routes for offline development.
   output is kept with its model and prompt hash; corrections link via `superseded_by`.
 - **Job pipeline**: versioned jobs with leases (crashed workers' jobs are reclaimed) and bounded
   exponential retries. Order: transcribe -> cleanup -> cleanup review session -> summarize and
-  extract (each with its own review session). `msj worker` runs batches every
-  `batch_interval_s`; batches drain in dependency *waves*, grouping jobs by provider/endpoint/
+  extract (each with its own review session). `msj worker` runs daily at
+  `nightly_hour_utc` in production; batches drain in dependency *waves*, grouping jobs by provider/endpoint/
   model so model switching happens per wave, not per entry. A batch snapshots entry/revision
   pairs; new work waits for the next pass.
 - **Review sessions**: the `tasks.review` route fact-checks a candidate; unsupported claims spawn
   a `revise` job back on the producer's route, up to `[review].max_turns` (1-3), then the entry is
   marked `needs_attention`. The producer route and review policy are snapshotted per revision,
-  so config changes don't alter in-flight sessions.
-- **Providers** (`providers.py`): RunPod `/run` + status polling (OpenAI passthrough for
-  llama.cpp, base64 audio for faster-whisper), OpenAI-compatible, and fake. `expect_model` must
-  match the worker-reported model. Graceful SIGTERM cancels the in-flight RunPod job and requeues
+  but split routing selects the current batch provider even for revisions.
+- **Providers** (`providers.py`): Home, DeepInfra, OpenAI-compatible, legacy RunPod and fake. `expect_model` must
+  match the worker-reported model. Graceful SIGTERM cancels the in-flight request and requeues
   without consuming an attempt.
 - **Search**: NDJSON stream across four deterministic tiers plus a local semantic tier
   (sentence-transformers embeddings on CPU).

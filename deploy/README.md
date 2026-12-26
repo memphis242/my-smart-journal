@@ -21,9 +21,10 @@ secret or a real hostname; those live only on the box.
 | `systemd/caddy.service` | Caddy on the NetBird address, sandboxed | `/etc/systemd/system/` |
 | `systemd/msj-*.timer` + `.service` | Backup, verify, drill, certificate and health jobs | `/etc/systemd/system/` |
 | `caddy/Caddyfile` | TLS via DNS-01, reverse proxy to loopback; values from the environment | `/etc/caddy/Caddyfile` |
-| `config.production.toml` | The app configuration with the RunPod endpoints | `/etc/msj/config.toml` (first install only) |
+| `config.production.toml` | Scheduled home and on-demand DeepInfra routes | `/etc/msj/config.toml` (first install only) |
 | `env/msj.env` | Non-secret service environment | `/etc/msj/msj.env` |
-| `runpod-llm/` | RunPod Serverless llama.cpp worker image, endpoint config and CD pipeline; see its README | built and deployed by `.github/workflows/runpod-llm-cd.yml`, not installed on the VPS |
+| [home/](home/README.md) | CPU inference and nightly systemd timer | Fedora workstation |
+| `runpod-llm/` | Synthetic benchmarks only. RunPod Serverless llama.cpp worker image, endpoint config and CD pipeline; see its README | built and deployed by `.github/workflows/runpod-llm-cd.yml`, not installed on the VPS |
 | `env/*.example` | Templates for `host.env`, `healthchecks.env` and the secrets | by hand, per the runbook |
 
 Checks to run after editing:

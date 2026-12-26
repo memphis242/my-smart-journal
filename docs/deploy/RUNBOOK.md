@@ -5,7 +5,7 @@ internet can reach. You administer it, and your PC and Android phone use it,
 only over the NetBird mesh VPN. It is a private, single-user service:
 
 - a FastAPI API that also serves the web UI;
-- a batch worker, the only process that calls RunPod Serverless;
+- a batch worker, which uses the home PC nightly and DeepInfra on manual requests;
 - SQLite in WAL mode;
 - a small CPU sentence-transformer (bge-small-en-v1.5) for semantic search.
 
@@ -71,7 +71,7 @@ procedure.
  Android app ┤  NetBird (WireGuard)  ┌───────────────────────────────────────────────────────┐
              └──────── wt0 ─────────►│ Caddy :443 on 100.x.y.z only (TLS, cert via DNS-01)   │
                                      │   └─► msj-serve 127.0.0.1:8765 (API + web UI)         │
- public internet ──► eth0: dropped   │ msj-worker ──► RunPod Serverless (HTTPS out)          │
+ public internet ──► eth0: dropped   │ msj-worker ──► home via NetBird / DeepInfra          │
  (Vultr firewall group + firewalld)  │ /srv/msj = LUKS volume (Block Storage): data, secrets │
                                      └───────────────────────────────────────────────────────┘
  DNS: journal.example.com  A  100.x.y.z   (public record, private address, "DNS only")
@@ -172,7 +172,7 @@ as you create it.
    | `msj-drill` | 31 days | 1 day |
 
    Add an email (and phone push, if you use the app) integration.
-6. **[YOU] RunPod.** You already have the endpoints (`docs/phase0-runpod.md`). Create a dedicated API key for this box, restricted to Serverless if the console offers it, so it can be revoked on its own.
+6. **[YOU] Inference.** Follow the [Fedora setup](../../deploy/home/README.md). Prepare a dedicated home key and a DeepInfra API key. Manual runs send the eligible queue to DeepInfra. For upgrades, follow the migration steps there before restarting the worker.
 7. **[YOU] Password manager entries to create** (empty ones are fine until the day):
    - **Credentials:**
      - Vultr root password (the console login, step 6);
@@ -181,7 +181,7 @@ as you create it.
      - restic repository password (step 11);
      - B2 application key;
      - Cloudflare token;
-     - RunPod key;
+     - home and DeepInfra keys;
      - the journal's bearer token (step 13).
    - **Attachments:**
      - the LUKS header backup (step 9);
@@ -651,7 +651,9 @@ password manager.
 umask 077
 cd /srv/msj/secrets
 
-read -rs -p 'RunPod API key: ' v && printf 'RUNPOD_API_KEY=%s\n' "$v" > app.env; echo
+read -rs -p 'Home inference key: ' v && printf 'HOME_INFERENCE_API_KEY=%s\n' "$v" > app.env; echo
+read -rs -p 'DeepInfra API key: ' v && printf 'DEEPINFRA_API_KEY=%s\n' "$v" >> app.env; echo
+vi /etc/msj/config.toml  # replace every 100.64.0.1 with the PC NetBird IPv4
 read -rs -p 'Cloudflare API token: ' v && printf 'CF_API_TOKEN=%s\n' "$v" > caddy.env; echo
 read -rs -p 'restic repository password (from the password manager): ' v && printf '%s\n' "$v" > restic-password; echo
 unset v
@@ -864,7 +866,7 @@ never overwrites `/etc/msj/config.toml`. If the release's
 `msj-release install`:
 
 - **Deploys safely mid-batch:** stopping the worker cancels the in-flight
-  RunPod job and requeues it without using an attempt; the new worker runs it.
+  inference request and requeues it without using an attempt for the next batch.
 - **Installs exactly the locked dependencies.** To change them, edit
   `backend/pyproject.toml`, run `scripts/lock.sh` on the PC, commit, and
   build a new release; `build-release.sh` refuses a stale lock.
@@ -1110,7 +1112,7 @@ can corrupt the repository.
 
 | File | Holds | Read by |
 |---|---|---|
-| `/srv/msj/secrets/app.env` | `RUNPOD_API_KEY` | msj-serve, msj-worker, msj-migrate, msj-cli (via systemd / msj-cli) |
+| `/srv/msj/secrets/app.env` | `HOME_INFERENCE_API_KEY`, `DEEPINFRA_API_KEY` | msj-worker, msj-cli (via systemd / msj-cli) |
 | `/srv/msj/secrets/caddy.env` | `CF_API_TOKEN` | caddy.service |
 | `/srv/msj/secrets/backup.env` | `RESTIC_REPOSITORY`, `RESTIC_PASSWORD_FILE`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | msj-backup, -verify, -restore-drill |
 | `/srv/msj/secrets/restic-password` | restic repository password | restic |
@@ -1155,7 +1157,7 @@ browser session and invalidates the Android app's copy.
 
 | Secret | After editing, run |
 |---|---|
-| `app.env` | `systemctl restart msj-serve msj-worker` |
+| `app.env` | `systemctl restart msj-worker` |
 | `caddy.env` | `systemctl restart caddy` |
 | `backup.env`, `restic-password` | nothing; the next run reads it |
 
@@ -1283,7 +1285,7 @@ no Vultr agent for disk alerts; `msj-health` covers the disk.
 - **`msj-cli create-token` logs every client out**, including the Android app.
 - **`__Host-` cookies require HTTPS on the real hostname.** Sign-in by IP
   address or plain HTTP fails, by design.
-- **A worker stop blocked on the network** (a RunPod request already in
+- **A worker stop blocked on the network** (an inference request already in
   flight, up to 30 s) can outlast `TimeoutStopSec=30`; systemd then kills it
   and the job's lease expires before it is retried (up to `lease_s`).
 - **A Dependabot dependency PR fails the `lock` gate** until `scripts/lock.sh`

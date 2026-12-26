@@ -1,0 +1,3 @@
+[Unit]
+Description=Journal CPU inference and NetBird gateway
+Wants=msj-home@llm.service msj-home@stt.service msj-home@gateway.service

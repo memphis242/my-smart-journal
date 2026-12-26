@@ -16,11 +16,7 @@ After=msj-migrate.service
 Type=simple
 User=msj
 Group=msj
-# Non-secret settings (paths, HF offline mode) from the boot disk; the RunPod
-# key from the encrypted volume. The API never calls RunPod, but sharing one
-# environment keeps msj-cli and both units identical.
 EnvironmentFile=/etc/msj/msj.env
-EnvironmentFile=/srv/msj/secrets/app.env
 ExecStart=/opt/msj/current/venv/bin/msj serve --host 127.0.0.1 --port 8765
 Restart=on-failure
 RestartSec=5

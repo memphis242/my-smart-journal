@@ -4,7 +4,7 @@
 # environment the services get:
 #
 #   msj-cli create-token     (prints a new bearer token; revokes the old one)
-#   msj-cli run-batch
+#   msj-cli run-batch --home
 #   msj-cli migrate
 #
 # Never run /opt/msj/current/venv/bin/msj as root directly: files it creates

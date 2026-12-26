@@ -146,7 +146,7 @@ cmd_install() {
   fi
 
   if batch_running; then
-    msj_log "a processing batch is running; stopping the worker cancels its in-flight RunPod job and requeues it, and the new worker picks it up"
+    msj_log "a processing batch is running; stopping the worker cancels its in-flight inference request and requeues it for the next batch"
   fi
 
   local previous stamp snap

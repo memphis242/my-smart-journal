@@ -1,5 +1,5 @@
 # The batch worker: runs the processing pipeline on schedule and on request,
-# and is the only process that calls RunPod. Pulled in by msj.target.
+# and is the only process that calls the inference APIs. Pulled in by msj.target.
 [Unit]
 Description=My Smart Journal processing worker
 # The data directory is on the encrypted volume. While it is locked this
@@ -15,13 +15,14 @@ After=msj-migrate.service
 Type=simple
 User=msj
 Group=msj
+Environment=MSJ_REQUIRE_HOME_INFERENCE=true
 EnvironmentFile=/etc/msj/msj.env
 EnvironmentFile=/srv/msj/secrets/app.env
 ExecStart=/opt/msj/current/venv/bin/msj worker
 Restart=on-failure
 RestartSec=5
 # On SIGTERM the worker stops claiming jobs, cancels the in-flight provider
-# call (RunPod /cancel), requeues that job without using an attempt, releases
+# call, requeues that job without using an attempt, releases
 # the batch lease and exits 0, normally well within this timeout.
 TimeoutStopSec=30
 MemoryHigh=1280M
