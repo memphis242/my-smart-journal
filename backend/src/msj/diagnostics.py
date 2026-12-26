@@ -27,6 +27,7 @@ query data_dir config_file web_dir insecure_cookies login_rate_limit login_rate_
 forwarded_allow_ips worker_tick_s bearer_rate_limit bearer_rate_window_s review max_turns
 enabled_for embedding provider model revision device chunk_tokens chunk_overlap min_score
 top_k tasks transcribe cleanup summarize extract compile expect_model endpoint_id base_url
+on_demand_tasks nightly_hour_utc require_home_inference
 max_tokens batch_interval_s max_attempts retry_base_s lease_s provider_timeout_s
 poll_initial_s poll_max_s runpod_max_payload_bytes runpod_status_max_failures
 upload_limit_bytes fuzzy_threshold

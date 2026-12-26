@@ -24,6 +24,12 @@ from .diagnostics import SafeMessageError
 from .shutdown import ShutdownRequested, StopSignal
 
 _logger = logging.getLogger(__name__)
+_KEY_NAMES = {
+    "runpod": "RUNPOD_API_KEY",
+    "openai": "OPENAI_API_KEY",
+    "home": "HOME_INFERENCE_API_KEY",
+    "deepinfra": "DEEPINFRA_API_KEY",
+}
 _ERROR_BODY_LIMIT = 8 * 1024
 # How often an in-flight OpenAI-compatible request checks for a shutdown request, and how
 # long a shutdown waits for RunPod to confirm a cancellation (systemd allows 30 s to stop).
@@ -256,7 +262,11 @@ def _chat_body(
     }
     if runpod:
         body["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
-    else:
+    elif route.provider == "home" and "Muse-Glimmer" in route.model:
+        body["chat_template_kwargs"] = {"reasoning_strength": "low"}
+    elif route.provider == "deepinfra" and "Muse-Glimmer" in route.model:
+        body["reasoning_effort"] = "low"
+    elif route.provider != "deepinfra":
         body["chat_template_kwargs"] = {"enable_thinking": False}
     if kind in {"extract", "compile"}:
         from importlib.resources import files
@@ -321,7 +331,7 @@ class InferenceProvider:
                 generation = self._fake(kind, route, source, candidate, audio, messages)
             case "runpod":
                 generation = self._runpod(kind, route, source, candidate, audio, messages)
-            case "openai":
+            case "openai" | "home" | "deepinfra":
                 generation = self._openai(kind, route, source, candidate, audio, messages)
         return ensure_model(generation, route)
 
@@ -614,7 +624,7 @@ class InferenceProvider:
                     ) from None
         return task.result()
 
-    async def _openai_request(  # noqa: C901, PLR0917
+    async def _openai_request(  # noqa: C901, PLR0912, PLR0917
         self,
         kind: TaskKind,
         route: TaskRoute,
@@ -626,7 +636,11 @@ class InferenceProvider:
         base = route.base_url.rstrip("/")
         timeout = self._settings.provider_timeout_s
         headers: dict[str, str] = {}
-        api_key = os.environ.get("OPENAI_API_KEY")
+        key_name = _KEY_NAMES[route.provider]
+        api_key = os.environ.get(key_name)
+        if route.provider != "openai" and (not api_key or api_key == "replace-me"):
+            raise SafeProviderError(f"Set {key_name} in the worker environment", retryable=False)
+        deepinfra = route.provider == "deepinfra"
         if api_key:
             headers["Authorization"] = f"Bearer {api_key}"
         started = time.monotonic()
@@ -656,17 +670,25 @@ class InferenceProvider:
                             else ".wav"
                         )
                         response = await client.post(
-                            f"{base}/audio/transcriptions",
+                            f"{base}/inference/{route.model}"
+                            if deepinfra
+                            else f"{base}/audio/transcriptions",
                             headers=headers,
-                            data={"model": route.model},
-                            files={"file": (filename, audio, media_type)},
+                            data={} if deepinfra else {"model": route.model},
+                            files={
+                                ("audio" if deepinfra else "file"): (filename, audio, media_type)
+                            },
                         )
                     else:
                         body = _chat_body(
                             route, kind, source, candidate, runpod=False, messages=messages
                         )
                         response = await client.post(
-                            f"{base}/chat/completions", headers=headers, json=body
+                            f"{base}/openai/chat/completions"
+                            if deepinfra
+                            else f"{base}/chat/completions",
+                            headers=headers,
+                            json=body,
                         )
                     if not response.is_success:
                         raise _http_status_error(
@@ -744,7 +766,7 @@ def _http_status_error(
             "provider-side error" if status_code >= 500 else "provider request failed",
         )
     if status_code in {401, 403}:
-        key_name = "RUNPOD_API_KEY" if provider_kind == "runpod" else "OPENAI_API_KEY"
+        key_name = _KEY_NAMES[provider_kind]
         summary = summary.format(key_name=key_name)
     suffix = f"; provider code {code}" if code else ""
     _logger.warning(

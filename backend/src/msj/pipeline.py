@@ -179,7 +179,8 @@ class Runner:
                         continue
                     source, candidate, audio = self.store.job_inputs(job)
                     kind = cast(TaskKind, job["target"] if job["kind"] == "revise" else job["kind"])
-                    route = self.store.job_route(job)
+                    route = job["_route"]
+                    assert route is not None
                     digest = (
                         None
                         if kind == "transcribe"

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Final
 from uuid import uuid4
 
-from .config import Settings, TaskRoute
+from .config import Settings, TaskKind, TaskRoute
 from .ownership import OwnerIdentity
 
 _logger = logging.getLogger(__name__)
@@ -866,10 +866,12 @@ class Store:
             if not candidates:
                 return None
 
+            routes = self._batch_routes(db, batch_id)
+
             def group(job: dict[str, Any]) -> tuple[int, str, str, str, str]:
                 if job["kind"] == "embed":
                     return (20, "local", "", "", str(job["id"]))
-                route = self._job_route(db, job)
+                route = self._job_route(db, job, routes)
                 target = job["target"]
                 turn = int(job["turn"])
                 stage = {
@@ -908,9 +910,27 @@ class Store:
                 "claim_token": claim_token,
                 "claim_protocol": 4,
                 "_batch_id": batch_id,
+                "_route": None if job["kind"] == "embed" else self._job_route(db, job, routes),
             }
 
-    def _job_route(self, db: sqlite3.Connection, job: dict[str, Any]) -> TaskRoute:
+    def _batch_routes(
+        self, db: sqlite3.Connection, batch_id: str | None
+    ) -> Mapping[TaskKind, TaskRoute]:
+        if self.settings.on_demand_tasks is not None and batch_id is not None:
+            batch = db.execute(
+                "SELECT trigger FROM batch_state WHERE batch_id=?", (batch_id,)
+            ).fetchone()
+            assert batch is not None
+            if batch["trigger"] == "manual":
+                return self.settings.on_demand_tasks
+        return self.settings.tasks
+
+    def _job_route(
+        self, db: sqlite3.Connection, job: dict[str, Any], routes: Mapping[TaskKind, TaskRoute]
+    ) -> TaskRoute:
+        # Revisions respect this batch's privacy boundary even across provider changes.
+        if self.settings.on_demand_tasks is not None:
+            return routes[job["target"] if job["kind"] == "revise" else job["kind"]]
         if job["kind"] == "revise":
             row = db.execute(
                 "SELECT producer_route FROM review_sessions WHERE entry_id=? "
@@ -921,10 +941,6 @@ class Store:
                 raise Conflict("Original producer route is unavailable; start a new entry revision")
             return TaskRoute.model_validate_json(row["producer_route"])
         return self.settings.tasks[job["kind"]]
-
-    def job_route(self, job: dict[str, Any]) -> TaskRoute:
-        with self.connect() as db:
-            return self._job_route(db, job)
 
     def job_inputs(self, job: dict[str, Any]) -> tuple[str, str | None, bytes | None]:
         with self.connect() as db:

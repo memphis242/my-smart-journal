@@ -1,7 +1,9 @@
 """Validated environment and optional TOML task routing configuration."""
 
+import re
 import tomllib
 from collections.abc import Mapping
+from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any, Literal
@@ -50,7 +52,7 @@ class EmbeddingSettings(BaseModel):
 
 class TaskRoute(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", hide_input_in_errors=True)
-    provider: Literal["fake", "runpod", "openai"] = "fake"
+    provider: Literal["fake", "runpod", "openai", "home", "deepinfra"] = "fake"
     model: str = Field(default="fake", min_length=1)
     expect_model: str | None = None
     endpoint_id: str | None = None
@@ -61,6 +63,7 @@ class TaskRoute(BaseModel):
     def endpoint_required(self) -> TaskRoute:
         if self.provider == "runpod" and not self.endpoint_id:
             raise ValueError("runpod routes require endpoint_id")
+        hostname = ""
         try:
             address = urlsplit(self.base_url)
             valid = (
@@ -71,6 +74,7 @@ class TaskRoute(BaseModel):
                 and not address.query
                 and not address.fragment
             )
+            hostname = address.hostname or ""
             _ = address.port
         except ValueError:
             valid = False
@@ -79,6 +83,13 @@ class TaskRoute(BaseModel):
                 "base_url must be an absolute HTTP(S) URL without credentials, "
                 "query parameters, or fragments; set authentication via environment"
             )
+        if self.provider == "home" and IPv4Address(hostname) not in IPv4Network("100.64.0.0/10"):
+            raise ValueError("home base_url must use a NetBird mesh IPv4 address")
+        if self.provider == "deepinfra":
+            if self.base_url != "https://api.deepinfra.com/v1":
+                raise ValueError("DeepInfra requires https://api.deepinfra.com/v1")
+            if not re.fullmatch(r"[\w-][\w.:-]*(/[\w-][\w.:-]*)*", self.model, re.ASCII):
+                raise ValueError("Invalid DeepInfra model or deployment ID")
         return self
 
 
@@ -107,11 +118,16 @@ class Settings(BaseSettings):
         default_factory=lambda: {
             kind: TaskRoute(
                 provider="openai",
-                model={"transcribe": "turbo", "cleanup": "Phi-4-mini"}.get(kind, "Gemma-4-26B-A4B"),
+                model="large-v3-turbo"
+                if kind == "transcribe"
+                else "Muse-Glimmer-1.5-30B-UD-Q4_K_XL",
             )
             for kind in TASKS
         }
     )
+    require_home_inference: bool = False
+    on_demand_tasks: Mapping[TaskKind, TaskRoute] | None = None
+    nightly_hour_utc: int | None = Field(default=None, ge=0, le=23)
     batch_interval_s: float = Field(default=86400, gt=0)
     max_attempts: int = Field(default=3, ge=1)
     retry_base_s: float = Field(default=30, gt=0)
@@ -131,11 +147,9 @@ class Settings(BaseSettings):
             defaults: dict[str, Any] = {
                 kind: {
                     "provider": "openai",
-                    "model": {
-                        "transcribe": "turbo",
-                        "cleanup": "Phi-4-mini",
-                        "compile": "Gemma-4-26B-A4B",
-                    }.get(kind, "Gemma-4-26B-A4B"),
+                    "model": "large-v3-turbo"
+                    if kind == "transcribe"
+                    else "Muse-Glimmer-1.5-30B-UD-Q4_K_XL",
                 }
                 for kind in TASKS
             }
@@ -148,6 +162,26 @@ class Settings(BaseSettings):
             raise ValueError(
                 "tasks must define transcribe, cleanup, review, summarize, extract, compile"
             )
+        if self.require_home_inference and (
+            self.on_demand_tasks is None or self.nightly_hour_utc is None
+        ):
+            raise PydanticCustomError(
+                "production_requires_nightly_hour_utc_home_and_deepinfra_routes",
+                "Production requires nightly_hour_utc and home/DeepInfra routes. "
+                "Update /etc/msj/config.toml using deploy/config.production.toml",
+            )
+        if self.on_demand_tasks is not None:
+            if set(self.on_demand_tasks) != set(TASKS):
+                raise ValueError("on_demand_tasks must define all six inference tasks")
+            if any(route.provider != "home" for route in self.tasks.values()):
+                raise ValueError("Scheduled tasks must use home when on_demand_tasks is set")
+            if any(route.provider != "deepinfra" for route in self.on_demand_tasks.values()):
+                raise ValueError("on_demand_tasks must use DeepInfra")
+            object.__setattr__(
+                self, "on_demand_tasks", MappingProxyType(dict(self.on_demand_tasks))
+            )
+        elif any(route.provider in {"home", "deepinfra"} for route in self.tasks.values()):
+            raise ValueError("Home inference requires separate on_demand_tasks")
         if self.lease_s <= self.provider_timeout_s + 30:
             raise ValidationError.from_exception_data(
                 "Settings",

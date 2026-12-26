@@ -25,7 +25,16 @@ Configuration comes from `MSJ_*` environment variables and an optional TOML file
 
 Without configuration, tasks use an OpenAI-compatible server at `http://127.0.0.1:8080/v1`, with task-specific model names. Configure the actual endpoints before processing real entries. Fake inference requires explicit `provider = "fake"` routing and reports model `fake`; it produces synthetic transcripts and empty extractions for development only.
 
-The example routes transcription to a RunPod faster-whisper endpoint, and cleanup, review, summary, extraction, and compilation to Gemma-4-26B-A4B (UD-Q4_K_XL, 24 GB GPU). Configure a task with `provider = "openai"` and a local OpenAI-compatible `base_url` to run against a server on your own machine. `provider = "fake"` selects deterministic output for tests and local development. `expect_model` is an optional exact server-reported model guard; use the model string returned by the endpoint. `RUNPOD_API_KEY` and `OPENAI_API_KEY` are read only from the process environment and must never be stored in TOML or logs. Authentication guidance names the credential for the configured provider kind, including when an OpenAI-compatible endpoint uses a RunPod hostname.
+The example uses [home and DeepInfra routes](../deploy/home/README.md).
+Set all six scheduled `tasks` to `home` and all six `on_demand_tasks` to
+`deepinfra`. The worker reads separate `HOME_INFERENCE_API_KEY` and
+`DEEPINFRA_API_KEY` values from its environment. Only the latter goes to
+api.deepinfra.com. Both send audio as multipart. Home uses OpenAI-compatible
+paths, DeepInfra uses native speech and OpenAI chat. Embeddings stay local.
+For standalone development omit `on_demand_tasks` and use `fake` or `openai`
+with optional `OPENAI_API_KEY`. Keep RunPod credentials confined to synthetic benchmarks.
+
+### Legacy RunPod adapter
 
 RunPod audio is sent as base64 in JSON. `runpod_max_payload_bytes` (default `9500000`, environment `MSJ_RUNPOD_MAX_PAYLOAD_BYTES`) caps the complete encoded `/run` body independently of the upload limit. Oversized recordings fail immediately without submission or automatic retry, with guidance to record in Opus/compressed format or split the recording. HTTP 413 from either provider also fails immediately as a non-retryable request-size error. A manual retry remains available after correcting the input or configuration.
 
@@ -42,13 +51,13 @@ Create a single-user API token once. The displayed bearer token cannot be recove
 ```sh
 export MSJ_CONFIG_FILE=/path/to/config.toml
 export MSJ_DATA_DIR=/path/to/private/journal-data
-export RUNPOD_API_KEY=... # only when using RunPod routes
+# Supply inference keys to the worker separately.
 msj migrate
 msj create-token
 msj serve --host 127.0.0.1 --port 8765
 ```
 
-The service binds to loopback by default. Send the token as `Authorization: Bearer <token>`. `msj worker` runs a batch immediately and then sleeps for `batch_interval_s` between passes. On SIGTERM (or Ctrl-C) the worker stops claiming jobs, cancels the in-flight inference request (a RunPod job is cancelled on its endpoint), returns that job to the queue without using an attempt, releases the batch lease and exits 0, normally within a few seconds; local embedding work is not interruptible and finishes first. A second signal exits immediately (130). The next start resumes the queue at once. To process all currently available dependency waves immediately, call `msj run-batch` or `POST /api/v1/batches/run`.
+The service binds to loopback by default. Send the token as `Authorization: Bearer <token>`. With `nightly_hour_utc`, the worker waits until the next configured UTC hour and runs once daily. Manual batches do not move that schedule. Omitting the hour selects interval mode, with an immediate startup batch and `batch_interval_s` between passes. On SIGTERM (or Ctrl-C) the worker stops claiming jobs, cancels the in-flight inference request (a RunPod job is cancelled on its endpoint), returns that job to the queue without using an attempt, releases the batch lease and exits 0, normally within a few seconds; local embedding work is not interruptible and finishes first. A second signal exits immediately (130). In production, `msj run-batch` and `POST /api/v1/batches/run` send the entire eligible queue to DeepInfra. Use `msj run-batch --home` to force a pass on the home PC.
 
 The API is rooted at `/api/v1`; `/api/v1/health` is public. Other API operations accept a bearer token or an opaque browser session cookie. `POST /api/v1/session` exchanges a token for an HttpOnly, SameSite=Strict, 30-day cookie; only a hash of its random session ID is stored in SQLite. Cookies are Secure by default; set `MSJ_INSECURE_COOKIES=1` for loopback HTTP development. Cookie-authenticated POST/PATCH/DELETE requests require `X-MSJ-CSRF: 1`. `GET /api/v1/session` checks authentication and `DELETE /api/v1/session` signs out. Login attempts are limited per client address and return `RATE_LIMITED` with `Retry-After`; invalid tokens return `BAD_TOKEN`. Running `msj create-token` revokes all sessions. Processing errors remain attached to failed jobs and are visible through the jobs API. Retryable failures can be explicitly retried through the API.
 
@@ -74,7 +83,7 @@ Cleanup is checked against its original user text or raw transcript. Summary and
 
 Each valid correction is appended as a new producer artifact with a `superseded_by` link from the previous version. The next review job is pinned to that exact new artifact. When the last allowed review still reports claims, the latest candidate is retained and marked `needs_attention`, with remaining claims saved in the session. A schema-invalid extraction revision becomes a terminal job failure without publishing its output; correct the model/configuration and explicitly retry it to resume. Failed calls and retries do not consume an additional review turn. Review/revise jobs use the same leases, attempt limits, dependency visibility, and entry-revision fences as other processing jobs.
 
-The producer route is saved with its first valid output, including provider, endpoint, model, expectation, and generation budget. Revisions keep that route even after a worker restart or configuration change; credentials are still read only from the environment. Route URLs cannot embed userinfo, query parameters, or fragments. Changing producer settings for an existing entry requires a new text revision and session. For outputs created before route snapshots existed, migration uses the producer route configured during upgrade. Prompts and the revision template are cached per worker; their hashes use the same cached strings as the message builder and are computed before inference. Restart workers to apply prompt edits.
+The producer route is saved with its first valid output, including provider, endpoint, model, expectation, and generation budget. With split routing, revisions always use the current batch’s route for their producer task. Single-route configurations keep the saved route across restarts and changes. In both modes, credentials are still read only from the environment. Route URLs cannot embed userinfo, query parameters, or fragments. In single-route mode, changing producer settings for an existing entry requires a new text revision and session. For outputs created before route snapshots existed, migration uses the producer route configured during upgrade. Prompts and the revision template are cached per worker; their hashes use the same cached strings as the message builder and are computed before inference. Restart workers to apply prompt edits.
 
 Entry responses include `review_sessions`, keyed by `cleanup`, `summarize`, and `extract`. Each contains `final_artifact`, `turns_used`, `remaining_claims`, and `status`: `accepted` or `needs_attention` for completed sessions, `pending` for unfinished sessions, or `disabled` when excluded by policy. The `history` array includes each turn's review artifact with `target`, `turn`, `reviewed_artifact_id`, reviewer `model`, and `prompt_sha256`. Claims are journal data and appear only in authenticated artifact/session views, never in logs or job errors. Review artifacts retain separate lineage for each producer; `?history=1` also retains all prior producer versions and entry revisions.
 

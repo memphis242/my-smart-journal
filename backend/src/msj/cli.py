@@ -8,7 +8,7 @@ import threading
 import time
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import FrameType
 from typing import Any
@@ -19,7 +19,7 @@ from .api import create_app
 from .auth import TokenReissueRequired, TokenSecretError, check_token_secret, create_token
 from .batch import BatchCoordinator
 from .config import Settings, load_settings
-from .diagnostics import safe_exception
+from .diagnostics import SafeMessageError, safe_exception
 from .embedding import EmbeddingService
 from .pipeline import Runner
 from .storage import Conflict, Store
@@ -34,7 +34,10 @@ def _parser() -> argparse.ArgumentParser:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
     commands.add_parser("worker", help="process queued jobs on the configured schedule")
-    commands.add_parser("run-batch", help="process pending jobs once, including dependency waves")
+    batch = commands.add_parser(
+        "run-batch", help="process the eligible queue on demand (DeepInfra in production)"
+    )
+    batch.add_argument("--home", action="store_true", help="use scheduled routes for this run")
     commands.add_parser("migrate", help="apply database migrations")
     commands.add_parser("create-token", help="create an API bearer token")
     commands.add_parser("embedding-download", help="download the configured embedding model")
@@ -70,8 +73,8 @@ def _run_batch(settings: Settings, trigger: str = "manual") -> dict[str, Any]:
     store = _store(settings)
     embedding = EmbeddingService(store, settings)
     coordinator = BatchCoordinator(store, Runner(store, settings, embedding=embedding))
-    if trigger == "schedule":
-        coordinator.heartbeat_worker()
+    if trigger == "schedule" and settings.on_demand_tasks is None:
+        raise SafeMessageError("--home requires configured home and DeepInfra routes")
     return coordinator.run_sync("schedule" if trigger == "schedule" else "manual")
 
 
@@ -114,19 +117,28 @@ def _worker(settings: Settings) -> None:
     _logger.info("Worker stopped")
 
 
-def _worker_loop(settings: Settings, wake: threading.Event) -> None:  # noqa: C901, PLR0915
+def _next_nightly(now: float, hour: int) -> float:
+    today = datetime.fromtimestamp(now, UTC).replace(hour=hour, minute=0, second=0, microsecond=0)
+    return today.timestamp() if today.timestamp() > now else (today + timedelta(days=1)).timestamp()
+
+
+def _worker_loop(settings: Settings, wake: threading.Event) -> None:  # noqa: C901, PLR0912, PLR0915
     store = _store(settings)
     embedding = EmbeddingService(store, settings)
     runner = Runner(store, settings, embedding=embedding, stop=wake)
     coordinator = BatchCoordinator(store, runner)
     tick_s = settings.worker_tick_s
-    next_schedule = time.monotonic()
+    hour = settings.nightly_hour_utc
+    clock = time.monotonic if hour is None else time.time
+    next_schedule = clock() if hour is None else _next_nightly(clock(), hour)
     schedule_pending = False
     while not wake.is_set():
-        now = time.monotonic()
+        now = clock()
         if now >= next_schedule:
             schedule_pending = True
-            next_schedule = now + settings.batch_interval_s
+            next_schedule = (
+                now + settings.batch_interval_s if hour is None else _next_nightly(now, hour)
+            )
         try:
             request_at = coordinator.pending_request_at()
             requested = request_at is not None
@@ -142,7 +154,7 @@ def _worker_loop(settings: Settings, wake: threading.Event) -> None:  # noqa: C9
             try:
                 coordinator.heartbeat_worker(
                     datetime.fromtimestamp(
-                        time.time() + max(0.0, next_schedule - time.monotonic()), UTC
+                        time.time() + max(0.0, next_schedule - clock()), UTC
                     ).isoformat(),
                     observed_request_at=request_at,
                 )
@@ -158,23 +170,24 @@ def _worker_loop(settings: Settings, wake: threading.Event) -> None:  # noqa: C9
                     result = coordinator.run_sync("schedule", worker=True)
                 if result is not None:
                     _logger.info("Batch finished: %s", result)
-                next_schedule = time.monotonic() + settings.batch_interval_s
-                schedule_pending = False
             except Conflict as exc:
                 _logger.info(
                     "Batch deferred while another owner holds lease (%s)",
                     safe_exception(exc, trusted_paths=_trusted_paths(settings)),
                 )
                 # Recheck ownership every tick so a released lease is picked up promptly.
-                retry_at = time.monotonic() + tick_s
+                retry_at = clock() + tick_s
             except Exception as exc:  # noqa: BLE001 - one failed batch must not stop the worker
                 _logger.error(
                     "Scheduled batch failed: %s",
                     safe_exception(exc, trusted_paths=_trusted_paths(settings)),
                 )
-                next_schedule = time.monotonic() + settings.batch_interval_s
-                schedule_pending = False
-        now = time.monotonic()
+            if retry_at is None:
+                if hour is None:
+                    next_schedule = clock() + settings.batch_interval_s
+                if hour is None or not requested:
+                    schedule_pending = False
+        now = clock()
         next_run = min(next_schedule, retry_at) if retry_at is not None else next_schedule
         next_run_at = time.time() + max(0.0, next_run - now)
         try:
@@ -225,7 +238,7 @@ def _dispatch(command: str, args: argparse.Namespace, settings: Settings) -> Non
             )
             _worker(settings)
         case "run-batch":
-            result = _run_batch(settings)
+            result = _run_batch(settings, "schedule" if args.home else "manual")
             print(result)
         case "migrate":
             store = _store(settings)
