@@ -119,7 +119,7 @@ def test_stream_reassembles_multiple_interleaved_tools_by_index_and_preserves_us
                         "content": "Checking",
                         "tool_calls": [
                             {"index": 0, "function": {"arguments": 'ry":"flash"}'}},
-                            {"index": 1, "function": {"arguments": '"mn-005"}'}},
+                            {"index": 1, "id": None, "type": None, "function": {"name": None, "arguments": '"mn-005"}'}},
                         ],
                     }
                 }

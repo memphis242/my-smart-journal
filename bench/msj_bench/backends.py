@@ -82,6 +82,8 @@ class Message(TypedDict):
     reasoning: NotRequired[str]
     reasoning_content: NotRequired[str]
     claude_content: NotRequired[list[dict[str, Any]]]
+    openai_output: NotRequired[list[dict[str, Any]]]
+    gemini_content: NotRequired[dict[str, Any]]
 
 
 class ToolCall(NamedTuple):
@@ -114,6 +116,8 @@ class Generation:
     # Fields to add to this message when it is sent back in a conversation: the reasoning, under the name the server
     # gave it, or Claude's content blocks. Never written to results.
     replay: Mapping[str, Any] = field(default_factory=dict, repr=False)
+    # Completion tokens of the request that produced `text`, when completion_tokens also covers earlier attempts.
+    answer_tokens: int | None = None
 
 
 def thinking_evidence(generation: Generation) -> str | None:
@@ -127,7 +131,7 @@ def thinking_evidence(generation: Generation) -> str | None:
     tag = THINKING_TAG_RE.search(generation.text)
     if tag:
         return f"the answer contains reasoning markup {tag.group()!r}"
-    tokens = generation.completion_tokens
+    tokens = generation.answer_tokens if generation.answer_tokens is not None else generation.completion_tokens
     visible = len(generation.text) + sum(len(c.name) + len(c.arguments) for c in generation.tool_calls)
     if tokens is not None and tokens > visible / 1.25 + 16:
         return f"{tokens} completion tokens were reported for {visible} visible characters"
@@ -140,15 +144,16 @@ class LLMBackend(Protocol):
 
 
 # Sampling parameters a run can set. The first group is standard OpenAI chat-completions; the second is
-# llama.cpp-specific, which the RunPod passthrough worker takes inside extra_body.
+# server-specific (repeat_penalty is llama.cpp's name, repetition_penalty vLLM's), which the RunPod passthrough worker takes inside extra_body.
 STANDARD_SAMPLING: Final = ("temperature", "top_p", "presence_penalty")
-EXTENSION_SAMPLING: Final = ("top_k", "min_p", "repeat_penalty")
+EXTENSION_SAMPLING: Final = ("top_k", "min_p", "repeat_penalty", "repetition_penalty")
 
 
 def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
               schema: Mapping[str, Any] | None, *, passthrough: bool, stream: bool = False,
               reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None,
-              tools: Sequence[Mapping[str, Any]] | None = None, tool_choice: str | Mapping[str, Any] | None = None) -> dict[str, Any]:
+              tools: Sequence[Mapping[str, Any]] | None = None, tool_choice: str | Mapping[str, Any] | None = None,
+              template_kwargs: bool = True) -> dict[str, Any]:
     if max_tokens <= 0:
         raise BenchmarkError("max_tokens must be positive")
     assert not (passthrough and stream), "the RunPod passthrough worker returns one complete response"
@@ -173,6 +178,9 @@ def chat_body(messages: Sequence[Message], model: str, max_tokens: int,
         # Models that cannot disable thinking take an effort level through the template, and some servers
         # read the top-level field instead.
         template = {"chat_template_kwargs": {"reasoning_effort": reasoning_effort}, "reasoning_effort": reasoning_effort}
+    if not template_kwargs:
+        assert "reasoning_effort" in template, "without template arguments, reasoning is set only by an effort level"
+        del template["chat_template_kwargs"]
     if passthrough:
         body["extra_body"] = {**template, **extension}
     else:
@@ -312,9 +320,10 @@ class OpenAIBackend:
     def __init__(self, http: httpx.Client, *, base_url: str, model: str = "local",
                  api_key: str | None = None, timeout_s: float = 300, stream: bool = False,
                  reasoning_effort: str | None = None, sampling: Mapping[str, float] | None = None,
-                 cancelled: threading.Event | None = None) -> None:
+                 cancelled: threading.Event | None = None, template_kwargs: bool = True) -> None:
         self._http = http
         self._cancelled = cancelled
+        self._template_kwargs = template_kwargs
         self._base = base_url.rstrip("/")
         self._url = f"{self._base}/chat/completions"
         self._model = model
@@ -327,13 +336,14 @@ class OpenAIBackend:
     def generate(self, messages: Sequence[Message], *, max_tokens: int,
                  schema: Mapping[str, Any] | None = None) -> Generation:
         body = chat_body(messages, self._model, max_tokens, schema, passthrough=False, stream=self._stream,
-                         reasoning_effort=self._effort, sampling=self._sampling)
+                         reasoning_effort=self._effort, sampling=self._sampling, template_kwargs=self._template_kwargs)
         return self._complete(body)
 
     def chat(self, messages: Sequence[Message], *, max_tokens: int,
              tools: Sequence[Mapping[str, Any]], tool_choice: str | Mapping[str, Any] | None = None) -> Generation:
         body = chat_body(messages, self._model, max_tokens, None, passthrough=False, stream=self._stream,
-                         reasoning_effort=self._effort, sampling=self._sampling, tools=tools, tool_choice=tool_choice)
+                         reasoning_effort=self._effort, sampling=self._sampling, tools=tools, tool_choice=tool_choice,
+                         template_kwargs=self._template_kwargs)
         return self._complete(body)
 
     def _complete(self, body: dict[str, Any]) -> Generation:
@@ -411,7 +421,8 @@ class OpenAIBackend:
                             if not isinstance(function, dict):
                                 raise BenchmarkError("Streamed tool_calls function must be an object")
                             for container, source, key in ((call, fragment, "id"), (call["function"], function, "name")):
-                                if key in source:
+                                # Some of vLLM's tool parsers send null for the id and name after a call's first fragment.
+                                if source.get(key) is not None:
                                     if not isinstance(source[key], str):
                                         raise BenchmarkError("Streamed tool_calls id and name must be strings")
                                     container[key] = source[key]

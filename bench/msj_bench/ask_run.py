@@ -15,6 +15,7 @@ from typing import Any, Final, TextIO
 import httpx
 
 from .anthropic_backend import AnthropicBackend, anthropic_http_client
+from .hosted_backends import HOSTED_BACKENDS
 from .ask_agent import ChatBackend, run_case, sum_performance
 from .ask_data import AskSet, Case, World, load_set
 from .ask_metrics import ASK_METRICS_VERSION, aggregate
@@ -258,6 +259,8 @@ def benchmark_ask(args: argparse.Namespace) -> int:
             backend = AnthropicBackend(
                 anthropic_http_client(), model=model, effort=args.reasoning_effort, cancelled=cancelled
             )
+        elif args.backend in HOSTED_BACKENDS:
+            backend = HOSTED_BACKENDS[args.backend](http, model=model, effort=args.reasoning_effort, cancelled=cancelled)
         else:
             backend = openai = OpenAIBackend(
                 http,
@@ -269,6 +272,7 @@ def benchmark_ask(args: argparse.Namespace) -> int:
                 reasoning_effort=args.reasoning_effort,
                 sampling=sampling,
                 cancelled=cancelled,
+                template_kwargs=not args.no_template_kwargs,
             )
             models, props = harness._preflight(
                 openai, args.expect_model if resume is None else None, max_tokens, min_context_tokens=MIN_ASK_CONTEXT

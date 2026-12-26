@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 import httpx
 
 from .anthropic_backend import CLAUDE_EFFORTS, AnthropicBackend, AnthropicBatchBackend, anthropic_http_client
+from .hosted_backends import HOSTED_BACKENDS, HOSTED_EFFORTS
 from .backends import (REASONING_EFFORTS, LLMBackend, OpenAIBackend, RunPodLLM, WhisperBackend, thinking_evidence,
                        visible_answer)
 from .config import Config, DEFAULT_BUILD, load_config, output_root, validate_url
@@ -36,9 +37,10 @@ from .tasks import TASK_NAMES, compile_schema_for, messages_for, resource_path, 
 def add_llm_options(sub: argparse.ArgumentParser) -> None:
     """Chat backend, runtime, sampling and thinking options shared by llm and ask."""
     sub.add_argument("--resume", type=Path, help="Complete an existing run in place, keeping what succeeded and retrying errors")
-    sub.add_argument("--backend", choices=("runpod", "openai", "anthropic"), default="runpod",
+    sub.add_argument("--backend", choices=("runpod", "openai", "anthropic", *HOSTED_BACKENDS), default="runpod",
                      help="anthropic sends paid requests to the Claude API with the key in ANTHROPIC_API_KEY; it needs "
-                          "--model and --reasoning-effort, and takes no sampling settings")
+                          "--model and --reasoning-effort, and takes no sampling settings. openai-responses (OPENAI_API_KEY) and "
+                          "gemini (GEMINI_API_KEY) are paid too, with the same rules")
     sub.add_argument("--base-url", help="OpenAI-compatible base URL including /v1")
     sub.add_argument("--expect-model", help="Fail items whose server-reported model lacks this substring")
     sub.add_argument("--max-tokens", type=int, help="Positive output token cap for each request")
@@ -55,12 +57,16 @@ def add_llm_options(sub: argparse.ArgumentParser) -> None:
                      help="For models that cannot disable thinking: send this effort level instead of "
                           "enable_thinking=false; \"on\" sends enable_thinking=true for templates without effort levels (implies --allow-thinking). Reasoning consumes --max-tokens, "
                           "so raise it; items cut off by the cap are counted as truncated")
+    sub.add_argument("--no-template-kwargs", action="store_true",
+                     help="openai backend: send the effort level only as the top-level reasoning_effort, for servers that refuse "
+                          "chat_template_kwargs (vLLM with Mistral's tokenizer); needs --reasoning-effort with a level")
     sub.add_argument("--temperature", type=float, default=0.0, help="Sampling temperature (default 0, greedy)")
     sub.add_argument("--top-p", type=float, help="Nucleus sampling cutoff; not sent when omitted")
     sub.add_argument("--top-k", type=int, help="Top-k cutoff (llama.cpp); not sent when omitted")
     sub.add_argument("--min-p", type=float, help="Min-p cutoff (llama.cpp); not sent when omitted")
     sub.add_argument("--presence-penalty", type=float, help="Presence penalty; not sent when omitted")
     sub.add_argument("--repeat-penalty", type=float, help="Repeat penalty (llama.cpp); not sent when omitted")
+    sub.add_argument("--repetition-penalty", type=float, help="Repetition penalty (vLLM); not sent when omitted")
 
 
 def parser() -> argparse.ArgumentParser:
@@ -128,13 +134,14 @@ MIN_CONTEXT_TOKENS: Final = 8192
 
 
 SAMPLING_FLAGS: Final = {"temperature": "--temperature", "top_p": "--top-p", "top_k": "--top-k", "min_p": "--min-p",
-                         "presence_penalty": "--presence-penalty", "repeat_penalty": "--repeat-penalty"}
+                         "presence_penalty": "--presence-penalty", "repeat_penalty": "--repeat-penalty",
+                         "repetition_penalty": "--repetition-penalty"}
 
 
 def validated_sampling(args: argparse.Namespace) -> dict[str, float]:
     """The sampling settings to send, each checked against its range; the error names the flag."""
     sampling: dict[str, float] = {"temperature": getattr(args, "temperature", 0.0)}
-    for name in ("top_p", "top_k", "min_p", "presence_penalty", "repeat_penalty"):
+    for name in ("top_p", "top_k", "min_p", "presence_penalty", "repeat_penalty", "repetition_penalty"):
         value = getattr(args, name, None)
         if value is not None:
             sampling[name] = value
@@ -143,7 +150,8 @@ def validated_sampling(args: argparse.Namespace) -> dict[str, float]:
               "top_k": ("must be a whole number, 0 or more", lambda v: v >= 0),
               "min_p": ("must be between 0 and 1", lambda v: 0 <= v <= 1),
               "presence_penalty": ("must be finite", lambda v: True),
-              "repeat_penalty": ("must be greater than 0", lambda v: v > 0)}
+              "repeat_penalty": ("must be greater than 0", lambda v: v > 0),
+              "repetition_penalty": ("must be greater than 0", lambda v: v > 0)}
     for name, value in sampling.items():
         rule, holds = ranges[name]
         whole = name != "top_k" or isinstance(value, int) and not isinstance(value, bool)
@@ -161,12 +169,15 @@ def validated_backend_options(args: argparse.Namespace) -> dict[str, float]:
         raise BenchmarkError("--concurrency must be at least 1")
     if args.concurrency > 1 and args.backend == "runpod":
         raise BenchmarkError("--concurrency applies to --backend openai and anthropic")
-    if args.backend != "anthropic":
+    if args.no_template_kwargs and (args.backend != "openai" or args.reasoning_effort in (None, "on")):
+        raise BenchmarkError("--no-template-kwargs applies to --backend openai with a --reasoning-effort level such as low")
+    if args.backend in ("runpod", "openai"):
         return sampling
-    if not args.model or args.reasoning_effort not in CLAUDE_EFFORTS:
-        raise BenchmarkError(f"--backend anthropic needs --model and --reasoning-effort {'|'.join(CLAUDE_EFFORTS)}")
+    efforts = CLAUDE_EFFORTS if args.backend == "anthropic" else HOSTED_EFFORTS
+    if not args.model or args.reasoning_effort not in efforts:
+        raise BenchmarkError(f"--backend {args.backend} needs --model and --reasoning-effort {'|'.join(efforts)}")
     if sampling != {"temperature": 0.0}:
-        raise BenchmarkError("--backend anthropic takes no sampling settings; Claude rejects them")
+        raise BenchmarkError(f"--backend {args.backend} takes no sampling settings; the provider's defaults apply")
     if args.stream or args.base_url:
         raise BenchmarkError("--stream and --base-url apply to --backend openai")
     return {}
@@ -367,6 +378,8 @@ def benchmark(args: argparse.Namespace) -> int:
         sampling = validated_backend_options(args)
         if args.json_retries < 0:
             raise BenchmarkError("--json-retries must be 0 or more")
+        if args.backend in HOSTED_BACKENDS and args.json_mode != "prompt":
+            raise BenchmarkError(f"--backend {args.backend} needs --json-mode prompt")
         if args.batch and args.json_mode != "enforced":
             raise BenchmarkError("--batch cannot send answers back; use it with --json-mode enforced")
         if args.batch and (args.backend != "anthropic" or "review" in tasks or "compile" in tasks):
@@ -396,11 +409,14 @@ def benchmark(args: argparse.Namespace) -> int:
         elif backend_name == "anthropic":
             assert args.model and reasoning_effort is not None, "validated with the arguments"
             llm = AnthropicBackend(anthropic_http_client(), model=args.model, effort=reasoning_effort, cancelled=cancelled)
+        elif backend_name in HOSTED_BACKENDS:
+            assert args.model and reasoning_effort is not None, "validated with the arguments"
+            llm = HOSTED_BACKENDS[backend_name](http, model=args.model, effort=reasoning_effort, cancelled=cancelled)
         else:
             openai = OpenAIBackend(http, base_url=validate_url(args.base_url or config.openai_base_url),
                                    model=args.model or config.openai_model, api_key=os.environ.get("OPENAI_API_KEY"),
                                    timeout_s=config.openai_timeout_s, stream=args.stream, reasoning_effort=reasoning_effort, sampling=sampling,
-                                   cancelled=cancelled)
+                                   cancelled=cancelled, template_kwargs=not getattr(args, "no_template_kwargs", False))
             llm = openai
             served_models, server_props = _preflight(openai, args.expect_model if resume is None else None, max_tokens)
         requested_model = args.model or (config.stt_model if args.command == "stt" else config.llm_model if backend_name == "runpod" else config.openai_model)

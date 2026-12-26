@@ -10,6 +10,7 @@
 # Environment: MSJ_BENCH_STREAM=1 streams responses (use it if the proxy returns HTTP 524 on long generations);
 #   REASONING_EFFORT=on|low|medium|high|xhigh (on = enable_thinking=true) sends that effort level instead of enable_thinking=false (for models
 #   that cannot disable thinking); raise MSJ_BENCH_MAX_TOKENS since reasoning consumes the output budget.
+#   MSJ_BENCH_TEMPLATE_KWARGS=0 sends the effort level without chat_template_kwargs, which vLLM refuses with Mistral's tokenizer.
 #   MSJ_BENCH_SAMPLING is passed verbatim as extra arguments, e.g. "--temperature 1.0 --top-p 0.95 --top-k 64" (default: greedy).
 #   MSJ_BENCH_HARD=1 also runs the hard sets (synthetic-hard, synthetic-long-hard, compile-hard, review-traps-hard);
 #   MSJ_BENCH_HARD=only runs the smoke test and then only the hard sets. Their entries and periods are several times
@@ -23,11 +24,14 @@
 #   needs requirements-ask.txt and the embedding model. MSJ_BENCH_ASK_MAX_TOKENS sets the output cap of the final answer
 #   (else MSJ_BENCH_MAX_TOKENS, else [ask].max_tokens); prompts grow to about 24,000 tokens beside it.
 #   Calls before the answer are capped by [ask].step_max_tokens in config.toml.
+#   MSJ_BENCH_ASK_SMOKE_OPTIONAL=1 continues after a failed Ask smoke case, for a model that may answer without using tools.
 #   MSJ_BENCH_ASK_RESUME resumes the Ask run in the given run directory, running failed and missing cases.
 #   MSJ_BENCH_CONCURRENCY=N keeps N items in flight in every set (the smoke test stays at one); the server needs N slots.
 #   MSJ_BENCH_MODEL names the requested model, for servers that check it (vLLM).
 #   MSJ_BENCH_JSON_MODE=prompt writes schemas into the prompts, validates the answers and sends invalid ones back,
 #   instead of having the server enforce the format; use it with vLLM. See "One round on a B200 (vLLM)" in the README.
+#   MSJ_BENCH_BACKEND=anthropic|openai-responses|gemini runs a hosted reference model instead (paid; needs MSJ_BENCH_MODEL,
+#   REASONING_EFFORT and MSJ_BENCH_JSON_MODE=prompt, and the provider's key in the environment); base-url is then ignored.
 #   MSJ_BENCH_PYTHON and MSJ_BENCH_OUT override the interpreter and the results root.
 set -euo pipefail
 if [[ $# -ne 3 ]]; then
@@ -54,7 +58,10 @@ case "$ask" in
      exit 2 ;;
 esac
 if [[ "$ask" == "only" ]]; then hard=0; suite=0; fi
-if [[ -z "${OPENAI_API_KEY:-}" ]]; then
+backend="${MSJ_BENCH_BACKEND:-openai}"
+server=(--backend "$backend")
+if [[ "$backend" == "openai" ]]; then server+=(--base-url "$base_url"); fi
+if [[ "$backend" == "openai" && -z "${OPENAI_API_KEY:-}" ]]; then
   echo "Error: OPENAI_API_KEY is not set; export the key llama-server was started with (--api-key)." >&2
   exit 2
 fi
@@ -65,6 +72,7 @@ export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$bench${PYTHONPATH:+:$PYTHONPATH}"
 extra=()
 if [[ "${MSJ_BENCH_STREAM:-0}" == "1" ]]; then extra+=(--stream); fi
 if [[ -n "${REASONING_EFFORT:-}" ]]; then extra+=(--reasoning-effort "$REASONING_EFFORT"); fi
+if [[ "${MSJ_BENCH_TEMPLATE_KWARGS:-1}" == "0" ]]; then extra+=(--no-template-kwargs); fi
 if [[ -n "${MSJ_BENCH_MAX_TOKENS:-}" ]]; then extra+=(--max-tokens "$MSJ_BENCH_MAX_TOKENS"); fi
 if [[ -n "${MSJ_BENCH_SAMPLING:-}" ]]; then
   read -r -a sampling_args <<< "$MSJ_BENCH_SAMPLING"
@@ -76,13 +84,13 @@ json=()
 if [[ -n "${MSJ_BENCH_JSON_MODE:-}" ]]; then json+=(--json-mode "$MSJ_BENCH_JSON_MODE"); fi
 
 run() {
-  "$py" -m msj_bench llm --backend openai --base-url "$base_url" --expect-model "$expect" \
+  "$py" -m msj_bench llm "${server[@]}" --expect-model "$expect" \
     --out-dir "$out" "${extra[@]}" "${json[@]}" "$@"
 }
 run_ask() {
   local cap=()
   if [[ -n "${MSJ_BENCH_ASK_MAX_TOKENS:-}" ]]; then cap+=(--max-tokens "$MSJ_BENCH_ASK_MAX_TOKENS"); fi
-  "$py" -m msj_bench ask --backend openai --base-url "$base_url" --expect-model "$expect" \
+  "$py" -m msj_bench ask "${server[@]}" --expect-model "$expect" \
     --out-dir "$out" "${extra[@]}" "${cap[@]}" "$@"
 }
 
@@ -93,7 +101,10 @@ if [[ "$ask" != "only" ]]; then
 fi
 # The Ask smoke case needs a search, so it fails when the server does not turn the model's output into tool calls.
 if [[ "$ask" != "0" ]]; then
-  run_ask --categories recall --limit 1 --label "smoke-$series-ask" --series "smoke-$series"
+  if ! run_ask --categories recall --limit 1 --label "smoke-$series-ask" --series "smoke-$series"; then
+    if [[ "${MSJ_BENCH_ASK_SMOKE_OPTIONAL:-0}" != "1" ]]; then exit 1; fi
+    echo "The Ask smoke case failed; continuing because MSJ_BENCH_ASK_SMOKE_OPTIONAL=1"
+  fi
 fi
 echo "smoke ok: $series"
 if [[ -n "${MSJ_BENCH_CONCURRENCY:-}" ]]; then extra+=(--concurrency "$MSJ_BENCH_CONCURRENCY"); fi

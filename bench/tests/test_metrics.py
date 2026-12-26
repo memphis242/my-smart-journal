@@ -1,4 +1,8 @@
 import json
+import os
+from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -359,3 +363,11 @@ def test_a_derived_number_needs_a_cue_and_a_zero_needs_the_same_noun():
     source = "The ledger tables live in PostgreSQL. After the fix there were no duplicates, and 3 retries."
     assert grounding("zero duplicates after the fix", source)["all_strings_grounded"]
     assert not grounding("zero retries after the fix", source)["all_strings_grounded"]
+
+
+def test_identifiers_are_found_quickly_in_a_long_run_of_underscores() -> None:
+    # In a child process, because a regular expression that backtracks without end cannot be interrupted.
+    code = ("from msj_bench.metrics import IDENTIFIER_RE as r; assert not r.search('_' * 5000 + '-'); "
+            "assert [m.group() for m in r.finditer('set export_tiny_batches, a_b- x _ y')] == ['export_tiny_batches']")
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([sys.executable, "-c", code], cwd=root, env={**os.environ, "PYTHONPATH": str(root)}, check=True, timeout=20)

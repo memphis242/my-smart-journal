@@ -467,7 +467,8 @@ _UNIT_SCALES: Final[dict[str, tuple[str, float]]] = {
 }
 assert set(_UNIT_SCALES) <= CANONICAL_UNITS, "every convertible unit must be a canonical unit token"
 RELATIVE_MARK_RE: Final = re.compile(r"\s*(?:%|percent\b|pct\b|x\b|×|times\b|fold\b)", re.IGNORECASE)
-IDENTIFIER_RE: Final = re.compile(r"(?<![\w.-])\w+(?:_\w+)+(?![\w-])")
+# The underscore is checked ahead: repeating a group that starts with one takes exponential time on a long run of underscores.
+IDENTIFIER_RE: Final = re.compile(r"(?<![\w.-])(?=\w+_\w)\w+(?![\w-])")
 ORDINAL_DAY_RE: Final = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)\b", re.IGNORECASE)
 FIELD_WORD_RE: Final = re.compile(r"[^\W\d_]+")
 ACRONYM_RE: Final = re.compile(r"\b[A-Z]{2,6}\b")

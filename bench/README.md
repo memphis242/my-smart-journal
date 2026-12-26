@@ -101,6 +101,25 @@ vLLM's own schema enforcement was measured at about 730 tokens/s for extraction 
 some answers were invalid all the same. `performance.attempts` records how many requests each answer took. Quality
 scores compare with one-at-a-time runs of the same quantization; per-request timings do not.
 
+### Many models on one Pod (vLLM)
+
+`scripts/model_sweep.py` runs every set (standard, hard, summarization suite, Ask) for each model of
+[sweep.toml](sweep.toml) on a single B200 Pod. A small supervisor (`scripts/pod_supervisor.py`) takes the place of
+`vllm serve` in the image: it downloads the next models' weights while the current one is benchmarked, and changing
+models only restarts vLLM from the Pod's own disk. `sweep.toml` holds each model's checkpoint, server arguments and
+the sampling settings its supplier recommends, with their source.
+
+```sh
+export MSJ_BENCH_PYTHON=... MSJ_BENCH_OUT=...      # an interpreter with requirements-ask.txt and the embedding model
+scripts/model_sweep.py plan                        # time and cost at the current price; starts nothing
+scripts/model_sweep.py run --state DIR --models gpt-oss-20b   # one model first
+scripts/model_sweep.py run --state DIR             # the rest; a repeated command skips models that are done
+```
+
+`run` starts a paid Pod and deletes it at the end. The Pod also deletes itself after `--max-minutes` (default: the high
+estimate) and after 20 minutes without contact, for example when this machine sleeps. A model that fails is recorded
+in `DIR/state.json`, with its server log beside it, and the sweep goes on; `incomplete` means that some items failed.
+
 Built-in sets are `synthetic`, `synthetic-long`, `compile`, `review-traps`,
 their `-hard` variants, `summarize-suite`, and `user`. You can also pass a JSON
 file or a directory containing JSON entries or paired recordings.
@@ -447,6 +466,13 @@ numbers of simultaneous requests, to pick N and the GPU.
 `--model claude-sonnet-5-6 --reasoning-effort medium --concurrency 12`. These requests are paid. No sampling
 settings are sent (Claude rejects them) and no fallback model is asked for, so a refusal counts as a failed item.
 `--batch` sends them through the half-price batch service instead (usually under an hour, no timings).
+
+Two more hosted references follow the same rules (paid, no sampling settings, `--model` and `--reasoning-effort` required):
+`--backend openai-responses` uses OpenAI's Responses API with `OPENAI_API_KEY`, and `--backend gemini` uses Google's
+API with `GEMINI_API_KEY`. `MSJ_BENCH_BACKEND` selects any of the three in `scripts/model_round_openai.sh`.
+
+`python -m msj_bench.ranking` draws ranked score charts with 95% intervals (SVG, and PNG with `--chrome`) and writes the full
+score tables. The [2026-12-26 sweep](../docs/model-comparisons/2026-12-26-model-sweep/README.md) shows the result.
 
 To add items, follow [AUTHORING.md](data/summarize-suite/AUTHORING.md) and run
 [the fixture checker](tests/suite_fixture_checks.py) on every new file.

@@ -202,7 +202,7 @@ def test_sampling_flags_are_sent_and_recorded(tmp_path, monkeypatch):
 @pytest.mark.parametrize("flag, value, bad", [
     ("temperature", -0.1, "--temperature"), ("temperature", float("nan"), "--temperature"),
     ("top_p", 0.0, "--top-p"), ("top_p", 1.5, "--top-p"), ("top_k", -1, "--top-k"), ("top_k", 1.5, "--top-k"),
-    ("min_p", 2.0, "--min-p"), ("repeat_penalty", 0.0, "--repeat-penalty"), ("presence_penalty", float("inf"), "--presence-penalty")])
+    ("min_p", 2.0, "--min-p"), ("repeat_penalty", 0.0, "--repeat-penalty"), ("repetition_penalty", 0.0, "--repetition-penalty"), ("presence_penalty", float("inf"), "--presence-penalty")])
 def test_sampling_flags_are_range_checked_and_named(flag, value, bad):
     import argparse
     from msj_bench.run import validated_sampling

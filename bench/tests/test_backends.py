@@ -160,6 +160,8 @@ def test_reasoning_effort_replaces_the_thinking_switch_and_is_parsed_from_usage(
     messages = [{"role": "user", "content": "x"}]
     body = chat_body(messages, "m", 10, None, passthrough=False, reasoning_effort="low")
     assert body["chat_template_kwargs"] == {"reasoning_effort": "low"} and body["reasoning_effort"] == "low"
+    bare = chat_body(messages, "m", 10, None, passthrough=False, reasoning_effort="low", template_kwargs=False)
+    assert bare["reasoning_effort"] == "low" and "chat_template_kwargs" not in bare
     wrapped = chat_body(messages, "m", 10, None, passthrough=True, reasoning_effort="xhigh")
     assert wrapped["extra_body"]["chat_template_kwargs"] == {"reasoning_effort": "xhigh"}
     generation = parse_chat({"choices": [{"message": {"content": "A", "reasoning_content": "abc"}, "finish_reason": "length"}],

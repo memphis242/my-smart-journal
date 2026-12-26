@@ -177,6 +177,8 @@ MSJ_BENCH_ASK=only scripts/vllm_b200_round.sh qwen4
 
 Claude, as a reference, takes its key from `ANTHROPIC_API_KEY` and is billed per token. Conversations use prompt
 caching. The Message Batches API does not fit, because each model call depends on the one before.
+`--backend openai-responses` and `--backend gemini` run OpenAI and Google models the same way, with `OPENAI_API_KEY` and
+`GEMINI_API_KEY`.
 
 ```sh
 python -m msj_bench ask --backend anthropic --model claude-sonnet-5-6 --reasoning-effort low --max-tokens 64000 \

@@ -15,7 +15,7 @@ from .tasks import resource_path
 
 
 # Reasoning is counted, never stored.
-REPLAY_FIELDS: Final = frozenset({"reasoning", "reasoning_content", "claude_content"})
+REPLAY_FIELDS: Final = frozenset({"reasoning", "reasoning_content", "claude_content", "openai_output", "gemini_content"})
 
 
 class ChatBackend(Protocol):

@@ -1,8 +1,9 @@
+from dataclasses import replace
 import json
 
 import pytest
 
-from msj_bench.backends import Generation
+from msj_bench.backends import Generation, thinking_evidence
 from msj_bench.json_mode import generate_json
 
 SCHEMA = {"type": "object", "additionalProperties": False, "properties": {"tags": {"type": "array"}}, "required": ["tags"]}
@@ -43,3 +44,25 @@ def test_retries_are_bounded_and_a_capped_answer_is_final(finish, retries, expec
     llm = Scripted(*[("not json", finish)] * 5)
     generation, attempts = generate_json(llm, MESSAGES, max_tokens=9, schema=SCHEMA, retries=retries)
     assert (generation.text, attempts, len(llm.requests)) == ("not json", expected, expected)
+
+
+@pytest.mark.parametrize("fenced", [f"```json\n{VALID}\n```", f"\n```\n{VALID}\n```\n", f"<think>x</think>```JSON\n{VALID}\n```"])
+def test_a_fence_around_the_whole_answer_is_removed_without_a_retry(fenced):
+    generation, attempts = generate_json(Scripted((fenced, "stop")), MESSAGES, max_tokens=9, schema=SCHEMA, retries=2)
+    assert (generation.text, attempts) == (VALID, 1)
+
+
+def test_prose_around_a_fence_stays_invalid():
+    answer = f"Here it is:\n```json\n{VALID}\n```"
+    generation, attempts = generate_json(Scripted((answer, "stop")), MESSAGES, max_tokens=9, schema=SCHEMA, retries=0)
+    assert (generation.text, attempts) == (answer, 1)
+
+
+def test_retries_do_not_look_like_hidden_reasoning():
+    class Wordy(Scripted):
+        def generate(self, messages, *, max_tokens, schema=None):
+            return replace(super().generate(messages, max_tokens=max_tokens, schema=schema), completion_tokens=20)
+
+    generation, attempts = generate_json(Wordy(("not json", "stop"), ("not json", "stop"), (VALID, "stop")), MESSAGES, max_tokens=99, schema=SCHEMA, retries=2)
+    assert (attempts, generation.completion_tokens) == (3, 60)
+    assert thinking_evidence(generation) is None

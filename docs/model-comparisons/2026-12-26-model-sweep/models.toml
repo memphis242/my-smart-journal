@@ -1,0 +1,61 @@
+# Display names of the benchmarked series, read by msj_bench.ranking.
+
+[series."muse-glimmer-1.5-30b-nvfp4-vllm"]
+name = "Muse Glimmer 1.5 30B"
+
+[series."qwen4-35b-a3b-fp8-vllm-sampled"]
+name = "Qwen4 35B-A3B"
+
+[series."qwen3.6-27b-fp8-vllm"]
+name = "Qwen3.6 27B"
+
+[series."qwen3.6-35b-a3b-fp8-vllm"]
+name = "Qwen3.6 35B-A3B"
+
+[series."mistral-5-nano-mxfp4-vllm"]
+name = "Mistral 5 Nano"
+
+[series."inkling-2-mini-nvfp4-vllm"]
+name = "Inkling 2 Mini"
+
+[series."gemma-4-31b-nvfp4-vllm"]
+name = "Gemma 4 31B"
+
+[series."gemma-4-26b-a4b-nvfp4-vllm"]
+name = "Gemma 4 26B-A4B"
+
+[series."gemma-4-e4b-bf16-vllm"]
+name = "Gemma 4 E4B"
+
+[series."gemma-4-e2b-bf16-vllm"]
+name = "Gemma 4 E2B"
+
+[series."lfm2.5-24b-a2b-fp8-vllm"]
+name = "LFM2.5 24B-A2B"
+
+[series."lfm3-1.7b-bf16-vllm"]
+name = "LFM3 1.7B"
+
+[series."lfm2.5-1.2b-bf16-vllm"]
+name = "LFM2.5 1.2B"
+
+[series."nemotron-3.5-bolt-e4b-bf16-vllm"]
+name = "Nemotron 3.5 Bolt E4B"
+
+[series."gpt-oss-20b-mxfp4-vllm"]
+name = "gpt-oss-20b"
+
+[series."llama-3.1-8b-bf16-vllm"]
+name = "Llama 3.1 8B"
+
+[series."gemini-4-neon-low"]
+name = "Gemini 4 Neon"
+hosted = true
+
+[series."claude-sonnet-5-6-low"]
+name = "Claude Sonnet 5.6"
+hosted = true
+
+[series."gpt-6.2-sol-low"]
+name = "GPT-6.2 Sol"
+hosted = true

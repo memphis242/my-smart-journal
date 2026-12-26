@@ -1,0 +1,259 @@
+# The models of a sweep (scripts/model_sweep.py), in the order they run. Every one is served by the same vLLM image on one
+# Pod; `args` are its server arguments, and the sampling settings are the ones its supplier recommends (see `source`).
+#
+# reasoning: the lowest level the model offers with reasoning on ("low", or "on" where there is only a switch);
+#   left out for a model that does not reason.
+# context / max_tokens / ask_max_tokens: server context, output cap, and output cap of an Ask answer. An Ask prompt grows
+#   to about 24,000 tokens. The longest complete answer measured so far is 30,021 tokens, so 32,768 cuts off only endless ones.
+# weights_gb: download size, for disk planning. bench_minutes: [low, high] estimate for all sets on a B200, for `plan`.
+
+image = "vllm/vllm-openai:v0.36.0"
+min_cuda = "13.2"
+gpu = "NVIDIA B200"
+disk_gb = 400
+# Kernel tuning at startup takes several minutes per model and changes only the speed.
+args = ["--max-num-seqs", "256", "--max-num-batched-tokens", "32768", "--no-enable-flashinfer-autotune"]
+
+[defaults]
+context = 147456
+max_tokens = 32768
+ask_max_tokens = 32768
+
+[[models]]
+name = "muse"
+repo = "meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+drafter = "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant"
+series = "muse-glimmer-1.5-30b-nvfp4-vllm"
+source = "model card; same settings as vllm_b200_round.sh"
+reasoning = "low"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "64"]
+weights_gb = 20
+bench_minutes = [5, 9]
+args = ["--reasoning-parser", "muse_glimmer", "--enable-auto-tool-choice", "--tool-call-parser", "muse_glimmer",
+        "--speculative-config.method", "dflash", "--speculative-config.model", "meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant",
+        "--speculative-config.num_speculative_tokens", "15",
+        "--speculative-config.num_speculative_tokens_per_batch_size", "[[1,7,15],[8,31,7],[32,256,3]]"]
+
+[[models]]
+name = "qwen4"
+repo = "Qwen/Qwen4-35B-A3B-FP8"
+series = "qwen4-35b-a3b-fp8-vllm-sampled"
+source = "model card, thinking mode; same settings as vllm_b200_round.sh, one flag in this version's spelling"
+reasoning = "low"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "20"]
+weights_gb = 61
+bench_minutes = [6, 12]
+args = ["--trust-remote-code", "--kv-cache-dtype", "nvfp4",
+        "--attention-config.indexer_kv_dtype", "fp8", "--reasoning-parser", "qwen4", "--enable-auto-tool-choice",
+        "--tool-call-parser", "qwen4", "--language-model-only", "--speculative-config.method", "mtp",
+        "--speculative-config.num_speculative_tokens", "3", "--speculative-config.index_share_for_mtp_iteration", "true"]
+
+[[models]]
+name = "gpt-oss-20b"
+repo = "openai/gpt-oss-20b"
+exclude = ["original/*", "metal/*"]
+series = "gpt-oss-20b-mxfp4-vllm"
+source = "vLLM recipe for the server; generation_config.json sets sampling without values, so temperature 1.0 and top_p 1.0"
+reasoning = "low"
+sampling = ["--temperature", "1.0", "--top-p", "1.0"]
+context = 131072
+weights_gb = 14
+bench_minutes = [4, 8]
+args = ["--reasoning-parser", "openai_gptoss", "--enable-auto-tool-choice", "--tool-call-parser", "openai"]
+
+[[models]]
+name = "inkling-2-mini"
+repo = "thinkingmachines/Inkling-2-Mini"
+series = "inkling-2-mini-nvfp4-vllm"
+source = "vLLM recipe for the server; generation_config.json for sampling"
+reasoning = "low"
+sampling = ["--temperature", "1.0"]
+weights_gb = 21
+bench_minutes = [5, 12]
+args = ["--trust-remote-code", "--reasoning-parser", "inkling", "--enable-auto-tool-choice", "--tool-call-parser", "inkling"]
+
+[[models]]
+name = "gemma-4-e2b"
+repo = "google/gemma-4-E2B-it"
+series = "gemma-4-e2b-bf16-vllm"
+source = "model card and vLLM recipe"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "64"]
+context = 131072
+weights_gb = 11
+bench_minutes = [4, 9]
+args = ["--reasoning-parser", "gemma4", "--enable-auto-tool-choice", "--tool-call-parser", "gemma4", "--language-model-only"]
+
+[[models]]
+name = "gemma-4-e4b"
+repo = "google/gemma-4-E4B-it"
+series = "gemma-4-e4b-bf16-vllm"
+source = "model card and vLLM recipe"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "64"]
+context = 131072
+weights_gb = 16
+bench_minutes = [4, 10]
+args = ["--reasoning-parser", "gemma4", "--enable-auto-tool-choice", "--tool-call-parser", "gemma4", "--language-model-only"]
+
+[[models]]
+name = "gemma-4-26b-a4b"
+repo = "nvidia/Gemma-4-26B-A4B-NVFP4"
+series = "gemma-4-26b-a4b-nvfp4-vllm"
+source = "model card (server and sampling)"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "64"]
+weights_gb = 19
+bench_minutes = [5, 12]
+args = ["--trust-remote-code", "--reasoning-parser", "gemma4", "--enable-auto-tool-choice", "--tool-call-parser", "gemma4",
+        "--language-model-only"]
+
+[[models]]
+name = "gemma-4-31b"
+repo = "nvidia/Gemma-4-31B-IT-NVFP4"
+series = "gemma-4-31b-nvfp4-vllm"
+source = "model card and vLLM recipe"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "64"]
+weights_gb = 33
+bench_minutes = [10, 22]
+args = ["--reasoning-parser", "gemma4", "--enable-auto-tool-choice", "--tool-call-parser", "gemma4", "--language-model-only"]
+
+[[models]]
+name = "qwen3.6-35b-a3b"
+repo = "Qwen/Qwen3.6-35B-A3B-FP8"
+series = "qwen3.6-35b-a3b-fp8-vllm"
+source = "model card (thinking mode, general tasks) and vLLM recipe"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "20", "--presence-penalty", "1.5"]
+weights_gb = 38
+bench_minutes = [8, 20]
+args = ["--trust-remote-code", "--reasoning-parser", "qwen3", "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder",
+        "--language-model-only"]
+
+[[models]]
+name = "qwen3.6-27b"
+repo = "Qwen/Qwen3.6-27B-FP8"
+series = "qwen3.6-27b-fp8-vllm"
+source = "model card (thinking mode, general tasks) and vLLM recipe"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95", "--top-k", "20"]
+weights_gb = 31
+bench_minutes = [14, 32]
+args = ["--trust-remote-code", "--reasoning-parser", "qwen3", "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder",
+        "--language-model-only"]
+
+[[models]]
+name = "nemotron-3.5-lightning-30b-a3b"
+repo = "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+series = "nemotron-3.5-lightning-30b-a3b-nvfp4-vllm"
+source = "model card, without --mamba-cache-mode, which this vLLM version does not have"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95"]
+weights_gb = 22
+bench_minutes = [6, 16]
+args = ["--enable-prefix-caching", "--mamba-backend", "flashinfer",
+        "--reasoning-parser", "nemotron_v3", "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder"]
+
+[[models]]
+name = "nemotron-3.5-bolt-e4b"
+repo = "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+series = "nemotron-3.5-bolt-e4b-bf16-vllm"
+source = "model card"
+reasoning = "on"
+sampling = ["--temperature", "1.0", "--top-p", "0.95"]
+context = 65536
+weights_gb = 17
+bench_minutes = [4, 10]
+args = ["--dtype", "bfloat16", "--reasoning-parser", "gemma4", "--enable-auto-tool-choice", "--tool-call-parser", "gemma4",
+        "--limit-mm-per-prompt", '{"image":0,"video":0,"audio":0}']
+
+[[models]]
+name = "lfm2.5-1.2b"
+repo = "LiquidAI/LFM2.5-1.2B-Instruct"
+series = "lfm2.5-1.2b-bf16-vllm"
+source = "model card and vLLM recipe; does not reason"
+sampling = ["--temperature", "0.1", "--top-k", "50", "--repetition-penalty", "1.05"]
+context = 32768
+max_tokens = 16384
+ask_max_tokens = 4096
+weights_gb = 3
+bench_minutes = [3, 6]
+# It answered the Ask smoke case without searching, with no tool markup in the answer.
+ask_smoke_optional = true
+args = ["--enable-auto-tool-choice", "--tool-call-parser", "lfm2"]
+
+[[models]]
+name = "lfm3-1.7b"
+repo = "LiquidAI/LFM3-1.7B"
+series = "lfm3-1.7b-bf16-vllm"
+source = "model card (general use)"
+reasoning = "on"
+sampling = ["--temperature", "0.1", "--top-k", "50", "--repetition-penalty", "1.1"]
+weights_gb = 4
+bench_minutes = [12, 25]
+args = ["--reasoning-parser", "qwen3", "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_xml"]
+
+[[models]]
+name = "lfm2.5-24b-a2b"
+repo = "LiquidAI/LFM2.5-24B-A2B-FP8"
+series = "lfm2.5-24b-a2b-fp8-vllm"
+source = "model card; always reasons"
+reasoning = "on"
+sampling = ["--temperature", "0.1", "--top-k", "50", "--repetition-penalty", "1.05"]
+context = 131072
+weights_gb = 25
+bench_minutes = [5, 12]
+args = ["--reasoning-parser", "qwen3", "--enable-auto-tool-choice", "--tool-call-parser", "lfm2"]
+
+[[models]]
+name = "llama-3.1-8b"
+repo = "NousResearch/Meta-Llama-3.1-8B-Instruct"
+series = "llama-3.1-8b-bf16-vllm"
+source = "generation_config.json for sampling, vLLM's tool-calling guide for the server; ungated copy with the weight hashes of meta-llama/Llama-3.1-8B-Instruct; does not reason"
+sampling = ["--temperature", "0.6", "--top-p", "0.9"]
+context = 131072
+# vLLM's streaming llama3_json parser drops any answer that starts with "{", even without tools in the request. Without
+# streaming, RunPod's proxy cuts an answer off after about 100 s, hence the lower output cap.
+stream = false
+max_tokens = 16384
+ask_max_tokens = 16384
+weights_gb = 16
+bench_minutes = [4, 9]
+args = ["--enable-auto-tool-choice", "--tool-call-parser", "llama3_json",
+        "--chat-template", "/vllm-workspace/examples/tool_chat_template_llama3.1_json.jinja"]
+
+# Mistral's own vLLM fork is the supplier's recommended path. It goes into a separate environment on the Pod while other
+# models run, and the model runs last, so a failure here costs none of the others.
+[[models]]
+name = "mistral-5-nano"
+repo = "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+series = "mistral-5-nano-mxfp4-vllm"
+source = "model card"
+reasoning = "low"
+sampling = ["--temperature", "1.0", "--top-p", "1.0", "--min-p", "0.005"]
+# vLLM refuses chat_template_kwargs with Mistral's tokenizer.
+template_kwargs = false
+# Its earlier rounds needed a cap of 49,152 to 65,536 to finish the hard sets.
+max_tokens = 65536
+weights_gb = 64
+bench_minutes = [12, 35]
+vllm = "/opt/mistral/venv/bin/vllm"
+setup = """
+set -e
+# Triton compiles kernels at run time and needs Python's headers, which the image does not have.
+apt-get update && apt-get install -y git python3.12-dev
+mkdir -p /opt/mistral
+git clone --depth 1 https://github.com/mistral/Mistral5-NemoChonk-Preview.git /opt/mistral/src
+uv venv --seed --python 3.12 /opt/mistral/venv
+. /opt/mistral/venv/bin/activate
+cd /opt/mistral/src
+git rev-parse HEAD
+uv pip install -r requirements/build/cuda.txt 'setuptools-rust>=1.9.0,<1.14'
+VLLM_USE_PRECOMPILED=1 VLLM_PRECOMPILED_WHEEL_COMMIT=5443de9e975463966b139b7d0432f074b3f0cfc2 python -m pip install -e '.[runai]' --no-build-isolation
+test -f /usr/include/python3.12/Python.h
+python -c 'import runai_model_streamer'
+"""
+args = ["--tokenizer-mode", "mistral", "--config-format", "mistral", "--load-format", "mistral",
+        "--speculative-config", '{"method": "mtp", "num_speculative_tokens": 3}',
+        "--reasoning-parser", "mistral", "--enable-auto-tool-choice", "--tool-call-parser", "mistral"]

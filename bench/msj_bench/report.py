@@ -12,6 +12,7 @@ from statistics import fmean
 from typing import Any, Final
 import uuid
 
+from .hosted_backends import HOSTED_BACKENDS
 from .ask_judge import AskJudge
 from .backends import visible_answer
 from .datasets import SUITE, load_compile_dataset, load_dataset
@@ -519,7 +520,7 @@ def side_by_side(runs: Sequence[tuple[Mapping[str, Any], Sequence[Record]]], *, 
 
 def sampling_label(summary: Mapping[str, Any]) -> str:
     """"greedy" for temperature 0 with nothing else set, else the set parameters. Runs without a record were greedy."""
-    if summary.get("backend") == "anthropic":
+    if summary.get("backend") in ("anthropic", *HOSTED_BACKENDS):
         return "the API's own"
     sampling = summary.get("sampling") or {}
     settings = {"temperature": 0, **sampling}
