@@ -107,7 +107,7 @@ def test_sweep_swaps_models_and_survives_failures(pod, driver, tmp_path, monkeyp
 
     monkeypatch.setattr(driver, "run_round", benchmark)
     state = {}
-    driver.sweep(control, "http://127.0.0.1:8000", KEY, models, tmp_path, state)
+    driver.sweep(control, "http://127.0.0.1:8000", KEY, models, tmp_path, state, repetitions=1)
     assert {name: entry["status"] for name, entry in state.items()} == {
         "first": "done", "missing": "failed", "broken": "failed", "setup-fails": "failed", "last": "done"}
     assert [name for name, _ in served] == ["first", "last"]
@@ -165,3 +165,58 @@ def test_ask_only_runs_nothing_but_the_ask_suite(driver):
     model = driver.load_manifest()["models"][0]
     assert driver.round_environment(model, KEY)["MSJ_BENCH_ASK"] == "1"
     assert driver.round_environment({**model, "ask_only": True}, KEY)["MSJ_BENCH_ASK"] == "only"
+
+
+def test_repetitions_resume_without_repeating_completed_rounds(driver, tmp_path, monkeypatch):
+    class OfflineControl:
+        def status(self):
+            return {"available": True}
+
+        def post(self, path):
+            return None
+
+        def request(self, method, path):
+            return "server log"
+
+    seen = []
+    fail_once = True
+
+    def run_round(item, url, key, control, log):
+        nonlocal fail_once
+        seen.append((item["_repetition"], item["_out"]))
+        if item["_repetition"] == 2 and fail_once:
+            fail_once = False
+            return "incomplete"
+        return "done"
+
+    monkeypatch.setattr(driver, "wait_for", lambda *args: None)
+    monkeypatch.setattr(driver, "run_round", run_round)
+    state = {}
+    models = [model("test")]
+    driver.sweep(OfflineControl(), "http://unused", KEY, models, tmp_path, state)
+    assert state["test"]["status"] == "incomplete"
+    driver.sweep(OfflineControl(), "http://unused", KEY, models, tmp_path, state)
+    assert state["test"]["status"] == "done"
+    assert [repetition for repetition, _ in seen] == [1, 2, 2, 3, 4, 5]
+    assert len({path for _, path in seen}) == 6
+    assert state["test"]["repetitions"]["2"]["attempt"] == 2
+
+
+def test_sweep_retains_complete_rounds_with_errors(driver, tmp_path, monkeypatch):
+    class OfflineControl:
+        def status(self):
+            return {"available": True}
+        def post(self, path):
+            return None
+        def request(self, method, path):
+            return "server log"
+
+    calls = []
+    monkeypatch.setattr(driver, "wait_for", lambda *args: None)
+    monkeypatch.setattr(driver, "run_round", lambda item, *args: calls.append(item["_repetition"]) or "incomplete")
+    monkeypatch.setattr(driver, "completed_round", lambda *args, **kwargs: (True, 2, ""))
+    state = {}
+    driver.sweep(OfflineControl(), "http://unused", KEY, [model("test")], tmp_path, state)
+    assert state["test"]["status"] == "done"
+    assert calls == [1, 2, 3, 4, 5]
+    assert all(entry["failed_items"] == 2 for entry in state["test"]["repetitions"].values())

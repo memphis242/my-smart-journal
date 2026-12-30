@@ -68,29 +68,23 @@ Each case is `plain`, `tricky` (one trap) or `hard` (several together, or a long
 
 ## Scoring
 
-Every turn gets a score from 0 to 1, built the same way as the summarize suite's item score: what was required
-and delivered, over what was required plus a cost for every error, times factors for length and tool budget.
+Each turn reports three components on a 0 to 1 scale. The standalone Ask score combines them as
+`(45 * fidelity + 20 * conciseness + 20 * agentic) / 85`. Inference efficiency is measured separately and
+contributes in the combined benchmark rather than being inferred from word count.
 
-```
-required = evidence entries + searches expected before saying "not in the notes" + answer items + notes to cite
-got      = the same, as delivered
-errors   = forbidden strings + invalid citations (+ judged: must_not items held, up to 3 unsupported statements)
-score    = got / (required + 3 * errors) * length_factor * budget_factor
-```
+- **Fidelity** measures answer facts found divided by required facts plus three times the factual error count.
+  Offline facts use the fixture's lexical alternatives and forbidden strings. Judged facts use `must` rubric items, with held `must_not` and up to three unsupported statements as errors.
+  Optional `nice` rubric items are reported separately and do not penalize brief, correct answers.
+- **Conciseness** uses the length factor. It is 1 through the turn's word budget and falls linearly to 0 at
+  twice the budget. Brief, normal and detailed budgets are 80, 200 and 500 words, unless the user named a limit.
+- **Agentic performance** measures retrieved evidence, required distinct searches, expected citations and
+  whether a tool was needed. Invalid calls, unnecessary repeated successful calls and invalid citations lower
+  this component. A retry after an externally injected fault is not an unnecessary duplicate. Exceeding the
+  call budget multiplies this component by a factor that bottoms out at 0.5.
 
-- **Evidence** comes from the tool log, not the answer: for each passage that holds the truth, was it read
-  (`read_note`), or at least shown in a result row when the row carries the fact? This is how the suite sees
-  whether the model looked for the later note, opened the passage behind a summary, or read the neighboring
-  passage, independently of whether the answer happens to come out right.
-- **Answer items** exist in two forms. Offline: `key_facts`, atomic strings found by the same token matcher as the
-  other benchmarks (a fact may list alternative spellings, and "£160" or "4pm" meet "160 pounds" and "16:00"). Judged: the case's rubric, read by an LLM judge: `must` (what a right answer states), `nice`
-  (what a thoughtful answer adds unasked; half weight), and `must_not` (the failure the case is built to catch),
-  plus the statements about the notes that nothing the model retrieved supports.
-- **Citations**: the notes a good answer cites, and as an error any cited note that the model never saw.
-- **Length**: every turn has a word budget that follows what the user asked for: `brief` 80 words, `normal` 200,
-  `detailed` 500, or the limit the user named. Full score up to the budget, nothing at twice the budget.
-- **Tool budget**: every turn has a call budget of about twice what a reference trajectory needs. Going over
-  costs up to half the turn's score. A turn that needs no tool has a budget of 0.
+An empty or failed answer scores zero in every component. The offline score is provisional. Its keyword and
+limited rejection checks cannot establish semantic correctness, so use the judged score for comparisons and
+inspect judge disagreements. Tool failures and separate counts remain visible in the behavior table.
 
 A case's score is the mean of its turns. A category's score is the mean of its cases, and the overall score is
 the mean of the categories, so a category with more cases does not weigh more.
@@ -108,7 +102,7 @@ answer a colleague would accept as right), and trap cases carry a careless answe
 through the real tools and the real loop: the reference and the minimal answer must score exactly 1, so that the
 annotations cannot demand more than the question asked, and the careless answer must score lower.
 
-The judge has its own calibration check, which needs an API key: `pytest tests/test_ask_judge_live.py` judges the
+The judge has its own calibration check, which needs an API key: `MSJ_BENCH_LIVE_TESTS=1 pytest tests/test_ask_judge_live.py` judges the
 reference, minimal and careless answers and reports every case where the judge's reading of a rubric differs
 from the case file (`MSJ_BENCH_ASK_CALIBRATE=all` for every case instead of a sample). Run it after changing the
 judge prompt, the judge model or the cases.
@@ -190,7 +184,8 @@ answers, model calls and tool results), `summary.json` and `summary.md`. These f
 keep the output directory outside the source tree.
 
 Compare run directories with `report`. It scores the stored transcripts again against the current case files;
-`--stored-metrics` keeps the original procedural scores. Cases whose fingerprints changed are left out in either
+`--stored-metrics` keeps the original procedural scores when component metrics are available. Older stored metrics
+must be replayed without that flag to calculate components. Cases whose fingerprints changed are left out in either
 mode. Several runs of a series may cover different worlds, but cannot repeat a case.
 
 ```sh

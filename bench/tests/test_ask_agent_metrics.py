@@ -11,7 +11,6 @@ from ask_fixture_checks import ReplayBackend
 from msj_bench.ask_agent import run_case, sum_performance
 from msj_bench.ask_data import Evidence
 from msj_bench.ask_metrics import (
-    NICE_WEIGHT,
     aggregate,
     citation_groups,
     evidence_satisfied,
@@ -35,7 +34,7 @@ def test_agent_multiple_calls_invalid_arguments_carryover_preferences_and_proven
         reply(case.turns[1].reference_answer),
     )
     record = run_case(backend, world, case)
-    assert record["status"] == "ok" and record["score"] == 1
+    assert record["status"] == "ok" and 0 < record["score"] < 1
     assert len(backend.requests) == 4 and backend.requests[0]["tools"] == ASK_TOOLS
     system = backend.requests[0]["messages"][0]["content"]
     assert "Friday, 2026-12-18" in system and world.owner in system
@@ -57,6 +56,7 @@ def test_agent_multiple_calls_invalid_arguments_carryover_preferences_and_proven
     assert messages[2]["tool_calls"][1]["function"]["arguments"] == "{"
     assert messages[3]["tool_call_id"] == "call_1"
     assert record["turns"][0]["metrics"]["invalid_calls"] == 1
+    assert record["turns"][0]["metrics"]["recovered_invalid"]
     assert seen_and_read(record["turns"])[1] == {"mn-001.1"}
     again = deepcopy(record)
     assert score_case(world, case, again) == record["score"]
@@ -166,16 +166,16 @@ def test_expect_model_and_positive_caps() -> None:
     "counts,expected",
     [
         ({}, 1),
-        ({"errors": 1}, 0),
-        ({"evidence_total": 2, "evidence_satisfied": 1}, 0.5),
-        ({"min_searches": 2, "min_searches_met": 1}, 0.5),
-        ({"key_facts_total": 2, "key_facts_found": 1}, 0.5),
-        ({"cite_total": 2, "cite_found": 1}, 0.5),
-        ({"key_facts_total": 2, "key_facts_found": 2, "errors": 1}, 0.4),
-        ({"length_factor": 0.5, "budget_factor": 0.75}, 0.375),
+        ({"errors": 1}, 40 / 85),
+        ({"evidence_total": 2, "evidence_satisfied": 1}, 75 / 85),
+        ({"min_searches": 2, "min_searches_met": 1}, 75 / 85),
+        ({"key_facts_total": 2, "key_facts_found": 1}, 62.5 / 85),
+        ({"cite_total": 2, "cite_found": 1}, 75 / 85),
+        ({"key_facts_total": 2, "key_facts_found": 2, "errors": 1}, 58 / 85),
+        ({"length_factor": 0.5, "budget_factor": 0.75}, 70 / 85),
         ({"status": "error"}, 0),
         ({"status": "not_run"}, 0),
-        ({"key_facts_total": 2 + NICE_WEIGHT * 2, "key_facts_found": 1 + NICE_WEIGHT}, 0.5),
+        ({"key_facts_total": 2, "key_facts_found": 1}, 62.5 / 85),
     ],
 )
 def test_score_formula_and_later_judge_seam(counts: dict[str, Any], expected: float) -> None:
@@ -411,3 +411,44 @@ def test_reasoning_that_uses_up_the_step_cap_is_a_truncated_answer_and_the_force
     backend = ScriptedBackend(reply("", ("list_notes", {})), reply("Answer."))
     _record = run_case(backend, world, case, max_tokens=900, step_max_tokens=100, max_steps=1)
     assert [r["max_tokens"] for r in backend.requests] == [100, 900]
+
+
+def test_expected_fact_rejected_in_answer_does_not_count_as_found() -> None:
+    from msj_bench.ask_metrics import key_fact_asserted
+    from msj_bench.metrics import canonical_tokens
+
+    for answer, expected in (("We rejected the boom and kept the floating frame.", False),
+                             ("We chose the boom.", True),
+                             ("We rejected the boom, then chose the boom.", True)):
+        assert key_fact_asserted("boom", answer, canonical_tokens(answer)) == expected
+
+
+def test_recovery_from_external_failure_does_not_penalize_retry() -> None:
+    world = mini_world()
+    case = next(c for c in world.cases if c.category == "tool-faults")
+    record = run_case(ReplayBackend(case), world, case)
+    metrics = record["turns"][0]["metrics"]
+    assert metrics["faulted_calls"] and metrics["duplicate_calls"]
+    assert metrics["unnecessary_duplicate_calls"] == 0 and metrics["agentic"] == 1
+    assert metrics["recovered_faults"] == 1
+
+
+def test_existing_currency_fixture_rejected_choice_loses_fidelity() -> None:
+    from pathlib import Path
+
+    from msj_bench.ask_data import load_world
+
+    world = load_world(Path(__file__).resolve().parents[1] / "data/ask-suite/worlds/fieldlab")
+    turn = next(case for case in world.cases if case.id == "fl-cur-h-04").turns[0]
+    row = {"user": turn.user, "model_calls": [{"tool_calls": [{"name": "read_note",
+           "arguments": '{"id":"fl-029.1"}', "read": ["fl-029.1"], "result": ""}]}]}
+    correct = score_turn(turn, {**row, "answer": "We chose the bank-mounted boom [fl-029]."}, world=world)
+    wrong = score_turn(turn, {**row, "answer": "We rejected the boom and kept the floating frame [fl-029]."}, world=world)
+    assert correct["fidelity"] == 1 and wrong["fidelity"] == 0
+    assert correct["agentic"] == wrong["agentic"] and wrong["score"] < correct["score"]
+
+
+def test_aggregate_empty_turns_and_legacy_metrics() -> None:
+    assert aggregate([])["components"] is None
+    empty = {"score": 0.0, "category": "recall", "difficulty": "plain", "world": "test", "turns": []}
+    assert aggregate([empty])["components"] is None

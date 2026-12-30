@@ -1,4 +1,4 @@
-"""Ranking charts and full score tables from summarization suite and Ask runs.
+"""Single-run diagnostic charts. Use msj_bench.composite for five-round model selection.
 
   python -m msj_bench.ranking RUN_DIR... --models models.toml --baseline SERIES --out-dir DIR [--chrome PATH]
 
@@ -20,6 +20,7 @@ from xml.sax.saxutils import escape
 from .ask_metrics import aggregate
 from .ask_report import paired_difference
 from .datasets import SUITE, SUITE_TASKS, load_dataset
+from .metrics import METRICS_VERSION
 from .suite import LENGTH_BANDS, paired_weighted_difference, weighted_mean
 from .suite_report import collect_scores
 
@@ -205,10 +206,13 @@ def main(argv: Sequence[str] | None = None) -> None:
         versions[json.loads((path / "run.json").read_text())["metrics_version"]].append(path.name)
     if len(versions) != 1:
         parser.error(f"runs were scored by different metrics versions: {dict(versions)}")
+    if next(iter(versions)) != METRICS_VERSION:
+        parser.error(f"Stored metrics are from a different scoring version. Use version {METRICS_VERSION} runs "
+                     "or use the original benchmark checkout to reproduce a historical chart.")
     ranked = {"suite": suite_entries(suite, names, args.baseline), "ask": ask_entries(ask, names, args.baseline)}
-    charts = {"suite": ("Summarization suite: score by model", "275 fictional recordings, summarized and extracted. "
+    charts = {"suite": ("Summarization suite: single-run diagnostic", "275 fictional recordings, summarized and extracted. "
                         "Whiskers: 95% bootstrap interval over the recordings."),
-              "ask": ("Ask suite: score by model", "102 fictional questions answered by searching notes; offline score. "
+              "ask": ("Ask suite: single-run diagnostic", "102 fictional questions answered by searching notes; offline score. "
                       "Whiskers: 95% bootstrap interval over the questions.")}
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for kind, (title, subtitle) in charts.items():

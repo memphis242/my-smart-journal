@@ -49,6 +49,7 @@ def add_llm_options(sub: argparse.ArgumentParser) -> None:
                           "per-request timings are then not comparable with one-at-a-time runs")
     sub.add_argument("--series", help="Name shared by every run of one model configuration; the report "
                                       "puts runs of one series on one row (default: the label)")
+    sub.add_argument("--repetition", type=int, help="Positive repetition number for repeated benchmark runs")
     sub.add_argument("--stream", action="store_true",
                      help="openai backend: stream the response so an HTTP proxy time limit cannot cut it")
     sub.add_argument("--allow-thinking", action="store_true",
@@ -165,6 +166,8 @@ def validated_backend_options(args: argparse.Namespace) -> dict[str, float]:
     sampling = validated_sampling(args)
     if args.stream and args.backend == "runpod":
         raise BenchmarkError("--stream applies to --backend openai; the RunPod worker returns one complete response")
+    if getattr(args, "repetition", None) is not None and args.repetition < 1:
+        raise BenchmarkError("--repetition must be positive")
     if args.concurrency < 1:
         raise BenchmarkError("--concurrency must be at least 1")
     if args.concurrency > 1 and args.backend == "runpod":
@@ -200,7 +203,10 @@ def _preflight(backend: OpenAIBackend, expect_model: str | None, max_tokens: int
                              f"{expect_model!r}; load the intended model (and quantization) or correct the expectation")
     props = backend.server_props()
     # llama.cpp reports its context per slot; vLLM lists the limit of prompt and output together beside the model.
-    context = props.get("n_ctx") if props else next((row["max_model_len"] for row in models or [] if "max_model_len" in row), None)
+    matching = [row for row in models or [] if expect_model and expect_model.casefold() in row["id"].casefold()]
+    selected = matching if expect_model else models or []
+    # A context limit from a different model on the same server would be misleading.
+    context = props.get("n_ctx") if props else (selected[0].get("max_model_len") if len(selected) == 1 else None)
     if isinstance(context, int) and context < min_context_tokens + max_tokens:
         print(f"Warning: server context is {context} tokens per slot, below {min_context_tokens} prompt + {max_tokens} "
               "output tokens; long prompts may be truncated or rejected. Lower --max-tokens, or raise the server's context "
@@ -227,12 +233,12 @@ def _fingerprint(items: tuple[JournalItem, ...]) -> str:
 
 
 RESUME_FIELDS: Final = (
-    "label", "series", "metrics_version", "backend", "dataset", "dataset_sha256", "item_ids", "requested_tasks",
+    "label", "series", "repetition", "metrics_version", "backend", "dataset", "dataset_sha256", "item_ids", "requested_tasks",
     "requested_model", "endpoint_id", "max_tokens", "stream", "thinking_allowed", "reasoning_effort", "sampling",
     "config_sha256", "prompt_sha256", "schema_sha256", "json_mode", "json_retries",
 )
 # What a run whose metadata lacks the field did.
-RESUME_DEFAULTS: Final[dict[str, Any]] = {"json_mode": "enforced", "json_retries": 0}
+RESUME_DEFAULTS: Final[dict[str, Any]] = {"json_mode": "enforced", "json_retries": 0, "repetition": None}
 
 
 def read_resume(directory: Path) -> tuple[dict[str, Any], list[tuple[int, dict[str, Any]]]]:
@@ -423,7 +429,7 @@ def benchmark(args: argparse.Namespace) -> int:
         directory = resume if resume is not None else _new_directory(args.out_dir or config.out_dir, args.label)
         metadata: dict[str, Any] = {
             "format_version": 1, "run_id": directory.name, "label": args.label,
-            "series": getattr(args, "series", None) or args.label, "metrics_version": METRICS_VERSION,
+            "series": getattr(args, "series", None) or args.label, "repetition": getattr(args, "repetition", None), "metrics_version": METRICS_VERSION,
             "served_models": served_models, "server_props": server_props,
             "stream": bool(getattr(args, "stream", False)), "thinking_allowed": allow_thinking, "reasoning_effort": reasoning_effort,
             "sampling": sampling if args.command == "llm" else None,

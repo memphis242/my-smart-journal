@@ -22,7 +22,7 @@ from msj_bench.metrics import (attribution_metrics, inferred_mentions, llm_metri
 from msj_bench.report import RESCORABLE_SETS, compare_runs, series_of, side_by_side
 from msj_bench.run import main, parser
 from msj_bench.runpod_client import BenchmarkError
-from msj_bench.suite import (ERROR_COST, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL, allowed_ratio, item_score,
+from msj_bench.suite import (ERROR_COST, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL, allowed_ratio, item_components, item_score,
                              length_band, paired_weighted_difference, unsupported_statements, weighted_mean)
 from msj_bench.suite_report import collect_scores, score_summary
 
@@ -167,27 +167,39 @@ def _perfect():
 @pytest.mark.parametrize("task", ["summarize", "extract"])
 def test_item_score_perfect_invalid_missing_and_errors(task):
     metrics = _perfect()
-    band = LENGTH_BANDS[-1]
-    assert item_score(task, metrics, band) == 1
+    words = 3000
+    assert item_score(task, metrics, words) == 1
     primary = "ungrounded_field_count" if task == "extract" else "hallucination_flag_count"
     metrics.update({primary: 1, "unfinished_claimed_count": 1, "misattribution_count": 1,
                     "superseded_value_mention_count": 1, "inferred_value_mentions": ["manager", "462 dollars"]})
     assert unsupported_statements(task, metrics) == 5
-    assert item_score(task, metrics, band) == 10 / (10 + 5 * ERROR_COST)
-    assert item_score(task, {}, band) is None
+    assert item_components(task, metrics, words)[0] == 10 / (10 + 5 * ERROR_COST)
+    assert item_score(task, {}, words) is None
     if task == "extract":
-        assert item_score(task, {**_perfect(), "schema_valid": False}, band) == 0
+        assert item_score(task, {**_perfect(), "schema_valid": False}, words) == 0
 
 
 @pytest.mark.parametrize("task", ["summarize", "extract"])
-@pytest.mark.parametrize("band", LENGTH_BANDS, ids=lambda band: band.name)
-def test_length_guard(task, band):
-    allowed = allowed_ratio(task, band)
-    for ratio, expected in ((allowed / 2, 1), (allowed, 1), (1.5 * allowed, 0.5), (2 * allowed, 0), (3 * allowed, 0)):
-        assert item_score(task, {**_perfect(), "compression_ratio": ratio}, band) == pytest.approx(expected)
-    # A full meeting echoed back as its summary scores zero on length without needing any factual errors.
-    if task == "summarize" and band.name in ("long", "xlong"):
-        assert item_score(task, {**_perfect(), "compression_ratio": 1.0}, band) == 0
+@pytest.mark.parametrize("words", [50, 300, 999, 1000, 2999, 3000, 7000])
+def test_length_guard(task, words):
+    allowed = allowed_ratio(task, words)
+    for ratio, expected in ((allowed / 2, 1), (allowed, 1), (1.5 * allowed, 0.5), (2 * allowed, 0)):
+        metrics = {**_perfect(), "compression_ratio": ratio}
+        assert item_components(task, metrics, words) == pytest.approx((1, expected))
+        assert item_score(task, metrics, words) == pytest.approx((45 + 20 * expected) / 65)
+
+
+@pytest.mark.parametrize("task", ["summarize", "extract"])
+@pytest.mark.parametrize("boundary", [200, 300, 600, 1000, 1500, 3000])
+def test_allowed_word_count_is_continuous_and_non_decreasing(task, boundary):
+    counts = [(n * allowed_ratio(task, n)) for n in (boundary - 1, boundary, boundary + 1)]
+    assert counts[0] <= counts[1] <= counts[2]
+    assert counts[2] - counts[0] < 2
+
+
+def test_conciseness_cannot_reward_an_empty_or_unmeasured_answer():
+    assert item_components("summarize", {**_perfect(), "key_facts_found": 0, "attributions_correct": 0}, 1000) == (0, 0)
+    assert item_components("summarize", {**_perfect(), "compression_ratio": None}, 1000) == (1, 0)
 
 
 def test_extraction_length_counts_values_only():
@@ -220,8 +232,10 @@ def test_weighted_mean_and_paired_bootstrap():
 
 
 def _record(item, task="summarize", score=1.0, status="ok"):
+    words = len(item.raw_transcript.split())
     return {"item_id": item.id, "source": item.raw_transcript, "task": task, "status": status, "output": "output",
-            "performance": {}, "metrics": {"key_facts_found": score * 10, "key_facts_total": 10, "schema_valid": True}}
+            "performance": {}, "metrics": {"key_facts_found": score * 10, "key_facts_total": 10, "schema_valid": True,
+                                            "compression_ratio": (2 - score) * allowed_ratio(task, words)}}
 
 
 def test_aggregation_uses_fixture_lengths_task_means_and_zero_for_failures():
@@ -232,8 +246,8 @@ def test_aggregation_uses_fixture_lengths_task_means_and_zero_for_failures():
             _record(removed), {**_record(long, "extract"), "source": "old transcript"}]
     scores = collect_scores(rows, {item.id: item for item in (short, long)})
     summary = score_summary(scores)
-    assert summary["overall"] == {"score": (0.5 + 6 * 0.25) / 7, "items": 2}
-    assert summary["tasks"]["summarize"]["score"] == (1 + 6 * 0.25) / 7
+    assert summary["overall"] == {"score": pytest.approx((0.5 + 6 * 0.25) / 7), "items": 2}
+    assert summary["tasks"]["summarize"]["score"] == pytest.approx((1 + 6 * 0.25) / 7)
     assert summary["tasks"]["extract"] == {"score": 0, "items": 1}
     assert summary["bands"]["short"] == {"score": 0.5, "items": 1}
     assert (summary["ok"], summary["total"], summary["excluded"]) == (2, 3, 2)
@@ -412,8 +426,7 @@ def test_mocked_suite_round(tmp_path, monkeypatch, capsys):
     csv_scores = {(row["series"], row["item_id"], row["task"]): float(row["score"]) for row in csv_rows}
     for series, path in zip(summaries, map(Path, runs), strict=True):
         for record in map(json.loads, (path / "results.jsonl").read_text().splitlines()):
-            band = length_band(len(items[record["item_id"]].raw_transcript.split()))
-            assert csv_scores[series, record["item_id"], record["task"]] == item_score(record["task"], record["metrics"], band)
+            assert csv_scores[series, record["item_id"], record["task"]] == item_score(record["task"], record["metrics"], len(items[record["item_id"]].raw_transcript.split()))
     # Stored metrics must drive both the section and its CSV, even if outputs could be re-scored differently.
     stored_dir = tmp_path / "stored"
     stored_dir.mkdir()
@@ -436,7 +449,7 @@ def test_mocked_suite_round(tmp_path, monkeypatch, capsys):
 ])
 def test_round_script_suite_modes(tmp_path, hard, suite, expected):
     interpreter = tmp_path / "fake-python"
-    interpreter.write_text('#!/usr/bin/env python3\nimport json, os, sys\nwith open(os.environ["ROUND_LOG"], "a") as handle:\n    handle.write(json.dumps(sys.argv[1:]) + "\\n")\n')
+    interpreter.write_text('#!/usr/bin/env python3\nimport json, os, sys\nif sys.argv[1:3] != ["-m", "msj_bench"]: sys.exit(0)\nwith open(os.environ["ROUND_LOG"], "a") as handle:\n    handle.write(json.dumps(sys.argv[1:]) + "\\n")\n')
     interpreter.chmod(0o700)
     log = tmp_path / "requests.jsonl"
     env = {**os.environ, "OPENAI_API_KEY": "fake", "MSJ_BENCH_HARD": hard, "MSJ_BENCH_SUITE": suite,
@@ -448,10 +461,12 @@ def test_round_script_suite_modes(tmp_path, hard, suite, expected):
                             env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     calls = [json.loads(line) for line in log.read_text().splitlines()]
-    assert [call[call.index("--set") + 1] for call in calls] == expected
+    assert [call[call.index("--set") + 1] for call in calls] == [expected[0], "synthetic", *expected[1:]]
+    assert calls[1][calls[1].index("--limit") + 1] == "3"
     assert all("--resume" not in call for call in calls[:-1])
     assert all(call[call.index("--json-mode") + 1] == "prompt" and call[call.index("--model") + 1] == "served" for call in calls)
-    assert "--concurrency" not in calls[0] and all(call[call.index("--concurrency") + 1] == "128" for call in calls[1:])
+    assert all("--concurrency" not in call for call in calls[:2])
+    assert all(call[call.index("--concurrency") + 1] == "128" for call in calls[2:])
     last = calls[-1]
     for flag, value in (("--label", "series-suite"), ("--series", "series"), ("--tasks", "summarize,extract"), ("--max-tokens", "16384")):
         index = max(index for index, argument in enumerate(last) if argument == flag)
@@ -466,12 +481,12 @@ def test_round_script_rejects_invalid_suite_mode():
 
 
 @pytest.mark.parametrize("ask,suite,expected", [
-    ("only", "1", [("ask", "smoke-series-ask"), ("ask", "series-ask")]),
-    ("1", "only", [("llm", "smoke-series"), ("ask", "smoke-series-ask"), ("llm", "series-suite"), ("ask", "series-ask")]),
+    ("only", "1", [("ask", "smoke-series-ask"), ("ask", "acceptance-series-ask"), ("ask", "series-ask")]),
+    ("1", "only", [("llm", "smoke-series"), ("ask", "smoke-series-ask"), ("llm", "acceptance-series"), ("ask", "acceptance-series-ask"), ("llm", "series-suite"), ("ask", "series-ask")]),
 ])
 def test_round_script_ask_modes(tmp_path, ask, suite, expected):
     interpreter = tmp_path / "fake-python"
-    interpreter.write_text('#!/usr/bin/env python3\nimport json, os, sys\nwith open(os.environ["ROUND_LOG"], "a") as handle:\n    handle.write(json.dumps(sys.argv[3:]) + "\\n")\n')
+    interpreter.write_text('#!/usr/bin/env python3\nimport json, os, sys\nif sys.argv[1:3] != ["-m", "msj_bench"]: sys.exit(0)\nwith open(os.environ["ROUND_LOG"], "a") as handle:\n    handle.write(json.dumps(sys.argv[3:]) + "\\n")\n')
     interpreter.chmod(0o700)
     log = tmp_path / "requests.jsonl"
     env = {**os.environ, "OPENAI_API_KEY": "fake", "MSJ_BENCH_HARD": "0", "MSJ_BENCH_SUITE": suite, "MSJ_BENCH_ASK": ask,
@@ -484,4 +499,4 @@ def test_round_script_ask_modes(tmp_path, ask, suite, expected):
     calls = [json.loads(line) for line in log.read_text().splitlines()]
     assert [(call[0], call[call.index("--label") + 1]) for call in calls] == expected
     asks = [parser().parse_args(call) for call in calls if call[0] == "ask"]  # every flag exists on the ask command
-    assert [(a.max_tokens, a.concurrency, a.limit, a.resume) for a in asks] == [(65536, 1, 1, None), (65536, 128, None, Path("ask run"))]
+    assert [(a.max_tokens, a.concurrency, a.limit, a.resume) for a in asks] == [(65536, 1, 1, None), (65536, 1, 3, None), (65536, 128, None, Path("ask run"))]

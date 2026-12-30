@@ -12,7 +12,7 @@ from msj_bench.leak_judge import JudgeCache
 from msj_bench.datasets import BENCH_ROOT
 
 pytestmark = pytest.mark.skipif(
-    not os.environ.get("ANTHROPIC_API_KEY", "").strip(), reason="needs ANTHROPIC_API_KEY for the optional live Ask judge"
+    os.environ.get("MSJ_BENCH_LIVE_TESTS") != "1" or not os.environ.get("ANTHROPIC_API_KEY", "").strip(), reason="needs MSJ_BENCH_LIVE_TESTS=1 and ANTHROPIC_API_KEY for the optional live Ask judge"
 )
 
 

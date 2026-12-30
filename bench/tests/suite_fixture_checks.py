@@ -25,7 +25,7 @@ from msj_bench.datasets import SUITE, SUITE_CATEGORIES, SUITE_DIFFICULTIES, Attr
 from msj_bench.metrics import (SENTENCE_SPLIT_RE, STOPWORDS, _fact_tokens, attribution_metrics, canonical_tokens, fact_present,
                                inferred_mentions, leaked_phrases, llm_metrics, phrase_present, summary_sections,
                                superseded_mentions)
-from msj_bench.suite import LENGTH_BANDS, item_score, length_band, word_count
+from msj_bench.suite import LENGTH_BANDS, item_components, length_band, word_count
 
 
 @dataclass(frozen=True)
@@ -101,8 +101,6 @@ def min_key_facts(words: int, category: str) -> int:
 
 def summary_ratio_cap(words: int) -> float:
     cap = next(cap for least, cap in reversed(SUMMARY_RATIO_CAPS) if words >= least)
-    # A reference summary must keep its full score, so it stays inside what the score allows its band.
-    assert cap <= length_band(words).summary_ratio
     return cap
 
 
@@ -314,9 +312,9 @@ def suite_problems(row: Mapping[str, Any], path: Path | None = None) -> list[str
                         f"each other, so a faithful answer that reorders them is charged for a stale value: {nearby}. Give each "
                         "value a token the final facts do not use (another number, weekday or name), or drop it")
     problems += _trap_problems(raw, summary, facts, stale, unfinished, attributions, row)
-    score = item_score("summarize", metrics, band)
-    if not problems and score != 1.0:
-        problems.append(f"the reference summary scores {score} instead of 1.0")
+    components = item_components("summarize", metrics, words)
+    if not problems and components != (1.0, 1.0):
+        problems.append(f"the reference summary has (fidelity, conciseness) {components} instead of (1, 1)")
 
     extraction = llm_metrics("extract", raw, reference_extraction(summary, facts), None, facts, superseded_values=stale,
                              inferred_values=inferred, not_accomplished=unfinished)

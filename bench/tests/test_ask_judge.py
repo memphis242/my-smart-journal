@@ -188,13 +188,13 @@ def test_scoring_rubric_kinds_and_unsupported_cap() -> None:
     missing_must = replace(full, items=(replace(items[0], holds=False), *items[1:]))
     missing_nice = replace(full, items=(*items[:2], replace(items[2], holds=False)))
     held_error = replace(full, items=(items[0], replace(items[1], holds=True), items[2]))
-    assert judged_score(metrics, missing_must) == pytest.approx(2.5 / 3.5)
-    assert judged_score(metrics, missing_nice) == pytest.approx(3 / 3.5)
-    assert judged_score(metrics, held_error) == pytest.approx(3.5 / 6.5)
+    assert judged_score(metrics, missing_must) == pytest.approx(40 / 85)
+    assert judged_score(metrics, missing_nice) == 1
+    assert judged_score(metrics, held_error) == pytest.approx((45 / 4 + 40) / 85)
     extra = tuple(Unsupported(str(i), "No source") for i in range(5))
     assert judged_score(metrics, replace(full, unsupported=extra[:3])) == judged_score(metrics, replace(full, unsupported=extra))
     assert judged_score(metrics, full, status="error") == 0
-    assert judged_score({**metrics, "length_factor": 0.5, "budget_factor": 0.5}, full) == 0.25
+    assert judged_score({**metrics, "length_factor": 0.5, "budget_factor": 0.5}, full) == pytest.approx(65 / 85)
 
 
 def test_judgeable_allowlist_is_only_builtin() -> None:

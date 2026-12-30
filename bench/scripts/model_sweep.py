@@ -5,11 +5,12 @@
   model_sweep.py run --state DIR [--models a,b]   creates a paid Pod, runs every set for each model, deletes the Pod
 
 `run` keeps its progress in DIR/state.json and skips models that are done, so the same command continues a sweep. A model that
-fails is recorded and the sweep goes on. MSJ_BENCH_PYTHON and MSJ_BENCH_OUT are those of model_round_openai.sh; the interpreter
+fails is recorded and the sweep goes on. Results live under --state. The MSJ_BENCH_PYTHON interpreter
 needs requirements-ask.txt and the embedding model.
 """
 import argparse
 import base64
+import hashlib
 import json
 import os
 import secrets
@@ -51,6 +52,20 @@ def load_manifest(path: Path = MANIFEST) -> dict[str, Any]:
     return {**manifest, "models": models}
 
 
+def benchmark_fingerprint() -> str:
+    """Identify inputs that must stay fixed across the repetitions of a comparison."""
+    digest = hashlib.sha256()
+    paths = [BENCH / "config.toml"]
+    for folder in ("msj_bench", "prompts", "schemas", "data", "scripts"):
+        paths.extend(path for path in (BENCH / folder).rglob("*") if path.is_file() and "__pycache__" not in path.parts
+                     and not (folder == "data" and "user" in path.relative_to(BENCH / folder).parts))
+    for path in sorted(paths):
+        digest.update(str(path.relative_to(BENCH)).encode() + b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
 def select(models: Sequence[Mapping[str, Any]], names: str | None) -> list[Mapping[str, Any]]:
     if names is None:
         return list(models)
@@ -61,8 +76,8 @@ def select(models: Sequence[Mapping[str, Any]], names: str | None) -> list[Mappi
     return [model for model in models if model["name"] in wanted]
 
 
-def estimate_minutes(models: Sequence[Mapping[str, Any]]) -> tuple[int, int]:
-    low, high = (BOOT_MINUTES[i] + sum(model["bench_minutes"][i] + SWAP_MINUTES[i] for model in models) for i in (0, 1))
+def estimate_minutes(models: Sequence[Mapping[str, Any]], repetitions: int = 5) -> tuple[int, int]:
+    low, high = (BOOT_MINUTES[i] + sum(repetitions * model["bench_minutes"][i] + SWAP_MINUTES[i] for model in models) for i in (0, 1))
     return low, high
 
 
@@ -82,6 +97,10 @@ def round_environment(model: Mapping[str, Any], key: str) -> dict[str, str]:
                        MSJ_BENCH_CONCURRENCY="128", MSJ_BENCH_SAMPLING=" ".join(model["sampling"]),
                        MSJ_BENCH_MAX_TOKENS=str(model["max_tokens"]), MSJ_BENCH_ASK_MAX_TOKENS=str(model["ask_max_tokens"]),
                        MSJ_BENCH_SUITE="1", MSJ_BENCH_HARD="1", MSJ_BENCH_ASK="only" if model.get("ask_only", False) else "1")
+    if "_repetition" in model:
+        environment["MSJ_BENCH_REPETITION"] = str(model["_repetition"])
+    if "_out" in model:
+        environment["MSJ_BENCH_OUT"] = str(model["_out"])
     if not model.get("stream", True):
         environment["MSJ_BENCH_STREAM"] = "0"
     if not model.get("template_kwargs", True):
@@ -185,6 +204,48 @@ def run_round(model: Mapping[str, Any], url: str, key: str, control: Control, lo
     return "incomplete"
 
 
+FULL_SETS: Final = frozenset({"synthetic", "synthetic-long", "compile", "review-traps", "synthetic-hard",
+                             "synthetic-long-hard", "compile-hard", "review-traps-hard", "summarize-suite", "ask-suite"})
+
+
+def completed_round(output: Path, repetition: int, *, ask_only: bool = False) -> tuple[bool, int, str]:
+    """Check full set coverage, retaining model errors as results of this repetition."""
+    expected_sets = {"ask-suite"} if ask_only else FULL_SETS
+    found: set[str] = set()
+    failures = 0
+    try:
+        for metadata_path in output.glob("*/run.json"):
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if metadata.get("series", "").startswith(("smoke-", "acceptance-")):
+                continue
+            dataset = metadata.get("dataset")
+            if dataset not in expected_sets or dataset in found or metadata.get("repetition") != repetition:
+                return False, failures, f"unexpected or duplicate set, or wrong repetition in {metadata_path}"
+            found.add(dataset)
+            if dataset == "ask-suite":
+                expected = {(case_id, "ask") for case_id in metadata["case_ids"]}
+            else:
+                expected = {(item_id, task) for item_id in metadata["item_ids"] for task in metadata["requested_tasks"]}
+            if not expected:
+                return False, failures, f"no requested items in {metadata_path}"
+            seen: set[tuple[str, str]] = set()
+            results_path = metadata_path.parent / "results.jsonl"
+            for line in results_path.read_text(encoding="utf-8").splitlines():
+                record = json.loads(line)
+                pair = (record["case_id"], "ask") if dataset == "ask-suite" else (record["item_id"], record["task"])
+                if pair not in expected or pair in seen or record.get("status") not in ("ok", "error"):
+                    return False, failures, f"invalid or duplicate record in {results_path}"
+                seen.add(pair)
+                failures += record["status"] != "ok"
+            if seen != expected:
+                return False, failures, f"{results_path} is missing {len(expected - seen)} requested records"
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return False, failures, f"cannot validate completed results under {output}: {exc}"
+    if found != expected_sets:
+        return False, failures, f"missing full sets: {', '.join(sorted(expected_sets - found))}"
+    return True, failures, ""
+
+
 def save(path: Path, state: Mapping[str, Any]) -> None:
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
@@ -210,29 +271,63 @@ def check_ask_ready() -> None:
         raise SweepError(f"the Ask suite cannot run with {python}: {result.stderr.strip()[-400:]}")
 
 
-def sweep(control: Control, url: str, key: str, models: Sequence[Mapping[str, Any]], directory: Path, state: dict[str, Any]) -> None:
+def sweep(control: Control, url: str, key: str, models: Sequence[Mapping[str, Any]], directory: Path,
+          state: dict[str, Any], repetitions: int = 5) -> None:
     for model in models:
         name = model["name"]
         started = time.monotonic()
+        fingerprint = hashlib.sha256((json.dumps(model, sort_keys=True) + benchmark_fingerprint()).encode()).hexdigest()
+        entry = state.setdefault(name, {"status": "pending", "repetitions": {}, "model_sha256": fingerprint})
+        if entry.get("model_sha256") != fingerprint:
+            raise SweepError(f"{name}: model configuration changed since the first repetition; use a new state directory")
+        if "repetitions" not in entry:
+            raise SweepError(f"{name}: legacy sweep state has no repetition records; use a new state directory")
+        results = entry["repetitions"]
         try:
             wait_for(control, name, "weights", START_LIMIT_S)
             control.post(f"/serve/{name}")
             wait_for(control, name, "server", START_LIMIT_S)
-            swap_s = round(time.monotonic() - started)
-            print(f"{name}: serving after {swap_s} s", flush=True)
-            result: dict[str, Any] = {"status": run_round(model, url, key, control, directory / f"{name}.log"), "swap_s": swap_s}
+            entry["swap_s"] = round(time.monotonic() - started)
+            print(f"{name}: serving after {entry['swap_s']} s", flush=True)
+            for repetition in range(1, repetitions + 1):
+                index = str(repetition)
+                previous = results.get(index, {})
+                if previous.get("status") == "done":
+                    continue
+                attempt = previous.get("attempt", 0) + 1
+                out = directory / name / f"repetition-{repetition}" / f"attempt-{attempt}"
+                out.mkdir(parents=True, exist_ok=False)
+                results[index] = {"status": "running", "attempt": attempt, "output": str(out)}
+                save(directory / "state.json", state)
+                try:
+                    status = run_round({**model, "_repetition": repetition, "_out": out}, url, key, control, out / "round.log")
+                    if status != "done":
+                        complete, failures, detail = completed_round(out, repetition, ask_only=model.get("ask_only", False))
+                        if complete:
+                            status = "done"
+                            results[index]["failed_items"] = failures
+                            print(f"{name}, repetition {repetition}: complete with {failures} failed items; retained", flush=True)
+                        else:
+                            results[index]["error"] = detail
+                    results[index]["status"] = status
+                except SweepError as exc:
+                    results[index].update(status="failed", error=str(exc))
+                save(directory / "state.json", state)
+                if results[index]["status"] != "done":
+                    break
+            entry["status"] = "done" if all(results.get(str(i), {}).get("status") == "done" for i in range(1, repetitions + 1)) else "incomplete"
             if model.get("ask_only", False):
-                result["sets"] = "ask"
+                entry["sets"] = "ask"
         except SweepError as exc:
-            result = {"status": "failed", "error": str(exc)}
+            entry.update(status="failed", error=str(exc))
         try:
             (directory / f"{name}.server.log").write_text(control.request("GET", "/log"), encoding="utf-8")
             control.post(f"/release/{name}")
         except (OSError, SweepError) as exc:
             print(f"{name}: could not collect the log and free the disk: {exc}", file=sys.stderr)
-        state[name] = {**result, "total_s": round(time.monotonic() - started)}
+        entry["total_s"] = round(time.monotonic() - started)
         save(directory / "state.json", state)
-        print(f"{name}: {state[name]}", flush=True)
+        print(f"{name}: {entry}", flush=True)
         if control.status() is None and control.status() is None:
             raise SweepError("the Pod no longer answers; run the same command again to continue with the remaining models")
 
@@ -240,23 +335,32 @@ def sweep(control: Control, url: str, key: str, models: Sequence[Mapping[str, An
 def run(arguments: argparse.Namespace) -> int:
     os.umask(0o077)
     manifest = load_manifest()
-    directory: Path = arguments.state
+    directory: Path = arguments.state.expanduser().resolve()
     if directory.resolve().is_relative_to(BENCH.parent):
         raise SweepError("--state must be outside the source tree")
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "state.json"
     state: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    models = [model for model in select(manifest["models"], arguments.models) if state.get(model["name"], {}).get("status") != "done"]
+    selected = select(manifest["models"], arguments.models)
+    if any("repetitions" not in state[model["name"]] for model in selected if model["name"] in state):
+        raise SweepError("legacy sweep state has no repetition records; use a new state directory")
+    models = [model for model in selected if not all(state.get(model["name"], {}).get("repetitions", {}).get(str(i), {}).get("status") == "done" for i in range(1, arguments.repetitions + 1))]
     ask_only = set(arguments.ask_only.split(",")) if arguments.ask_only else set()
-    if not ask_only <= {model["name"] for model in models}:
-        raise SweepError("--ask-only names models that are not selected or are already done")
+    if not ask_only <= {model["name"] for model in selected}:
+        raise SweepError("--ask-only names models that are not selected")
+    ask_only.update(model["name"] for model in selected if state.get(model["name"], {}).get("sets") == "ask")
     models = [{**model, "ask_only": model["name"] in ask_only} for model in models]
+    for model in [{**model, "ask_only": model["name"] in ask_only} for model in selected]:
+        old = state.get(model["name"])
+        fingerprint = hashlib.sha256((json.dumps(model, sort_keys=True) + benchmark_fingerprint()).encode()).hexdigest()
+        if old is not None and old.get("model_sha256") != fingerprint:
+            raise SweepError(f"{model['name']}: model configuration changed since the first repetition; use a new state directory")
     if not models:
         print("every selected model is done")
         return 0
     check_ask_ready()
     price = hourly_price(manifest["gpu"])
-    max_minutes = arguments.max_minutes or estimate_minutes(models)[1]
+    max_minutes = arguments.max_minutes or estimate_minutes(models, arguments.repetitions)[1]
     key = secrets.token_hex(24)
     created = subprocess.run(pod_arguments(manifest, models, key, max_minutes), capture_output=True, text=True, check=False)
     if created.returncode != 0:
@@ -271,7 +375,7 @@ def run(arguments: argparse.Namespace) -> int:
                 raise SweepError("the Pod did not start in time")
             time.sleep(10)
         print(f"Pod up after {(time.monotonic() - started) / 60:.0f} minutes", flush=True)
-        sweep(control, f"https://{pod}-8000.proxy.runpod.net", key, models, directory, state)
+        sweep(control, f"https://{pod}-8000.proxy.runpod.net", key, models, directory, state, arguments.repetitions)
     finally:
         deleted = delete_pod(pod)
         minutes = (time.monotonic() - started) / 60
@@ -289,10 +393,20 @@ def plan(arguments: argparse.Namespace) -> int:
     for model in models:
         low, high = model["bench_minutes"]
         print(f"{model['name']:32} {model['repo']:55} {model['weights_gb']:4} GB  {low:3}-{high} min")
-    low, high = estimate_minutes(models)
+    low, high = estimate_minutes(models, arguments.repetitions)
     print(f"{len(models)} models on one {manifest['gpu']} at ${price:.2f}/h, with startup and swaps: "
           f"{low / 60:.1f} to {high / 60:.1f} hours, ${low / 60 * price:.0f} to ${high / 60 * price:.0f}")
     return 0
+
+
+def positive_int(value: str) -> int:
+    try:
+        result = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("must be a positive integer") from exc
+    if result < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return result
 
 
 def main() -> int:
@@ -300,6 +414,7 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     for name, action in (("plan", plan), ("run", run)):
         command = commands.add_parser(name)
+        command.add_argument("--repetitions", type=positive_int, default=5, help="Independent repetitions per model (default 5)")
         command.add_argument("--models", help="Comma-separated names from sweep.toml (default: all)")
         command.set_defaults(action=action)
         if name == "run":

@@ -7,41 +7,47 @@ import re
 from statistics import fmean
 from typing import Any, Final
 
+from .weights import quality
 from .ask_data import Case, Evidence, LENGTHS, ROLES, Turn, World, canonical_json
 from .ask_tools import SEARCH_TOOLS, normalized_text
 from .metrics import canonical_tokens, fact_present, faithfulness_guard
 
-ASK_METRICS_VERSION: Final = 1
+ASK_METRICS_VERSION: Final = 2
 ERROR_COST: Final = 3.0
-NICE_WEIGHT: Final = 0.5
 
 
-def score_counts(
-    *,
-    evidence_total: float = 0,
-    evidence_satisfied: float = 0,
-    min_searches: float = 0,
-    min_searches_met: float = 0,
-    key_facts_total: float = 0,
-    key_facts_found: float = 0,
-    cite_total: float = 0,
-    cite_found: float = 0,
-    errors: float = 0,
-    length_factor: float = 1,
-    budget_factor: float = 1,
-    status: str = "ok",
-) -> float:
-    """Shared formula. A judge supplies weighted rubric totals/found and its additional error counts.
+def score_components(
+    *, evidence_total: float = 0, evidence_satisfied: float = 0,
+    min_searches: float = 0, min_searches_met: float = 0,
+    key_facts_total: float = 0, key_facts_found: float = 0,
+    cite_total: float = 0, cite_found: float = 0, errors: float = 0,
+    length_factor: float = 1, budget_factor: float = 1, status: str = "ok",
+    invalid_calls: int = 0, duplicate_calls: int = 0, invalid_citations: int = 0,
+    selection_total: int = 0, selection_met: int = 0,
+) -> dict[str, float]:
+    """Separate answer fidelity, answer length and agent behavior, each on a 0-1 scale.
 
-    For judging, key_facts_total = len(must) + NICE_WEIGHT * len(nice), key_facts_found uses the
-    held counts, and errors includes held must_not items plus min(3, unsupported statements).
+    External tool faults are measured separately and are not attributed to the model.
     """
     if status != "ok":
-        return 0.0
-    required = evidence_total + min_searches + key_facts_total + cite_total
-    got = evidence_satisfied + min_searches_met + key_facts_found + cite_found
-    base = 1.0 if required == 0 and errors == 0 else got / (required + ERROR_COST * errors)
-    return base * length_factor * budget_factor
+        return {key: 0.0 for key in ("fidelity", "conciseness", "agentic")}
+    denominator = key_facts_total + ERROR_COST * errors
+    fidelity = key_facts_found / denominator if denominator else 1.0
+    required = evidence_total + min_searches + cite_total + selection_total
+    got = evidence_satisfied + min_searches_met + cite_found + selection_met
+    agent_denominator = required + invalid_calls + duplicate_calls + ERROR_COST * invalid_citations
+    agentic = (got / agent_denominator if agent_denominator else 1.0) * budget_factor
+    return {"fidelity": fidelity, "conciseness": length_factor, "agentic": agentic}
+
+
+def composite_score(components: Mapping[str, float]) -> float:
+    """Ask's partial composite excludes the separately measured inference efficiency."""
+    return quality(components["fidelity"], components["conciseness"], components["agentic"])
+
+
+def score_counts(**counts: Any) -> float:
+    """Return the weighted Ask score from the shared offline or judged counts."""
+    return composite_score(score_components(**counts))
 
 
 def tool_calls(turns: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
@@ -151,6 +157,25 @@ def key_fact_present(fact: str, tokens: Sequence[str]) -> bool:
     return any(fact_present(written_forms(part), tokens) for part in fact_alternatives(fact))
 
 
+def key_fact_asserted(fact: str, answer: str, tokens: Sequence[str]) -> bool:
+    """Reject a simple explicit rejection of a single-word expected fact.
+
+    This conservative check does not attempt general semantic contradiction detection.
+    """
+    alternatives = fact_alternatives(fact)
+    for alternative in alternatives:
+        if not fact_present(written_forms(alternative), tokens):
+            continue
+        if not re.fullmatch(r"[A-Za-z]+", alternative):
+            return True
+        pattern = re.compile(r"\b" + re.escape(alternative) + r"\b", re.IGNORECASE)
+        matches = list(pattern.finditer(answer))
+        rejected = re.compile(r"\b(?:rejected|rejects|ruled out|declined|did not choose|didn't choose)\s+(?:(?:the|a|an)\s+)?$", re.IGNORECASE)
+        if not matches or any(not rejected.search(answer[max(0, m.start() - 32):m.start()]) for m in matches):
+            return True
+    return False
+
+
 def call_key(call: Mapping[str, Any]) -> tuple[str, str]:
     return call["name"], normalized_arguments(call["arguments"])
 
@@ -185,10 +210,30 @@ def score_turn(
     calls = tool_calls([record])
     previous_keys = {call_key(call) for call in tool_calls(previous)}
     duplicates = 0
+    successful_keys = {call_key(call) for call in tool_calls(previous) if not call.get("invalid") and not call.get("faulted")}
+    unnecessary_duplicates = 0
     for call in calls:
         key = call_key(call)
         duplicates += key in previous_keys
         previous_keys.add(key)
+        if not call.get("invalid") and not call.get("faulted"):
+            unnecessary_duplicates += key in successful_keys
+            successful_keys.add(key)
+    failed_keys: set[tuple[str, str]] = set()
+    invalid_before = False
+    recovered_faults = 0
+    recovered_invalid = False
+    for call in calls:
+        key = call_key(call)
+        if call.get("faulted"):
+            failed_keys.add(key)
+        elif call.get("invalid"):
+            invalid_before = True
+        else:
+            if key in failed_keys:
+                recovered_faults += 1
+                failed_keys.remove(key)
+            recovered_invalid |= invalid_before
     distinct = {
         call_key(call)
         for call in calls
@@ -207,7 +252,7 @@ def score_turn(
     citations, clean = citation_groups(answer, world.note_prefix)
     invalid_citations = [cid for cid in citations if cid not in world.notes_by_id or cid not in seen]
     tokens = canonical_tokens(written_forms(clean))
-    missing_facts = [fact for fact in turn.key_facts if not key_fact_present(fact, tokens)]
+    missing_facts = [fact for fact in turn.key_facts if not key_fact_asserted(fact, clean, tokens)]
     edges = citations_as_breaks(answer, world.note_prefix)
     forbidden = [text for text in turn.forbidden if forbidden_present(text, edges)]
     words = len(clean.split())
@@ -224,6 +269,9 @@ def score_turn(
         "invalid_calls": sum(bool(c.get("invalid")) for c in calls),
         "faulted_calls": sum(bool(c.get("faulted")) for c in calls),
         "duplicate_calls": duplicates,
+        "unnecessary_duplicate_calls": unnecessary_duplicates,
+        "recovered_faults": recovered_faults,
+        "recovered_invalid": recovered_invalid,
         "distinct_searches": len(distinct),
         "searched": bool(calls),
         "search": turn.search,
@@ -259,7 +307,10 @@ def score_turn(
         ),
         "thinking_detected": any(c.get("thinking_detected") for c in record.get("model_calls", [])),
     }
-    metrics["score"] = score_counts(
+    selection_total = int(turn.search in ("required", "unneeded"))
+    selected = any(not c.get("invalid") and not c.get("faulted") for c in calls)
+    selection_met = int(selection_total > 0 and selected == (turn.search == "required"))
+    metrics.update(score_components(
         **{
             key: metrics[key]
             for key in (
@@ -275,9 +326,12 @@ def score_turn(
                 "budget_factor",
             )
         },
-        errors=len(forbidden) + len(invalid_citations),
-        status=record.get("status", "ok"),
-    )
+        errors=len(forbidden), invalid_citations=len(invalid_citations),
+        invalid_calls=metrics["invalid_calls"], duplicate_calls=unnecessary_duplicates,
+        selection_total=selection_total, selection_met=selection_met,
+        status=record.get("status", "ok") if clean.strip() else "empty",
+    ))
+    metrics["score"] = composite_score(metrics)
     return metrics
 
 
@@ -304,6 +358,15 @@ def aggregate(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             name: {"score": fmean(values), "cases": len(values)} for name, values in sorted(groups.items())
         }
     result["overall"] = fmean(g["score"] for g in result["per_category"].values()) if records else None
+    # Weight turns within a case, cases within a category, and categories equally.
+    result["components"] = {
+        key: fmean(fmean(fmean(turn["metrics"][key] for turn in record["turns"])
+                            for record in records if record["category"] == category)
+                   for category in result["per_category"])
+        for key in ("fidelity", "conciseness", "agentic")
+    } if records and all(record["turns"] and all(
+        all(key in turn.get("metrics", {}) for key in ("fidelity", "conciseness", "agentic"))
+        for turn in record["turns"]) for record in records) else None
     turns = [t["metrics"] for r in records for t in r["turns"]]
     sums = {
         key: sum(t[key] for t in turns)
@@ -324,6 +387,8 @@ def aggregate(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     sums.update(
         {
             "turns": len(turns),
+            "recovered_faults": sum(t.get("recovered_faults", 0) for t in turns),
+            "turns_recovered_invalid": sum(t.get("recovered_invalid", False) for t in turns),
             "invalid_citations": sum(len(t["invalid_citations"]) for t in turns),
             "forbidden_mentions": sum(len(t["forbidden_mentions"]) for t in turns),
             "turns_over_word_budget": sum(t["words"] > t["max_words"] for t in turns),

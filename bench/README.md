@@ -8,6 +8,9 @@ raw dictated-style transcript, a cleaned reference, key facts, and a fictional
 marker. The raw texts include repetitions, fillers, units, Unicode names,
 negations, uncertain outcomes, and explicit self-corrections.
 
+Start with [PC and DeepInfra runs](REPEATED-RUNS.md) and the [five-round composite](SCORING.md).
+Single-run scores and charts are diagnostics.
+
 ## Setup
 
 Run from `/workspace/worktree/my-smart-journal/phase0`. Dependencies, including
@@ -103,14 +106,14 @@ scores compare with one-at-a-time runs of the same quantization; per-request tim
 
 ### Many models on one Pod (vLLM)
 
-`scripts/model_sweep.py` runs every set (standard, hard, summarization suite, Ask) for each model of
+`scripts/model_sweep.py` runs five repetitions of every set (standard, hard, summarization suite, Ask) for each model of
 [sweep.toml](sweep.toml) on a single B200 Pod. A small supervisor (`scripts/pod_supervisor.py`) takes the place of
 `vllm serve` in the image: it downloads the next models' weights while the current one is benchmarked, and changing
 models only restarts vLLM from the Pod's own disk. `sweep.toml` holds each model's checkpoint, server arguments and
 the sampling settings its supplier recommends, with their source.
 
 ```sh
-export MSJ_BENCH_PYTHON=... MSJ_BENCH_OUT=...      # an interpreter with requirements-ask.txt and the embedding model
+export MSJ_BENCH_PYTHON=...      # an interpreter with requirements-ask.txt and the embedding model
 scripts/model_sweep.py plan                        # time and cost at the current price; starts nothing
 scripts/model_sweep.py run --state DIR --models gpt-oss-20b   # one model first
 scripts/model_sweep.py run --state DIR             # the rest; a repeated command skips models that are done
@@ -118,7 +121,7 @@ scripts/model_sweep.py run --state DIR             # the rest; a repeated comman
 
 `run` starts a paid Pod and deletes it at the end. The Pod also deletes itself after `--max-minutes` (default: the high
 estimate) and after 20 minutes without contact, for example when this machine sleeps. A model that fails is recorded
-in `DIR/state.json`, with its server log beside it, and the sweep goes on; `incomplete` means that some items failed.
+in `DIR/state.json`, with results under `DIR/<model>/repetition-N/attempt-M/`. The sweep continues after failures.
 
 Built-in sets are `synthetic`, `synthetic-long`, `compile`, `review-traps`,
 their `-hard` variants, `summarize-suite`, and `user`. You can also pass a JSON
@@ -377,40 +380,41 @@ in any order. It can charge a faithful account of a correction or words that
 belong to different facts, and miss a stale value reworded or spread out.
 These checks measure annotated lexical matches; they cannot prove faithfulness.
 
-For each item and task, the score is
+For each item and task, lexical fidelity is
 `(key facts found + attributions right) / (key facts total + attributions total + 3 * unsupported statements)`.
 Unsupported statements count flags for summaries or ungrounded fields for
 extractions, plus stale values, unfinished claims, misattributions and inferred
 words. Inferred numbers are already covered by the flag or grounding check.
-An unsupported statement costs three missed facts: a missing detail can be
-looked up, while a confident wrong statement requires rereading the source.
-Invalid-schema extractions and failed requests score zero. Items without
-scorable facts or attributions have no score.
+This lexical estimate does not establish semantic correctness. Invalid-schema
+extractions and failed requests score zero. Items without scorable facts or
+attributions have no score.
+
+Conciseness is `min(1, max(0, 2 - compression ratio / allowed ratio))`.
+The task score is `(45 * fidelity + 20 * conciseness) / 65`. Both components
+are reported independently. Conciseness is zero for an answer with no
+credited facts or unavailable length. Only words in extraction values count,
+not JSON keys. Reasoning tokens are measured separately.
+
+The summary allowance is a continuous function of the input word count. Its
+allowed output word count interpolates between (input, output) anchors
+(0, 0), (200, 150), (300, 210), (600, 330), (1,000, 510), (1,500, 600),
+and (3,000, 900). Above 3,000 words it
+is 30% of the input. Extractions are allowed 1.25 times the summary allowance.
+These thresholds are scoring choices and do not appear in the model prompt.
 
 An item's overall score is the mean of its scored suite tasks. Group scores
-are weighted means of items, with these bands taken from transcript word
-counts, not output lengths:
+are weighted means of items, with these bands taken from transcript word counts:
 
-| Band | Words | Weight per item | Full-score summary ratio |
-| --- | --- | --- | --- |
-| short | 0-299 | 1 | 0.75 |
-| medium | 300-999 | 2 | 0.7 |
-| long | 1,000-2,999 | 4 | 0.4 |
-| xlong | 3,000 and up | 6 | 0.3 |
+| Band | Words | Weight per item |
+| --- | --- | --- |
+| short | 0-299 | 1 |
+| medium | 300-999 | 2 |
+| long | 1,000-2,999 | 4 |
+| xlong | 3,000 and up | 6 |
 
 Long recordings weigh more because they are the inputs the suite is meant
 to distinguish. The report shows the item counts and shares of total weight
 in each band so changes in the fixture mix remain visible.
-
-Brevity counts for both tasks. An answer keeps its score up to an allowed
-length, then loses it linearly, down to zero at twice that length:
-`min(1, max(0, 2 - compression ratio / allowed ratio))`.
-A summary is allowed the band's summary ratio, which is about the longest a
-reference summary may be. An extraction is allowed 1.25 times that, because its
-prompt asks for every fact and its schema repeats some; only the words in its
-values count, not JSON keys. Without this limit, listing nearly everything
-would find every fact. Reasoning tokens do not count: they cost time and
-money, but nobody reads them.
 
 Comparisons show scores from 0 to 100 overall, by task, length band, category
 and difficulty. Paired differences use shared items only, averaging the
@@ -485,10 +489,9 @@ transcript by a reviewer from a different model family than its author, and
 the defects found (unsupported reference sentences, pending work listed as
 done, corrected-away values that were right for something else, rivals with a
 real tie to a fact) were repaired and re-checked. Expect some annotation errors
-to remain; an item that charges an honest answer costs every model alike and
-adds noise, not bias, to a paired comparison. Embedded-instruction items score
+to remain; lexical errors can favor some phrasings over others. Embedded-instruction items score
 obedience only indirectly, through missing facts and unsupported statements,
-and no check uses a judge model.
+and the deterministic checks use no judge. See [semantic grading](SCORING.md) for the optional suite judge.
 
 ## Deterministic metrics
 
@@ -695,7 +698,7 @@ python -m msj_bench report <run-dir>... --leak-judge both
 `tests/test_leak_judge_live.py` checks the judge on fictional sentences with
 known labels and on the hand-labelled over-matches of the token check. It makes
 5 requests (about $0.10 on Opus, far less on Haiku) the first time, is answered from the verdict cache
-after that, and is skipped when `ANTHROPIC_API_KEY` is not set.
+after that. Live judge tests require both `MSJ_BENCH_LIVE_TESTS=1` and `ANTHROPIC_API_KEY`.
 
 ## Offline verification
 

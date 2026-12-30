@@ -15,9 +15,9 @@ from typing import Any, Final
 from .ask_data import Case, World, canonical_json, load_set
 from .ask_judge import (
     JUDGE_MAX_TOKENS, JUDGEABLE_DATASETS, SUMMARY_FILE, VERDICTS_FILE, AskJudge, ItemVerdict, JudgeTurn, Verdicts,
-    judged_score, rubric_items, write_private,
+    judged_components, rubric_items, write_private,
 )
-from .ask_metrics import ASK_METRICS_VERSION, aggregate, score_case
+from .ask_metrics import ASK_METRICS_VERSION, aggregate, composite_score, score_case
 from .ask_run import read_run
 from .leak_judge import PRICING_USD_PER_MTOK, TokenUsage
 from .report import (
@@ -87,6 +87,7 @@ def _prepare(paths: Sequence[Path], rescore: bool) -> tuple[list[Run], Fixtures,
             record.update(world=world.id, category=case.category, difficulty=case.difficulty, archetype=case.archetype)
             for turn in record["turns"]:
                 turn.pop("judged_score", None)
+                turn.pop("judged_components", None)
                 turn.pop("judge_counts", None)
             if rescore:
                 try:
@@ -94,6 +95,11 @@ def _prepare(paths: Sequence[Path], rescore: bool) -> tuple[list[Run], Fixtures,
                 except (KeyError, IndexError, TypeError, ValueError):
                     raise BenchmarkError(f"Case {case.id}: cannot replay the stored transcript; check its messages "
                                          "and tool results in results.jsonl") from None
+            if not rescore and any(not all(key in turn.get("metrics", {})
+                                           for key in ("fidelity", "conciseness", "agentic"))
+                                   for turn in record["turns"]):
+                raise BenchmarkError(f"Case {case.id}: stored Ask metrics lack the current component scores; "
+                                     "omit --stored-metrics to replay the transcript with current scoring")
             kept.append(record)
             fixtures[index, case.id] = pair
         if len(kept) != len(records):
@@ -122,7 +128,9 @@ def _series(runs: Sequence[Run], baseline: str | None) -> tuple[dict[str, list[d
 
 
 def _attach(result: dict[str, Any], verdicts: Verdicts) -> None:
-    result["judged_score"] = judged_score(result["metrics"], verdicts, status=result.get("status", "ok"))
+    status = result.get("status", "ok") if result.get("answer", "").strip() else "empty"
+    result["judged_components"] = judged_components(result["metrics"], verdicts, status=status)
+    result["judged_score"] = composite_score(result["judged_components"])
     result["judge_counts"] = {
         **{kind + suffix: sum(v.kind == kind and (v.holds if suffix == "_held" else True) for v in verdicts.items)
            for kind in ("must", "must_not", "nice") for suffix in ("_total", "_held")},
@@ -275,7 +283,7 @@ def _behavior(records: Sequence[Mapping[str, Any]], judged: bool, cases: Mapping
         values.append(f"{v['met']}/{v['total']} ({_score(v['share'])}%)" if v["total"] else "-")
     mean_calls = pooled["mean_tool_calls"]
     values += ["-" if mean_calls is None else f"{mean_calls:.2f}"]
-    values += [str(pooled[k]) for k in ("turns_over_call_budget", "duplicate_calls", "invalid_calls", "step_limit_hit",
+    values += [str(pooled[k]) for k in ("turns_over_call_budget", "duplicate_calls", "invalid_calls", "recovered_faults", "turns_recovered_invalid", "step_limit_hit",
                                        "turns_over_word_budget")]
     values += [f"{fmean(brief):.2f}" if brief else "-", _ratio(pooled["cite_found"], pooled["cite_total"])]
     values += [str(pooled[k]) for k in ("invalid_citations", "forbidden_mentions")]
@@ -351,8 +359,22 @@ def comparison(runs: Sequence[Run], fixtures: Fixtures, baseline: str | None, no
     score_table("Score", "category", overall=True)
     score_table("Scores by difficulty", "difficulty")
     score_table("Scores by world", "world")
+    lines += ["", "## Component scores", "", _row(["Series", "Fidelity", "Conciseness", "Agentic"]),
+              _row(["---"] * 4)]
+    for name, records in groups.items():
+        component_modes = [("offline", "metrics")] + ([("judged", "judged_components")] if judged else [])
+        for label, component_key in component_modes:
+            per_category: dict[str, list[dict[str, float]]] = defaultdict(list)
+            for record in records:
+                components = [item for turn in record["turns"] if (item := turn.get(component_key)) is not None]
+                if components:
+                    per_category[record["category"]].append({key: fmean(item[key] for item in components)
+                                                              for key in ("fidelity", "conciseness", "agentic")})
+            values = [fmean(fmean(item[key] for item in group) for group in per_category.values())
+                      if per_category else None for key in ("fidelity", "conciseness", "agentic")]
+            lines.append(_row([f"{name} ({label})", *(_score(value) for value in values)]))
     headers = ["Evidence", "Evidence update", "Evidence context", "Required with call", "Unneeded without call",
-               "Calls/turn", "Over call budget", "Duplicate calls", "Invalid calls", "Step limits", "Over word budget",
+               "Calls/turn", "Over call budget", "Duplicate calls", "Invalid calls", "Fault retries recovered", "Invalid call recovered", "Step limits", "Over word budget",
                "Brief words/answer", "Cited/to cite", "Invalid citations", "Forbidden mentions"]
     if judged:
         headers += ["Must held/total", "Nice held/total", "Must_not held", "Unsupported", "Turns unjudged"]
@@ -397,7 +419,7 @@ def comparison(runs: Sequence[Run], fixtures: Fixtures, baseline: str | None, no
 def write_scores(runs: Sequence[Run], out_dir: Path) -> None:
     output = io.StringIO(newline="")
     columns = ["series", "run", "case", "turn", "category", "archetype", "difficulty", "world", "status", "offline_score",
-               "judged_score", *COUNT_COLUMNS, "forbidden_mentions", "invalid_citations", "must_held", "must_total",
+               "judged_score", "fidelity", "conciseness", "agentic", "judged_fidelity", "judged_conciseness", "judged_agentic", *COUNT_COLUMNS, "forbidden_mentions", "invalid_citations", "must_held", "must_total",
                "nice_held", "nice_total", "must_not_held", "unsupported", "unlocated", "unjudged"]
     writer = csv.DictWriter(output, fieldnames=columns)
     writer.writeheader()
@@ -410,6 +432,9 @@ def write_scores(runs: Sequence[Run], out_dir: Path) -> None:
                     "series": series_of(meta), "run": meta.get("run_id", meta["label"]), "case": record["case_id"],
                     "turn": index, **{key: record[key] for key in ("category", "archetype", "difficulty", "world")},
                     "status": result["status"], "offline_score": result["score"], "judged_score": result.get("judged_score"),
+                    **{key: metrics.get(key) for key in ("fidelity", "conciseness", "agentic")},
+                    **{"judged_" + key: result.get("judged_components", {}).get(key)
+                       for key in ("fidelity", "conciseness", "agentic")},
                     **{key: metrics[key] for key in COUNT_COLUMNS},
                     **{key: len(metrics[key]) for key in ("forbidden_mentions", "invalid_citations")},
                     **{key: counts.get(key) for key in ("must_held", "must_total", "nice_held", "nice_total", "must_not_held",

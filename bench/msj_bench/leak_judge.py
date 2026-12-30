@@ -572,6 +572,16 @@ class CachedJudge[C: RequestCase, V]:
                 else:
                     warmed.add(case.shared_prefix)
                     leaders.append(case)
+            # Validate the smoke verdict and a small acceptance sample before a large paid batch.
+            if len(pending) > 10:
+                sample = leaders[:3] if leaders else followers[:3]
+                leaders, followers = (leaders[3:], followers) if leaders else (leaders, followers[3:])
+                for case in [first, *sample]:
+                    if case.key not in done:
+                        done[case.key] = self._live(client, case)
+                    if done[case.key].verdicts is None:
+                        raise BenchmarkError(f"Judge preflight failed for request {case.key}: {done[case.key].error}. "
+                                             "Remaining requests stopped. Inspect the judge settings and retry.")
             for wave in (leaders, followers):
                 done.update(self._wave(client, wave))
         _removed = self.cache.prune()

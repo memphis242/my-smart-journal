@@ -70,6 +70,7 @@ out="${MSJ_BENCH_OUT:-/workspace/build/my-smart-journal-phase0/results}"
 bench="$(cd "$(dirname "$0")/.." && pwd)"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$bench${PYTHONPATH:+:$PYTHONPATH}"
 extra=()
+if [[ -n "${MSJ_BENCH_REPETITION:-}" ]]; then extra+=(--repetition "$MSJ_BENCH_REPETITION"); fi
 if [[ "${MSJ_BENCH_STREAM:-0}" == "1" ]]; then extra+=(--stream); fi
 if [[ -n "${REASONING_EFFORT:-}" ]]; then extra+=(--reasoning-effort "$REASONING_EFFORT"); fi
 if [[ "${MSJ_BENCH_TEMPLATE_KWARGS:-1}" == "0" ]]; then extra+=(--no-template-kwargs); fi
@@ -107,6 +108,14 @@ if [[ "$ask" != "0" ]]; then
   fi
 fi
 echo "smoke ok: $series"
+"$py" "$bench/scripts/check_smoke_usage.py" "$out" "$series"
+# An acceptance sample catches failures before requesting the full benchmark sets.
+if [[ "$ask" != "only" ]]; then
+  run --set synthetic --limit 3 --tasks cleanup,extract --label "acceptance-$series" --series "acceptance-$series"
+fi
+if [[ "$ask" != "0" && "${MSJ_BENCH_ASK_SMOKE_OPTIONAL:-0}" != "1" ]]; then
+  run_ask --categories recall --limit 3 --label "acceptance-$series-ask" --series "acceptance-$series"
+fi
 if [[ -n "${MSJ_BENCH_CONCURRENCY:-}" ]]; then extra+=(--concurrency "$MSJ_BENCH_CONCURRENCY"); fi
 
 failed=()

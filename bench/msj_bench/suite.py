@@ -5,11 +5,13 @@ score between 0 and 1 from its deterministic metrics, items are weighted by the 
 difference between two models comes with a bootstrap interval that resamples items inside each band.
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from dataclasses import dataclass
+from itertools import pairwise
 import random
 from typing import Any, Final
 
+from .weights import quality
 from .metrics import canonical_tokens
 
 
@@ -17,24 +19,23 @@ from .metrics import canonical_tokens
 class LengthBand:
     """Transcripts of at least `min_words` words (up to the next band).
 
-    weight: what one item of the band counts in a suite score. summary_ratio: the summary length, as a fraction of
-    the transcript's, up to which a summary keeps its full score. It is about the longest a reference summary of the
-    band may be, so it asks for no more brevity than a complete answer allows.
+    weight: what one item of the band counts in a suite score.
     """
     name: str
     min_words: int
     weight: float
-    summary_ratio: float
 
 
 # A voice note, a long dictated note, a short meeting or call, a full meeting.
-LENGTH_BANDS: Final = (LengthBand("short", 0, 1.0, 0.75), LengthBand("medium", 300, 2.0, 0.7),
-                       LengthBand("long", 1000, 4.0, 0.4), LengthBand("xlong", 3000, 6.0, 0.3))
-assert all(low.min_words < high.min_words and low.weight < high.weight and low.summary_ratio > high.summary_ratio
-           for low, high in zip(LENGTH_BANDS, LENGTH_BANDS[1:])), "longer bands weigh more and must compress more"
-# An extraction may be this many times as long as a summary: its prompt asks for every fact, and the schema repeats
-# some of them (an accomplishment and its metrics). The prompt states about the same limits.
+LENGTH_BANDS: Final = (LengthBand("short", 0, 1.0), LengthBand("medium", 300, 2.0),
+                       LengthBand("long", 1000, 4.0), LengthBand("xlong", 3000, 6.0))
+assert all(low.min_words < high.min_words and low.weight < high.weight
+           for low, high in pairwise(LENGTH_BANDS)), "longer bands weigh more"
+# An extraction may be this many times as long as a summary because its schema can repeat facts.
 EXTRACTION_ALLOWANCE: Final = 1.25
+# Anchor the envelope to complete reference summaries, independently of candidate outputs.
+WORD_LIMITS: Final = ((0, 0), (200, 150), (300, 210), (600, 330), (1000, 510), (1500, 600), (3000, 900))
+assert all(x < y and a < b and a * y >= b * x for (x, a), (y, b) in pairwise(WORD_LIMITS))
 # An unsupported statement costs as much as this many missed key facts: a missing detail can be looked up in the
 # entry, a confident wrong one is only found by rereading everything.
 ERROR_COST: Final = 3.0
@@ -53,15 +54,30 @@ def length_band(words: int) -> LengthBand:
     return next(band for band in reversed(LENGTH_BANDS) if words >= band.min_words)
 
 
-def allowed_ratio(task: str, band: LengthBand) -> float:
-    """The answer length, as a fraction of the transcript's, up to which an answer keeps its full score."""
+def allowed_ratio(task: str, words: int) -> float:
+    """Continuous allowance based on linearly interpolated output word limits."""
     assert task in SUITE_SCORE_TASKS
-    return band.summary_ratio * (EXTRACTION_ALLOWANCE if task == "extract" else 1.0)
+    assert words >= 0
+    # Interpolating word counts keeps the allowance nondecreasing with input size.
+    anchors = WORD_LIMITS
+    if words == 0:
+        ratio = anchors[1][1] / anchors[1][0]
+    elif words >= anchors[-1][0]:
+        ratio = anchors[-1][1] / anchors[-1][0]
+    else:
+        for (lo, left), (hi, right) in pairwise(anchors):
+            if words <= hi:
+                allowance = left + (right - left) * (words - lo) / (hi - lo)
+                ratio = allowance / words
+                break
+        else:
+            raise AssertionError("word count must fall within an allowance segment")
+    return ratio * (EXTRACTION_ALLOWANCE if task == "extract" else 1.0)
 
 
-def length_multiplier(task: str, ratio: float, band: LengthBand) -> float:
+def length_multiplier(task: str, ratio: float, words: int) -> float:
     """1 up to the allowed length, then falling linearly to 0 at twice that length."""
-    return min(1.0, max(0.0, 2.0 - ratio / allowed_ratio(task, band)))
+    return min(1.0, max(0.0, 2.0 - ratio / allowed_ratio(task, words)))
 
 
 def _count(metrics: Mapping[str, Any], key: str) -> float:
@@ -83,27 +99,28 @@ def unsupported_statements(task: str, metrics: Mapping[str, Any]) -> float:
             + _count(metrics, "unfinished_claimed_count") + _count(metrics, "misattribution_count") + len(inferred))
 
 
-def item_score(task: str, metrics: Mapping[str, Any], band: LengthBand) -> float | None:
-    """One item's score for one task, from 0 to 1; None when the item has nothing to find.
-
-    found / (total + ERROR_COST * unsupported statements), where found and total count key facts and attributions.
-    An extraction that does not match the schema scores 0: nothing downstream can read it. An answer longer than its
-    task and band allow loses score in proportion (see length_multiplier): someone has to read it, and listing nearly
-    everything would otherwise find every fact.
-    """
+def item_components(task: str, metrics: Mapping[str, Any], words: int) -> tuple[float, float] | None:
+    """Return lexical fidelity and conciseness, or None when no annotations are scorable."""
     assert task in SUITE_SCORE_TASKS
     total = _count(metrics, "key_facts_total") + _count(metrics, "attributions_total")
     if not total:
         return None
     if task == "extract" and metrics.get("schema_valid") is not True:
-        return 0.0
+        return 0.0, 0.0
     found = _count(metrics, "key_facts_found") + _count(metrics, "attributions_correct")
-    score = found / (total + ERROR_COST * unsupported_statements(task, metrics))
+    fidelity = found / (total + ERROR_COST * unsupported_statements(task, metrics))
     ratio = metrics.get("compression_ratio")
-    if isinstance(ratio, (int, float)):
-        score *= length_multiplier(task, ratio, band)
-    assert 0.0 <= score <= 1.0
-    return score
+    # A missing length or an answer with no credited facts cannot earn brevity credit.
+    concise = (length_multiplier(task, ratio, words)
+               if found > 0 and isinstance(ratio, (int, float)) and not isinstance(ratio, bool) and ratio >= 0 else 0.0)
+    assert 0.0 <= fidelity <= 1.0 and 0.0 <= concise <= 1.0
+    return fidelity, concise
+
+
+def item_score(task: str, metrics: Mapping[str, Any], words: int) -> float | None:
+    """Combine the two measured dimensions in the requested 45:20 ratio."""
+    components = item_components(task, metrics, words)
+    return None if components is None else quality(*components)
 
 
 def weighted_mean(scores: Mapping[str, float], weights: Mapping[str, float]) -> float | None:

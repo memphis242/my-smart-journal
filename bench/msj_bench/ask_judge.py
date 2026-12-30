@@ -9,9 +9,9 @@ from pathlib import Path
 from typing import Any, Final
 
 from .ask_data import Case, StrictValidator, Turn, World
-from .ask_metrics import NICE_WEIGHT, score_counts, tool_calls
+from .ask_metrics import composite_score, score_components, tool_calls
 from .leak_judge import (
-    DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_EFFORTS, JUDGE_MAX_TOKENS, JUDGE_MODEL, JUDGE_MODELS,
+    DEFAULT_CONCURRENCY, JUDGE_EFFORT, JUDGE_MAX_TOKENS, JUDGE_MODEL,
     CachedJudge, Candidate, JudgeCache, JudgeClient, JudgeReplyError, JudgeUnavailable, Judgement,
     _check_judge_choice, anthropic_client, locate_quote, request_key,
 )
@@ -215,17 +215,24 @@ def validated_verdicts(raw: Any, turn: Turn, answer: str) -> Verdicts:
     return Verdicts(tuple(verdicts), tuple(unsupported), unlocated)
 
 
-def judged_score(metrics: Mapping[str, Any], verdicts: Verdicts, *, status: str = "ok") -> float:
+def judged_components(metrics: Mapping[str, Any], verdicts: Verdicts, *, status: str = "ok") -> dict[str, float]:
     totals = {kind: sum(v.kind == kind for v in verdicts.items) for kind in RUBRIC_KINDS}
     held = {kind: sum(v.kind == kind and v.holds for v in verdicts.items) for kind in RUBRIC_KINDS}
-    return score_counts(
-        **{key: metrics[key] for key in ("evidence_total", "evidence_satisfied", "min_searches", "min_searches_met",
-                                        "cite_total", "cite_found", "length_factor", "budget_factor")},
-        key_facts_total=totals["must"] + NICE_WEIGHT * totals["nice"],
-        key_facts_found=held["must"] + NICE_WEIGHT * held["nice"],
-        errors=len(metrics["forbidden_mentions"]) + len(metrics["invalid_citations"]) + held["must_not"]
-               + min(3, len(verdicts.unsupported)), status=status,
-    )
+    # Agent and length scores are computed from the same transcript as the offline score.
+    fidelity = score_components(
+        key_facts_total=totals["must"],
+        key_facts_found=held["must"],
+        errors=len(metrics["forbidden_mentions"]) + held["must_not"] + min(3, len(verdicts.unsupported)),
+        status=status,
+    )["fidelity"]
+    if status != "ok":
+        return {key: 0.0 for key in ("fidelity", "conciseness", "agentic")}
+    return {"fidelity": fidelity, "conciseness": metrics.get("conciseness", metrics["length_factor"]),
+            "agentic": metrics.get("agentic", metrics["budget_factor"])}
+
+
+def judged_score(metrics: Mapping[str, Any], verdicts: Verdicts, *, status: str = "ok") -> float:
+    return composite_score(judged_components(metrics, verdicts, status=status))
 
 
 @dataclass(frozen=True)

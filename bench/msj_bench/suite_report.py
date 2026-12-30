@@ -8,11 +8,12 @@ from pathlib import Path
 from statistics import fmean
 from typing import Any, Final
 
+from .weights import quality
 from .datasets import SUITE, SUITE_CATEGORIES, SUITE_DIFFICULTIES, SUITE_TASKS, JournalItem, load_dataset
-from .suite import (BOOTSTRAP_RESAMPLES, ERROR_COST, EXTRACTION_ALLOWANCE, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL,
-                    item_score, length_band, paired_weighted_difference, weighted_mean, word_count)
+from .suite import (BOOTSTRAP_RESAMPLES, ERROR_COST, EXTRACTION_ALLOWANCE, LENGTH_BANDS, MIN_ITEMS_FOR_INTERVAL, WORD_LIMITS,
+                    item_components, length_band, paired_weighted_difference, weighted_mean, word_count)
 
-CSV_COLUMNS: Final = ("series", "item_id", "task", "category", "difficulty", "band", "words", "weight", "score")
+CSV_COLUMNS: Final = ("series", "item_id", "task", "category", "difficulty", "band", "words", "weight", "score", "fidelity", "conciseness")
 
 
 @dataclass
@@ -22,12 +23,12 @@ class SuiteScores:
     ok: int = 0
     total: int = 0
 
-    def scores(self, task: str | None = None, **filters: str) -> dict[str, float]:
+    def scores(self, task: str | None = None, *, component: str = "score", **filters: str) -> dict[str, float]:
         grouped: dict[str, list[float]] = defaultdict(list)
         for row in self.rows:
             if (task is None or row["task"] == task) and all(row[key] == value for key, value in filters.items()):
-                if row["score"] is not None:
-                    grouped[row["item_id"]].append(row["score"])
+                if row[component] is not None:
+                    grouped[row["item_id"]].append(row[component])
         return {item: fmean(values) for item, values in grouped.items()}
 
     @property
@@ -49,17 +50,21 @@ def collect_scores(records: Sequence[Mapping[str, Any]], items: Mapping[str, Jou
         successful = record["status"] == "ok"
         result.ok += successful
         result.total += 1
+        components = item_components(record["task"], record["metrics"], words) if successful else (0.0, 0.0)
+        fidelity, conciseness = components if components is not None else (None, None)
+        score = quality(fidelity, conciseness) if fidelity is not None and conciseness is not None else None
         result.rows.append({"item_id": item.id, "task": record["task"], "category": item.category,
                             "difficulty": item.difficulty, "band": band.name, "words": words, "weight": band.weight,
-                            "score": item_score(record["task"], record["metrics"], band) if successful else 0.0})
+                            "score": score, "fidelity": fidelity, "conciseness": conciseness})
     return result
 
 
 def score_summary(scores: SuiteScores) -> dict[str, Any]:
-    def group(task: str | None = None, **filters: str) -> dict[str, Any]:
-        values = scores.scores(task, **filters)
+    def group(task: str | None = None, *, component: str = "score", **filters: str) -> dict[str, Any]:
+        values = scores.scores(task, component=component, **filters)
         return {"score": weighted_mean(values, scores.weights), "items": len(values)}
-    return {"overall": group(), "tasks": {task: group(task) for task in SUITE_TASKS},
+    return {"overall": group(), "fidelity": group(component="fidelity"),
+            "conciseness": group(component="conciseness"), "tasks": {task: group(task) for task in SUITE_TASKS},
             "bands": {band.name: group(band=band.name) for band in LENGTH_BANDS},
             "ok": scores.ok, "total": scores.total, "excluded": scores.excluded}
 
@@ -93,21 +98,25 @@ def suite_section(runs: Sequence[tuple[Mapping[str, Any], Sequence[Mapping[str, 
                      "paired differences use shared items only; no best is marked")
     comparable = len(set(map(frozenset, coverage.values()))) == 1 and all(s.ok == s.total for s in collected.values())
     lines = ["", "## Suite score", "",
-             f"Item-task score = (key facts found + attributions right) / (key facts total + attributions total + "
+             f"Fidelity = (key facts found + attributions right) / (key facts total + attributions total + "
              f"{ERROR_COST:g} * unsupported statements). Invalid-schema extractions and failed requests score 0. "
+             "The task score combines fidelity and conciseness with weights 45 and 20. "
              "An item's overall score averages its scored suite tasks; group scores are weighted means over items. "
              "Missing records are omitted. Unsupported statements count flags (summary) or ungrounded fields "
              "(extraction), stale values, unfinished claims, misattributions and inferred words; inferred numbers "
              "are already covered by flags or grounding.", "",
-             "Length multiplier = min(1, max(0, 2 - compression ratio / allowed ratio)); an extraction is allowed "
-             f"{EXTRACTION_ALLOWANCE:g} times the summary ratio. Scores below are points on a 0-100 scale. Bands use the current fixture transcript.", "",
-             _row(["Band", "Words", "Weight/item", "Suite items", "Share of total weight", "Summary ratio"]), _row(["---"] * 6)]
+             "Conciseness = min(1, max(0, 2 - compression ratio / allowed ratio)); an extraction is allowed "
+             f"{EXTRACTION_ALLOWANCE:g} times the summary ratio. Allowed word counts interpolate continuously between "
+             f"{WORD_LIMITS}, and rise by 0.3 words per source word thereafter. "
+             "A response with no credited facts or no length receives zero conciseness credit. "
+             "Scores below are points on a 0-100 scale. Bands use the current fixture transcript.", "",
+             _row(["Band", "Words", "Weight/item", "Suite items", "Share of total weight"]), _row(["---"] * 5)]
     counts = {band.name: sum(length_band(word_count(item.raw_transcript)) == band for item in items.values()) for band in LENGTH_BANDS}
     total_weight = sum(counts[band.name] * band.weight for band in LENGTH_BANDS)
     for index, band in enumerate(LENGTH_BANDS):
         end = str(LENGTH_BANDS[index + 1].min_words - 1) if index + 1 < len(LENGTH_BANDS) else "up"
         lines.append(_row([band.name, f"{band.min_words}-{end}", f"{band.weight:g}", str(counts[band.name]),
-                           f"{100 * counts[band.name] * band.weight / total_weight:.1f}%", f"{band.summary_ratio:g}"]))
+                           f"{100 * counts[band.name] * band.weight / total_weight:.1f}%"]))
 
     def table(headers: Sequence[str], groups: Sequence[Mapping[str, dict[str, float]]], *, counts: bool = False) -> None:
         lines.extend(["", _row(["Series", *headers, *(["OK/total item-tasks"] if counts else [])]),
@@ -130,6 +139,8 @@ def suite_section(runs: Sequence[tuple[Mapping[str, Any], Sequence[Mapping[str, 
     table(["Overall", *SUITE_TASKS, *(band.name for band in LENGTH_BANDS)],
           [overall, *tasks.values(), *({series: scores.scores(band=band.name) for series, scores in collected.items()}
                                      for band in LENGTH_BANDS)], counts=True)
+    table(["Fidelity", "Conciseness"], [{series: scores.scores(component=component) for series, scores in collected.items()}
+                                      for component in ("fidelity", "conciseness")])
     for field_name, labels in (("category", SUITE_CATEGORIES), ("difficulty", SUITE_DIFFICULTIES)):
         lines += ["", f"Overall score by {field_name}:"]
         table(labels, [{series: scores.scores(**{field_name: label}) for series, scores in collected.items()} for label in labels])

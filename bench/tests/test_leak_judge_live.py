@@ -1,4 +1,4 @@
-"""Live smoke test of the LLM leak judge on fictional fixtures. Skipped without ANTHROPIC_API_KEY.
+"""Live smoke test of the LLM leak judge on fictional fixtures. Requires MSJ_BENCH_LIVE_TESTS=1 and ANTHROPIC_API_KEY.
 
 Each test is one or two requests to the real judge model (a few cents in total). Verdicts go through the
 regular verdict cache, so a repeat run with an unchanged prompt costs nothing, except for one test that always
@@ -13,8 +13,8 @@ import pytest
 from msj_bench.datasets import BENCH_ROOT, CompileItem, load_compile_dataset
 from msj_bench.leak_judge import JudgeCache, LeakJudge
 
-pytestmark = pytest.mark.skipif(not os.environ.get("ANTHROPIC_API_KEY", "").strip(),
-                                reason="needs ANTHROPIC_API_KEY for requests to the judge model")
+pytestmark = pytest.mark.skipif(os.environ.get("MSJ_BENCH_LIVE_TESTS") != "1" or not os.environ.get("ANTHROPIC_API_KEY", "").strip(),
+                                reason="needs MSJ_BENCH_LIVE_TESTS=1 and ANTHROPIC_API_KEY for requests to the judge model")
 
 
 @pytest.fixture(autouse=True)
