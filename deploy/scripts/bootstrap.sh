@@ -26,8 +26,11 @@ readonly BUNDLE_DIR=${DEPLOY_DIR%/deploy}
 readonly HOSTNAME_WANTED=msj-host
 readonly SWAP_MB=2048
 readonly TIMERS=(msj-health.timer msj-backup.timer msj-backup-verify.timer msj-restore-drill.timer msj-cert-check.timer)
-
-changed_caddy=0
+readonly SSHD_DROPIN=/etc/ssh/sshd_config.d/00-msj.conf
+# Exists from the moment a file Caddy runs on is about to be replaced until
+# Caddy has been restarted on it, so a run that stops in between still
+# restarts Caddy when it is rerun. A reboot clears it and starts Caddy afresh.
+readonly CADDY_RESTART=/run/msj-caddy-restart
 
 check_os() {
   # shellcheck source=/dev/null
@@ -77,13 +80,26 @@ setup_firewall() {
 }
 
 setup_sshd() {
-  install -m 600 /dev/stdin /etc/ssh/sshd_config.d/10-msj.conf <<'EOF'
+  # sshd keeps the first value it reads for a keyword, and reads the drop-in
+  # directory in name order, so this file sorts ahead of the image's and
+  # cloud-init's own.
+  install -m 600 /dev/stdin "$SSHD_DROPIN" <<'EOF'
 # Keys only. The box has no public inbound port; SSH arrives over NetBird.
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 PermitRootLogin prohibit-password
 EOF
+  rm -f /etc/ssh/sshd_config.d/10-msj.conf
   sshd -t || msj_die "sshd -t rejects the configuration; fix /etc/ssh/sshd_config.d/ before reloading"
+  # Parsing is not proof that these values won; ask sshd which ones it would
+  # apply to a root login.
+  local effective setting
+  effective=$(sshd -T -C user=root,host=localhost,addr=127.0.0.1) \
+    || msj_die "sshd -T cannot print the effective configuration (message above); fix /etc/ssh/sshd_config.d/ before reloading"
+  for setting in 'passwordauthentication no' 'kbdinteractiveauthentication no' 'permitrootlogin without-password'; do
+    grep -x "$setting" <<<"$effective" >/dev/null \
+      || msj_die "sshd would not apply '$setting': another file in /etc/ssh/sshd_config or /etc/ssh/sshd_config.d overrides $SSHD_DROPIN. Find it with: grep -ri '${setting%% *}' /etc/ssh/sshd_config /etc/ssh/sshd_config.d"
+  done
   systemctl reload sshd
 }
 
@@ -132,6 +148,14 @@ install_files() {
   for f in "$DEPLOY_DIR"/scripts/msj-*; do
     install -m 755 "$f" "/usr/local/sbin/$(basename "$f")"
   done
+  # A running Caddy keeps its old binary, configuration and unit until it is
+  # restarted, so the need for one is written down before anything changes.
+  local caddy_src="$BUNDLE_DIR/caddy/caddy"
+  if ! cmp -s "$DEPLOY_DIR/caddy/Caddyfile" /etc/caddy/Caddyfile \
+    || ! cmp -s "$DEPLOY_DIR/systemd/caddy.service" /etc/systemd/system/caddy.service \
+    || { [[ -x $caddy_src ]] && ! cmp -s "$caddy_src" /usr/local/bin/caddy; }; then
+    : >"$CADDY_RESTART"
+  fi
   for f in "$DEPLOY_DIR"/systemd/*; do
     install -m 644 "$f" "/etc/systemd/system/$(basename "$f")"
   done
@@ -152,27 +176,31 @@ install_files() {
     msj_warn "created $MSJ_HC_ENV from the example; paste the five Healthchecks.io ping URLs"
   fi
 
-  local caddy_src="$BUNDLE_DIR/caddy/caddy"
   if [[ -x $caddy_src ]]; then
     if ! cmp -s "$caddy_src" /usr/local/bin/caddy; then
       install -m 755 "$caddy_src" /usr/local/bin/caddy
-      changed_caddy=1
       msj_log "installed $(/usr/local/bin/caddy version | cut -d' ' -f1) to /usr/local/bin/caddy"
     fi
   else
     [[ -x /usr/local/bin/caddy ]] || msj_die "no Caddy binary at $caddy_src and none installed; build the release with deploy/scripts/build-release.sh"
   fi
-  /usr/local/bin/caddy list-modules | grep -q '^dns.providers.cloudflare' \
+  /usr/local/bin/caddy list-modules | grep '^dns.providers.cloudflare' >/dev/null \
     || msj_die "/usr/local/bin/caddy has no dns.providers.cloudflare module; rebuild it with build-release.sh"
 }
 
 setup_selinux() {
   # The swapfile needs swapfile_t or swapon fails with a bare "permission
-  # denied". Everything else runs under the default labels (/opt/msj is bin_t
-  # and usr_t; services run as unconfined_service_t inside their systemd
-  # sandboxes).
-  semanage fcontext -l | grep -q '^/srv/msj/swapfile ' \
+  # denied". systemd itself reads app.env and caddy.env for the services, and
+  # the policy does not let it read files under /srv (var_t), so the secrets
+  # carry the label of /etc; owner and mode keep them root-only. Everything
+  # else runs under the default labels (/opt/msj is bin_t and usr_t; services
+  # run as unconfined_service_t inside their systemd sandboxes).
+  semanage fcontext -l | grep '^/srv/msj/swapfile ' >/dev/null \
     || semanage fcontext -a -t swapfile_t /srv/msj/swapfile
+  semanage fcontext -l | grep -F '/srv/msj/secrets(/.*)? ' >/dev/null \
+    || semanage fcontext -a -t etc_t '/srv/msj/secrets(/.*)?'
+  # On a new box the volume does not exist yet; bootstrap.sh volume labels it.
+  if msj_is_unlocked && [[ -d $MSJ_SECRETS_DIR ]]; then restorecon -RF "$MSJ_SECRETS_DIR"; fi
   restorecon -F /usr/local/bin/caddy
   restorecon -RF /etc/caddy /opt/msj /var/lib/msj
 }
@@ -183,9 +211,25 @@ enable_units() {
   for t in "${TIMERS[@]}"; do systemctl enable --now "$t" >/dev/null; done
   # Started only by msj-unlock (msj.target), never at boot.
   systemctl disable caddy.service msj-serve.service msj-worker.service >/dev/null 2>&1 || true
-  if (( changed_caddy )) && systemctl is-active --quiet caddy; then
-    systemctl restart caddy
-    msj_log "restarted caddy on the new binary"
+  if [[ -e $CADDY_RESTART ]]; then
+    if systemctl is-active --quiet caddy; then
+      # Caddy's verdict is kept, and shown only when it is a refusal: it
+      # names the line at fault, and holds no credential.
+      local verdict
+      verdict=$(
+        msj_source_env "$MSJ_HOST_ENV"
+        msj_source_env "$MSJ_SECRETS_DIR/caddy.env"
+        /usr/local/bin/caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile 2>&1
+      ) || {
+        tail -n 15 <<<"$verdict" >&2
+        msj_die "the new Caddy configuration does not validate (Caddy's reason is above), so the running Caddy was left alone and keeps serving. It would fail at the next restart. If the reason names a value from $MSJ_HOST_ENV or caddy.env, correct that file; then run this again."
+      }
+      systemctl restart caddy \
+        || msj_die "Caddy did not restart on the new binary, configuration or unit, so the journal is unreachable: journalctl -u caddy -n 50. When it is fixed, run this again."
+      msj_log "restarted caddy on the new binary, configuration or unit"
+    fi
+    # A Caddy that is not running starts on the new files.
+    rm -f "$CADDY_RESTART"
   fi
 }
 
@@ -225,7 +269,7 @@ cmd_volume() {
     mkswap -q "$MSJ_SWAPFILE"
   fi
   restorecon -RF "$MSJ_MOUNT"
-  swapon --show=NAME --noheadings | grep -qx "$MSJ_SWAPFILE" || swapon "$MSJ_SWAPFILE"
+  swapon --show=NAME --noheadings | grep -x "$MSJ_SWAPFILE" >/dev/null || swapon "$MSJ_SWAPFILE"
 
   local f missing=()
   for f in app.env caddy.env backup.env restic-password; do

@@ -22,6 +22,7 @@ readonly MSJ_HC_ENV=/etc/msj/healthchecks.env
 readonly MSJ_RELEASES=/opt/msj/releases
 readonly MSJ_CURRENT=/opt/msj/current        # symlink to the live release
 readonly MSJ_USER=msj
+readonly MSJ_PYTHON=/usr/bin/python3.14       # the system interpreter
 readonly MSJ_MAPPER=msj-data                 # /dev/mapper/msj-data
 readonly MSJ_SERVE_URL=http://127.0.0.1:8765
 

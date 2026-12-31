@@ -23,7 +23,7 @@ done
 systemctl stop msj.target caddy.service msj-serve.service msj-worker.service
 msj_log "services stopped"
 
-if swapon --show=NAME --noheadings | grep -qx "$MSJ_SWAPFILE"; then
+if swapon --show=NAME --noheadings | grep -x "$MSJ_SWAPFILE" >/dev/null; then
   swapoff "$MSJ_SWAPFILE"
   msj_log "swap off"
 fi

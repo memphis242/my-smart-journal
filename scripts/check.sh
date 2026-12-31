@@ -147,7 +147,8 @@ run_gate() {
             "${bin}/actionlint" -shellcheck "${bin}/shellcheck" .github/workflows/*.yml
             ;;
         vultr-provision)
-            # deploy/scripts/vultr-provision.sh against a fake vultr-cli on PATH (needs jq, git).
+            # deploy/scripts: vultr-provision.sh against a fake vultr-cli (needs jq, git), and the box
+            # scripts against fake host tools.
             cd "${repo_root}/deploy/scripts/tests"
             "${bin}/python" -m pytest -q -n auto --basetemp="${build}/pytest/vultr-provision"
             ;;

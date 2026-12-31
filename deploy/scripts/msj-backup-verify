@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Weekly restic maintenance (msj-backup-verify.timer, Sunday 05:00 UTC):
-# apply retention, prune what it releases, and verify the repository. Reports
-# to HC_VERIFY_URL.
+# apply retention, prune what it releases, verify the repository, and confirm
+# that the storage key on this box cannot erase it. Reports to HC_VERIFY_URL.
 #
 # Kept apart from the nightly job because prune is the one restic operation
 # that rewrites the repository; running it weekly limits how often it can be
@@ -12,6 +12,12 @@
 # (by ISO week number), so every byte is read back at least once every four
 # weeks while each run downloads a quarter of the repository. B2 egress stays
 # small even once the audio files add up.
+#
+# The key check runs last and fails the job on its own, so a key that can
+# delete never hides the result of the repository check. With a key that can
+# only read and upload, what forget and prune remove is hidden, and the
+# bucket's lifecycle rule deletes it later (RUNBOOK section 3): whoever takes
+# over this box cannot remove the off-site copies before that rule does.
 set -Eeuo pipefail
 MSJ_JOB=msj-backup-verify
 MSJ_UNIT=msj-backup-verify.service
@@ -21,6 +27,28 @@ MSJ_UNIT=msj-backup-verify.service
 # Every night for two weeks, weekly for two months, monthly for a year. A
 # snapshot kept by any one rule is kept.
 readonly KEEP_DAILY=14 KEEP_WEEKLY=8 KEEP_MONTHLY=12
+
+# Ask Backblaze what the application key may do, and print every capability
+# beyond reading, listing and uploading. Prints nothing for a key as the
+# runbook creates it.
+b2_key_excess() {
+  "$MSJ_PYTHON" -I -c '
+import base64, json, os, sys, urllib.request
+pair = os.environ["AWS_ACCESS_KEY_ID"] + ":" + os.environ["AWS_SECRET_ACCESS_KEY"]
+request = urllib.request.Request(
+    "https://api.backblazeb2.com/b2api/v4/b2_authorize_account",
+    headers={"Authorization": "Basic " + base64.b64encode(pair.encode()).decode()})
+try:
+    with urllib.request.urlopen(request, timeout=30) as response:
+        capabilities = json.load(response)["apiInfo"]["storageApi"]["allowed"]["capabilities"]
+    if not isinstance(capabilities, list) or not all(isinstance(name, str) for name in capabilities):
+        raise ValueError("the capability list is not a list of names")
+except (OSError, ValueError, KeyError, TypeError) as failure:
+    sys.exit(f"{type(failure).__name__}: {failure}")
+print(" ".join(sorted(name for name in capabilities
+                      if name != "writeFiles" and not name.startswith(("list", "read", "share")))))
+'
+}
 
 msj_require_root
 msj_ping_on_exit HC_VERIFY_URL
@@ -37,5 +65,14 @@ week=$((10#$(date -u +%V)))
 subset="$(( week % 4 + 1 ))/4"
 restic check --retry-lock 30m --read-data-subset="$subset"
 
-msj_ok_summary="forget/prune done; check read subset $subset"
+key_note="storage is not Backblaze B2, so the key was not examined"
+if [[ $RESTIC_REPOSITORY == s3:*backblazeb2.com* ]]; then
+  excess=$(b2_key_excess) \
+    || msj_die "forget, prune and the repository check passed, but Backblaze did not say what the storage key may do (message above), so it is not known whether this box can erase its backups. Rerun: systemctl start msj-backup-verify"
+  [[ -z $excess ]] \
+    || msj_die "forget, prune and the repository check passed, but the storage key on this box may do more than read and upload ($excess), so whoever takes over this box can erase the off-site backups. Replace it with a key created as in RUNBOOK section 3, then rerun: systemctl start msj-backup-verify"
+  key_note="the storage key can only read and upload"
+fi
+
+msj_ok_summary="forget/prune done; check read subset $subset; $key_note"
 msj_log "$msj_ok_summary"

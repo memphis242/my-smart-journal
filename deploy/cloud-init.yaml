@@ -32,7 +32,7 @@ write_files:
       gpgcheck=0
       gpgkey=https://pkgs.netbird.io/yum/repodata/repomd.xml.key
       repo_gpgcheck=1
-  - path: /etc/ssh/sshd_config.d/10-msj.conf
+  - path: /etc/ssh/sshd_config.d/00-msj.conf
     permissions: "0600"
     content: |
       # Keys only. The box has no public inbound port; SSH arrives over NetBird.

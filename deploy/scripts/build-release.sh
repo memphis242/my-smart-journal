@@ -57,7 +57,7 @@ log "caddy with the Cloudflare DNS module"
 podman run --rm -v "$stage/caddy:/out:Z" docker.io/library/caddy:2-builder \
   xcaddy build ${CADDY_VERSION:+"$CADDY_VERSION"} --with github.com/caddy-dns/cloudflare --output /out/caddy \
   >"$work/caddy-build.log" 2>&1 || die "xcaddy build failed; see $work/caddy-build.log"
-"$stage/caddy/caddy" list-modules | grep -q '^dns.providers.cloudflare' || die "the built Caddy lacks dns.providers.cloudflare"
+"$stage/caddy/caddy" list-modules | grep '^dns.providers.cloudflare' >/dev/null || die "the built Caddy lacks dns.providers.cloudflare"
 caddy_version=$("$stage/caddy/caddy" version | cut -d' ' -f1)
 
 log "hashed dependency lock"
