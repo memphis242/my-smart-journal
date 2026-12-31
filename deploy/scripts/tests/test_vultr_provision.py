@@ -92,7 +92,8 @@ def deployed_state(userdata: str = USERDATA) -> dict[str, Any]:
             "label": "msj-host",
             "region": "ewr",
             "plan": PLAN,
-            "os": "AlmaLinux 10 x64",
+            # The instance record spells the image with a space; the /os list does not.
+            "os": "Alma Linux 10 x64",
             "status": "active",
             "power_status": "running",
             "main_ip": "203.0.113.10",
