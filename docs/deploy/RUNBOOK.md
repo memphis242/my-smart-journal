@@ -25,7 +25,7 @@ For the order of work on deployment day, with time estimates, see
 | **Verify** | A check that must pass before you move on. |
 
 Placeholders: `journal.example.com` is your journal's hostname, `100.x.y.z` is
-the box's NetBird address, `203.0.113.10` is its public IPv4. Never commit
+the box's NetBird address, `<public-ipv4>` its public IPv4. Never commit
 real values. This repository is public.
 
 ## Contents
@@ -159,8 +159,16 @@ as you create it.
    - **Account:** 2FA on.
    - **Bucket:** create a **private** bucket, e.g. `<something>-journal-backup`.
    - **Lifecycle:** set Lifecycle Settings to **"Keep prior versions for this number of days: 30"**. Not the default, which keeps every version forever, so pruning never frees space. Not "keep only the last version", which lets a mistyped or malicious `restic forget` destroy history immediately. Thirty days leaves a month in which the master account, whose credentials never touch the box, can roll the repository back.
-   - **Key:** Application Keys > Add a New Application Key: access to **this bucket only**, **Read and Write** (prune deletes files, so read-only or write-only breaks retention).
-   - **Note:** the `keyID`, the `applicationKey` (shown once) and the bucket's **S3 endpoint** (e.g. `s3.us-west-004.backblazeb2.com`).
+   - **Key:** an application key for **this bucket only** that can list, read and upload, and nothing else. The web form cannot make one, because its "Read and Write" includes deleting. Use the `b2` command-line tool **[PC]**, signed in with the master application key or any key that has `writeKeys`:
+
+     ```bash
+     b2 account authorize        # asks for a keyID and its key
+     b2 key create --bucket <bucket> msj-host listAllBucketNames,listBuckets,listFiles,readFiles,writeFiles
+     b2 account clear
+     ```
+
+     With this key, what restic removes (pruned packs, its own locks) is only hidden, and the lifecycle rule deletes it 30 days later. Someone who takes over the box therefore cannot erase the backups any faster. `msj-backup-verify` fails while the key on the box can do more than this; that check has not yet been run against a real key.
+   - **Note:** the `keyID`, the `applicationKey` (both printed by `b2 key create`, the latter once) and the bucket's **S3 endpoint** (e.g. `s3.us-west-004.backblazeb2.com`).
 5. **[YOU] Healthchecks.io** (free tier). Create five checks and note each ping URL:
 
    | Check | Period | Grace |
@@ -406,14 +414,23 @@ no-restart). That is why it happens now, before anything is configured.
 verification checks passed". After a minute the new peer `msj-host` appears
 on the NetBird dashboard's Peers page. With peer approval on, it may show as pending.
 
-If no peer appears within five minutes:
+If no peer appears within five minutes, open the instance's **View Console**
+and log in as root with the Overview password (the console assumes a US
+keyboard). Then, in this order:
 
-1. Open the instance's **View Console** and log in as root with the Overview
-   password.
-2. Read `/root/netbird-up.log`.
-3. The usual causes are an expired or used setup key, or a typo in the
-   pasted key. Create a new key and run
-   `netbird up --setup-key <key>` there.
+1. `cloud-init status --long`. `status: running` means first boot is still at
+   work: wait. `error` names the step that failed, and
+   `/var/log/cloud-init-output.log` holds what it printed.
+2. `command -v netbird`. No answer means the package did not install, usually
+   because the box had no network yet:
+   `dnf -y install netbird; netbird service install; netbird service start`,
+   then the command of the next line.
+3. `cat /root/netbird-up.log`. The usual cause is an expired or used setup key,
+   or a typo in the pasted key: create a new key and run
+   `netbird up --setup-key <key>`.
+
+Whatever first boot managed, the Vultr firewall group keeps the public side
+closed, and step 8 rebuilds the host firewall and the SSH settings.
 
 ### Step 7. Approve the peer, reach the box over NetBird, close the loop [YOU, PC]
 
@@ -445,20 +462,26 @@ If no peer appears within five minutes:
    ls /root/netbird-setup-key 2>&1  # "No such file": cloud-init shredded it
    firewall-cmd --get-default-zone  # drop
    firewall-cmd --get-active-zones  # the public interface under drop, wt0 under trusted
-   sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'  # no / prohibit-password
+   sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'  # no / without-password (= prohibit-password)
    ```
 
 5. **[PC]** Prove the public address is closed. Run this from your PC: the
-   packets go over the internet, not the tunnel.
+   packets go over the internet, not the tunnel. Put the IPv4 that `apply`
+   printed in place of `<public-ipv4>` (`vultr-provision.sh verify` prints it
+   again), not the NetBird address. The first line must **connect** twice,
+   which shows that your network lets such probes out:
 
    ```bash
-   nc -vz -w 5 203.0.113.10 22    # must time out, not "refused" or "succeeded"
-   nc -vz -w 5 203.0.113.10 443   # must time out
+   nc -vz -w 5 github.com 22; nc -vz -w 5 github.com 443
+   nc -vz -w 5 <public-ipv4> 22    # must time out, not "refused" or "succeeded"
+   nc -vz -w 5 <public-ipv4> 443   # must time out
    ```
 
-**Verify:** both SSH commands work, and both `nc` probes time out. A
-"Connection refused" means a packet reached the box, so a firewall layer is
-missing; fix that before going on.
+**Verify:** both SSH commands work, and the probes of the box time out. A wrong
+address times out too, so check it before you trust the result. If the first
+line fails, probe from another network. A "Connection refused" from the box
+means a packet reached it, so a firewall layer is missing; fix that before
+going on.
 
 ### Step 8. Install the host [BOX, PC]
 
@@ -483,7 +506,8 @@ dnf needs-restarting -r || reboot     # reboot now if a kernel update arrived
 - installs the packages: EPEL, `python3.14` from AppStream, `restic`,
   `sqlite`, `cryptsetup`;
 - re-asserts the firewalld setup;
-- writes the sshd drop-in;
+- writes the sshd drop-in `00-msj.conf` and stops if `sshd -T` would not
+  apply its settings;
 - turns off core dumps (`systemd-coredump` `Storage=none`,
   `fs.suid_dumpable=0`, abrt if present);
 - caps journald at 500 MB;
@@ -491,7 +515,8 @@ dnf needs-restarting -r || reboot     # reboot now if a kernel update arrived
 - creates the `msj` and `caddy` system accounts and the directories;
 - installs the scripts, units, Caddyfile, `msj.env`, the production config
   and the Caddy binary;
-- labels the swapfile path for SELinux;
+- sets the SELinux labels of the swapfile and of `/srv/msj/secrets` (`etc_t`,
+  so that systemd can read the env files);
 - enables the five timers.
 
 It never enables the journal itself.
@@ -523,13 +548,18 @@ manager's passphrase generator), lowercase, joined with hyphens.
 - **Paper:** write it on paper too, two copies, in two places. Paper cannot be
   exfiltrated and survives the password manager being unavailable.
 
-**[BOX]** Find the volume. It is the 20 GB disk with no partitions,
-normally `/dev/vdb`:
+**[BOX]** Select the empty 20 GB disk by its size, so that no command below
+has a disk name to mistype. The system disk is 100 GB and never matches:
 
 ```bash
-lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
-wipefs -n /dev/vdb      # must print nothing: an empty disk
+disk=$(lsblk -bdnpo NAME,SIZE,TYPE | awk '$3 == "disk" && $2 > 19 * 1024^3 && $2 < 21 * 1024^3 { print $1 }')
+lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS "${disk:?no 20 GB disk found}"   # one line: 20G, no partitions, no mount point
+wipefs -n "${disk:?}"   # only looks, changes nothing; must print nothing: an empty disk
 ```
+
+If the `lsblk` output is anything else, stop. `$disk` lasts as long as this
+shell: after a reconnect, run the first line again. Until then `${disk:?}`
+stops each command that needs it.
 
 **If `wipefs` prints anything, and above all a `crypto_LUKS` signature, stop.**
 The volume is not empty: it is most likely a surviving `msj-data` volume that
@@ -541,20 +571,20 @@ you have decided to discard.
 Format, open and make the filesystem:
 
 ```bash
-cryptsetup luksFormat --type luks2 /dev/vdb          # type YES, then the passphrase twice
-uuid=$(cryptsetup luksUUID /dev/vdb); echo "$uuid"
+cryptsetup luksFormat --type luks2 "${disk:?}"       # erases the disk it names: check, type YES, then the passphrase twice
+uuid=$(cryptsetup luksUUID "${disk:?}"); echo "$uuid"
 cryptsetup open "/dev/disk/by-uuid/$uuid" msj-data
 mkfs.ext4 -L msj-data /dev/mapper/msj-data
 ```
 
-The volume is always addressed by its LUKS UUID, never `/dev/vdb`. The UUID
+The volume is always addressed by its LUKS UUID, never by device name. The UUID
 lives in the LUKS header, so it survives detaching, reattaching and device
 renumbering.
 
 Back up the LUKS header before any data goes on the volume:
 
 ```bash
-cryptsetup luksHeaderBackup /dev/vdb --header-backup-file /root/luks-header-msj-data.img
+cryptsetup luksHeaderBackup "${disk:?}" --header-backup-file /root/luks-header-msj-data.img
 ```
 
 **[PC]** Fetch it, store it as a password-manager attachment, then delete it
@@ -856,7 +886,8 @@ msj-release install /root/msj-release-<id>.tar.gz
 ```
 
 Rerunning `bootstrap.sh host` every time keeps the box's scripts and units
-identical to the release. If the Caddy binary changed, it restarts Caddy. It
+identical to the release. If the Caddy binary, Caddyfile or unit changed, it
+validates the configuration and restarts Caddy. It
 never overwrites `/etc/msj/config.toml`. If the release's
 `deploy/config.production.toml` differs from the live config, it prints the
 `diff` command to review, so you can apply the change by hand.
@@ -868,6 +899,10 @@ never overwrites `/etc/msj/config.toml`. If the release's
 - **Installs exactly the locked dependencies.** To change them, edit
   `backend/pyproject.toml`, run `scripts/lock.sh` on the PC, commit, and
   build a new release; `build-release.sh` refuses a stale lock.
+- **Leaves the journal serving if it fails:** once it has stopped the API and
+  worker, any failure or a dropped SSH session starts them again on the live
+  release. A release directory that was only partly built is removed, so the
+  same command can be run again.
 - **Snapshots** the database to `/srv/msj/backup/pre-migrate/` before
   migrating. It keeps the last five snapshots and the last four releases.
 
@@ -882,7 +917,8 @@ msj-release rollback               # previous release, same database
 msj-release rollback --restore-db  # also restores the pre-migration snapshot
 ```
 
-`rollback` compares the migration counts. If the new release applied
+`rollback` refuses a previous release that fails its import check, and leaves
+the live one serving. It also compares the migration counts. If the new release applied
 migrations, it refuses without `--restore-db` and tells you so: old code
 against a newer schema is not something to discover in production. With
 `--restore-db`:
@@ -907,7 +943,7 @@ against a newer schema is not something to discover in production. With
 | Job | When (UTC) | What | Reports to |
 |---|---|---|---|
 | `msj-backup` | daily 03:30 | consistent SQLite snapshot, then restic backup to B2 | `HC_BACKUP_URL` |
-| `msj-backup-verify` | Sundays 05:00 | `forget --prune` (14 daily, 8 weekly, 12 monthly), then `check --read-data-subset` of a rotating quarter (all data read every 4 weeks) | `HC_VERIFY_URL` |
+| `msj-backup-verify` | Sundays 05:00 | `forget --prune` (14 daily, 8 weekly, 12 monthly), then `check --read-data-subset` of a rotating quarter (all data read every 4 weeks), then the B2 key check | `HC_VERIFY_URL` |
 | `msj-restore-drill` | 1st of month 06:00 | restore the latest snapshot to scratch space and prove it usable | `HC_DRILL_URL` |
 
 **What goes into each snapshot:**
@@ -951,8 +987,11 @@ only.
 
 - **The restic password:** its only copies are the file on the LUKS volume
   and your password manager.
-- **The B2 application key:** it is on the box, so B2's 30-day version
-  retention is what protects the history from a compromised box.
+- **The B2 application key:** it is on the box, so it can only list, read and
+  upload (section 3). What it "deletes" is hidden, and B2's 30-day version
+  retention keeps the history safe from a compromised box.
+  `msj-backup-verify` asks Backblaze for the key's capabilities each week and
+  fails if it can do more. That check has not yet been run against a real key.
 - **The secrets:** they ride inside the snapshot they unlock, which is
   harmless (anyone who can read it already has them). It makes a total-loss
   restore depend on a mechanism rather than on memory.
@@ -1028,11 +1067,14 @@ it. Nothing is restored from B2 and nothing is formatted.
    flag it refuses, because the volume may hold the encrypted journal.
 2. Steps 7 and 8 as usual. In step 9, **skip `luksFormat`, `mkfs.ext4` and
    the header backup**: formatting would destroy the journal (your stored
-   header backup still applies). `wipefs -n /dev/vdb` will print a
-   `crypto_LUKS` signature; that is expected here. Then:
+   header backup still applies). Select the disk as step 9 does; `wipefs -n`
+   will print a `crypto_LUKS` signature, which is expected here. Then open it:
 
    ```bash
-   uuid=$(cryptsetup luksUUID /dev/vdb); echo "$uuid"
+   disk=$(lsblk -bdnpo NAME,SIZE,TYPE | awk '$3 == "disk" && $2 > 19 * 1024^3 && $2 < 21 * 1024^3 { print $1 }')
+   lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS "${disk:?no 20 GB disk found}"
+   wipefs -n "${disk:?}"   # only looks: crypto_LUKS
+   uuid=$(cryptsetup luksUUID "${disk:?}"); echo "$uuid"
    cryptsetup open "/dev/disk/by-uuid/$uuid" msj-data   # the LUKS passphrase
    ```
 
@@ -1054,7 +1096,8 @@ it. Nothing is restored from B2 and nothing is formatted.
    ```
 
    `secrets`, `restic-cache` and `restore` belong to root, `backup` to
-   `root:msj` (the layout `bootstrap.sh volume` creates).
+   `root:msj` (the layout `bootstrap.sh volume` creates). The `restorecon`
+   gives the secrets the `etc_t` label that systemd needs to read them.
 3. Step 10 (DNS). The secrets and the database are already on the volume, so
    write nothing from step 11 unless a file is missing; then step 12 without
    `msj-cli create-token` (the existing token stays valid), and steps 13 and 15.
@@ -1081,6 +1124,7 @@ There is nothing to reuse, so the data comes back from B2.
    d=$(mktemp -d -p /srv/msj/restore restore.XXXXXX)
    restic restore latest --tag msj --target "$d"
    cp -an "$d/srv/msj/secrets/." /srv/msj/secrets/
+   restorecon -RF /srv/msj/secrets   # restored files need etc_t, or systemd cannot read them
    cp -a "$d/etc/msj/config.toml" /etc/msj/config.toml       # your live config, not the template
    diff "$d/etc/msj/host.env" /etc/msj/host.env               # keep the NEW bind IP and LUKS UUID
    install -m 600 -o msj -g msj "$d/srv/msj/backup/nightly/journal.db" /srv/msj/data/journal.db
@@ -1189,7 +1233,7 @@ failed and where the full log is:
 |---|---|
 | `msj-health` (5 min) | any of the following: the volume is locked; swap is off; `caddy`, `msj-serve` or `msj-worker` is inactive; the API fails on loopback; the API fails through Caddy over TLS on the NetBird address; the worker heartbeat is older than 60 s; the A record no longer matches `wt0`; the NetBird address differs from `MSJ_BIND_IP`; `/` or `/srv/msj` is at least 85% full. It lists every failing check in one message. |
 | `msj-backup` (daily) | the snapshot fails `integrity_check`, restic fails, or the volume is locked |
-| `msj-verify` (weekly) | prune or `check` reports a problem |
+| `msj-verify` (weekly) | prune or `check` reports a problem, the B2 key on the box can delete (or do anything beyond list, read and upload), or Backblaze does not answer what the key may do |
 | `msj-drill` (monthly) | a restored database fails integrity; it lacks migrations or the token row; `token.secret` or an audio file is missing; or `msj migrate` cannot open the copy. A drill that stops running looks exactly like one that keeps passing, so alert on it. |
 | `msj-cert` (daily) | the live certificate does not verify for `MSJ_HOSTNAME`, or has under 21 days left |
 
@@ -1225,6 +1269,11 @@ locked can still say so. The cost: anyone who reads the file can send false
 **SELinux denials do not look like denials.** They surface as a plain
 "permission denied". Check `ausearch -m AVC -ts recent` and `getenforce`. Fix
 labels with `restorecon -Rv <path>`. Never `setenforce 0`.
+
+A service that ends with `243/CREDENTIALS`, or whose log says an
+`EnvironmentFile` cannot be loaded, has a secret that systemd may not read:
+`ls -Z /srv/msj/secrets` must show `etc_t`, which `bootstrap.sh host` sets up
+(`restorecon -RF /srv/msj/secrets` applies it).
 
 **Sandbox review:** `systemd-analyze security msj-serve` (and the other
 units). Validated scores on AlmaLinux 10 (systemd 257):
@@ -1310,6 +1359,9 @@ no Vultr agent for disk alerts; `msj-health` covers the disk.
 - **The domain's expiry date is a deployment date.** Calendar it.
 - **B2 lifecycle default is "keep all versions"**, so pruned data is never
   freed. Set the 30-day rule (section 3).
+- **SELinux and the secrets.** Files under `/srv/msj/secrets` must be labelled
+  `etc_t`. With another label a service fails with `243/CREDENTIALS` or cannot
+  load its `EnvironmentFile`; check `ls -Z` and `ausearch -m AVC -ts recent`.
 - **SELinux and the swapfile.** `swapon` fails with a bare "permission
   denied" unless the file is labelled `swapfile_t`; `bootstrap.sh volume`
   does this.
@@ -1352,7 +1404,7 @@ no Vultr agent for disk alerts; `msj-health` covers the disk.
   one-day, revoked key leaves nothing reusable, and login expiry is exactly
   what a server must not have.
 - **The volume** is addressed by **LUKS UUID**, not a provider by-id path.
-  Vultr's documentation only promises `/dev/vdb`.
+  The empty disk is picked by size before it is formatted (step 9).
 
 **Dropped:**
 

@@ -13,7 +13,7 @@ account is not ready yet.
 |---|---|---|---|---|
 | 0a | YOU | Decide region (one with NVMe Block Storage), hostname `journal.<your domain>` | 5 min | [3, Decisions](RUNBOOK.md#decisions) |
 | 0b | YOU | Domain on Cloudflare; API token "Edit zone DNS" for that one zone | 15 min (+ nameserver wait) | [3, Accounts](RUNBOOK.md#accounts-and-credentials) item 3 |
-| 0c | YOU | B2: 2FA, private bucket, lifecycle "keep prior versions 30 days", bucket-only read/write key | 10 min | item 4 |
+| 0c | YOU | B2: 2FA, private bucket, lifecycle "keep prior versions 30 days", bucket-only key that cannot delete (`b2 key create`) | 10 min | item 4 |
 | 0d | YOU | Healthchecks.io: five checks, periods and graces from the table | 10 min | item 5 |
 | 0e | YOU | NetBird: account with MFA, peer approval on, your PC joined | 10 min | item 2 |
 | 0f | YOU | RunPod: a dedicated API key for the box | 5 min | item 6 |
