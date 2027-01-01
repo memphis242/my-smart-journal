@@ -19,7 +19,7 @@ The preview runs offline. Inspect `composite.md` and `composite.json` for covera
 tool behavior and missing usage before spending money. The single-run reports and `msj_bench.ranking`
 charts are diagnostics. Historical version 8 scores are on a different scale.
 
-For the official comparison, explicitly enable the paid Claude Opus 5.5 Ask judge with
+For the official comparison, explicitly enable the paid Claude Opus 5.5 Ask judge at low effort with
 `--judge` and supply `ANTHROPIC_API_KEY` in the environment. This sends the fictional Ask
 questions, candidate answers, relevant passages, rubric and retrieval traces to Anthropic.
 Five passes contain 600 Ask turns per model before caching, skips or retries.
@@ -27,6 +27,11 @@ Five passes contain 600 Ask turns per model before caching, skips or retries.
 ```bash
 python -m msj_bench.composite --judge --out-dir "$state/graded" "${runs[@]}"
 ```
+
+For the [Qwen4 judge comparison](../docs/model-comparisons/2027-01-01-qwen4-judges.md),
+the lower-cost configuration uses `--judge --judge-model claude-haiku-5-5 --judge-effort medium`.
+Use a separate report directory for each judge configuration. Model and effort apply to both
+paid grading modes and are part of the verdict cache key.
 
 Adding `--judge-suite` also submits fictional source transcripts, annotations and answers for semantic
 summary and extraction grading. This can add 2,750 answers per model before caching, skips or retries.

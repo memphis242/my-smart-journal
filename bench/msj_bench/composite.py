@@ -15,7 +15,7 @@ from .ask_judge import AskJudge, write_private
 from .ask_metrics import ASK_METRICS_VERSION, aggregate, composite_score
 from .config import output_root
 from .datasets import SUITE, SUITE_TASKS, load_dataset
-from .leak_judge import DEFAULT_CACHE_DIR, JudgeCache
+from .leak_judge import DEFAULT_CACHE_DIR, JUDGE_EFFORTS, JUDGE_MODELS, JudgeCache
 from .metrics import METRICS_VERSION
 from .runpod_client import BenchmarkError
 from .suite import item_components, length_band, length_multiplier, word_count
@@ -26,7 +26,8 @@ if TYPE_CHECKING:
 
 REPEATS: Final = 5
 MIN_FIDELITY: Final = 0.60
-FRONTIER_JUDGE: Final = "claude-opus-5-5"
+DEFAULT_JUDGE: Final = "claude-opus-5-5"
+DEFAULT_EFFORT: Final = "low"
 HALF_CREDIT_TOKENS: Final = 2048
 TASKS: Final = (*SUITE_TASKS, "ask")
 type Row = Mapping[str, Any]
@@ -225,6 +226,7 @@ def evaluate(paths: Sequence[Path], out: Path, floor: float, judge: AskJudge | N
         model["runs"] = {dataset: [str(paths[series, n]) for n in range(1, REPEATS + 1)]
                          for dataset, paths in groups.items()}
     return {"metrics_version": METRICS_VERSION, "ask_metrics_version": ASK_METRICS_VERSION,
+            "judge_effort": judge.effort if judge else None,
             "suite_judge": suite_judge.model if suite_judge else None,
             "judge": judge.model if judge else None, "weights": dict(WEIGHTS), "minimum_fidelity": floor,
             "half_credit_tokens": HALF_CREDIT_TOKENS, "repetitions": REPEATS, "models": models}
@@ -233,7 +235,10 @@ def evaluate(paths: Sequence[Path], out: Path, floor: float, judge: AskJudge | N
 def table(result: Row) -> str:
     def number(x: float | None) -> str:
         return f"{x:.2f}" if x is not None else "withheld"
-    lines = ["# Five-round benchmark", "", f"Ask judge: {result['judge'] or 'offline diagnostics only'}. "
+    label = result["judge"] or "offline diagnostics only"
+    if result.get("judge_effort"):
+        label += f" ({result['judge_effort']} effort)"
+    lines = ["# Five-round benchmark", "", f"Ask judge: {label}. "
              f"Suite fidelity: {result['suite_judge'] or 'lexical'}. "
              f"Minimum fidelity per task: {result['minimum_fidelity']:.1%}.", "",
              "| Model | Composite | Round SD | Ask | Fidelity | Conciseness | Agentic | Efficiency |",
@@ -269,6 +274,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--out-dir", required=True, type=Path)
     parser.add_argument("--minimum-fidelity", type=float, default=MIN_FIDELITY)
     parser.add_argument("--judge", action="store_true", help="Submit fictional Ask transcripts for paid Anthropic grading")
+    parser.add_argument("--judge-model", choices=JUDGE_MODELS, default=DEFAULT_JUDGE,
+                        help="Anthropic model for paid grading (default: %(default)s)")
+    parser.add_argument("--judge-effort", choices=JUDGE_EFFORTS, default=DEFAULT_EFFORT,
+                        help="Effort for paid grading (default: %(default)s)")
     parser.add_argument("--judge-suite", action="store_true", help="Also pay for semantic summary and extraction grading")
     parser.add_argument("--judge-cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--fresh-judge", action="store_true")
@@ -280,11 +289,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     try:
         args.out_dir = output_root(args.out_dir)
         judge = AskJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge,
-                         model=FRONTIER_JUDGE) if args.judge else None
+                         model=args.judge_model, effort=args.judge_effort) if args.judge else None
         suite_judge = None
         if args.judge_suite:
             from .suite_judge import SuiteJudge
-            suite_judge = SuiteJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge, model=FRONTIER_JUDGE)
+            suite_judge = SuiteJudge(JudgeCache(args.judge_cache_dir), fresh=args.fresh_judge,
+                                     model=args.judge_model, effort=args.judge_effort)
         result = evaluate(args.runs, args.out_dir, args.minimum_fidelity, judge, suite_judge)
         text = table(result)
         write_private(args.out_dir / "composite.json", json.dumps(result, indent=2, allow_nan=False) + "\n")

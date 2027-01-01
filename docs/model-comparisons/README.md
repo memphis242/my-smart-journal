@@ -1,5 +1,6 @@
 # Model comparisons
 
+- [2027-01-01 Qwen4 judge comparison](2027-01-01-qwen4-judges.md) compares Opus low and Haiku medium across five identical rounds.
 - [2026-12-26 model sweep](2026-12-26-model-sweep/README.md): 16 self-hosted and 3 hosted models on every set, ranked with 95%
   intervals.
 - `index.html`: the earlier four-model report, described below.

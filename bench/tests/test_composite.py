@@ -73,11 +73,28 @@ def test_five_round_report_with_local_judge_double(tmp_path, monkeypatch):
     preview = json.loads((out / "composite.json").read_text())
     assert preview["minimum_fidelity"] == .60
     assert preview["models"]["local"]["score"] is None
-    client = FakeClient(rubric_reply)
-    judge = c.AskJudge(c.JudgeCache(tmp_path / "cache"), client_factory=lambda: client)
-    result = c.evaluate(paths, out, .01, judge)["models"]["local"]
+    def reply(request):
+        response = rubric_reply(request)
+        response.model = request["model"]
+        return response
+
+    client = FakeClient(reply)
+    factory = c.AskJudge
+    monkeypatch.setattr(c, "AskJudge", lambda *a, **kw: factory(*a, client_factory=lambda: client, **kw))
+    args = ["--judge", "--judge-cache-dir", str(tmp_path / "cache"), "--out-dir", str(out),
+            "--minimum-fidelity", ".01", *map(str, paths)]
+    c.main([*args, "--judge-model", "claude-haiku-5-5", "--judge-effort", "medium"])
+    graded = json.loads((out / "composite.json").read_text())
+    assert graded["judge"] == "claude-haiku-5-5" and graded["judge_effort"] == "medium"
+    assert client.calls[0]["output_config"]["effort"] == "medium"
+    result = graded["models"]["local"]
     assert client.calls and result["score"] > 0 and result["round_sd"] > 0
     assert len(result["round_scores"]) == 5
+    count = len(client.calls)
+    c.main(args)
+    assert len(client.calls) > count
+    assert client.calls[-1]["model"] == "claude-opus-5-5"
+    assert client.calls[-1]["output_config"]["effort"] == "low"
 
 
 def test_semantic_scores_replace_lexical_matches_and_keep_failed_answers():
