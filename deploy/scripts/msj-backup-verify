@@ -2,7 +2,7 @@
 #
 # Weekly restic maintenance (msj-backup-verify.timer, Sunday 05:00 UTC):
 # apply retention, prune what it releases, verify the repository, and confirm
-# that the storage key on this box cannot erase it. Reports to HC_VERIFY_URL.
+# that the storage key on this box cannot erase it or reach other buckets. Reports to HC_VERIFY_URL.
 #
 # Kept apart from the nightly job because prune is the one restic operation
 # that rewrites the repository; running it weekly limits how often it can be
@@ -28,9 +28,9 @@ MSJ_UNIT=msj-backup-verify.service
 # snapshot kept by any one rule is kept.
 readonly KEEP_DAILY=14 KEEP_WEEKLY=8 KEEP_MONTHLY=12
 
-# Ask Backblaze what the application key may do, and print every capability
-# beyond reading, listing and uploading. Prints nothing for a key as the
-# runbook creates it.
+# Ask Backblaze what the application key may do, and print each way it exceeds
+# a key as the runbook creates it: reading, listing and uploading only, in the
+# one bucket that holds the repository. Prints nothing for such a key.
 b2_key_excess() {
   "$MSJ_PYTHON" -I -c '
 import base64, json, os, sys, urllib.request
@@ -40,13 +40,32 @@ request = urllib.request.Request(
     headers={"Authorization": "Basic " + base64.b64encode(pair.encode()).decode()})
 try:
     with urllib.request.urlopen(request, timeout=30) as response:
-        capabilities = json.load(response)["apiInfo"]["storageApi"]["allowed"]["capabilities"]
+        allowed = json.load(response)["apiInfo"]["storageApi"]["allowed"]
+    capabilities, buckets, prefix = allowed["capabilities"], allowed["buckets"], allowed["namePrefix"]
     if not isinstance(capabilities, list) or not all(isinstance(name, str) for name in capabilities):
         raise ValueError("the capability list is not a list of names")
+    if buckets is not None and not (isinstance(buckets, list) and all(isinstance(item, dict) for item in buckets)):
+        raise ValueError("the bucket list is not a list of buckets")
+    if prefix is not None and not isinstance(prefix, str):
+        raise ValueError("the name prefix is not text")
 except (OSError, ValueError, KeyError, TypeError) as failure:
     sys.exit(f"{type(failure).__name__}: {failure}")
-print(" ".join(sorted(name for name in capabilities
-                      if name != "writeFiles" and not name.startswith(("list", "read", "share")))))
+# s3:[https://]host/bucket[/path]
+location = os.environ["RESTIC_REPOSITORY"].removeprefix("s3:").split("://", 1)[-1]
+bucket, _, path = location.partition("/")[2].partition("/")
+problems = []
+excess = sorted(name for name in capabilities
+                if name != "writeFiles" and not name.startswith(("list", "read", "share")))
+if excess:
+    problems.append("may do more than read and upload (" + " ".join(excess) + ")")
+names = None if buckets is None else [str(item.get("name")) for item in buckets]
+if not bucket or names != [bucket]:
+    reach = "every bucket" if names is None else ", ".join(names) or "none"
+    problems.append(f"is not limited to the repository bucket {bucket!r} (it is allowed: {reach})")
+folder = path.strip("/") + "/" if path.strip("/") else ""
+if prefix is not None and not folder.startswith(prefix):
+    problems.append(f"is limited to names starting {prefix!r}, which does not cover the repository path {folder!r}")
+print("; ".join(problems))
 '
 }
 
@@ -68,10 +87,10 @@ restic check --retry-lock 30m --read-data-subset="$subset"
 key_note="storage is not Backblaze B2, so the key was not examined"
 if [[ $RESTIC_REPOSITORY == s3:*backblazeb2.com* ]]; then
   excess=$(b2_key_excess) \
-    || msj_die "forget, prune and the repository check passed, but Backblaze did not say what the storage key may do (message above), so it is not known whether this box can erase its backups. Rerun: systemctl start msj-backup-verify"
+    || msj_die "forget, prune and the repository check passed, but Backblaze did not say what the storage key may do (message above), so it is not known what this box can do to its backups. Rerun: systemctl start msj-backup-verify"
   [[ -z $excess ]] \
-    || msj_die "forget, prune and the repository check passed, but the storage key on this box may do more than read and upload ($excess), so whoever takes over this box can erase the off-site backups. Replace it with a key created as in RUNBOOK section 3, then rerun: systemctl start msj-backup-verify"
-  key_note="the storage key can only read and upload"
+    || msj_die "forget, prune and the repository check passed, but the storage key on this box $excess. It is not the restricted key that protects the off-site backups and the rest of the account from whoever takes over this box. Replace it with a key created as in RUNBOOK section 3, then rerun: systemctl start msj-backup-verify"
+  key_note="the storage key can only read and upload, in the repository bucket only"
 fi
 
 msj_ok_summary="forget/prune done; check read subset $subset; $key_note"

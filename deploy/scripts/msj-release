@@ -28,11 +28,52 @@ readonly KEEP_RELEASES=4
 readonly KEEP_PRE_MIGRATE=5
 
 incoming=""          # unpack directory of this run, removed on exit
-partial=""           # release directory being built, removed on exit until activated
+partial=""           # release directory being built, removed on exit unless it is live
 services_stopped=0   # 1 while this run holds msj-serve and msj-worker stopped
-replaced_dir=""      # set while journal.db is being swapped, to where the old one goes
+replaced_dir=""      # set while a database restore is unfinished, to where the old journal.db goes
+unmigrated=""        # release that is live but whose migration has not succeeded
+previous=""          # release that was live before this install
+snap=""              # this install's pre-migration snapshot
 
-# Leave the box serving however the run ends, including a dropped SSH session.
+# After a migration that did not succeed. `msj migrate` is one transaction, so
+# an unchanged count of applied migrations means the database still fits the
+# previous release, which is then made live and started. In every other case,
+# including when the count cannot be read, the services stay stopped: nothing
+# starts the new code, and the old code never meets a newer schema.
+settle_failed_migration() {
+  local live_n="" snap_n="" name
+  name=$(basename "$unmigrated")
+  services_stopped=0
+  # A dropped session can leave the migration running; it must be over before
+  # the database is examined.
+  if ! systemctl stop msj-migrate.service; then
+    msj_warn "could not stop msj-migrate.service, so the database cannot be examined safely"
+  elif [[ -n $snap ]]; then
+    live_n=$(migration_count "$MSJ_DATA/journal.db") || live_n=""
+    snap_n=$(migration_count "$snap") || snap_n=""
+  fi
+
+  if [[ -n $previous && -n $live_n && $live_n == "$snap_n" ]]; then
+    if ! activate "$previous"; then
+      msj_warn "nothing was migrated, but $MSJ_CURRENT could not be pointed back at $previous (above), so msj-serve and msj-worker are left STOPPED. Run: ln -sfn $previous $MSJ_CURRENT && systemctl start msj.target"
+    elif systemctl start msj.target; then
+      msj_log "the migration of release $name applied nothing, so $(basename "$previous") is live and started again. After fixing the cause, rerun the install with --force."
+    else
+      msj_warn "$(basename "$previous") is live again but did not start, so the journal is DOWN: journalctl -u msj-serve -u msj-worker -n 50, then systemctl start msj.target"
+    fi
+    return
+  fi
+
+  msj_warn "msj-serve and msj-worker are left STOPPED: the migration of release $name did not succeed, and the database may not fit the previous release (applied migrations: ${live_n:-unknown} now, ${snap_n:-unknown} before)."
+  if [[ -n $previous && -n $snap ]]; then
+    msj_warn "The pre-migration snapshot is $snap. Return to it and to the previous release with: msj-release rollback --restore-db"
+  else
+    msj_warn "There is no previous release with a snapshot to return to${snap:+ (snapshot: $snap)}. Fix the cause (journalctl -u msj-migrate -n 50), then: systemctl start msj-migrate.service && systemctl start msj.target"
+  fi
+}
+
+# Leave the box serving however the run ends, including a dropped SSH session,
+# unless starting it could damage the journal.
 cleanup() {
   local status=$?
   # The terminal may be gone: nothing below may end on a signal or a failed write.
@@ -40,15 +81,21 @@ cleanup() {
   trap - ERR
   set +e
   [[ -z $incoming ]] || rm -rf -- "$incoming"
-  [[ -z $partial ]] || rm -rf -- "$partial"
-  if (( services_stopped )); then
+  if [[ -n $partial && $(readlink -f "$MSJ_CURRENT" 2>/dev/null) != "$partial" ]]; then
+    rm -rf -- "$partial"
+  fi
+  if [[ -n $unmigrated ]]; then
+    settle_failed_migration
+  elif (( services_stopped && msj_db_damaged )); then
+    msj_warn "msj-serve and msj-worker are left STOPPED so that nothing writes to a database that failed its integrity check. Follow RUNBOOK 'Restore'; the live release has not changed."
+  elif (( services_stopped )); then
     if systemctl start msj-serve.service msj-worker.service; then
       msj_log "started msj-serve and msj-worker again on the live release"
     else
       msj_warn "could not start msj-serve and msj-worker again, so the journal is DOWN: journalctl -u msj-serve -u msj-worker -n 50, then systemctl start msj.target"
     fi
   elif [[ -n $replaced_dir ]]; then
-    msj_warn "msj-serve and msj-worker are left STOPPED: replacing $MSJ_DATA/journal.db did not finish, and the database it held is in $replaced_dir. Finish as in RUNBOOK 'Restore B' before starting them."
+    msj_warn "msj-serve and msj-worker are left STOPPED: restoring $MSJ_DATA/journal.db and switching to the previous release did not finish, and the replaced database is in $replaced_dir. Do not start them; rerun msj-release rollback --restore-db, or finish as in RUNBOOK 'Restore B'."
   fi
   exit "$status"
 }
@@ -189,8 +236,10 @@ cmd_install() {
     msj_log "a processing batch is running; stopping the worker cancels its in-flight RunPod job and requeues it, and the new worker picks it up"
   fi
 
-  local previous stamp snap
-  previous=$(readlink -f "$MSJ_CURRENT" 2>/dev/null || true)
+  local stamp
+  # readlink -f names a path even for a link that does not exist yet.
+  previous=""
+  if [[ -e $MSJ_CURRENT ]]; then previous=$(readlink -f "$MSJ_CURRENT"); fi
   [[ -n $previous ]] && printf '%s\n' "$previous" >"$dir/PREVIOUS"
 
   stop_services
@@ -204,12 +253,14 @@ cmd_install() {
     msj_log "pre-migration snapshot: $snap"
   fi
 
-  activate "$dir"
   partial=""
+  unmigrated=$dir
+  activate "$dir"
   if ! systemctl start msj-migrate.service; then
     journalctl -u msj-migrate.service -n 30 --no-pager >&2 || true
-    msj_die "msj migrate failed with release $id (log above). The new code is active, and msj-serve and msj-worker are started on it again (they retry the migration on start). Roll back with: msj-release rollback --restore-db"
+    msj_die "msj migrate failed with release $id (log above)"
   fi
+  unmigrated=""
   start_services
   if ! wait_healthy; then
     msj_die "release $id did not become healthy in 90s (journalctl -u msj-serve -u msj-worker -n 50). Roll back with: msj-release rollback (add --restore-db if the schema changed; rollback tells you)"
@@ -258,9 +309,11 @@ cmd_rollback() {
     local aside
     aside="$MSJ_BACKUP_DIR/replaced-$(date -u +%Y%m%dT%H%M%SZ)"
     install -d -m 700 -o "$MSJ_USER" -g "$MSJ_USER" "$aside"
-    # A service started on a half-replaced database would create an empty one.
-    services_stopped=0
+    # Nothing may start the services until the database and the release match:
+    # on a half-replaced database they would create an empty one, and the
+    # current release would migrate the restored one.
     replaced_dir=$aside
+    services_stopped=0
     # Move the WAL and shared-memory files too: a stale -wal next to a
     # replaced journal.db would be replayed into it and corrupt it.
     local f
@@ -268,10 +321,10 @@ cmd_rollback() {
       [[ -e $MSJ_DATA/$f ]] && mv "$MSJ_DATA/$f" "$aside/"
     done
     install -m 600 -o "$MSJ_USER" -g "$MSJ_USER" "$snap" "$MSJ_DATA/journal.db"
-    replaced_dir="" services_stopped=1
     msj_log "restored $snap (previous live database kept in $aside)"
   fi
   activate "$previous"
+  replaced_dir="" services_stopped=1
   systemctl start msj-migrate.service
   start_services
   wait_healthy || msj_die "rolled back to $(basename "$previous") but it did not become healthy (journalctl -u msj-serve -u msj-worker -n 50)"

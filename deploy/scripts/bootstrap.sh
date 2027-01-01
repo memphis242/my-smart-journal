@@ -96,8 +96,9 @@ EOF
   local effective setting
   effective=$(sshd -T -C user=root,host=localhost,addr=127.0.0.1) \
     || msj_die "sshd -T cannot print the effective configuration (message above); fix /etc/ssh/sshd_config.d/ before reloading"
-  for setting in 'passwordauthentication no' 'kbdinteractiveauthentication no' 'permitrootlogin without-password'; do
-    grep -x "$setting" <<<"$effective" >/dev/null \
+  # OpenSSH prints prohibit-password under either of its two names.
+  for setting in 'passwordauthentication no' 'kbdinteractiveauthentication no' 'permitrootlogin (without-password|prohibit-password)'; do
+    grep -xE "$setting" <<<"$effective" >/dev/null \
       || msj_die "sshd would not apply '$setting': another file in /etc/ssh/sshd_config or /etc/ssh/sshd_config.d overrides $SSHD_DROPIN. Find it with: grep -ri '${setting%% *}' /etc/ssh/sshd_config /etc/ssh/sshd_config.d"
   done
   systemctl reload sshd
@@ -205,6 +206,27 @@ setup_selinux() {
   restorecon -RF /etc/caddy /opt/msj /var/lib/msj
 }
 
+# Validate the installed Caddyfile with the environment of caddy.service and
+# print Caddy's output, which can quote the DNS API token: every line holding
+# the token is withheld. Status 3 means the environment files did not load, and
+# nothing is printed, since the shell's complaint can quote them too.
+caddy_validate() (
+  # A child shell stops at the first bad line even though `set -e` is off here.
+  bash -ec '. "$1"; . "$2"' _ "$MSJ_HOST_ENV" "$MSJ_SECRETS_DIR/caddy.env" >/dev/null 2>&1 || exit 3
+  msj_source_env "$MSJ_HOST_ENV"
+  msj_source_env "$MSJ_SECRETS_DIR/caddy.env"
+  export XDG_DATA_HOME=/srv/msj/caddy XDG_CONFIG_HOME=/srv/msj/caddy/config
+  status=0
+  output=$(/usr/local/bin/caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile 2>&1) || status=$?
+  while IFS= read -r line; do
+    if [[ -n ${CF_API_TOKEN:-} && $line == *"$CF_API_TOKEN"* ]]; then
+      line='(a line quoting CF_API_TOKEN is withheld)'
+    fi
+    printf '%s\n' "$line"
+  done <<<"$output"
+  exit "$status"
+)
+
 enable_units() {
   systemctl daemon-reload
   local t
@@ -213,17 +235,18 @@ enable_units() {
   systemctl disable caddy.service msj-serve.service msj-worker.service >/dev/null 2>&1 || true
   if [[ -e $CADDY_RESTART ]]; then
     if systemctl is-active --quiet caddy; then
-      # Caddy's verdict is kept, and shown only when it is a refusal: it
-      # names the line at fault, and holds no credential.
-      local verdict
-      verdict=$(
-        msj_source_env "$MSJ_HOST_ENV"
-        msj_source_env "$MSJ_SECRETS_DIR/caddy.env"
-        /usr/local/bin/caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile 2>&1
-      ) || {
+      local file verdict status=0
+      for file in "$MSJ_HOST_ENV" "$MSJ_SECRETS_DIR/caddy.env"; do
+        [[ -r $file ]] || msj_die "cannot read $file, so the new Caddy configuration was not checked and the running Caddy was left alone. Create it as in RUNBOOK 'Secrets and configuration' (unlock the volume first if it is locked), then run this again."
+      done
+      # The output is shown only when Caddy refuses the configuration.
+      verdict=$(caddy_validate) || status=$?
+      (( status != 3 )) \
+        || msj_die "$MSJ_HOST_ENV or $MSJ_SECRETS_DIR/caddy.env does not load as KEY=value lines (the shell's message is withheld because it can quote the token), so the new Caddy configuration was not checked and the running Caddy was left alone. Quote or correct the values, then run this again."
+      if (( status != 0 )); then
         tail -n 15 <<<"$verdict" >&2
-        msj_die "the new Caddy configuration does not validate (Caddy's reason is above), so the running Caddy was left alone and keeps serving. It would fail at the next restart. If the reason names a value from $MSJ_HOST_ENV or caddy.env, correct that file; then run this again."
-      }
+        msj_die "the new Caddy configuration does not validate (Caddy's reason is above), so the running Caddy was left alone and keeps serving. It would fail at the next restart. If the reason concerns a value from $MSJ_HOST_ENV or caddy.env, correct that file; then run this again."
+      fi
       systemctl restart caddy \
         || msj_die "Caddy did not restart on the new binary, configuration or unit, so the journal is unreachable: journalctl -u caddy -n 50. When it is fixed, run this again."
       msj_log "restarted caddy on the new binary, configuration or unit"

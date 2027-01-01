@@ -167,7 +167,24 @@ as you create it.
      b2 account clear
      ```
 
-     With this key, what restic removes (pruned packs, its own locks) is only hidden, and the lifecycle rule deletes it 30 days later. Someone who takes over the box therefore cannot erase the backups any faster. `msj-backup-verify` fails while the key on the box can do more than this; that check has not yet been run against a real key.
+     With this key, what restic removes (pruned packs, its own locks) is only hidden, and the lifecycle rule deletes it 30 days later. Someone who takes over the box therefore cannot erase the backups any faster. `msj-backup-verify` fails while the key on the box can do more than this, or is not limited to the repository's bucket; that check has not yet been run against a real key.
+   - **Smoke test of the key, before the first deploy [PC]:** this key has not yet been exercised with restic for real, so try every operation the box performs on a scratch path of the bucket. It needs `restic` on the PC; run it from the repository root. The subshell keeps the key out of your shell afterwards:
+
+     ```bash
+     (
+       export RESTIC_REPOSITORY=s3:https://<S3 endpoint>/<bucket>/smoke RESTIC_PASSWORD=scratch-only
+       read -rp 'keyID: ' AWS_ACCESS_KEY_ID
+       read -rs -p 'applicationKey: ' AWS_SECRET_ACCESS_KEY; echo
+       export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+       restic init \
+         && restic backup deploy/env --tag smoke \
+         && restic backup deploy/caddy --tag smoke \
+         && restic forget --group-by host,tags --keep-last 1 --prune \
+         && restic list locks
+     )
+     ```
+
+     Every command must succeed, `restic list locks` must print no lock, and no output may warn that a lock could not be removed. Then delete the scratch path with a full-rights key (`b2 rm --versions --recursive b2://<bucket>/smoke`), or leave it: it is tiny, and the lifecycle rule removes only the versions restic hid.
    - **Note:** the `keyID`, the `applicationKey` (both printed by `b2 key create`, the latter once) and the bucket's **S3 endpoint** (e.g. `s3.us-west-004.backblazeb2.com`).
 5. **[YOU] Healthchecks.io** (free tier). Create five checks and note each ping URL:
 
@@ -462,7 +479,7 @@ closed, and step 8 rebuilds the host firewall and the SSH settings.
    ls /root/netbird-setup-key 2>&1  # "No such file": cloud-init shredded it
    firewall-cmd --get-default-zone  # drop
    firewall-cmd --get-active-zones  # the public interface under drop, wt0 under trusted
-   sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'  # no / without-password (= prohibit-password)
+   sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'  # no / prohibit-password or without-password (same setting)
    ```
 
 5. **[PC]** Prove the public address is closed. Run this from your PC: the
@@ -559,7 +576,8 @@ wipefs -n "${disk:?}"   # only looks, changes nothing; must print nothing: an em
 
 If the `lsblk` output is anything else, stop. `$disk` lasts as long as this
 shell: after a reconnect, run the first line again. Until then `${disk:?}`
-stops each command that needs it.
+stops each command that needs it. For a data volume of another size, change the
+two bounds to bracket it, keeping the 100 GB system disk outside them.
 
 **If `wipefs` prints anything, and above all a `crypto_LUKS` signature, stop.**
 The volume is not empty: it is most likely a surviving `msj-data` volume that
@@ -899,10 +917,18 @@ never overwrites `/etc/msj/config.toml`. If the release's
 - **Installs exactly the locked dependencies.** To change them, edit
   `backend/pyproject.toml`, run `scripts/lock.sh` on the PC, commit, and
   build a new release; `build-release.sh` refuses a stale lock.
-- **Leaves the journal serving if it fails:** once it has stopped the API and
-  worker, any failure or a dropped SSH session starts them again on the live
-  release. A release directory that was only partly built is removed, so the
-  same command can be run again.
+- **Leaves the journal serving if it fails, when that is safe:** once it has
+  stopped the API and worker, a failure or a dropped SSH session starts them
+  again on the live release. A release directory that was only partly built is
+  removed, so the same command can be run again.
+- **Handles a failed migration without running the new code:** migrations are
+  one all-or-nothing transaction. If the database has as many applied
+  migrations as before the install, the previous release is made live and
+  started, and the install can be rerun with `--force`. Otherwise, or when
+  that cannot be established, the services stay stopped and the message names
+  the snapshot: run `msj-release rollback --restore-db`.
+- **Stays stopped on a damaged database:** if the snapshot fails its integrity
+  check, nothing is started; follow section 7.
 - **Snapshots** the database to `/srv/msj/backup/pre-migrate/` before
   migrating. It keeps the last five snapshots and the last four releases.
 
@@ -943,7 +969,7 @@ against a newer schema is not something to discover in production. With
 | Job | When (UTC) | What | Reports to |
 |---|---|---|---|
 | `msj-backup` | daily 03:30 | consistent SQLite snapshot, then restic backup to B2 | `HC_BACKUP_URL` |
-| `msj-backup-verify` | Sundays 05:00 | `forget --prune` (14 daily, 8 weekly, 12 monthly), then `check --read-data-subset` of a rotating quarter (all data read every 4 weeks), then the B2 key check | `HC_VERIFY_URL` |
+| `msj-backup-verify` | Sundays 05:00 | `forget --prune` (14 daily, 8 weekly, 12 monthly), then `check --read-data-subset` of a rotating quarter (all data read every 4 weeks), then the B2 key check (capabilities and bucket limit) | `HC_VERIFY_URL` |
 | `msj-restore-drill` | 1st of month 06:00 | restore the latest snapshot to scratch space and prove it usable | `HC_DRILL_URL` |
 
 **What goes into each snapshot:**
@@ -991,7 +1017,7 @@ only.
   upload (section 3). What it "deletes" is hidden, and B2's 30-day version
   retention keeps the history safe from a compromised box.
   `msj-backup-verify` asks Backblaze for the key's capabilities each week and
-  fails if it can do more. That check has not yet been run against a real key.
+  fails if it can do more, or is not limited to the repository's bucket. That check has not yet been run against a real key.
 - **The secrets:** they ride inside the snapshot they unlock, which is
   harmless (anyone who can read it already has them). It makes a total-loss
   restore depend on a mechanism rather than on memory.
@@ -1068,7 +1094,8 @@ it. Nothing is restored from B2 and nothing is formatted.
 2. Steps 7 and 8 as usual. In step 9, **skip `luksFormat`, `mkfs.ext4` and
    the header backup**: formatting would destroy the journal (your stored
    header backup still applies). Select the disk as step 9 does; `wipefs -n`
-   will print a `crypto_LUKS` signature, which is expected here. Then open it:
+   will print a `crypto_LUKS` signature, which is expected here. If the volume
+   was resized, widen the `19` and `21` bounds to bracket its size. Then open it:
 
    ```bash
    disk=$(lsblk -bdnpo NAME,SIZE,TYPE | awk '$3 == "disk" && $2 > 19 * 1024^3 && $2 < 21 * 1024^3 { print $1 }')
@@ -1233,7 +1260,7 @@ failed and where the full log is:
 |---|---|
 | `msj-health` (5 min) | any of the following: the volume is locked; swap is off; `caddy`, `msj-serve` or `msj-worker` is inactive; the API fails on loopback; the API fails through Caddy over TLS on the NetBird address; the worker heartbeat is older than 60 s; the A record no longer matches `wt0`; the NetBird address differs from `MSJ_BIND_IP`; `/` or `/srv/msj` is at least 85% full. It lists every failing check in one message. |
 | `msj-backup` (daily) | the snapshot fails `integrity_check`, restic fails, or the volume is locked |
-| `msj-verify` (weekly) | prune or `check` reports a problem, the B2 key on the box can delete (or do anything beyond list, read and upload), or Backblaze does not answer what the key may do |
+| `msj-verify` (weekly) | prune or `check` reports a problem, the B2 key on the box can delete (or do anything beyond list, read and upload) or is not limited to the repository's bucket, or Backblaze does not answer what the key may do |
 | `msj-drill` (monthly) | a restored database fails integrity; it lacks migrations or the token row; `token.secret` or an audio file is missing; or `msj migrate` cannot open the copy. A drill that stops running looks exactly like one that keeps passing, so alert on it. |
 | `msj-cert` (daily) | the live certificate does not verify for `MSJ_HOSTNAME`, or has under 21 days left |
 
@@ -1270,10 +1297,11 @@ locked can still say so. The cost: anyone who reads the file can send false
 "permission denied". Check `ausearch -m AVC -ts recent` and `getenforce`. Fix
 labels with `restorecon -Rv <path>`. Never `setenforce 0`.
 
-A service that ends with `243/CREDENTIALS`, or whose log says an
-`EnvironmentFile` cannot be loaded, has a secret that systemd may not read:
+A service that fails with result `resources` and logs `Failed to load
+environment files: Permission denied` has a secret that systemd may not read.
 `ls -Z /srv/msj/secrets` must show `etc_t`, which `bootstrap.sh host` sets up
-(`restorecon -RF /srv/msj/secrets` applies it).
+(`restorecon -RF /srv/msj/secrets` applies it), and `ausearch -m AVC -ts recent`
+shows the denial.
 
 **Sandbox review:** `systemd-analyze security msj-serve` (and the other
 units). Validated scores on AlmaLinux 10 (systemd 257):
@@ -1360,8 +1388,9 @@ no Vultr agent for disk alerts; `msj-health` covers the disk.
 - **B2 lifecycle default is "keep all versions"**, so pruned data is never
   freed. Set the 30-day rule (section 3).
 - **SELinux and the secrets.** Files under `/srv/msj/secrets` must be labelled
-  `etc_t`. With another label a service fails with `243/CREDENTIALS` or cannot
-  load its `EnvironmentFile`; check `ls -Z` and `ausearch -m AVC -ts recent`.
+  `etc_t`. With another label a service fails with result `resources` and
+  `Failed to load environment files: Permission denied`; check `ls -Z` and
+  `ausearch -m AVC -ts recent`.
 - **SELinux and the swapfile.** `swapon` fails with a bare "permission
   denied" unless the file is labelled `swapfile_t`; `bootstrap.sh volume`
   does this.

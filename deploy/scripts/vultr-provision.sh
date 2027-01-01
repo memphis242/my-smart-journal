@@ -194,7 +194,7 @@ readonly AUTH_ERR_RE='(http|status|code|error)[^[:alnum:]]{0,3}(401|403)([^[:aln
 auth_hint() {
   local lower=${VERR_UPSTREAM,,}
   if [[ $lower =~ $AUTH_ERR_RE ]]; then
-    printf '\n  Next: "Unauthorized IP address" means the address it names is not in the API key'"'"'s Access Control; add it. Otherwise check that the API key you pasted is valid. Access Control (Vultr console > Account > API) must allow both public addresses of the network this PC is on now: the IPv4 as /32, and the first four groups of the IPv6 followed by :: as /64. Then rerun.'
+    printf '\n  Next: "Unauthorized IP address" means the address it names is not in the API key'"'"'s Access Control; add it. Otherwise check that the API key you pasted is valid. Access Control (Vultr console > Account > API) must allow both public addresses of the network this PC is on now: the IPv4 as /32, and the IPv6 /64 (expand any :: in the address first, keep its first 64 bits, which are the first four groups, and add ::/64). Then rerun.'
   fi
 }
 
