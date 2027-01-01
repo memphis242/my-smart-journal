@@ -32,7 +32,7 @@ from .runpod_client import BenchmarkError
 from .tasks import resource_path
 
 LEAK_JUDGE_MODES: Final = ("procedural", "llm", "both")
-JUDGE_MODELS: Final = ("claude-opus-5-5", "claude-haiku-5-5")
+JUDGE_MODELS: Final = ("claude-opus-5-5", "claude-haiku-5-5", "claude-sonnet-5-6")
 JUDGE_EFFORTS: Final = ("low", "medium", "high")
 # Haiku 5.5 matched Opus 5.5 on all 248 traps of the 2026-12-20 compile runs at about 1/30 of the cost.
 JUDGE_MODEL: Final = JUDGE_MODELS[1]
@@ -63,6 +63,8 @@ INVALID_REPLY_CHARS: Final = 4000
 # Thinking tokens are billed as output tokens. Only 5-minute cache writes are requested.
 PRICING_USD_PER_MTOK: Final[Mapping[str, Mapping[str, float]]] = {
     "claude-opus-5-5": {"input": 4.00, "cache_write_5m": 5.00, "cache_read": 0.20, "output": 20.00},
+    # Sonnet 5.6 rates verified on 2027-01-01.
+    "claude-sonnet-5-6": {"input": 2.00, "cache_write_5m": 2.50, "cache_read": 0.10, "output": 10.00},
     # The tier for prompts up to 100K tokens; a judge prompt is one item plus one output, a few thousand tokens.
     "claude-haiku-5-5": {"input": 0.10, "cache_write_5m": 0.125, "cache_read": 0.01, "output": 0.50},
 }

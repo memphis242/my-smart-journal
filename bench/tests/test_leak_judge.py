@@ -275,6 +275,7 @@ def test_first_request_runs_alone_then_item_leaders_then_bounded_followers(tmp_p
 
 
 def test_cost_uses_the_documented_prices_and_the_cache_is_bounded(tmp_path):
+    assert TokenUsage(1_000_000, 1_000_000, 1_000_000, 1_000_000).cost_usd("claude-sonnet-5-6") == pytest.approx(14.60)
     assert TokenUsage(1_000_000, 0, 0, 0).cost_usd("claude-opus-5-5") == pytest.approx(4.00)
     assert TokenUsage(0, 1_000_000, 0, 0).cost_usd("claude-opus-5-5") == pytest.approx(5.00)
     assert TokenUsage(0, 0, 1_000_000, 0).cost_usd("claude-opus-5-5") == pytest.approx(0.20)

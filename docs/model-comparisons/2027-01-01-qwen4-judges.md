@@ -45,3 +45,31 @@ not automatically perform these additional recovery steps.
 Costs use the harness's token prices and recorded live usage across scoring
 passes. They exclude any unreported preflight charges. No model generations
 were repeated. See [scoring instructions](../../bench/SCORING.md) for judge options.
+
+## Sonnet 5.6 Low pilot
+
+Sonnet came within 0.27 Ask points of Opus on a matched sample. The pilot
+used one complete Qwen4 conversation for each of 102 Ask cases across all 11
+categories. Sorting by category and case ID, then shuffling the five round
+indices in successive groups of five cases with Python seed 20270101, assigned
+20, 20, 21, 20 and 21 cases to the respective rounds. Selection required
+a verdict for each turn from both reference judges, without using their scores.
+
+| Judge | Ask | Ask fidelity | Answers flagged | Unsupported claims |
+|---|---:|---:|---:|---:|
+| Opus 5.5 low | 78.64 | 73.56 | 43 | 54 |
+| Sonnet 5.6 low | 78.90 | 74.06 | 38 | 48 |
+| Haiku 5.5 medium | 71.35 | 59.79 | 59 | 77 |
+
+All three rows use the same 120 turns with equal weighting by category and
+then by case. One selected Haiku verdict needed extra quote instructions.
+Sonnet matched Opus on 260 of 261 required rubric decisions and 91 of 120
+decisions about whether an answer contained any unsupported claim. Its mean
+absolute per-turn Ask difference from Opus was 7.28 points, compared with
+12.32 for Haiku. Similar averages can conceal disagreements on individual
+answers.
+
+All 120 Sonnet turns received validated verdicts for an estimated $1.81 at
+[Anthropic's published prices](https://platform.claude.com/docs/en/about-claude/pricing).
+Use `--judge --judge-model claude-sonnet-5-6 --judge-effort low` for the full
+comparison. A five-round composite requires scoring the remaining turns.
