@@ -166,7 +166,8 @@ elif cmd == "instance" and sub == "create":
         "label": opt("--label"),
         "region": opt("--region"),
         "plan": opt("--plan"),
-        "os": next((o["name"] for o in st["os"] if o["id"] == int(opt("--os") or 0)), "unknown"),
+        # Instance records spell the image "Alma Linux"; the /os list says "AlmaLinux".
+        "os": next((o["name"] for o in st["os"] if o["id"] == int(opt("--os") or 0)), "unknown").replace("AlmaLinux", "Alma Linux"),
         "status": "active",
         "power_status": "running",
         "main_ip": "203.0.113.10",

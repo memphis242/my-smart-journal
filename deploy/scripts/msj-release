@@ -22,11 +22,100 @@ MSJ_JOB=msj-release
 # shellcheck source=lib/common.sh
 . /usr/local/lib/msj/common.sh
 
-readonly PYTHON=/usr/bin/python3.14
 readonly TORCH_CPU_INDEX=https://download.pytorch.org/whl/cpu
 readonly PRE_MIGRATE_DIR="$MSJ_BACKUP_DIR/pre-migrate"
 readonly KEEP_RELEASES=4
 readonly KEEP_PRE_MIGRATE=5
+
+incoming=""          # unpack directory of this run, removed on exit
+partial=""           # release directory being built, removed on exit unless it is live
+services_stopped=0   # 1 while this run holds msj-serve and msj-worker stopped
+replaced_dir=""      # set while a database restore is unfinished, to where the old journal.db goes
+unmigrated=""        # release that is live but whose migration has not succeeded
+previous=""          # release that was live before this install
+snap=""              # this install's pre-migration snapshot
+
+# After a migration that did not succeed. `msj migrate` is one transaction, so
+# an unchanged count of applied migrations means the database still fits the
+# previous release, which is then made live and started. In every other case,
+# including when the count cannot be read, the services stay stopped: nothing
+# starts the new code, and the old code never meets a newer schema.
+settle_failed_migration() {
+  local live_n="" snap_n="" name
+  name=$(basename "$unmigrated")
+  services_stopped=0
+  # A dropped session can leave the migration running; it must be over before
+  # the database is examined.
+  if ! systemctl stop msj-migrate.service; then
+    msj_warn "could not stop msj-migrate.service, so the database cannot be examined safely"
+  elif [[ -n $snap ]]; then
+    live_n=$(migration_count "$MSJ_DATA/journal.db") || live_n=""
+    snap_n=$(migration_count "$snap") || snap_n=""
+  fi
+
+  if [[ -n $previous && -n $live_n && $live_n == "$snap_n" ]]; then
+    if ! activate "$previous"; then
+      msj_warn "nothing was migrated, but $MSJ_CURRENT could not be pointed back at $previous (above), so msj-serve and msj-worker are left STOPPED. Run: ln -sfn $previous $MSJ_CURRENT && systemctl start msj.target"
+    elif systemctl start msj.target; then
+      msj_log "the migration of release $name applied nothing, so $(basename "$previous") is live and started again. After fixing the cause, rerun the install with --force."
+    else
+      msj_warn "$(basename "$previous") is live again but did not start, so the journal is DOWN: journalctl -u msj-serve -u msj-worker -n 50, then systemctl start msj.target"
+    fi
+    return
+  fi
+
+  msj_warn "msj-serve and msj-worker are left STOPPED: the migration of release $name did not succeed, and the database may not fit the previous release (applied migrations: ${live_n:-unknown} now, ${snap_n:-unknown} before)."
+  if [[ -n $previous && -n $snap ]]; then
+    msj_warn "The pre-migration snapshot is $snap. Return to it and to the previous release with: msj-release rollback --restore-db"
+  else
+    msj_warn "There is no previous release with a snapshot to return to${snap:+ (snapshot: $snap)}. Fix the cause (journalctl -u msj-migrate -n 50), then: systemctl start msj-migrate.service && systemctl start msj.target"
+  fi
+}
+
+# Leave the box serving however the run ends, including a dropped SSH session,
+# unless starting it could damage the journal.
+cleanup() {
+  local status=$?
+  # The terminal may be gone: nothing below may end on a signal or a failed write.
+  trap '' HUP INT TERM PIPE
+  trap - ERR
+  set +e
+  [[ -z $incoming ]] || rm -rf -- "$incoming"
+  if [[ -n $partial && $(readlink -f "$MSJ_CURRENT" 2>/dev/null) != "$partial" ]]; then
+    rm -rf -- "$partial"
+  fi
+  if [[ -n $unmigrated ]]; then
+    settle_failed_migration
+  elif (( services_stopped && msj_db_damaged )); then
+    msj_warn "msj-serve and msj-worker are left STOPPED so that nothing writes to a database that failed its integrity check. Follow RUNBOOK 'Restore'; the live release has not changed."
+  elif (( services_stopped )); then
+    if systemctl start msj-serve.service msj-worker.service; then
+      msj_log "started msj-serve and msj-worker again on the live release"
+    else
+      msj_warn "could not start msj-serve and msj-worker again, so the journal is DOWN: journalctl -u msj-serve -u msj-worker -n 50, then systemctl start msj.target"
+    fi
+  elif [[ -n $replaced_dir ]]; then
+    msj_warn "msj-serve and msj-worker are left STOPPED: restoring $MSJ_DATA/journal.db and switching to the previous release did not finish, and the replaced database is in $replaced_dir. Do not start them; rerun msj-release rollback --restore-db, or finish as in RUNBOOK 'Restore B'."
+  fi
+  exit "$status"
+}
+trap cleanup EXIT
+
+stop_services() {
+  services_stopped=1
+  systemctl stop msj-worker.service msj-serve.service
+}
+
+start_services() {
+  systemctl start msj.target
+  services_stopped=0
+}
+
+# The check that a release's environment runs on this box.
+require_imports() { # <release dir>
+  "$1/venv/bin/python" -c 'import torch, sentence_transformers, msj; assert torch.version.cuda is None, torch.version.cuda' \
+    || msj_die "the environment of $(basename "$1") fails its import check (above); nothing was changed on the live service"
+}
 
 usage() { msj_die "usage: msj-release install <tarball> [--force] | rollback [--restore-db] | list"; }
 
@@ -84,14 +173,13 @@ cmd_install() {
   done
   [[ -n $tarball && -f $tarball ]] || msj_die "release tarball '${tarball:-}' not found; copy it over first (RUNBOOK 'Deploying a new version')"
   msj_require_unlocked
-  [[ -x $PYTHON ]] || msj_die "$PYTHON is missing; run bootstrap.sh host (it installs python3.14 from AppStream)"
+  [[ -x $MSJ_PYTHON ]] || msj_die "$MSJ_PYTHON is missing; run bootstrap.sh host (it installs python3.14 from AppStream)"
 
-  local incoming id dir
+  local id dir
   install -d -m 755 "$MSJ_RELEASES"
   # Leftovers of an install that died while unpacking.
   find "$MSJ_RELEASES" -mindepth 1 -maxdepth 1 -name '.incoming.*' -mmin +60 -exec rm -rf -- {} +
   incoming=$(mktemp -d -p "$MSJ_RELEASES" .incoming.XXXXXX)
-  trap 'rm -rf -- "$incoming"' RETURN
   tar -xzf "$tarball" -C "$incoming"
   [[ -f $incoming/RELEASE ]] || msj_die "$tarball has no RELEASE file; build it with deploy/scripts/build-release.sh"
   id=$(sed -n 's/^id=//p' "$incoming/RELEASE")
@@ -110,11 +198,11 @@ cmd_install() {
 
   msj_log "building $dir"
   mv "$incoming" "$dir"
-  trap - RETURN
+  incoming="" partial=$dir
   local wheel
   wheel="$dir/wheel/$(basename "${wheels[0]}")"
   chmod 755 "$dir"
-  "$PYTHON" -m venv "$dir/venv"
+  "$MSJ_PYTHON" -m venv "$dir/venv"
   pip_in "$dir" install --upgrade pip >/dev/null
 
   # Every dependency from the hashed lock; --no-deps because the lock is the
@@ -128,11 +216,10 @@ cmd_install() {
   pip_in "$dir" check \
     || msj_die "pip check found missing or conflicting dependencies in $dir (above); the lock export does not match the wheel's requirements. Run scripts/lock.sh, commit, and rebuild the release."
   pip_in "$dir" freeze >"$dir/requirements.freeze"
-  if grep -q -i -E '^nvidia-' "$dir/requirements.freeze"; then
-    msj_die "CUDA packages were installed into $dir (see requirements.freeze); the CPU-only torch pin did not hold. Remove $dir and investigate before deploying."
-  fi
-  "$dir/venv/bin/python" -c 'import torch, sentence_transformers, msj; assert torch.version.cuda is None, torch.version.cuda' \
-    || msj_die "the new environment fails its import check (above); nothing was changed on the live service"
+  local cuda
+  cuda=$(grep -i -E '^nvidia-' "$dir/requirements.freeze" | tr '\n' ' ') || true
+  [[ -z $cuda ]] || msj_die "CUDA packages were installed ($cuda), so the CPU-only torch pin did not hold. Nothing was changed on the live service; check $dir's lock export (requirements/deploy.txt in the tarball) before deploying."
+  require_imports "$dir"
   restorecon -RF "$dir" >/dev/null 2>&1 || msj_warn "restorecon on $dir failed; check SELinux labels if the services cannot start"
   msj_log "environment ready: $(grep -m1 -E '^torch==' "$dir/requirements.freeze")"
 
@@ -142,18 +229,20 @@ cmd_install() {
   if ! MSJ_APP_BIN="$dir/venv/bin/msj" msj_app embedding-download >/dev/null 2>&1; then
     msj_log "embedding model not in the cache; downloading it once"
     MSJ_APP_BIN="$dir/venv/bin/msj" msj_app HF_HUB_OFFLINE=0 embedding-download \
-      || msj_die "could not download the embedding model (above); check outbound HTTPS to huggingface.co and rerun install with --force"
+      || msj_die "could not download the embedding model (above); check outbound HTTPS to huggingface.co and rerun the same install command"
   fi
 
   if batch_running; then
     msj_log "a processing batch is running; stopping the worker cancels its in-flight RunPod job and requeues it, and the new worker picks it up"
   fi
 
-  local previous stamp snap
-  previous=$(readlink -f "$MSJ_CURRENT" 2>/dev/null || true)
+  local stamp
+  # readlink -f names a path even for a link that does not exist yet.
+  previous=""
+  if [[ -e $MSJ_CURRENT ]]; then previous=$(readlink -f "$MSJ_CURRENT"); fi
   [[ -n $previous ]] && printf '%s\n' "$previous" >"$dir/PREVIOUS"
 
-  systemctl stop msj-worker.service msj-serve.service
+  stop_services
   if [[ -f $MSJ_DATA/journal.db ]]; then
     install -d -m 710 -o root -g "$MSJ_USER" "$MSJ_BACKUP_DIR"
     install -d -m 700 -o "$MSJ_USER" -g "$MSJ_USER" "$PRE_MIGRATE_DIR"
@@ -164,12 +253,15 @@ cmd_install() {
     msj_log "pre-migration snapshot: $snap"
   fi
 
+  partial=""
+  unmigrated=$dir
   activate "$dir"
   if ! systemctl start msj-migrate.service; then
     journalctl -u msj-migrate.service -n 30 --no-pager >&2 || true
-    msj_die "msj migrate failed with release $id (log above). The new code is active but stopped. Roll back with: msj-release rollback --restore-db"
+    msj_die "msj migrate failed with release $id (log above)"
   fi
-  systemctl start msj.target
+  unmigrated=""
+  start_services
   if ! wait_healthy; then
     msj_die "release $id did not become healthy in 90s (journalctl -u msj-serve -u msj-worker -n 50). Roll back with: msj-release rollback (add --restore-db if the schema changed; rollback tells you)"
   fi
@@ -200,6 +292,7 @@ cmd_rollback() {
   previous=$(<"$current/PREVIOUS")
   [[ -d $previous/venv ]] || msj_die "previous release $previous is gone (pruned?); reinstall it with msj-release install <its tarball>"
   snap=$(cat "$current/PRE_MIGRATE_SNAPSHOT" 2>/dev/null || true)
+  require_imports "$previous"
 
   if (( ! restore )) && [[ -n $snap && -f $snap ]]; then
     local live_n snap_n
@@ -210,12 +303,17 @@ cmd_rollback() {
     fi
   fi
 
-  systemctl stop msj-worker.service msj-serve.service
+  stop_services
   if (( restore )); then
     [[ -n $snap && -f $snap ]] || msj_die "no pre-migration snapshot recorded for $(basename "$current"); restore from restic instead (RUNBOOK 'Restore')"
     local aside
     aside="$MSJ_BACKUP_DIR/replaced-$(date -u +%Y%m%dT%H%M%SZ)"
     install -d -m 700 -o "$MSJ_USER" -g "$MSJ_USER" "$aside"
+    # Nothing may start the services until the database and the release match:
+    # on a half-replaced database they would create an empty one, and the
+    # current release would migrate the restored one.
+    replaced_dir=$aside
+    services_stopped=0
     # Move the WAL and shared-memory files too: a stale -wal next to a
     # replaced journal.db would be replayed into it and corrupt it.
     local f
@@ -226,8 +324,9 @@ cmd_rollback() {
     msj_log "restored $snap (previous live database kept in $aside)"
   fi
   activate "$previous"
+  replaced_dir="" services_stopped=1
   systemctl start msj-migrate.service
-  systemctl start msj.target
+  start_services
   wait_healthy || msj_die "rolled back to $(basename "$previous") but it did not become healthy (journalctl -u msj-serve -u msj-worker -n 50)"
   msj_log "rolled back to $(basename "$previous")"
 }

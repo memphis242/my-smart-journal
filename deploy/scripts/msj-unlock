@@ -42,7 +42,7 @@ else
 fi
 
 if [[ -f $MSJ_SWAPFILE ]]; then
-  if swapon --show=NAME --noheadings | grep -qx "$MSJ_SWAPFILE"; then
+  if swapon --show=NAME --noheadings | grep -x "$MSJ_SWAPFILE" >/dev/null; then
     msj_log "swap already on"
   else
     swapon "$MSJ_SWAPFILE"

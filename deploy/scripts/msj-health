@@ -35,7 +35,7 @@ if ! msj_is_unlocked; then
   msj_die "encrypted volume is locked ($MSJ_MOUNT not mounted), so the journal is down. Unlock it: ssh root@<host> then msj-unlock."
 fi
 
-swapon --show=NAME --noheadings | grep -qx "$MSJ_SWAPFILE" \
+swapon --show=NAME --noheadings | grep -x "$MSJ_SWAPFILE" >/dev/null \
   || fail "swap $MSJ_SWAPFILE is not active (swapon $MSJ_SWAPFILE)"
 
 for unit in caddy msj-serve msj-worker; do

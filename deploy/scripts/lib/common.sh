@@ -22,6 +22,7 @@ readonly MSJ_HC_ENV=/etc/msj/healthchecks.env
 readonly MSJ_RELEASES=/opt/msj/releases
 readonly MSJ_CURRENT=/opt/msj/current        # symlink to the live release
 readonly MSJ_USER=msj
+readonly MSJ_PYTHON=/usr/bin/python3.14       # the system interpreter
 readonly MSJ_MAPPER=msj-data                 # /dev/mapper/msj-data
 readonly MSJ_SERVE_URL=http://127.0.0.1:8765
 
@@ -31,6 +32,7 @@ export RESTIC_CACHE_DIR=/srv/msj/restic-cache
 
 : "${MSJ_JOB:?set MSJ_JOB before sourcing common.sh}"
 msj_fail_reason=""
+msj_db_damaged=0 # 1 once a snapshot of journal.db has failed its integrity check
 msj_ok_summary=""
 _msj_hc_url=""
 
@@ -163,6 +165,8 @@ msj_snapshot_db() {
   msj_as_service_user sqlite3 "$MSJ_DATA/journal.db" ".backup '$partial'"
   check=$(msj_as_service_user sqlite3 "$partial" 'PRAGMA integrity_check;' 2>&1) || true
   if [[ $check != ok ]]; then
+    # shellcheck disable=SC2034
+    msj_db_damaged=1
     msj_die "PRAGMA integrity_check on the snapshot of journal.db did not return ok (first lines: ${check:0:300}). The live database may be damaged. Nothing was replaced; stop and follow RUNBOOK 'Restore'."
   fi
   msj_as_service_user mv -f "$partial" "$dest"

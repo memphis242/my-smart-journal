@@ -194,7 +194,7 @@ readonly AUTH_ERR_RE='(http|status|code|error)[^[:alnum:]]{0,3}(401|403)([^[:aln
 auth_hint() {
   local lower=${VERR_UPSTREAM,,}
   if [[ $lower =~ $AUTH_ERR_RE ]]; then
-    printf '\n  Next: check VULTR_API_KEY is valid and that its Access Control (Vultr console > Account > API) allows this PC'"'"'s current public IP (v4 or v6): its IPv4 /32 and the home IPv6 /64, then rerun.'
+    printf '\n  Next: "Unauthorized IP address" means the address it names is not in the API key'"'"'s Access Control; add it. Otherwise check that the API key you pasted is valid. Access Control (Vultr console > Account > API) must allow both public addresses of the network this PC is on now: the IPv4 as /32, and the IPv6 /64 (expand any :: in the address first, keep its first 64 bits, which are the first four groups, and add ::/64). Then rerun.'
   fi
 }
 
@@ -702,7 +702,7 @@ verify_state() {
   region=$(J "$inst" '.region')
   if [[ -n $REGION && $region != "$REGION" ]]; then vk fail "instance is in region $region, not $REGION"; else vk ok "region $region"; fi
   if [[ $(J "$inst" '.plan') == "$PLAN_ID" ]]; then vk ok "plan $PLAN_ID"; else vk fail "plan is $(J "$inst" '.plan'), expected $PLAN_ID"; fi
-  if [[ $(J "$inst" '(.os // "") | test("AlmaLinux 10"; "i")') == true ]]; then vk ok "image $(J "$inst" '.os')"; else vk fail "image is \"$(J "$inst" '.os // "unknown"')\", expected $OS_NAME"; fi
+  if [[ $(J "$inst" '(.os // "") | test("^Alma ?Linux 10 "; "i")') == true ]]; then vk ok "image $(J "$inst" '.os')"; else vk fail "image is \"$(J "$inst" '.os // "unknown"')\", expected $OS_NAME"; fi
 
   if [[ -n $fw_id && $(J "$inst" '.firewall_group_id // ""') == "$fw_id" ]]; then
     vk ok "instance is attached to firewall group $FW_GROUP ($fw_id)"
